@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AudioVisualizer } from '@/components/library/audio-visualizer';
 import { Button } from '@/components/library/button';
-import { MicrophoneIcon, StopIcon } from '@/components/library/soft-icons';
+import { DvMicrophone, DvStop } from '@/components/library/dv-icons';
 
 export function AudioVisualizerMicrophoneDemo() {
   const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
@@ -124,10 +124,10 @@ export function AudioVisualizerMicrophoneDemo() {
             void start();
           }}
         >
-          <MicrophoneIcon aria-hidden="true" /> Start microphone
+          <DvMicrophone aria-hidden="true" /> Start microphone
         </Button>
         <Button variant="outline" disabled={!analyser && !pending} size={'icon'} onClick={stop}>
-          <StopIcon aria-hidden="true" />
+          <DvStop aria-hidden="true" />
         </Button>
       </div>
       {error && (

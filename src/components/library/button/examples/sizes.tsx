@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
-import { PlusIcon } from '@/components/library/soft-icons';
+import { DvPlus } from '@/components/library/dv-icons';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
 import type { StandardControlSize } from '@/lib/devvarena-ui';
 
@@ -15,7 +15,7 @@ function ButtonSizesDemo() {
       <div className="flex items-center gap-3">
         <Button size={size}>Create project</Button>
         <Button size={iconSize} variant="secondary" aria-label="Add item">
-          <PlusIcon aria-hidden="true" />
+          <DvPlus aria-hidden="true" />
         </Button>
       </div>
     </ExampleSizeLayout>

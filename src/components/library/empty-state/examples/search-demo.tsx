@@ -2,6 +2,8 @@
 
 import { useRef, useState } from 'react';
 import { Button } from '@/components/library/button';
+import { DvScanSearch } from '@/components/library/dv-icons';
+import { DvMagnifier } from '@/components/library/dv-illustrations';
 import {
   EmptyState,
   EmptyStateActions,
@@ -12,8 +14,6 @@ import {
   EmptyStateTitle,
 } from '@/components/library/empty-state';
 import { Input } from '@/components/library/input';
-import { ScanSearchIcon } from '@/components/library/soft-icons';
-import { NoResultsIllustration } from '@/components/library/soft-illustrations';
 
 const files = ['Design guidelines', 'Project brief', 'Release notes'];
 
@@ -27,7 +27,7 @@ export function EmptyStateSearchDemo() {
         ref={search}
         type="search"
         label="Search files"
-        icon={<ScanSearchIcon aria-hidden="true" />}
+        icon={<DvScanSearch aria-hidden="true" />}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
       />
@@ -37,7 +37,7 @@ export function EmptyStateSearchDemo() {
       <EmptyState hidden={matches.length > 0}>
         <EmptyStateHeader>
           <EmptyStateMedia>
-            <NoResultsIllustration />
+            <DvMagnifier />
           </EmptyStateMedia>
           <EmptyStateTitle>No files match your search</EmptyStateTitle>
           <EmptyStateDescription>

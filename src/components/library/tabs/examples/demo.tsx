@@ -1,7 +1,7 @@
 'use client';
 
+import { DvFolder, DvGlobe, DvSparkle, DvUsers } from '@/components/library/dv-icons';
 import { Separator } from '@/components/library/separator';
-import { FolderIcon, GlobeIcon, SparkleIcon, UsersIcon } from '@/components/library/soft-icons';
 import { Tabs, TabsList, TabsPanel, TabsTab, TabsViewport } from '@/components/library/tabs';
 
 function TabsDemo() {
@@ -9,20 +9,20 @@ function TabsDemo() {
     <Tabs defaultValue="discover" className="w-full max-w-xl">
       <TabsList aria-label="Explore resources" className="w-full">
         <TabsTab value="discover">
-          <GlobeIcon aria-hidden="true" />
+          <DvGlobe aria-hidden="true" />
           Discover
         </TabsTab>
         <TabsTab value="projects">
-          <FolderIcon aria-hidden="true" />
+          <DvFolder aria-hidden="true" />
           Projects
         </TabsTab>
         <TabsTab value="people">
-          <UsersIcon aria-hidden="true" />
+          <DvUsers aria-hidden="true" />
           People
         </TabsTab>
         <Separator orientation="vertical" className="mx-1 h-5 self-center" />
         <TabsTab value="labs" disabled>
-          <SparkleIcon aria-hidden="true" />
+          <DvSparkle aria-hidden="true" />
           Labs
         </TabsTab>
       </TabsList>

@@ -1,6 +1,13 @@
 'use client';
 
 import {
+  DvCaretRight,
+  DvFormFields,
+  DvGuideBook,
+  DvRocket,
+  DvSparkle,
+} from '@/components/library/dv-icons';
+import {
   Popover,
   PopoverAction,
   PopoverBody,
@@ -13,18 +20,11 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from '@/components/library/popover';
-import {
-  CaretRightIcon,
-  FormFieldsIcon,
-  GuideBookIcon,
-  RocketIcon,
-  SparkleIcon,
-} from '@/components/library/soft-icons';
 
 const helpLinks = [
-  { href: '/docs', label: 'Get started', icon: RocketIcon },
-  { href: '/docs/components/button', label: 'Component guides', icon: GuideBookIcon },
-  { href: '/docs/components/select', label: 'Explore form controls', icon: FormFieldsIcon },
+  { href: '/docs', label: 'Get started', icon: DvRocket },
+  { href: '/docs/components/button', label: 'Component guides', icon: DvGuideBook },
+  { href: '/docs/components/select', label: 'Explore form controls', icon: DvFormFields },
 ];
 
 function PopoverSupportDemo() {
@@ -34,7 +34,7 @@ function PopoverSupportDemo() {
       <PopoverContent side="top" align="end">
         <PopoverHeader separator>
           <PopoverTitle className="flex items-center gap-2">
-            <SparkleIcon aria-hidden="true" className="size-4 text-primary" />
+            <DvSparkle aria-hidden="true" className="size-4 text-primary" />
             How can we help?
           </PopoverTitle>
           <PopoverClose aria-label="Close help" />
@@ -47,7 +47,7 @@ function PopoverSupportDemo() {
                 <PopoverAction key={link.href} render={<a href={link.href} />}>
                   <link.icon aria-hidden="true" />
                   <span className="flex-1">{link.label}</span>
-                  <CaretRightIcon
+                  <DvCaretRight
                     aria-hidden="true"
                     className="text-muted-foreground rtl:rotate-180"
                   />

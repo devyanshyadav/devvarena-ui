@@ -13,8 +13,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/library/dialog';
+import { DvLock, DvPlus } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
-import { LockIcon, PlusIcon } from '@/components/library/soft-icons';
 
 const defaultExpiry = '90 days';
 
@@ -56,7 +56,7 @@ function DialogFormDemo() {
       }}
     >
       <DialogTrigger variant="outline">
-        <PlusIcon aria-hidden="true" />
+        <DvPlus aria-hidden="true" />
         Generate secret token
       </DialogTrigger>
       <DialogContent initialFocus="input" showClose={!loading}>
@@ -64,7 +64,7 @@ function DialogFormDemo() {
           <DialogHeader>
             <div className="flex items-center gap-2">
               <span className="flex size-7 items-center justify-center rounded-md bg-muted text-foreground">
-                <LockIcon aria-hidden="true" className="size-4" />
+                <DvLock aria-hidden="true" className="size-4" />
               </span>
               <DialogTitle>Generate API access token</DialogTitle>
             </div>

@@ -3,6 +3,8 @@
 import { useActionState } from 'react';
 import { Alert, AlertContent, AlertIcon, AlertTitle } from '@/components/library/alert';
 import { Button } from '@/components/library/button';
+import { DvRotateLeft } from '@/components/library/dv-icons';
+import { DvCheckSeal, DvSignalOff } from '@/components/library/dv-illustrations';
 import {
   EmptyState,
   EmptyStateActions,
@@ -12,8 +14,6 @@ import {
   EmptyStateMedia,
   EmptyStateTitle,
 } from '@/components/library/empty-state';
-import { RotateLeftIcon } from '@/components/library/soft-icons';
-import { OfflineIllustration, SuccessIllustration } from '@/components/library/soft-illustrations';
 
 type Recovery = { attempts: number; restored: boolean; error: string };
 
@@ -38,9 +38,7 @@ export function EmptyStateRecoveryDemo() {
     <div className="w-full max-w-xl rounded-xl border border-border bg-card text-card-foreground">
       <EmptyState>
         <EmptyStateHeader>
-          <EmptyStateMedia>
-            {result.restored ? <SuccessIllustration /> : <OfflineIllustration />}
-          </EmptyStateMedia>
+          <EmptyStateMedia>{result.restored ? <DvCheckSeal /> : <DvSignalOff />}</EmptyStateMedia>
           <EmptyStateTitle>
             {result.restored ? "You're connected again" : 'A small pause in the connection'}
           </EmptyStateTitle>
@@ -55,7 +53,7 @@ export function EmptyStateRecoveryDemo() {
             <form action={retry}>
               <EmptyStateActions>
                 <Button type="submit" loading={pending}>
-                  {!pending && <RotateLeftIcon aria-hidden="true" />}
+                  {!pending && <DvRotateLeft aria-hidden="true" />}
                   {pending ? 'Connecting…' : 'Try again'}
                 </Button>
               </EmptyStateActions>

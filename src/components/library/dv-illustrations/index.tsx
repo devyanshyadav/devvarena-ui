@@ -1,7 +1,7 @@
 import { type CSSProperties, type ReactNode, type SVGProps, useId } from 'react';
 import { cn } from '@/lib/utils';
 
-export type SoftIllustrationProps = Omit<SVGProps<SVGSVGElement>, 'children'> & {
+export type DvIllustrationProps = Omit<SVGProps<SVGSVGElement>, 'children'> & {
   /** Leave unnamed when nearby text already explains the state. */
   label?: string;
 };
@@ -13,7 +13,7 @@ function IllustrationFrame({
   className,
   style,
   ...props
-}: SoftIllustrationProps & { children: ReactNode }) {
+}: DvIllustrationProps & { children: ReactNode }) {
   const id = useId();
   const accessibleLabel = label ?? props['aria-label'];
   const named = Boolean(accessibleLabel || props['aria-labelledby']);
@@ -33,7 +33,7 @@ function IllustrationFrame({
       aria-label={accessibleLabel}
       focusable="false"
       {...props}
-      data-slot="soft-illustration"
+      data-slot="dv-illustration"
       className={cn(
         'group/illustration block h-auto w-40 max-w-full shrink-0 overflow-visible',
         className,
@@ -77,7 +77,7 @@ function IllustrationFrame({
 const FLOAT =
   'origin-center transition-transform duration-300 ease-out motion-safe:group-hover/illustration:-translate-y-1 motion-reduce:transition-none';
 
-export function EmptyInboxIllustration(props: SoftIllustrationProps) {
+export function DvTray(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <g className={FLOAT}>
@@ -107,7 +107,7 @@ export function EmptyInboxIllustration(props: SoftIllustrationProps) {
   );
 }
 
-export function NoResultsIllustration(props: SoftIllustrationProps) {
+export function DvMagnifier(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path
@@ -137,7 +137,7 @@ export function NoResultsIllustration(props: SoftIllustrationProps) {
   );
 }
 
-export function EmptyFilesIllustration(props: SoftIllustrationProps) {
+export function DvFolderStack(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path
@@ -174,7 +174,7 @@ export function EmptyFilesIllustration(props: SoftIllustrationProps) {
   );
 }
 
-export function OfflineIllustration(props: SoftIllustrationProps) {
+export function DvSignalOff(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path
@@ -198,7 +198,7 @@ export function OfflineIllustration(props: SoftIllustrationProps) {
   );
 }
 
-export function AccessDeniedIllustration(props: SoftIllustrationProps) {
+export function DvShieldLock(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path
@@ -223,7 +223,7 @@ export function AccessDeniedIllustration(props: SoftIllustrationProps) {
   );
 }
 
-export function ErrorIllustration(props: SoftIllustrationProps) {
+export function DvAlertFrame(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path
@@ -249,7 +249,7 @@ export function ErrorIllustration(props: SoftIllustrationProps) {
   );
 }
 
-export function SuccessIllustration(props: SoftIllustrationProps) {
+export function DvCheckSeal(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path
@@ -273,7 +273,7 @@ export function SuccessIllustration(props: SoftIllustrationProps) {
   );
 }
 
-export function EmptyFavoritesIllustration(props: SoftIllustrationProps) {
+export function DvSparkleHeart(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path
@@ -296,7 +296,7 @@ export function EmptyFavoritesIllustration(props: SoftIllustrationProps) {
   );
 }
 
-export function LoadingIllustration(props: SoftIllustrationProps) {
+export function DvProgressRing(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path
@@ -320,7 +320,7 @@ export function LoadingIllustration(props: SoftIllustrationProps) {
   );
 }
 
-export function NoNotificationsIllustration(props: SoftIllustrationProps) {
+export function DvBellQuiet(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path d="M106 124C108 140 132 140 134 124" fill="var(--illustration-paper)" />
@@ -346,7 +346,7 @@ export function NoNotificationsIllustration(props: SoftIllustrationProps) {
   );
 }
 
-export function EmptySavedIllustration(props: SoftIllustrationProps) {
+export function DvBookmarkRibbon(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path
@@ -370,7 +370,7 @@ export function EmptySavedIllustration(props: SoftIllustrationProps) {
   );
 }
 
-export function MaintenanceIllustration(props: SoftIllustrationProps) {
+export function DvWrenchGear(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path
@@ -400,7 +400,7 @@ export function MaintenanceIllustration(props: SoftIllustrationProps) {
   );
 }
 
-export function UnavailableIllustration(props: SoftIllustrationProps) {
+export function DvCloudSlash(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path
@@ -424,7 +424,7 @@ export function UnavailableIllustration(props: SoftIllustrationProps) {
   );
 }
 
-export function EmptyWorkspaceIllustration(props: SoftIllustrationProps) {
+export function DvCanvasGrid(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path d="M105 116v13m30-13v13M94 135h52" strokeWidth="2.5" />
@@ -451,7 +451,7 @@ export function EmptyWorkspaceIllustration(props: SoftIllustrationProps) {
 }
 
 /** Upload prompt using the same rounded contours and semantic palette as the family. */
-export function UploadFilesIllustration(props: SoftIllustrationProps) {
+export function DvCloudDrop(props: DvIllustrationProps) {
   return (
     <IllustrationFrame {...props}>
       <path

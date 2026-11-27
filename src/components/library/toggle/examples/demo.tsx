@@ -1,6 +1,6 @@
 'use client';
 
-import { BookmarkIcon } from '@/components/library/soft-icons';
+import { DvBookmark } from '@/components/library/dv-icons';
 import { Toggle, ToggleIcon } from '@/components/library/toggle';
 
 function ToggleDemo() {
@@ -8,7 +8,7 @@ function ToggleDemo() {
     <div className="flex flex-wrap gap-2">
       <Toggle>
         <ToggleIcon>
-          <BookmarkIcon className="in-data-pressed:fill-current" />
+          <DvBookmark className="in-data-pressed:fill-current" />
         </ToggleIcon>
         Bookmark
       </Toggle>

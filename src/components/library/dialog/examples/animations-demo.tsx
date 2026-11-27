@@ -13,7 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/library/dialog';
-import { SparkleIcon } from '@/components/library/soft-icons';
+import { DvSparkle } from '@/components/library/dv-icons';
 
 const animations: {
   id: DialogAnimation;
@@ -94,7 +94,7 @@ function DialogAnimationsDemo() {
             setOpen(true);
           }}
         >
-          <SparkleIcon aria-hidden="true" />
+          <DvSparkle aria-hidden="true" />
           {preset.label}
         </Button>
       ))}
@@ -104,7 +104,7 @@ function DialogAnimationsDemo() {
           <DialogHeader>
             <div className="flex items-center gap-2">
               <span className="flex size-7 items-center justify-center rounded-md bg-primary/10 text-primary">
-                <SparkleIcon aria-hidden="true" className="size-4" />
+                <DvSparkle aria-hidden="true" className="size-4" />
               </span>
               <DialogTitle>{currentPreset.label} animation</DialogTitle>
             </div>

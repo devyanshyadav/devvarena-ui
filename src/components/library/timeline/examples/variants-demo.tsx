@@ -1,9 +1,4 @@
-import {
-  CalendarIcon,
-  CheckIcon,
-  ClockIcon,
-  FileDocumentIcon,
-} from '@/components/library/soft-icons';
+import { DvCalendar, DvCheck, DvClock, DvFileDocument } from '@/components/library/dv-icons';
 import {
   Timeline,
   TimelineBody,
@@ -24,7 +19,7 @@ export function TimelineVariantsDemo() {
       <TimelineHeader>
         <div>
           <TimelineSurfaceTitle id="timeline-variants-title">
-            <ClockIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" /> A
+            <DvClock aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" /> A
             quieter rhythm
           </TimelineSurfaceTitle>
           <TimelineSurfaceDescription>
@@ -44,7 +39,7 @@ export function TimelineVariantsDemo() {
             <TimelineItem status="complete">
               <TimelineConnector />
               <TimelineMarker>
-                <CheckIcon />
+                <DvCheck />
               </TimelineMarker>
               <TimelineContent>
                 Review completed
@@ -55,7 +50,7 @@ export function TimelineVariantsDemo() {
             </TimelineItem>
             <TimelineItem>
               <TimelineMarker>
-                <FileDocumentIcon />
+                <DvFileDocument />
               </TimelineMarker>
               <TimelineContent>Draft shared with the team</TimelineContent>
             </TimelineItem>
@@ -72,7 +67,7 @@ export function TimelineVariantsDemo() {
             <TimelineItem status="current">
               <TimelineConnector />
               <TimelineMarker variant="outline">
-                <CalendarIcon />
+                <DvCalendar />
               </TimelineMarker>
               <TimelineContent>
                 Next: team walkthrough
@@ -84,13 +79,13 @@ export function TimelineVariantsDemo() {
             <TimelineItem status="upcoming">
               <TimelineConnector style={{ borderStyle: 'solid' }} />
               <TimelineMarker variant="outline">
-                <CheckIcon />
+                <DvCheck />
               </TimelineMarker>
               <TimelineContent>Planned: release sign-off</TimelineContent>
             </TimelineItem>
             <TimelineItem status="upcoming">
               <TimelineMarker variant="outline">
-                <CheckIcon />
+                <DvCheck />
               </TimelineMarker>
               <TimelineContent>Planned: publish the release</TimelineContent>
             </TimelineItem>
@@ -107,13 +102,13 @@ export function TimelineVariantsDemo() {
             <TimelineItem status="complete">
               <TimelineConnector />
               <TimelineMarker variant="plain">
-                <CheckIcon />
+                <DvCheck />
               </TimelineMarker>
               <TimelineContent>Access permissions updated</TimelineContent>
             </TimelineItem>
             <TimelineItem>
               <TimelineMarker variant="plain">
-                <FileDocumentIcon />
+                <DvFileDocument />
               </TimelineMarker>
               <TimelineContent>Workspace settings exported</TimelineContent>
             </TimelineItem>

@@ -11,12 +11,7 @@ import {
 } from '@/components/library/accordion';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
-import {
-  CreditCardIcon,
-  LockIcon,
-  MessageIcon,
-  ShieldCheckIcon,
-} from '@/components/library/soft-icons';
+import { DvCreditCard, DvLock, DvMessage, DvShieldCheck } from '@/components/library/dv-icons';
 import { Switch } from '@/components/library/switch';
 import { Textarea } from '@/components/library/textarea';
 
@@ -78,11 +73,11 @@ function AccordionDraftGuardDemo() {
           }}
         >
           <AccordionHeader>
-            <AccordionTrigger leadingIcon={<MessageIcon />}>
+            <AccordionTrigger leadingIcon={<DvMessage />}>
               <span className="flex items-center gap-2">
                 Reply draft
                 {lockReply && (
-                  <Badge variant="soft" status="warning" size="xs" icon={<LockIcon />}>
+                  <Badge variant="soft" status="warning" size="xs" icon={<DvLock />}>
                     Locked
                   </Badge>
                 )}
@@ -106,7 +101,7 @@ function AccordionDraftGuardDemo() {
 
         <AccordionItem value="security">
           <AccordionHeader>
-            <AccordionTrigger leadingIcon={<ShieldCheckIcon />}>
+            <AccordionTrigger leadingIcon={<DvShieldCheck />}>
               Audit &amp; escalation log
             </AccordionTrigger>
           </AccordionHeader>
@@ -117,7 +112,7 @@ function AccordionDraftGuardDemo() {
 
         <AccordionItem value="billing" disabled>
           <AccordionHeader>
-            <AccordionTrigger leadingIcon={<CreditCardIcon />}>
+            <AccordionTrigger leadingIcon={<DvCreditCard />}>
               Billing overrides (owners only)
             </AccordionTrigger>
           </AccordionHeader>

@@ -9,8 +9,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@/components/library/dropdown-menu';
+import { DvCaretDown, DvColorUser } from '@/components/library/dv-icons';
 import { Separator } from '@/components/library/separator';
-import { CaretDownIcon, ColorUserIcon } from '@/components/library/soft-icons';
 import {
   controlHeights,
   controlTextSizes,
@@ -38,8 +38,8 @@ const triggerHeight = { xs: 28, sm: 32, md: 40, lg: 48 } satisfies Record<
   StandardControlSize,
   number
 >;
-const fallbackAvatar = <ColorUserIcon className="size-full" />;
-const chevron = <CaretDownIcon aria-hidden="true" className="ms-auto shrink-0" />;
+const fallbackAvatar = <DvColorUser className="size-full" />;
+const chevron = <DvCaretDown aria-hidden="true" className="ms-auto shrink-0" />;
 
 type AccountMenuProps = Omit<ComponentProps<typeof DropdownMenu>, 'size'> & {
   name: string;

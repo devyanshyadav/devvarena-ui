@@ -26,7 +26,7 @@ import {
   useAudioPlayer,
 } from '@/components/library/audio-player';
 import { Button } from '@/components/library/button';
-import { CloseIcon, DownloadIcon, HeartIcon, MusicIcon } from '@/components/library/soft-icons';
+import { DvClose, DvDownload, DvHeart, DvMusic } from '@/components/library/dv-icons';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 
 const tracks = [
@@ -85,7 +85,7 @@ function AlbumProfile({
         {playing ? (
           <AudioPlayerVisualizer className="h-5 text-white" />
         ) : (
-          <MusicIcon aria-hidden="true" className="size-5 text-white/70" />
+          <DvMusic aria-hidden="true" className="size-5 text-white/70" />
         )}
       </div>
       {interactive && (
@@ -112,7 +112,7 @@ function ClosePlayer({ onClose }: { onClose: () => void }) {
         onClose();
       }}
     >
-      <CloseIcon aria-hidden="true" />
+      <DvClose aria-hidden="true" />
     </Button>
   );
 }
@@ -145,7 +145,7 @@ export function AudioPlayerPlaylistDemo() {
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="m-0 flex items-center gap-2 text-lg font-semibold">
-          <MusicIcon aria-hidden="true" className="size-5 text-muted-foreground" /> Quiet hours
+          <DvMusic aria-hidden="true" className="size-5 text-muted-foreground" /> Quiet hours
         </h2>
         <span className="text-xs text-muted-foreground">{tracks.length} tracks</span>
       </div>
@@ -220,7 +220,7 @@ export function AudioPlayerPlaylistDemo() {
                         )
                       }
                     >
-                      <HeartIcon
+                      <DvHeart
                         aria-hidden="true"
                         className={
                           favorites.includes(track.src)
@@ -230,7 +230,7 @@ export function AudioPlayerPlaylistDemo() {
                       />
                     </Button>
                     <AudioPlayerDownload aria-label={`Download ${track.title}`} className="px-2">
-                      <DownloadIcon aria-hidden="true" className="size-4" />
+                      <DvDownload aria-hidden="true" className="size-4" />
                     </AudioPlayerDownload>
                   </div>
                 </div>

@@ -16,14 +16,14 @@ import {
   DropdownMenuSubTrigger,
 } from '@/components/library/dropdown-menu';
 import {
-  CopyIcon,
-  ExternalLinkIcon,
-  ImageIcon,
-  LayersIcon,
-  LinkIcon,
-  LockIcon,
-  TrashIcon,
-} from '@/components/library/soft-icons';
+  DvCopy,
+  DvExternalLink,
+  DvImage,
+  DvLayers,
+  DvLink,
+  DvLock,
+  DvTrash,
+} from '@/components/library/dv-icons';
 
 function DropdownMenuContextDemo() {
   const [layerAction, setLayerAction] = useState('Right-click, long-press, or press Shift+F10.');
@@ -55,7 +55,7 @@ function DropdownMenuContextDemo() {
             tabIndex={0}
             className="flex min-h-24 cursor-context-menu flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border bg-card px-4 py-3 text-center transition-colors hover:border-ring/50 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/20"
           >
-            <ImageIcon aria-hidden="true" className="size-5 text-muted-foreground" />
+            <DvImage aria-hidden="true" className="size-5 text-muted-foreground" />
             <span className="text-sm font-medium text-foreground">Hero Banner · 1440×900</span>
             <span className="text-xs text-muted-foreground">
               Right-click, long-press, or Shift+F10
@@ -66,21 +66,21 @@ function DropdownMenuContextDemo() {
               <DropdownMenuLabel>Hero Banner</DropdownMenuLabel>
               <DropdownMenuItem value="duplicate" shortcut="mod+d">
                 <DropdownMenuItemIcon>
-                  <CopyIcon />
+                  <DvCopy />
                 </DropdownMenuItemIcon>
                 Duplicate layer
                 <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={copyAssetUrl}>
                 <DropdownMenuItemIcon>
-                  <LinkIcon />
+                  <DvLink />
                 </DropdownMenuItemIcon>
                 Copy asset link
               </DropdownMenuItem>
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
                   <DropdownMenuItemIcon>
-                    <LayersIcon />
+                    <DvLayers />
                   </DropdownMenuItemIcon>
                   Arrange
                 </DropdownMenuSubTrigger>
@@ -99,7 +99,7 @@ function DropdownMenuContextDemo() {
                 }
               >
                 <DropdownMenuItemIcon>
-                  <ExternalLinkIcon />
+                  <DvExternalLink />
                 </DropdownMenuItemIcon>
                 Open original in new tab
               </DropdownMenuItem>
@@ -107,7 +107,7 @@ function DropdownMenuContextDemo() {
             <DropdownMenuSeparator />
             <DropdownMenuItem value="delete" destructive>
               <DropdownMenuItemIcon>
-                <TrashIcon />
+                <DvTrash />
               </DropdownMenuItemIcon>
               Delete layer
             </DropdownMenuItem>
@@ -119,7 +119,7 @@ function DropdownMenuContextDemo() {
             disabled
             className="flex min-h-24 flex-col items-center justify-center gap-1 rounded-lg border border-border/60 bg-muted/40 px-4 py-3 text-center text-muted-foreground"
           >
-            <LockIcon aria-hidden="true" className="size-4" />
+            <DvLock aria-hidden="true" className="size-4" />
             <span className="text-xs font-medium">Locked</span>
             <span className="text-xs opacity-75">Native menu</span>
           </DropdownMenuContextTrigger>

@@ -1,5 +1,5 @@
+import { DvLock, DvUser } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
-import { LockIcon, UserIcon } from '@/components/library/soft-icons';
 
 export function InputLabelsDemo() {
   return (
@@ -10,7 +10,7 @@ export function InputLabelsDemo() {
         labelVariant="floating"
         name="fullName"
         autoComplete="name"
-        icon={<UserIcon />}
+        icon={<DvUser />}
         description="Focus or enter a value to lift the label."
       />
       <Input
@@ -28,7 +28,7 @@ export function InputLabelsDemo() {
         name="password"
         type="password"
         autoComplete="new-password"
-        icon={<LockIcon />}
+        icon={<DvLock />}
         iconPosition="end"
       />
       <Input

@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
 import { Checkbox } from '@/components/library/checkbox';
+import { DvSliders } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
 import {
   createPopoverController,
@@ -18,7 +19,6 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from '@/components/library/popover';
-import { SlidersIcon } from '@/components/library/soft-icons';
 
 // #endregion imports
 
@@ -169,7 +169,7 @@ function PopoverAnchorDemo() {
       />
       <Popover>
         <PopoverTrigger variant="outline" size="icon" aria-label="Search filters">
-          <SlidersIcon aria-hidden="true" />
+          <DvSliders aria-hidden="true" />
         </PopoverTrigger>
         <PopoverContent anchor={anchor} align="start" sideOffset={8} className="w-(--anchor-width)">
           <PopoverHeader>

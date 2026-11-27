@@ -13,7 +13,7 @@ import {
   CommandItemText,
   CommandList,
 } from '@/components/library/command';
-import { FolderIcon, RocketIcon, SearchIcon, SettingsIcon } from '@/components/library/soft-icons';
+import { DvFolder, DvRocket, DvSearch, DvSettings } from '@/components/library/dv-icons';
 
 const variants: { value: CommandInputVariant; label: string }[] = [
   { value: 'filled', label: 'Filled' },
@@ -66,26 +66,26 @@ function CommandVariantsDemo() {
             variant={variant}
             label="Search commands"
             labelVariant={labelVariant}
-            icon={<SearchIcon />}
+            icon={<DvSearch />}
             placeholder="Type a command…"
           />
           <CommandEmpty>No matching commands.</CommandEmpty>
           <CommandList>
             <CommandItem value="Projects">
               <CommandItemIcon>
-                <FolderIcon />
+                <DvFolder />
               </CommandItemIcon>
               <CommandItemText>Projects</CommandItemText>
             </CommandItem>
             <CommandItem value="Deployments">
               <CommandItemIcon>
-                <RocketIcon />
+                <DvRocket />
               </CommandItemIcon>
               <CommandItemText>Deployments</CommandItemText>
             </CommandItem>
             <CommandItem value="Settings">
               <CommandItemIcon>
-                <SettingsIcon />
+                <DvSettings />
               </CommandItemIcon>
               <CommandItemText>Settings</CommandItemText>
             </CommandItem>

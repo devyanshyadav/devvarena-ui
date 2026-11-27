@@ -7,7 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/library/dropdown-menu';
-import { CaretDownIcon } from '@/components/library/soft-icons';
+import { DvCaretDown } from '@/components/library/dv-icons';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
 import type { StandardControlSize } from '@/lib/devvarena-ui';
 
@@ -20,7 +20,7 @@ function DropdownMenuSizesDemo() {
     <ExampleSizeLayout label="Dropdown menu size" size={size} onSizeChange={setSize}>
       <DropdownMenu size={size}>
         <DropdownMenuTrigger>
-          Project actions <CaretDownIcon aria-hidden="true" />
+          Project actions <DvCaretDown aria-hidden="true" />
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           {actions.map((label) => (

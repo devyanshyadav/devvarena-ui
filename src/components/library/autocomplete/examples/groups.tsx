@@ -18,7 +18,7 @@ import {
   AutocompleteSeparator,
   AutocompleteTrigger,
 } from '@/components/library/autocomplete';
-import { FileTextIcon, SearchIcon } from '@/components/library/soft-icons';
+import { DvFileText, DvSearch } from '@/components/library/dv-icons';
 
 function AutocompleteGroupsDemo() {
   return (
@@ -38,13 +38,13 @@ function AutocompleteGroupsDemo() {
               <AutocompleteGroupLabel>Guides</AutocompleteGroupLabel>
               <AutocompleteItem value="Getting started" keywords={['setup', 'install']}>
                 <AutocompleteItemIcon>
-                  <FileTextIcon />
+                  <DvFileText />
                 </AutocompleteItemIcon>
                 <AutocompleteItemText />
               </AutocompleteItem>
               <AutocompleteItem value="Keyboard shortcuts">
                 <AutocompleteItemIcon>
-                  <FileTextIcon />
+                  <DvFileText />
                 </AutocompleteItemIcon>
                 <AutocompleteItemText />
               </AutocompleteItem>
@@ -54,13 +54,13 @@ function AutocompleteGroupsDemo() {
               <AutocompleteGroupLabel>Tools</AutocompleteGroupLabel>
               <AutocompleteItem value="Search">
                 <AutocompleteItemIcon>
-                  <SearchIcon />
+                  <DvSearch />
                 </AutocompleteItemIcon>
                 <AutocompleteItemText />
               </AutocompleteItem>
               <AutocompleteItem value="Advanced search" disabled>
                 <AutocompleteItemIcon>
-                  <SearchIcon />
+                  <DvSearch />
                 </AutocompleteItemIcon>
                 <AutocompleteItemText />
               </AutocompleteItem>

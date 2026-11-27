@@ -16,18 +16,12 @@ import {
   CommandSeparator,
   createCommandController,
 } from '@/components/library/command';
-import {
-  ArrowLeftIcon,
-  CaretRightIcon,
-  MoonIcon,
-  SunIcon,
-  UsersIcon,
-} from '@/components/library/soft-icons';
+import { DvArrowLeft, DvCaretRight, DvMoon, DvSun, DvUsers } from '@/components/library/dv-icons';
 
 const themes = [
-  { value: 'light', label: 'Light', icon: SunIcon },
-  { value: 'dark', label: 'Dark', icon: MoonIcon },
-  { value: 'system', label: 'System', icon: MoonIcon },
+  { value: 'light', label: 'Light', icon: DvSun },
+  { value: 'dark', label: 'Dark', icon: DvMoon },
+  { value: 'system', label: 'System', icon: DvMoon },
 ];
 
 const teams = [
@@ -88,20 +82,20 @@ function CommandNestedPagesDemo() {
                 <CommandGroupLabel>Preferences</CommandGroupLabel>
                 <CommandItem value="theme" page="theme">
                   <CommandItemIcon>
-                    <MoonIcon />
+                    <DvMoon />
                   </CommandItemIcon>
                   <CommandItemText>Change theme…</CommandItemText>
-                  <CaretRightIcon
+                  <DvCaretRight
                     aria-hidden="true"
                     className="ms-auto size-3.5 text-muted-foreground rtl:rotate-180"
                   />
                 </CommandItem>
                 <CommandItem value="teams" page="teams">
                   <CommandItemIcon>
-                    <UsersIcon />
+                    <DvUsers />
                   </CommandItemIcon>
                   <CommandItemText>Switch team…</CommandItemText>
-                  <CaretRightIcon
+                  <DvCaretRight
                     aria-hidden="true"
                     className="ms-auto size-3.5 text-muted-foreground rtl:rotate-180"
                   />
@@ -129,7 +123,7 @@ function CommandNestedPagesDemo() {
                 {teams.map((team) => (
                   <CommandItem key={team.value} value={`Team: ${team.label}`}>
                     <CommandItemIcon>
-                      <UsersIcon />
+                      <DvUsers />
                     </CommandItemIcon>
                     <CommandItemText>{team.label}</CommandItemText>
                   </CommandItem>
@@ -142,7 +136,7 @@ function CommandNestedPagesDemo() {
                 <CommandSeparator />
                 <CommandItem value="back">
                   <CommandItemIcon mirror>
-                    <ArrowLeftIcon />
+                    <DvArrowLeft />
                   </CommandItemIcon>
                   <CommandItemText>Go back</CommandItemText>
                 </CommandItem>

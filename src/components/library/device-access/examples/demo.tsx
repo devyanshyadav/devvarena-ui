@@ -14,6 +14,13 @@ import {
   CardTitle,
 } from '@/components/library/card';
 import {
+  DvMicrophone,
+  DvMonitor,
+  DvShieldCheck,
+  DvStop,
+  DvVideo,
+} from '@/components/library/dv-icons';
+import {
   List,
   ListItem,
   ListItemAction,
@@ -22,13 +29,6 @@ import {
   ListItemMedia,
   ListItems,
 } from '@/components/library/list';
-import {
-  MicrophoneIcon,
-  MonitorIcon,
-  ShieldCheckIcon,
-  StopIcon,
-  VideoIcon,
-} from '@/components/library/soft-icons';
 import { Switch, SwitchThumb } from '@/components/library/switch';
 import { useDeviceAccess } from '@/hooks/use-device-access';
 import { cn } from '@/lib/utils';
@@ -38,14 +38,14 @@ const devices = [
     key: 'microphone',
     label: 'Microphone',
     description: 'Let others hear you.',
-    icon: MicrophoneIcon,
+    icon: DvMicrophone,
   },
-  { key: 'camera', label: 'Camera', description: 'Let others see you.', icon: VideoIcon },
+  { key: 'camera', label: 'Camera', description: 'Let others see you.', icon: DvVideo },
   {
     key: 'screen',
     label: 'Screen sharing',
     description: 'Present a window or your screen.',
-    icon: MonitorIcon,
+    icon: DvMonitor,
   },
 ] as const;
 
@@ -62,7 +62,7 @@ export function DeviceAccessDemo() {
       <CardHeader>
         <CardHeaderText className="flex-1">
           <CardTitle as="h2" id={`${id}-title`} className="flex max-w-none items-center gap-2.5">
-            <ShieldCheckIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+            <DvShieldCheck aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
             Make yourself at home
           </CardTitle>
           <CardDescription id={`${id}-description`}>
@@ -179,7 +179,7 @@ export function DeviceAccessDemo() {
               setMessage('All device access stopped.');
             }}
           >
-            <StopIcon aria-hidden="true" />
+            <DvStop aria-hidden="true" />
           </Button>
         </div>
         <p className="m-0 text-xs leading-relaxed text-muted-foreground">

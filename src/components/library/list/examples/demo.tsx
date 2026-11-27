@@ -2,6 +2,7 @@
 
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
+import { DvCloudUpload, DvFolder, DvGlobe, DvLock } from '@/components/library/dv-icons';
 import {
   List,
   ListDescription,
@@ -16,7 +17,6 @@ import {
   ListItemTitle,
   ListTitle,
 } from '@/components/library/list';
-import { CloudUploadIcon, FolderIcon, GlobeIcon, LockIcon } from '@/components/library/soft-icons';
 
 const services = [
   {
@@ -25,7 +25,7 @@ const services = [
     detail: '32 global PoPs active',
     status: 'Healthy',
     variant: 'soft' as const,
-    icon: GlobeIcon,
+    icon: DvGlobe,
   },
   {
     id: 'storage',
@@ -33,7 +33,7 @@ const services = [
     detail: '142.8 GB of 500 GB used',
     status: 'Synced',
     variant: 'outline' as const,
-    icon: FolderIcon,
+    icon: DvFolder,
   },
   {
     id: 'vault',
@@ -41,7 +41,7 @@ const services = [
     detail: 'Last rotated 4 hours ago',
     status: 'Encrypted',
     variant: 'soft' as const,
-    icon: LockIcon,
+    icon: DvLock,
   },
   {
     id: 'builds',
@@ -49,7 +49,7 @@ const services = [
     detail: 'Auto-deploys on main branch',
     status: 'Ready',
     variant: 'outline' as const,
-    icon: CloudUploadIcon,
+    icon: DvCloudUpload,
   },
 ];
 

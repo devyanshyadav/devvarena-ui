@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
+import { DvBell, DvUserPlus } from '@/components/library/dv-icons';
 import {
   Select,
   SelectContent,
@@ -10,7 +11,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/library/select';
-import { BellIcon, UserPlusIcon } from '@/components/library/soft-icons';
 import { Switch, SwitchThumb } from '@/components/library/switch';
 import {
   createToaster,
@@ -138,11 +138,11 @@ function ToastPlacementStackingDemo() {
 
       <div className="flex flex-wrap items-center justify-center gap-2">
         <Button size="sm" onClick={sendBurst}>
-          <BellIcon aria-hidden="true" />
+          <DvBell aria-hidden="true" />
           Stack 3 toasts
         </Button>
         <Button size="sm" variant="outline" onClick={sendCustomInvite}>
-          <UserPlusIcon aria-hidden="true" />
+          <DvUserPlus aria-hidden="true" />
           Custom invite card
         </Button>
       </div>
@@ -162,7 +162,7 @@ function ToastPlacementStackingDemo() {
             <Toast>
               <div className={cn(surfaceRegionInset, 'flex items-start gap-3')}>
                 <ToastIcon type={message.type}>
-                  {data?.custom ? <UserPlusIcon aria-hidden="true" /> : undefined}
+                  {data?.custom ? <DvUserPlus aria-hidden="true" /> : undefined}
                 </ToastIcon>
                 <div className="grid min-w-0 flex-1 gap-1">
                   <div className="flex items-center gap-2">

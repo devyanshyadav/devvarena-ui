@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useState } from 'react';
+import { DvBell, DvCaretRight, DvLock, DvSliders, DvUsers } from '@/components/library/dv-icons';
 import {
   List,
   ListDescription,
@@ -15,13 +16,6 @@ import {
   ListOptions,
   ListTitle,
 } from '@/components/library/list';
-import {
-  BellIcon,
-  CaretRightIcon,
-  LockIcon,
-  SlidersIcon,
-  UsersIcon,
-} from '@/components/library/soft-icons';
 
 const settingsRows = [
   {
@@ -29,28 +23,28 @@ const settingsRows = [
     title: 'Workspace settings',
     description: 'Name, domain, and default region preferences.',
     meta: 'Updated 2d ago',
-    icon: SlidersIcon,
+    icon: DvSliders,
   },
   {
     id: 'members',
     title: 'Team & permissions',
     description: 'Manage 14 active members and SSO roles.',
     meta: '14 seats',
-    icon: UsersIcon,
+    icon: DvUsers,
   },
   {
     id: 'security',
     title: 'Security & audit log',
     description: '2FA enforcement and API key rotation.',
     meta: 'Enforced',
-    icon: LockIcon,
+    icon: DvLock,
   },
   {
     id: 'notifications',
     title: 'Alert channels',
     description: 'Configure webhook and email delivery rules.',
     meta: '3 active',
-    icon: BellIcon,
+    icon: DvBell,
   },
 ];
 
@@ -90,7 +84,7 @@ function ListInteractiveDemo() {
                   <ListItemDescription>{row.description}</ListItemDescription>
                 </ListItemContent>
                 <ListItemMeta>{row.meta}</ListItemMeta>
-                <CaretRightIcon
+                <DvCaretRight
                   aria-hidden="true"
                   className="size-4 shrink-0 text-muted-foreground rtl:rotate-180"
                 />

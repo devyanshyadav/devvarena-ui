@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { Alert, AlertContent, AlertIcon, AlertTitle } from '@/components/library/alert';
 import { Button } from '@/components/library/button';
+import { DvMail, DvUser } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
-import { MailIcon, UserIcon } from '@/components/library/soft-icons';
 
 export function InputFormDemo() {
   const [confirmation, setConfirmation] = useState<string | null>(null);
@@ -35,7 +35,7 @@ export function InputFormDemo() {
         autoComplete="name"
         required
         pattern=".*\\S.*"
-        icon={<UserIcon />}
+        icon={<DvUser />}
       />
 
       <Input
@@ -44,7 +44,7 @@ export function InputFormDemo() {
         type="email"
         autoComplete="email"
         required
-        icon={<MailIcon />}
+        icon={<DvMail />}
         description="We only use this to send the invite."
       />
 

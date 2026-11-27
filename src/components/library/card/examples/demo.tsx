@@ -15,7 +15,7 @@ import {
   CardSubtitle,
   CardTitle,
 } from '@/components/library/card';
-import { ArrowUpRightIcon, BookmarkIcon, MapPinIcon } from '@/components/library/soft-icons';
+import { DvArrowUpRight, DvBookmark, DvMapPin } from '@/components/library/dv-icons';
 
 function CardDemo() {
   return (
@@ -46,7 +46,7 @@ function CardDemo() {
           aria-label="Save Motion Designer at Linear"
         >
           <span className="hidden md:inline">Saved</span>
-          <BookmarkIcon aria-hidden="true" className="size-3.5 fill-current" />
+          <DvBookmark aria-hidden="true" className="size-3.5 fill-current" />
         </Button>
       </CardHeader>
       <CardContent>
@@ -73,7 +73,7 @@ function CardDemo() {
             $90 / hour
           </p>
           <p className="mt-1 flex items-center gap-1 text-xs leading-relaxed text-muted-foreground">
-            <MapPinIcon aria-hidden="true" className="size-3.5 shrink-0 opacity-70" />
+            <DvMapPin aria-hidden="true" className="size-3.5 shrink-0 opacity-70" />
             <span className="min-w-0 break-words">Worldwide</span>
           </p>
         </div>
@@ -84,7 +84,7 @@ function CardDemo() {
           }
         >
           Apply now
-          <ArrowUpRightIcon aria-hidden="true" className="size-3.5 shrink-0" />
+          <DvArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
         </Button>
       </CardFooter>
     </Card>

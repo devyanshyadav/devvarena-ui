@@ -1,4 +1,4 @@
-import { ClockIcon } from '@/components/library/soft-icons';
+import { DvClock } from '@/components/library/dv-icons';
 import {
   Timeline,
   TimelineBody,
@@ -69,7 +69,7 @@ export function TimelineVersionsDemo() {
       <TimelineHeader>
         <div>
           <TimelineSurfaceTitle id="version-history-title">
-            <ClockIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+            <DvClock aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
             Version history
           </TimelineSurfaceTitle>
           <TimelineSurfaceDescription>

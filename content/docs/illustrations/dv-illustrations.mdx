@@ -1,0 +1,54 @@
+---
+title: Dv Illustrations
+description: Original, theme-aware SVG illustrations for empty states and feedback.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { DvIllustrationsDemo } from '@/components/library/dv-illustrations/examples/demo';
+import { DvIllustrationsEmptyDemo } from '@/components/library/dv-illustrations/examples/empty-demo';
+
+<ExamplePreview name="Devvarena Illustrations" installation={<ComponentSetup name="dv-illustrations" />} examples={[
+  { id: 'default', title: 'Illustration family', description: 'Fifteen original Devvarena Illustrations with continuous squircle silhouettes and quiet paper-like depth.', preview: <DvIllustrationsDemo />, code: <ExampleSource file="src/components/library/dv-illustrations/examples/demo.tsx" /> },
+  { id: 'empty', title: 'Empty inbox', description: 'A small illustration supports a clear heading and a useful next action.', preview: <DvIllustrationsEmptyDemo />, code: <ExampleSource file="src/components/library/dv-illustrations/examples/empty-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## What it is
+
+Server SVG scenes (240×160 artboard) for empty states and feedback. Named imports; optional `illustrationRegistry` for galleries only.
+
+## API
+
+Each export accepts `DvIllustrationProps`: native SVG props, `size` via `className` (default ~160px width), optional `label`.
+
+| Export | Typical use |
+| --- | --- |
+| `DvTray`, `DvBellQuiet` | Quiet feeds |
+| `DvMagnifier` | Search/filter empty |
+| `DvFolderStack`, `DvCloudDrop` | Files |
+| `DvSignalOff`, `DvShieldLock`, `DvAlertFrame`, `DvCheckSeal` | Status |
+| Others | Favorites, saved, maintenance, workspace, unavailable |
+
+## Theming
+
+`primary`, `card`, `muted-foreground`. Overrides: `--illustration-accent`, `--illustration-paper`, `--illustration-soft`, `--illustration-line`, `--illustration-ink`.
+
+## Layout & responsive
+
+Not for toolbar icon size—use in empty states and cards.
+
+## Motion
+
+Optional slight hover lift; reduced motion off. Loading illustration is static—announce pending in parent UI.
+
+## Accessibility
+
+Decorative by default; `label` or `aria-*` when standalone. Unique gradient ids per instance.
+
+## Registry
+
+No client boundary or extra packages.
+
+</div>
+</ExamplePreview>

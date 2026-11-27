@@ -1,8 +1,8 @@
 'use client';
 
 import type { ComponentProps } from 'react';
+import { DvCheck } from '@/components/library/dv-icons';
 import { Radio } from '@/components/library/radio';
-import { CheckIcon } from '@/components/library/soft-icons';
 import { cn } from '@/lib/utils';
 
 type ThemeMode = 'system' | 'light' | 'dark';
@@ -74,7 +74,7 @@ export function ThemePreviewOption({
         </span>
       </span>
       <span className="font-medium group-data-checked:text-primary">{label}</span>
-      <CheckIcon
+      <DvCheck
         aria-hidden="true"
         className="pointer-events-none absolute end-1.5 top-1.5 size-4 rounded-full bg-primary p-0.5 text-primary-foreground opacity-0 group-data-checked:opacity-100"
       />

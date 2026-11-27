@@ -1,7 +1,7 @@
 'use client';
 
 import { Field, FieldDescription, FieldLabel } from '@ui-sdk/react/field';
-import { UserIcon } from '@/components/library/soft-icons';
+import { DvUser } from '@/components/library/dv-icons';
 import {
   TokenInput,
   TokenInputEditor,
@@ -14,7 +14,7 @@ import {
 
 const people = [
   { value: 'alex', label: 'Alex Morgan' },
-  { value: 'sam', label: 'Sam Rivera', icon: <UserIcon /> },
+  { value: 'sam', label: 'Sam Rivera', icon: <DvUser /> },
   { value: 'casey', label: 'Casey Chen' },
 ];
 

@@ -1,4 +1,4 @@
-import { ClockIcon } from '@/components/library/soft-icons';
+import { DvClock } from '@/components/library/dv-icons';
 import {
   Timeline,
   TimelineBody,
@@ -18,7 +18,7 @@ export function TimelineLoadingDemo() {
       <TimelineHeader>
         <div>
           <TimelineSurfaceTitle id="loading-activity-title">
-            <ClockIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />{' '}
+            <DvClock aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />{' '}
             Activity
           </TimelineSurfaceTitle>
           <TimelineSurfaceDescription>Loading the latest updates…</TimelineSurfaceDescription>

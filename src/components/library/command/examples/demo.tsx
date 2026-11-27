@@ -15,13 +15,13 @@ import {
   CommandShortcut,
 } from '@/components/library/command';
 import {
-  CreditCardIcon,
-  FolderIcon,
-  RocketIcon,
-  SettingsIcon,
-  TrashIcon,
-  UsersIcon,
-} from '@/components/library/soft-icons';
+  DvCreditCard,
+  DvFolder,
+  DvRocket,
+  DvSettings,
+  DvTrash,
+  DvUsers,
+} from '@/components/library/dv-icons';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
 import type { StandardControlSize } from '@/lib/devvarena-ui';
 
@@ -47,20 +47,20 @@ function CommandDemo() {
                 <CommandGroupLabel>Navigate</CommandGroupLabel>
                 <CommandItem value="Projects" keywords={['repos', 'boards']} shortcut="mod+p">
                   <CommandItemIcon>
-                    <FolderIcon />
+                    <DvFolder />
                   </CommandItemIcon>
                   <CommandItemText>Projects</CommandItemText>
                   <CommandShortcut shortcut="mod+p" />
                 </CommandItem>
                 <CommandItem value="Team members" keywords={['people', 'invite', 'roles']}>
                   <CommandItemIcon>
-                    <UsersIcon />
+                    <DvUsers />
                   </CommandItemIcon>
                   <CommandItemText>Team members</CommandItemText>
                 </CommandItem>
                 <CommandItem value="Billing & invoices" keywords={['invoices', 'plan', 'card']}>
                   <CommandItemIcon>
-                    <CreditCardIcon />
+                    <DvCreditCard />
                   </CommandItemIcon>
                   <CommandItemText>Billing & invoices</CommandItemText>
                 </CommandItem>
@@ -70,20 +70,20 @@ function CommandDemo() {
                 <CommandGroupLabel>Actions</CommandGroupLabel>
                 <CommandItem value="Deploy production" keywords={['ship', 'release']}>
                   <CommandItemIcon>
-                    <RocketIcon />
+                    <DvRocket />
                   </CommandItemIcon>
                   <CommandItemText>Deploy production</CommandItemText>
                   <CommandShortcut shortcut="mod+shift+d" />
                 </CommandItem>
                 <CommandItem value="Workspace settings" keywords={['preferences', 'config']}>
                   <CommandItemIcon>
-                    <SettingsIcon />
+                    <DvSettings />
                   </CommandItemIcon>
                   <CommandItemText>Workspace settings</CommandItemText>
                 </CommandItem>
                 <CommandItem value="Delete workspace" disabled>
                   <CommandItemIcon>
-                    <TrashIcon />
+                    <DvTrash />
                   </CommandItemIcon>
                   <CommandItemText>Delete workspace</CommandItemText>
                 </CommandItem>

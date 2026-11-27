@@ -17,8 +17,8 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/library/drawer';
+import { DvFileDocument, DvLink, DvMail, DvShare } from '@/components/library/dv-icons';
 import { Separator } from '@/components/library/separator';
-import { FileDocumentIcon, LinkIcon, MailIcon, ShareIcon } from '@/components/library/soft-icons';
 
 type SharedFile = {
   id: string;
@@ -66,7 +66,7 @@ function DrawerSharedFilesDemo() {
             )}
             <li className="flex min-w-0 flex-1 items-center justify-between gap-2.5 px-3.5 py-2.5">
               <div className="flex min-w-0 items-center gap-2">
-                <FileDocumentIcon
+                <DvFileDocument
                   aria-hidden="true"
                   className="size-4 shrink-0 text-muted-foreground"
                 />
@@ -84,7 +84,7 @@ function DrawerSharedFilesDemo() {
                 size="icon-sm"
                 aria-label={`Share ${file.name}`}
               >
-                <ShareIcon aria-hidden="true" />
+                <DvShare aria-hidden="true" />
               </DrawerTrigger>
             </li>
           </Fragment>
@@ -118,7 +118,7 @@ function DrawerSharedFilesDemo() {
                   className="justify-start"
                   onClick={() => setLog(`Copied share link for ${payload?.name}.`)}
                 >
-                  <LinkIcon aria-hidden="true" />
+                  <DvLink aria-hidden="true" />
                   Copy share link
                 </DrawerClose>
                 <DrawerClose
@@ -127,7 +127,7 @@ function DrawerSharedFilesDemo() {
                   className="justify-start"
                   onClick={() => setLog(`Sent email invite for ${payload?.name}.`)}
                 >
-                  <MailIcon aria-hidden="true" />
+                  <DvMail aria-hidden="true" />
                   Send email invite
                 </DrawerClose>
               </DrawerBody>

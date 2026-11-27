@@ -8,7 +8,7 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from '@/components/library/accordion';
-import { FolderIcon, SlidersIcon, UsersIcon } from '@/components/library/soft-icons';
+import { DvFolder, DvSliders, DvUsers } from '@/components/library/dv-icons';
 import { Switch } from '@/components/library/switch';
 
 const topics = [
@@ -16,19 +16,19 @@ const topics = [
     id: 'members',
     title: 'Workspace members',
     detail: 'Invite teammates, manage SSO seats, and set default workspace roles.',
-    icon: UsersIcon,
+    icon: DvUsers,
   },
   {
     id: 'files',
     title: 'Shared files',
     detail: 'Browse documents, design assets, and release artifacts shared with your team.',
-    icon: FolderIcon,
+    icon: DvFolder,
   },
   {
     id: 'settings',
     title: 'Project settings',
     detail: 'Update environment variables, branch protections, and deploy notifications.',
-    icon: SlidersIcon,
+    icon: DvSliders,
   },
 ] as const;
 

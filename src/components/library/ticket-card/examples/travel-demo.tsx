@@ -5,7 +5,7 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from '@/components/library/accordion';
-import { TrainIcon } from '@/components/library/soft-icons';
+import { DvTrain } from '@/components/library/dv-icons';
 
 import {
   TicketCard,
@@ -28,7 +28,7 @@ export function TicketCardTravelDemo() {
     <TicketCard aria-labelledby={titleId}>
       <TicketCardHeader>
         <TicketCardIcon>
-          <TrainIcon />
+          <DvTrain />
         </TicketCardIcon>
         <TicketCardTitle id={titleId}>Your next stop awaits</TicketCardTitle>
         <TicketCardDescription>

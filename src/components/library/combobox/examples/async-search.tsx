@@ -17,7 +17,7 @@ import {
   ComboboxStatus,
   ComboboxTrigger,
 } from '@/components/library/combobox';
-import { GlobeIcon } from '@/components/library/soft-icons';
+import { DvGlobe } from '@/components/library/dv-icons';
 import { ValueTransition } from '@/hooks/use-value-transition';
 
 type Region = {
@@ -97,7 +97,7 @@ function ComboboxAsyncSearchDemo() {
             {(results.items as Region[]).map((region) => (
               <ComboboxItem key={region.value} value={region.value} label={region.label}>
                 <ComboboxItemIcon>
-                  <GlobeIcon />
+                  <DvGlobe />
                 </ComboboxItemIcon>
                 <ComboboxItemText>{region.label}</ComboboxItemText>
                 <span className="font-mono text-xs text-muted-foreground">{region.code}</span>

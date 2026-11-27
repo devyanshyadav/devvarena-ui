@@ -1,9 +1,9 @@
 'use client';
 
 import { Badge } from '@/components/library/badge';
+import { DvSparkle } from '@/components/library/dv-icons';
 import { Rating, RatingItem } from '@/components/library/rating';
 import { Separator } from '@/components/library/separator';
-import { SparkleIcon } from '@/components/library/soft-icons';
 
 function RatingStatesDemo() {
   return (
@@ -29,7 +29,7 @@ function RatingStatesDemo() {
       <div className="grid gap-1.5">
         <span className="text-xs font-medium text-muted-foreground">Custom icon</span>
         <Rating defaultValue={4} size="sm" aria-label="Delight score">
-          <RatingItem icon={<SparkleIcon />} />
+          <RatingItem icon={<DvSparkle />} />
         </Rating>
       </div>
 

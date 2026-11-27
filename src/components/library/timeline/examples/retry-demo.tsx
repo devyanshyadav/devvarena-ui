@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
-import { CheckIcon, ClockIcon, RotateLeftIcon } from '@/components/library/soft-icons';
-import { ErrorIllustration } from '@/components/library/soft-illustrations';
+import { DvCheck, DvClock, DvRotateLeft } from '@/components/library/dv-icons';
+import { DvAlertFrame } from '@/components/library/dv-illustrations';
 import {
   Timeline,
   TimelineBody,
@@ -26,8 +26,8 @@ export function TimelineRetryDemo() {
       <TimelineHeader>
         <div>
           <TimelineSurfaceTitle id="retry-activity-title">
-            <ClockIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />{' '}
-            Recent activity
+            <DvClock aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" /> Recent
+            activity
           </TimelineSurfaceTitle>
           <TimelineSurfaceDescription>Keep errors local to the feed.</TimelineSurfaceDescription>
         </div>
@@ -38,7 +38,7 @@ export function TimelineRetryDemo() {
         </div>
         {failed ? (
           <div className="flex flex-col items-center gap-4 py-6 text-center">
-            <ErrorIllustration className="w-36" />
+            <DvAlertFrame className="w-36" />
             <div>
               <h3 className="text-sm font-medium">We couldn't load your activity</h3>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -46,7 +46,7 @@ export function TimelineRetryDemo() {
               </p>
             </div>
             <Button variant="outline" onClick={() => setFailed(false)}>
-              <RotateLeftIcon aria-hidden="true" /> Try again
+              <DvRotateLeft aria-hidden="true" /> Try again
             </Button>
           </div>
         ) : (
@@ -54,7 +54,7 @@ export function TimelineRetryDemo() {
             <TimelineItem status="complete">
               <TimelineConnector />
               <TimelineMarker>
-                <CheckIcon />
+                <DvCheck />
               </TimelineMarker>
               <TimelineContent>
                 Project review completed

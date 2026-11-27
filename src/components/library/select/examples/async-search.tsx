@@ -2,6 +2,7 @@
 
 import { useAsyncOptions } from '@ui-sdk/react/async-options';
 import { useState } from 'react';
+import { DvGlobe } from '@/components/library/dv-icons';
 import {
   Select,
   SelectClear,
@@ -18,7 +19,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/library/select';
-import { GlobeIcon } from '@/components/library/soft-icons';
 import { ValueTransition } from '@/hooks/use-value-transition';
 
 type RegionOption = {
@@ -87,7 +87,7 @@ function SelectAsyncSearchDemo() {
         <SelectLabel>Deployment region</SelectLabel>
         <div className="relative">
           <SelectTrigger>
-            <GlobeIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+            <DvGlobe aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
             <SelectValue />
           </SelectTrigger>
           <SelectClear

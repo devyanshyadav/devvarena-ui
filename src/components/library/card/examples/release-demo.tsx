@@ -14,7 +14,7 @@ import {
   CardSubtitle,
   CardTitle,
 } from '@/components/library/card';
-import { ClockIcon, SparkleIcon } from '@/components/library/soft-icons';
+import { DvClock, DvSparkle } from '@/components/library/dv-icons';
 import { cn } from '@/lib/utils';
 
 function CardReleaseDemo() {
@@ -23,7 +23,7 @@ function CardReleaseDemo() {
       <CardHeader className="bg-muted/40">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <CardMedia className="bg-primary text-primary-foreground">
-            <SparkleIcon />
+            <DvSparkle />
           </CardMedia>
           <CardHeaderText>
             <CardSubtitle>Design system</CardSubtitle>
@@ -45,7 +45,7 @@ function CardReleaseDemo() {
       </CardContent>
       <CardFooter className="gap-3">
         <div className="flex shrink-0 items-center gap-1.5 text-xs leading-relaxed text-muted-foreground">
-          <ClockIcon aria-hidden="true" className="size-3.5 shrink-0 opacity-80" />
+          <DvClock aria-hidden="true" className="size-3.5 shrink-0 opacity-80" />
           <span>12 min read</span>
         </div>
         <div className="grid w-full grid-cols-2 gap-2 md:w-auto">

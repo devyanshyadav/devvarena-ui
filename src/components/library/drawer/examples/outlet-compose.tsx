@@ -17,9 +17,9 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/library/drawer';
+import { DvPencil } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
 import { Separator } from '@/components/library/separator';
-import { PencilIcon } from '@/components/library/soft-icons';
 import { Textarea } from '@/components/library/textarea';
 
 const messages = [
@@ -69,7 +69,7 @@ function DrawerOutletComposeDemo() {
           <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
             <span className="text-sm font-semibold text-foreground">Team inbox</span>
             <DrawerTrigger size="xs" variant="primary" shortcut="mod+shift+m">
-              <PencilIcon aria-hidden="true" />
+              <DvPencil aria-hidden="true" />
               Compose
               <DrawerShortcut className="border-primary-foreground/25 bg-primary-foreground/15 text-primary-foreground" />
             </DrawerTrigger>

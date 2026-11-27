@@ -1,6 +1,7 @@
 'use client';
 
 import { Button } from '@/components/library/button';
+import { DvPlus } from '@/components/library/dv-icons';
 import { InputGroup, InputGroupItem } from '@/components/library/input-group';
 import {
   NumberInput,
@@ -9,7 +10,6 @@ import {
   NumberInputGroup,
   NumberInputIncrement,
 } from '@/components/library/number-input';
-import { PlusIcon } from '@/components/library/soft-icons';
 
 function NumberInputCustomRenderDemo() {
   return (
@@ -33,7 +33,7 @@ function NumberInputCustomRenderDemo() {
           <NumberInputIncrement
             render={(props) => (
               <Button {...props} variant="secondary" size="icon">
-                <PlusIcon aria-hidden="true" />
+                <DvPlus aria-hidden="true" />
               </Button>
             )}
           />

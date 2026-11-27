@@ -12,7 +12,7 @@ import {
   CommandList,
   CommandStatus,
 } from '@/components/library/command';
-import { RefreshIcon, ServerIcon, ShieldCheckIcon } from '@/components/library/soft-icons';
+import { DvRefresh, DvServer, DvShieldCheck } from '@/components/library/dv-icons';
 import { ValueTransition } from '@/hooks/use-value-transition';
 
 type TaskItem = {
@@ -82,11 +82,11 @@ function CommandAsyncPendingDemo() {
               <CommandItem key={task.value} value={task.value} label={task.label}>
                 <CommandItemIcon>
                   {task.group === 'Security' ? (
-                    <ShieldCheckIcon />
+                    <DvShieldCheck />
                   ) : task.group === 'Edge' ? (
-                    <ServerIcon />
+                    <DvServer />
                   ) : (
-                    <RefreshIcon />
+                    <DvRefresh />
                   )}
                 </CommandItemIcon>
                 <CommandItemText>{task.label}</CommandItemText>

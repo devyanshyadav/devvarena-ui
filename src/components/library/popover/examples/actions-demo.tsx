@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { DvCopy, DvFile, DvLink, DvPlus, DvStar } from '@/components/library/dv-icons';
 import {
   Popover,
   PopoverAction,
@@ -14,7 +15,6 @@ import {
   PopoverTrigger,
 } from '@/components/library/popover';
 import { Separator } from '@/components/library/separator';
-import { CopyIcon, FileIcon, LinkIcon, PlusIcon, StarIcon } from '@/components/library/soft-icons';
 
 function PopoverActionsDemo() {
   const [action, setAction] = useState('');
@@ -27,12 +27,12 @@ function PopoverActionsDemo() {
     <div className="flex flex-col items-center gap-4">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger>
-          <PlusIcon aria-hidden="true" /> Quick actions
+          <DvPlus aria-hidden="true" /> Quick actions
         </PopoverTrigger>
         <PopoverContent side="top" className="w-72">
           <PopoverHeader>
             <PopoverTitle className="flex items-center gap-2.5">
-              <PlusIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+              <DvPlus aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
               Build your workspace
             </PopoverTitle>
             <PopoverClose aria-label="Close quick actions" />
@@ -41,17 +41,17 @@ function PopoverActionsDemo() {
           <PopoverBody>
             <PopoverList>
               <PopoverAction onClick={() => selectAction('New document selected')}>
-                <FileIcon aria-hidden="true" /> New document
+                <DvFile aria-hidden="true" /> New document
               </PopoverAction>
               <PopoverAction onClick={() => selectAction('Link attachment selected')}>
-                <LinkIcon aria-hidden="true" /> Attach a link
+                <DvLink aria-hidden="true" /> Attach a link
               </PopoverAction>
               <Separator className="my-1" />
               <PopoverAction onClick={() => selectAction('Template browser selected')}>
-                <CopyIcon aria-hidden="true" /> Start from a template
+                <DvCopy aria-hidden="true" /> Start from a template
               </PopoverAction>
               <PopoverAction disabled>
-                <StarIcon aria-hidden="true" /> Shared templates{' '}
+                <DvStar aria-hidden="true" /> Shared templates{' '}
                 <span className="ms-auto text-xs text-muted-foreground">Soon</span>
               </PopoverAction>
             </PopoverList>

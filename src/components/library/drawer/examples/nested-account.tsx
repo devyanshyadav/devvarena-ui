@@ -16,9 +16,9 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/library/drawer';
+import { DvKey, DvShieldCheck } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
 import { Separator } from '@/components/library/separator';
-import { KeyIcon, ShieldCheckIcon } from '@/components/library/soft-icons';
 
 type DrawerSide = 'bottom' | 'end' | 'start' | 'top';
 
@@ -57,7 +57,7 @@ function DrawerNestedAccountDemo() {
 
       <Drawer side={side}>
         <DrawerTrigger>
-          <ShieldCheckIcon aria-hidden="true" />
+          <DvShieldCheck aria-hidden="true" />
           Account security
         </DrawerTrigger>
         <DrawerBackdrop />
@@ -89,7 +89,7 @@ function DrawerNestedAccountDemo() {
           <DrawerFooter className="justify-between">
             <Drawer side={side}>
               <DrawerTrigger variant="outline" size="sm">
-                <KeyIcon aria-hidden="true" />
+                <DvKey aria-hidden="true" />
                 Change password
               </DrawerTrigger>
               <DrawerBackdrop />

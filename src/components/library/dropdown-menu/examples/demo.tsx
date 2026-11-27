@@ -14,13 +14,13 @@ import {
   DropdownMenuTrigger,
 } from '@/components/library/dropdown-menu';
 import {
-  CaretDownIcon,
-  CopyIcon,
-  DownloadIcon,
-  PencilIcon,
-  ShareIcon,
-  TrashIcon,
-} from '@/components/library/soft-icons';
+  DvCaretDown,
+  DvCopy,
+  DvDownload,
+  DvPencil,
+  DvShare,
+  DvTrash,
+} from '@/components/library/dv-icons';
 
 function DropdownMenuDemo() {
   const [action, setAction] = useState('');
@@ -28,20 +28,20 @@ function DropdownMenuDemo() {
     <div className="flex flex-col items-center gap-4">
       <DropdownMenu>
         <DropdownMenuTrigger>
-          Project actions <CaretDownIcon aria-hidden="true" />
+          Project actions <DvCaretDown aria-hidden="true" />
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-64">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Workspace project</DropdownMenuLabel>
             <DropdownMenuItem onSelect={() => setAction('Rename requested')}>
-              <PencilIcon aria-hidden="true" /> Rename
+              <DvPencil aria-hidden="true" /> Rename
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => setAction('Duplicate requested')}>
-              <CopyIcon aria-hidden="true" /> Duplicate
+              <DvCopy aria-hidden="true" /> Duplicate
             </DropdownMenuItem>
             <DropdownMenuSub>
               <DropdownMenuSubTrigger>
-                <DownloadIcon aria-hidden="true" /> Export
+                <DvDownload aria-hidden="true" /> Export
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent mobileTitle="Export">
                 <DropdownMenuItem onSelect={() => setAction('PDF export requested')}>
@@ -61,12 +61,12 @@ function DropdownMenuDemo() {
               </DropdownMenuSubContent>
             </DropdownMenuSub>
             <DropdownMenuItem disabled>
-              <ShareIcon aria-hidden="true" /> Share with team
+              <DvShare aria-hidden="true" /> Share with team
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem destructive onSelect={() => setAction('Archive requested')}>
-            <TrashIcon aria-hidden="true" /> Archive project
+            <DvTrash aria-hidden="true" /> Archive project
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

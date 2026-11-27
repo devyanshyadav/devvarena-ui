@@ -1,14 +1,14 @@
 import type { ComponentType, ReactNode, SVGProps } from 'react';
 
-export type SoftIconProps = Omit<SVGProps<SVGSVGElement>, 'children'> & {
+export type DvIconProps = Omit<SVGProps<SVGSVGElement>, 'children'> & {
   size?: number | string;
   /** Omit for a decorative icon; label meaningful standalone graphics. */
   label?: string;
 };
 
-function createIcon(name: string, artwork: ReactNode): ComponentType<SoftIconProps> {
+function createIcon(name: string, artwork: ReactNode): ComponentType<DvIconProps> {
   // biome-ignore lint/correctness/noComponentHookFactories: Each icon is created once at module scope.
-  function SoftIcon({ size = '1em', strokeWidth = 2, label, ...props }: SoftIconProps) {
+  function DvIcon({ size = '1em', strokeWidth = 2, label, ...props }: DvIconProps) {
     const accessibleLabel = label ?? props['aria-label'];
     const hasName = !!(accessibleLabel || props['aria-labelledby']);
     return (
@@ -32,103 +32,103 @@ function createIcon(name: string, artwork: ReactNode): ComponentType<SoftIconPro
       </svg>
     );
   }
-  SoftIcon.displayName = `${name}Icon`;
-  return SoftIcon;
+  DvIcon.displayName = `Dv${name.charAt(0).toUpperCase()}${name.slice(1)}`;
+  return DvIcon;
 }
 
 // Optical system: 24px grid, 2px rounded stroke, soft bowed frames,
 // rounded directional turns and simplified counters that remain open at 16px.
-export const ArrowLeftIcon = /*#__PURE__*/ createIcon(
+export const DvArrowLeft = /*#__PURE__*/ createIcon(
   'arrowleft',
   <path d="M19 12c-4.5-.4-9-.4-13.5 0M10.8 5.9C8.6 7.3 6.7 9.1 5.2 11.2c-.4.5-.4 1.1 0 1.6 1.5 2.1 3.4 3.9 5.6 5.3" />,
 );
-export const CaretRightIcon = /*#__PURE__*/ createIcon(
+export const DvCaretRight = /*#__PURE__*/ createIcon(
   'caretright',
   <path d="M9 5.5c2.4 1.5 4.4 3.5 6 5.7.4.5.4 1.1 0 1.6-1.6 2.2-3.6 4.2-6 5.7" />,
 );
 
-export const SearchIcon = /*#__PURE__*/ createIcon(
+export const DvSearch = /*#__PURE__*/ createIcon(
   'search',
   <path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Zm-1.5 5 4.8 4.8" />,
 );
 
-export const HomeIcon = /*#__PURE__*/ createIcon(
+export const DvHome = /*#__PURE__*/ createIcon(
   'home',
   <path d="M3.8 10.6c2.4-2.5 5-4.8 7.5-6.7.4-.3 1-.3 1.4 0 2.5 1.9 5.1 4.2 7.5 6.7M5.5 9.2c-.2 2.9-.2 5.7 0 8.5.2 2 1.1 2.8 3.2 2.9 2.2.1 4.4.1 6.6 0 2.1-.1 3-.9 3.2-2.9.2-2.8.2-5.6 0-8.5M9.8 20.5v-4.7c0-1.4.8-2.1 2.2-2.1s2.2.7 2.2 2.1v4.7" />,
 );
 
-export const SettingsIcon = /*#__PURE__*/ createIcon(
+export const DvSettings = /*#__PURE__*/ createIcon(
   'settings',
   <path d="M10.5 3.6c.5-1 2.5-1 3 0l.5 1.2c.3.7 1 1 1.7.8l1.3-.4c1-.3 2.1.8 1.8 1.8l-.4 1.3c-.2.7.1 1.4.8 1.7l1.2.5c1 .5 1 2.5 0 3l-1.2.5c-.7.3-1 1-.8 1.7l.4 1.3c.3 1-.8 2.1-1.8 1.8l-1.3-.4c-.7-.2-1.4.1-1.7.8l-.5 1.2c-.5 1-2.5 1-3 0l-.5-1.2c-.3-.7-1-1-1.7-.8l-1.3.4c-1 .3-2.1-.8-1.8-1.8l.4-1.3c.2-.7-.1-1.4-.8-1.7L3.6 13.5c-1-.5-1-2.5 0-3l1.2-.5c.7-.3 1-1 .8-1.7L5.2 7c-.3-1 .8-2.1 1.8-1.8l1.3.4c.7.2 1.4-.1 1.7-.8l.5-1.2ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />,
 );
 
-export const MessageIcon = /*#__PURE__*/ createIcon(
+export const DvMessage = /*#__PURE__*/ createIcon(
   'message',
   <path d="M7.8 4c2.8-.3 5.6-.3 8.4 0 2.8.3 4 1.5 4.3 4.3.2 2 .2 4 0 6-.3 2.8-1.5 4-4.3 4.3-1.8.2-3.7.2-5.5.1l-3.6 2c-.8.4-1.4 0-1.3-.9l.3-2.4c-1.6-.6-2.4-1.8-2.6-3.7-.2-1.8-.2-3.6 0-5.4.3-2.8 1.5-4 4.3-4.3Z" />,
 );
 
-export const FilterIcon = /*#__PURE__*/ createIcon(
+export const DvFilter = /*#__PURE__*/ createIcon(
   'filter',
   <path d="M4.2 5.2c5.2-.5 10.4-.5 15.6 0 1 .1 1.4 1 .7 1.8l-5.6 6.1c-.4.5-.6 1-.6 1.7v4.1c0 .9-.5 1.3-1.3 1l-2-.8c-.6-.2-.9-.7-.9-1.4v-2.9c0-.7-.2-1.2-.6-1.7L3.5 7c-.7-.8-.3-1.7.7-1.8Z" />,
 );
 
-export const UploadIcon = /*#__PURE__*/ createIcon(
+export const DvUpload = /*#__PURE__*/ createIcon(
   'upload',
   <path d="M12 14.2V3.5m-4 3.6 3.3-3.3c.4-.4 1-.4 1.4 0L16 7.1M4 15.3v1.4c0 2.7 1.1 3.9 3.8 4.1 2.8.2 5.6.2 8.4 0 2.7-.2 3.8-1.4 3.8-4.1v-1.4" />,
 );
 
-export const UnlockIcon = /*#__PURE__*/ createIcon(
+export const DvUnlock = /*#__PURE__*/ createIcon(
   'unlock',
   <path d="M7 9.7V8c0-3.3 1.7-5 5-5 2.4 0 4 .9 4.7 2.8M7.7 9.8c2.9-.3 5.7-.3 8.6 0 2.7.3 3.7 1.2 3.9 3.8.1 1.1.1 2.2 0 3.3-.2 2.6-1.2 3.6-3.9 3.8-2.9.3-5.7.3-8.6 0-2.7-.2-3.7-1.2-3.9-3.8-.1-1.1-.1-2.2 0-3.3.2-2.6 1.2-3.5 3.9-3.8ZM12 13.8v3.1" />,
 );
 
-export const RefreshIcon = /*#__PURE__*/ createIcon(
+export const DvRefresh = /*#__PURE__*/ createIcon(
   'refresh',
   <path d="M4.5 11a7.5 7.5 0 0 1 13.2-4.8L20 8.5M20 4v4.5h-4.5M19.5 13a7.5 7.5 0 0 1-13.2 4.8L4 15.5M4 20v-4.5h4.5" />,
 );
 
-export const TagIcon = /*#__PURE__*/ createIcon(
+export const DvTag = /*#__PURE__*/ createIcon(
   'tag',
   <path d="M4.2 8.6c.1-2.8 1.2-4.3 4.4-4.4 1.3-.1 2.6-.1 3.9 0 .9.1 1.6.4 2.3 1l5.1 5.1c1.3 1.3 1.3 2.9 0 4.2l-5.4 5.4c-1.3 1.3-2.9 1.3-4.2 0l-5.1-5.1c-.6-.7-.9-1.4-1-2.3-.1-1.3-.1-2.6 0-3.9ZM9 9h.01" />,
 );
 
-export const InfoIcon = /*#__PURE__*/ createIcon(
+export const DvInfo = /*#__PURE__*/ createIcon(
   'info',
   <path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0ZM12 11v5m0-8h.01" />,
 );
-export const CaretDownIcon = /*#__PURE__*/ createIcon(
+export const DvCaretDown = /*#__PURE__*/ createIcon(
   'caretdown',
   <path d="M5.5 9c1.5 2.4 3.5 4.4 5.7 6 .5.4 1.1.4 1.6 0 2.2-1.6 4.2-3.6 5.7-6" />,
 );
-export const CheckIcon = /*#__PURE__*/ createIcon(
+export const DvCheck = /*#__PURE__*/ createIcon(
   'check',
   <path d="m5 12 3.8 4c.4.4 1 .4 1.4 0L19 6.8" />,
 );
-export const FolderIcon = /*#__PURE__*/ createIcon(
+export const DvFolder = /*#__PURE__*/ createIcon(
   'folder',
   <path d="M3.2 9.3V7.5c0-2.2 1.1-3.3 3.3-3.3h1.7c.9 0 1.4.3 1.9 1l.7 1c.4.6 1 .9 1.8.9h4.9c2.1 0 3.1 1 3.3 3.1.2 2.2.2 4.5 0 6.7-.2 2.3-1.2 3.2-3.6 3.4-3.5.2-6.9.2-10.4 0-2.4-.2-3.4-1.1-3.6-3.4-.2-2.5-.2-5.1 0-7.6Z" />,
 );
-export const CopyIcon = /*#__PURE__*/ createIcon(
+export const DvCopy = /*#__PURE__*/ createIcon(
   'copy',
   <path d="M8.2 7.7V6.5c.1-2.3 1.1-3.3 3.4-3.4 1.9-.1 3.9-.1 5.8 0 2.3.1 3.3 1.1 3.4 3.4.1 1.9.1 3.9 0 5.8-.1 2.3-1.1 3.3-3.4 3.4h-1.2M7 8.2c3-.2 3.3-.2 5.2 0 2.3.1 3.3 1.1 3.4 3.4.1 1.9.1 3.9 0 5.8-.1 2.3-1.1 3.3-3.4 3.4-1.9.1-3.9.1-5.8 0-2.3-.1-3.3-1.1-3.4-3.4-.1-1.9-.1-3.9 0-5.8C3.1 9.3 4.1 8.3 7 8.2Z" />,
 );
-export const PencilIcon = /*#__PURE__*/ createIcon(
+export const DvPencil = /*#__PURE__*/ createIcon(
   'pencil',
   <path d="M5.5 13.8c2.6-3.6 5.5-6.7 8.9-9.2 1.8-1.3 3.3-1.2 4.8.3s1.6 3 .3 4.8c-2.5 3.4-5.6 6.3-9.2 8.9-.6.4-1.2.7-1.9.8l-2.7.6c-1.1.2-1.7-.4-1.5-1.5l.5-2.7c.1-.7.4-1.4.8-2ZM12.5 6.3c1.1 2.2 2.8 3.9 5 5" />,
 );
-export const TrashIcon = /*#__PURE__*/ createIcon(
+export const DvTrash = /*#__PURE__*/ createIcon(
   'trash',
   <path d="M4.5 7.2c5-.6 10-.6 15 0M9 6.8V5.5C9 3.8 10 3 12 3s3 .8 3 2.5v1.3M6 7.2c-.1 3.2 0 6.5.5 9.7.4 2.8 1.5 3.9 4.1 4h2.8c2.6-.1 3.7-1.2 4.1-4 .5-3.2.6-6.5.5-9.7M10 11v5.4m4-5.4v5.4" />,
 );
-export const DownloadIcon = /*#__PURE__*/ createIcon(
+export const DvDownload = /*#__PURE__*/ createIcon(
   'download',
   <path d="M12 3.5v10.7m-4-3.6 3.3 3.3c.4.4 1 .4 1.4 0l3.3-3.3M4 15.3v1.4c0 2.7 1.1 3.9 3.8 4.1 2.8.2 5.6.2 8.4 0 2.7-.2 3.8-1.4 3.8-4.1v-1.4" />,
 );
-export const ShareIcon = /*#__PURE__*/ createIcon(
+export const DvShare = /*#__PURE__*/ createIcon(
   'share',
   <path d="M8.9 10.1c1.7-1.6 3.7-2.8 5.7-3.3m-5.7 7.1c1.7 1.6 3.7 2.8 5.7 3.3M6 8.8c2.5 0 3.2.7 3.2 3.2s-.7 3.2-3.2 3.2-3.2-.7-3.2-3.2S3.5 8.8 6 8.8ZM17.5 2c2.5 0 3.2.7 3.2 3.2s-.7 3.2-3.2 3.2-3.2-.7-3.2-3.2S15 2 17.5 2Zm0 13.6c2.5 0 3.2.7 3.2 3.2s-.7 3.2-3.2 3.2-3.2-.7-3.2-3.2.7-3.2 3.2-3.2Z" />,
 );
-export const DotsIcon = /*#__PURE__*/ createIcon(
+export const DvDots = /*#__PURE__*/ createIcon(
   'dots',
   <g fill="currentColor">
     <circle cx="5.5" cy="12" r="0.65" />
@@ -136,226 +136,226 @@ export const DotsIcon = /*#__PURE__*/ createIcon(
     <circle cx="18.5" cy="12" r="0.65" />
   </g>,
 );
-export const StarIcon = /*#__PURE__*/ createIcon(
+export const DvStar = /*#__PURE__*/ createIcon(
   'star',
   <path d="M12.00 2.80C13.42 2.80 13.31 6.15 15.23 7.55C17.16 8.95 20.31 7.80 20.75 9.16C21.19 10.51 17.97 11.44 17.23 13.70C16.50 15.96 18.56 18.61 17.41 19.44C16.26 20.28 14.38 17.50 12.00 17.50C9.62 17.50 7.74 20.28 6.59 19.44C5.44 18.61 7.50 15.96 6.77 13.70C6.03 11.44 2.81 10.51 3.25 9.16C3.69 7.80 6.84 8.95 8.77 7.55C10.69 6.15 10.58 2.80 12.00 2.80Z" />,
 );
 
-export const WorkflowIcon = /*#__PURE__*/ createIcon(
+export const DvWorkflow = /*#__PURE__*/ createIcon(
   'workflow',
   <path d="M6 9.2c2.2 0 2.8.6 2.8 2.8s-.6 2.8-2.8 2.8-2.8-.6-2.8-2.8.6-2.8 2.8-2.8Zm12-5.8c2.2 0 2.8.6 2.8 2.8S20.2 9 18 9s-2.8-.6-2.8-2.8.6-2.8 2.8-2.8Zm0 11.6c2.2 0 2.8.6 2.8 2.8s-.6 2.8-2.8 2.8-2.8-.6-2.8-2.8.6-2.8 2.8-2.8ZM8.8 12h1.4c1.3 0 1.8-.7 2-2.2.2-2 .8-3.6 3-3.6M10.2 12c1.3 0 1.8.7 2 2.2.2 2 .8 3.6 3 3.6" />,
 );
 
-export const KeyIcon = /*#__PURE__*/ createIcon(
+export const DvKey = /*#__PURE__*/ createIcon(
   'key',
   <path d="M7.5 7.8c3.2 0 4.2 1 4.2 4.2s-1 4.2-4.2 4.2-4.2-1-4.2-4.2 1-4.2 4.2-4.2Zm4.2 4.2c3-.2 5.9-.2 8.8 0M17 12v3.2m3.2-3.2v2.4" />,
 );
 
-export const WandIcon = /*#__PURE__*/ createIcon(
+export const DvWand = /*#__PURE__*/ createIcon(
   'wand',
   <path d="M4.4 17.2c2.4-2.5 4.9-5 7.4-7.4.9-.9 1.9-.9 2.7-.1s.8 1.8-.1 2.7c-2.4 2.5-4.9 5-7.4 7.4-.9.9-1.9.9-2.7.1s-.8-1.8.1-2.7Zm5.8-5.4 2.4 2.4M17.8 3.2c.4 1.6 1.4 2.6 3 3-1.6.4-2.6 1.4-3 3-.4-1.6-1.4-2.6-3-3 1.6-.4 2.6-1.4 3-3ZM7.5 6.5h.01M19.5 13.5h.01" />,
 );
 
-export const HourglassIcon = /*#__PURE__*/ createIcon(
+export const DvHourglass = /*#__PURE__*/ createIcon(
   'hourglass',
   <path d="M5.8 3.8c4.1-.3 8.3-.3 12.4 0M5.8 20.2c4.1.3 8.3.3 12.4 0M7.4 4v2.2c0 2.5 1.4 4.1 3.3 5.2.5.3.5.9 0 1.2-1.9 1.1-3.3 2.7-3.3 5.2V20M16.6 4v2.2c0 2.5-1.4 4.1-3.3 5.2-.5.3-.5.9 0 1.2 1.9 1.1 3.3 2.7 3.3 5.2V20M9.8 17.4c1.4-.7 3-.7 4.4 0" />,
 );
-export const LinkIcon = /*#__PURE__*/ createIcon(
+export const DvLink = /*#__PURE__*/ createIcon(
   'link',
   <path
     transform="rotate(-40 12 12)"
     d="M10.3 7.7c-1.2-.2-2.4-.2-3.6 0-2.7.3-3.8 1.5-3.8 4.3s1.1 4 3.8 4.3c1.2.2 2.4.2 3.6 0m3.4-8.6c1.2-.2 2.4-.2 3.6 0 2.7.3 3.8 1.5 3.8 4.3s-1.1 4-3.8 4.3c-1.2.2-2.4.2-3.6 0M8.5 12c2.3-.2 4.7-.2 7 0"
   />,
 );
-export const ExternalLinkIcon = /*#__PURE__*/ createIcon(
+export const DvExternalLink = /*#__PURE__*/ createIcon(
   'externallink',
   <path d="M14.2 3.5h5c.9 0 1.3.4 1.3 1.3v5M20 4l-9 9M9.5 4.5H8C5.3 4.5 4 5.8 3.8 8.5c-.2 2.6-.2 5.2 0 7.8.2 2.7 1.5 4 4.2 4.2 2.5.2 5 .2 7.5 0 2.7-.2 4-1.5 4-4.2v-1.8" />,
 );
-export const WindowIcon = /*#__PURE__*/ createIcon(
+export const DvWindow = /*#__PURE__*/ createIcon(
   'window',
   <path d="M8.1 6.5v-.4c0-2 1-3 3-3 2.2-.1 4.4-.1 6.6 0 2.1.1 3.1 1.1 3.2 3.2.1 2.2.1 4.4 0 6.6 0 2-1 3-3 3h-.4M6.8 7.8c2.2-.1 4.4-.1 6.6 0 2.6.1 3.8 1.2 3.9 3.8.1 1.8.1 3.6 0 5.4-.1 2.6-1.3 3.7-3.9 3.8-2.2.1-4.4.1-6.6 0C4.3 20.7 3.2 19.6 3 17c-.1-1.8-.1-3.6 0-5.4.2-2.6 1.3-3.7 3.8-3.8ZM3.2 11.5h14" />,
 );
-export const SidebarIcon = /*#__PURE__*/ createIcon(
+export const DvSidebar = /*#__PURE__*/ createIcon(
   'sidebar',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM9 3.3v17.4" />,
 );
-export const GlobeIcon = /*#__PURE__*/ createIcon(
+export const DvGlobe = /*#__PURE__*/ createIcon(
   'globe',
   <path d="M20.8 12a8.8 8.8 0 1 1-17.6 0 8.8 8.8 0 0 1 17.6 0ZM3.2 12h17.6M12 3.2c-4.6 4.9-4.6 12.7 0 17.6 4.6-4.9 4.6-12.7 0-17.6Z" />,
 );
-export const CloudUploadIcon = /*#__PURE__*/ createIcon(
+export const DvCloudUpload = /*#__PURE__*/ createIcon(
   'cloudupload',
   <path d="M6.7 17.5H6a3.7 3.7 0 0 1-.7-7.3A6.2 6.2 0 0 1 17.4 8a4.8 4.8 0 0 1 .6 9.5h-.7M12 21V11.2m-3.5 3.5 2.8-2.8c.4-.4 1-.4 1.4 0l2.8 2.8" />,
 );
-export const WalletIcon = /*#__PURE__*/ createIcon(
+export const DvWallet = /*#__PURE__*/ createIcon(
   'wallet',
   <path d="M19.8 8.9V7.5c0-2.6-1.3-3.8-3.9-4-2.6-.2-5.2-.2-7.8 0-2.7.2-4 1.5-4.2 4.2-.2 2.8-.2 5.6 0 8.4.2 2.7 1.5 4 4.2 4.2 2.6.2 5.2.2 7.8 0 2.6-.2 3.9-1.4 3.9-4M4 8h12.6c2.7 0 4 1.2 4.2 3.7l.1 2c0 .8-.4 1.2-1.2 1.2h-3.5a3 3 0 0 1 0-6h3.6m-3.5 3h.01" />,
 );
-export const SparkleIcon = /*#__PURE__*/ createIcon(
+export const DvSparkle = /*#__PURE__*/ createIcon(
   'sparkle',
   <path d="M12 3.5c.2 0 .4.2.5.5 1.1 3.8 3.7 6.4 7.5 7.5.7.2.7.8 0 1-3.8 1.1-6.4 3.7-7.5 7.5-.2.7-.8.7-1 0C10.4 16.2 7.8 13.6 4 12.5c-.7-.2-.7-.8 0-1 3.8-1.1 6.4-3.7 7.5-7.5.1-.3.3-.5.5-.5Z" />,
 );
 
-export const ArrowRightIcon = /*#__PURE__*/ createIcon(
+export const DvArrowRight = /*#__PURE__*/ createIcon(
   'arrowright',
   <path d="M5 12c4.5-.4 9-.4 13.5 0M13.2 5.9c2.2 1.4 4.1 3.2 5.6 5.3.4.5.4 1.1 0 1.6-1.5 2.1-3.4 3.9-5.6 5.3" />,
 );
 
-export const ArrowUpRightIcon = /*#__PURE__*/ createIcon(
+export const DvArrowUpRight = /*#__PURE__*/ createIcon(
   'arrowupright',
   <path d="M6 18c4.3-3.7 8.3-7.7 12-12M7.1 5.8c3.2-.6 6.5-.7 9.7-.4 1.1.1 1.6.6 1.7 1.7.3 3.2.2 6.5-.4 9.7" />,
 );
 
-export const CaretLeftIcon = /*#__PURE__*/ createIcon(
+export const DvCaretLeft = /*#__PURE__*/ createIcon(
   'caretleft',
   <path d="M15 5.5c-2.4 1.5-4.4 3.5-6 5.7-.4.5-.4 1.1 0 1.6 1.6 2.2 3.6 4.2 6 5.7" />,
 );
 
-export const CaretUpIcon = /*#__PURE__*/ createIcon(
+export const DvCaretUp = /*#__PURE__*/ createIcon(
   'caretup',
   <path d="M5.5 15c1.5-2.4 3.5-4.4 5.7-6 .5-.4 1.1-.4 1.6 0 2.2 1.6 4.2 3.6 5.7 6" />,
 );
 
-export const PlusIcon = /*#__PURE__*/ createIcon('plus', <path d="M12 5v14M5 12h14" />);
+export const DvPlus = /*#__PURE__*/ createIcon('plus', <path d="M12 5v14M5 12h14" />);
 
-export const CloseIcon = /*#__PURE__*/ createIcon('close', <path d="m6 6 12 12M18 6 6 18" />);
+export const DvClose = /*#__PURE__*/ createIcon('close', <path d="m6 6 12 12M18 6 6 18" />);
 
-export const MapPinIcon = /*#__PURE__*/ createIcon(
+export const DvMapPin = /*#__PURE__*/ createIcon(
   'mappin',
   <path d="M12 3.2C7.5 3.2 4.2 5.9 4.2 10c0 4.7 3.9 8.8 6.7 10.6.7.5 1.5.5 2.2 0 2.8-1.8 6.7-5.9 6.7-10.6 0-4.1-3.3-6.8-7.8-6.8Zm2.8 6.8a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0Z" />,
 );
 
-export const BookmarkIcon = /*#__PURE__*/ createIcon(
+export const DvBookmark = /*#__PURE__*/ createIcon(
   'bookmark',
   <path d="M8.8 3.5c2.1-.3 4.3-.3 6.4 0 2.6.3 3.4 1.2 3.7 3.7.5 4.1.5 8.2 0 12.3-.1.9-.6 1.2-1.4.7l-4.3-2.6c-.8-.5-1.6-.5-2.4 0l-4.3 2.6c-.8.5-1.3.2-1.4-.7-.5-4.1-.5-8.2 0-12.3.3-2.5 1.1-3.4 3.7-3.7Z" />,
 );
 
-export const LoaderIcon = /*#__PURE__*/ createIcon(
+export const DvLoader = /*#__PURE__*/ createIcon(
   'loader',
   <path d="M20.5 12A8.5 8.5 0 1 1 12 3.5" />,
 );
 
-export const CircleIcon = /*#__PURE__*/ createIcon(
+export const DvCircle = /*#__PURE__*/ createIcon(
   'circle',
   <path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z" />,
 );
 
-export const CheckCircleIcon = /*#__PURE__*/ createIcon(
+export const DvCheckCircle = /*#__PURE__*/ createIcon(
   'checkcircle',
   <path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Zm-12.3 0 2.3 2.5c.3.3.7.3 1 0l4.4-4.9" />,
 );
 
-export const CloseCircleIcon = /*#__PURE__*/ createIcon(
+export const DvCloseCircle = /*#__PURE__*/ createIcon(
   'closecircle',
   <path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0ZM9 9l6 6m0-6-6 6" />,
 );
 
-export const ClockIcon = /*#__PURE__*/ createIcon(
+export const DvClock = /*#__PURE__*/ createIcon(
   'clock',
   <path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0ZM12 7v5c0 .5.2.8.6 1l3 1.8" />,
 );
 
-export const WarningIcon = /*#__PURE__*/ createIcon(
+export const DvWarning = /*#__PURE__*/ createIcon(
   'warning',
   <path d="M10.3 4.4c1-1.3 2.4-1.3 3.4 0 3.1 3.9 5.8 8.4 7 12.8.4 1.5-.3 2.5-1.8 2.8-4.4.9-9.4.9-13.8 0-1.5-.3-2.2-1.3-1.8-2.8 1.2-4.4 3.9-8.9 7-12.8ZM12 8.7v4.5m0 3.4h.01" />,
 );
 
-export const SendIcon = /*#__PURE__*/ createIcon(
+export const DvSend = /*#__PURE__*/ createIcon(
   'send',
   <path d="M5.1 8.4c3.8-2 8.9-3.7 13.3-4.7 2.1-.5 2.9.3 2.4 2.4-1 4.7-2.6 9.7-4.4 13-.9 1.6-2 1.9-3.5.9l-1.7-1.1c-.5-.4-.9-.4-1.4 0l-1.1.9c-1.2.9-2.1.4-2.1-1v-3.2c-1.2-1.3-2.2-2.6-2.9-3.8-.8-1.4-.4-2.5 1.4-3.4Zm1.5 7.2c2.8-2.8 5.6-5.3 8.8-7.7" />,
 );
 
-export const ScanSearchIcon = /*#__PURE__*/ createIcon(
+export const DvScanSearch = /*#__PURE__*/ createIcon(
   'scansearch',
   <path d="M8 3.5H6.8c-2.2.1-3.2 1.1-3.3 3.3V8m13-4.5h.7c2.2.1 3.2 1.1 3.3 3.3V8M3.5 16v1.2c.1 2.2 1.1 3.2 3.3 3.3H8m7.5-5 3.9 4.4M11.8 7.6000000000000005C15.16 7.6000000000000005 16.0 8.440000000000001 16.0 11.8C16.0 15.16 15.16 16.0 11.8 16.0C8.440000000000001 16.0 7.6000000000000005 15.16 7.6000000000000005 11.8C7.6000000000000005 8.440000000000001 8.440000000000001 7.6000000000000005 11.8 7.6000000000000005Z" />,
 );
 
-export const RotateLeftIcon = /*#__PURE__*/ createIcon(
+export const DvRotateLeft = /*#__PURE__*/ createIcon(
   'rotateleft',
   <path d="M4 9a8 8 0 1 1 .5 7M3.5 4.5V9c0 .6.3.9.9.9H9" />,
 );
 
-export const FileIcon = /*#__PURE__*/ createIcon(
+export const DvFile = /*#__PURE__*/ createIcon(
   'file',
   <path d="M13 3.4c-1.7-.2-3.5-.2-5.2 0-2.8.3-3.8 1.3-4 4.1-.2 3-.2 6 0 9 .2 2.8 1.2 3.8 4 4.1 2.8.3 5.6.3 8.4 0 2.8-.3 3.8-1.3 4-4.1.2-2 .2-4 0-6 0-.7-.2-1.2-.7-1.7l-4.4-4.4c-.6-.6-1.2-.9-2.1-1Zm0 .1v4.3c0 1.5.7 2.2 2.2 2.2h4.9M8 14h8m-8 3.3h5" />,
 );
 
-export const SlidersIcon = /*#__PURE__*/ createIcon(
+export const DvSliders = /*#__PURE__*/ createIcon(
   'sliders',
   <path d="M4 7h2.8m5.4 0H20M4 17h7.8m5.4 0H20M8.3 4.2c.8-.1 1.6-.1 2.4 0 1.1.1 1.6.6 1.7 1.7.1.7.1 1.5 0 2.2-.1 1.1-.6 1.6-1.7 1.7-.8.1-1.6.1-2.4 0-1.1-.1-1.6-.6-1.7-1.7-.1-.7-.1-1.5 0-2.2.1-1.1.6-1.6 1.7-1.7Zm5 10c.8-.1 1.6-.1 2.4 0 1.1.1 1.6.6 1.7 1.7.1.7.1 1.5 0 2.2-.1 1.1-.6 1.6-1.7 1.7-.8.1-1.6.1-2.4 0-1.1-.1-1.6-.6-1.7-1.7-.1-.7-.1-1.5 0-2.2.1-1.1.6-1.6 1.7-1.7Z" />,
 );
 
-export const BoltIcon = /*#__PURE__*/ createIcon(
+export const DvBolt = /*#__PURE__*/ createIcon(
   'bolt',
   <path d="M13.1 3.7c-3 2.1-5.9 5.3-8 8.7-.8 1.3-.4 2.1 1.1 2.2l3.6.2c.4 0 .6.3.5.8l-.6 4.2c-.1 1.1.5 1.3 1.3.6 3.1-2.6 5.9-5.9 7.9-9.2.7-1.2.3-2-1.1-2.1l-3.4-.2c-.6 0-.8-.3-.7-.9l.6-3.6c.2-1.2-.3-1.4-1.2-.7Z" />,
 );
 
-export const EyeIcon = /*#__PURE__*/ createIcon(
+export const DvEye = /*#__PURE__*/ createIcon(
   'eye',
   <path d="M3 11c2.3-4 5.3-6 9-6s6.7 2 9 6c.4.6.4 1.4 0 2-2.3 4-5.3 6-9 6s-6.7-2-9-6c-.4-.6-.4-1.4 0-2Zm12 1a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />,
 );
 
-export const EyeOffIcon = /*#__PURE__*/ createIcon(
+export const DvEyeOff = /*#__PURE__*/ createIcon(
   'eyeoff',
   <path d="m4 4 16 16M8 5.8A9.3 9.3 0 0 1 12 5c3.7 0 6.7 2 9 6 .4.6.4 1.4 0 2-.7 1.3-1.6 2.4-2.5 3.3M5.7 7.7C4.7 8.6 3.8 9.7 3 11c-.4.6-.4 1.4 0 2 2.3 4 5.3 6 9 6 1.4 0 2.7-.3 4-.9M9.9 9.9a3 3 0 0 0 4.2 4.2" />,
 );
 
-export const SaveIcon = /*#__PURE__*/ createIcon(
+export const DvSave = /*#__PURE__*/ createIcon(
   'save',
   <path d="M7.5 3.4c2.8-.3 5.5-.3 8.3 0 .7.1 1.2.3 1.7.8l2 2c.5.5.7 1 .8 1.7.3 2.8.3 5.7 0 8.6-.3 2.8-1.3 3.8-4.1 4.1-2.8.2-5.6.2-8.4 0-2.8-.3-3.8-1.3-4.1-4.1-.2-3-.2-6 0-9 .2-2.8 1.2-3.8 3.8-4.1ZM8 3.4v3.8c0 1.1.5 1.6 1.6 1.7 1.6.1 3.2.1 4.8 0 1.1-.1 1.6-.6 1.6-1.7V3.4M8 20.6v-4.3c0-1.2.5-1.7 1.7-1.8 1.5-.1 3.1-.1 4.6 0 1.2.1 1.7.6 1.7 1.8v4.3" />,
 );
 
-export const PullRequestIcon = /*#__PURE__*/ createIcon(
+export const DvPullRequest = /*#__PURE__*/ createIcon(
   'pullrequest',
   <path d="M7 8v8m3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 14a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM14 3l-2 2 2 2m-1-2h1c3 0 4 1.5 4 4v7m3 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />,
 );
 
-export const ShieldCheckIcon = /*#__PURE__*/ createIcon(
+export const DvShieldCheck = /*#__PURE__*/ createIcon(
   'shieldcheck',
   <path d="M11.4 3.4c.4-.2.8-.2 1.2 0 2.1 1.3 4 2 6.4 2.3.7.1 1 .4 1.1 1.1.3 1.4.3 3 .1 4.5-.5 4.7-3.3 7.6-7.3 9.4-.6.3-1.2.3-1.8 0-4-1.8-6.8-4.7-7.3-9.4-.2-1.5-.2-3.1.1-4.5.1-.7.4-1 1.1-1.1 2.4-.3 4.3-1 6.4-2.3ZM8.3 12l2.5 2.5 5-5" />,
 );
 
-export const LockIcon = /*#__PURE__*/ createIcon(
+export const DvLock = /*#__PURE__*/ createIcon(
   'lock',
   <path d="M7 9.7V8c0-3.3 1.7-5 5-5s5 1.7 5 5v1.7M7.7 9.8c2.9-.3 5.7-.3 8.6 0 2.7.3 3.7 1.2 3.9 3.8.1 1.1.1 2.2 0 3.3-.2 2.6-1.2 3.6-3.9 3.8-2.9.3-5.7.3-8.6 0-2.7-.2-3.7-1.2-3.9-3.8-.1-1.1-.1-2.2 0-3.3.2-2.6 1.2-3.5 3.9-3.8ZM12 13.8v3.1" />,
 );
 
-export const TicketIcon = /*#__PURE__*/ createIcon(
+export const DvTicket = /*#__PURE__*/ createIcon(
   'ticket',
   <path d="M8 3.8c2.7-.3 5.3-.3 8 0 2.8.3 3.9 1.4 4.1 4.2v.7c0 .5-.2.7-.7.9a2.6 2.6 0 0 0 0 4.8c.5.2.7.4.7.9v.7c-.2 2.8-1.3 3.9-4.1 4.2-2.7.3-5.3.3-8 0-2.8-.3-3.9-1.4-4.1-4.2v-.7c0-.5.2-.7.7-.9a2.6 2.6 0 0 0 0-4.8c-.5-.2-.7-.4-.7-.9V8c.2-2.8 1.3-3.9 4.1-4.2ZM14 3.6v2m0 4v1m0 4v1m0 2.4v2" />,
 );
 
-export const TrainIcon = /*#__PURE__*/ createIcon(
+export const DvTrain = /*#__PURE__*/ createIcon(
   'train',
   <path d="M8.4 3.4c2.4-.3 4.8-.3 7.2 0 2.7.3 3.7 1.4 3.9 4.1.2 2.5.2 5.1 0 7.6-.2 2.7-1.2 3.8-3.9 4.1-2.4.2-4.8.2-7.2 0-2.7-.3-3.7-1.4-3.9-4.1-.2-2.5-.2-5.1 0-7.6.2-2.7 1.2-3.8 3.9-4.1ZM4.4 10.8c5 .3 10.2.3 15.2 0M12 3.3V11M8 15h.01m7.99 0h.01M8 19.2 6 21.5m10-2.3 2 2.3" />,
 );
 
-export const PaintBrushIcon = /*#__PURE__*/ createIcon(
+export const DvPaintBrush = /*#__PURE__*/ createIcon(
   'paintbrush',
   <path d="m10 13 6.7-8.5c1.6-2 4.8 1.2 2.8 2.8L11 14M10 13c-3-1-4.5.5-4.5 2.5 0 2-1 3.5-2 4.5 5 .5 8-.5 8-4 0-1-.5-2-1.5-3Z" />,
 );
 
-export const ImageIcon = /*#__PURE__*/ createIcon(
+export const DvImage = /*#__PURE__*/ createIcon(
   'image',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM3.5 16.8l4.3-4c.7-.6 1.4-.6 2.1.1l2.8 2.7 2-1.8c.7-.7 1.4-.7 2.1 0l3.7 3M9 8h.01" />,
 );
 
-export const SwatchIcon = /*#__PURE__*/ createIcon(
+export const DvSwatch = /*#__PURE__*/ createIcon(
   'swatch',
   <path d="M7.2 3.4c.6 0 1.2 0 1.8.1 1.7.2 2.5 1 2.6 2.8.2 3.7.2 7.4 0 11.1-.1 2.3-1.3 3.5-3.6 3.5s-3.5-1.2-3.6-3.5c-.2-3.7-.2-7.4 0-11.1.1-1.8.9-2.6 2.8-2.9ZM11.7 8.2l2-2c1.3-1.3 2.4-1.4 3.8-.1l.8.8c1.3 1.4 1.2 2.5-.1 3.8L10 19.4M14.9 14.2h2.7c2.1.1 3 1 3.1 3v.9c-.1 2-1 2.9-3.1 3-3 .1-6 .1-9 0M8 17.7h.01" />,
 );
 
-export const DashedCircleIcon = /*#__PURE__*/ createIcon(
+export const DvDashedCircle = /*#__PURE__*/ createIcon(
   'dashedcircle',
   <circle cx="12" cy="12" r="8.5" strokeDasharray="2 3" />,
 );
 
-export const SummaryIcon = /*#__PURE__*/ createIcon(
+export const DvSummary = /*#__PURE__*/ createIcon(
   'summary',
   <path d="M8 3.5c2.7-.3 5.3-.3 8 0 2.8.3 3.8 1.4 4 4.2.2 2.9.2 5.7 0 8.6-.2 2.8-1.2 3.9-4 4.2-2.7.3-5.3.3-8 0-2.8-.3-3.8-1.4-4-4.2-.2-2.9-.2-5.7 0-8.6.2-2.8 1.2-3.9 4-4.2ZM8 8h8m-8 4h8m-8 4h4.5" />,
 );
 
-export const ChecklistIcon = /*#__PURE__*/ createIcon(
+export const DvChecklist = /*#__PURE__*/ createIcon(
   'checklist',
   <>
     <path d="M8 4.5c-2.8.2-3.8 1.3-4 4-.2 2.7-.2 5.3 0 8 .2 2.8 1.2 3.8 4 4 2.7.2 5.3.2 8 0 2.8-.2 3.8-1.2 4-4 .2-2.7.2-5.3 0-8-.2-2.7-1.2-3.8-4-4M10 3h4c1.4 0 2 .6 2 1.8s-.6 1.8-2 1.8h-4c-1.4 0-2-.6-2-1.8S8.6 3 10 3Z" />
@@ -363,7 +363,7 @@ export const ChecklistIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const RouteIcon = /*#__PURE__*/ createIcon(
+export const DvRoute = /*#__PURE__*/ createIcon(
   'route',
   <>
     <path d="M5 15.5c0-4 2.4-5.5 6-5.5s6-1.5 6-5.5M13 7.5c.9-1.4 2-2.6 3.3-3.6.5-.4.9-.4 1.4 0 1.3 1 2.4 2.2 3.3 3.6" />
@@ -371,7 +371,7 @@ export const RouteIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const RocketIcon = /*#__PURE__*/ createIcon(
+export const DvRocket = /*#__PURE__*/ createIcon(
   'rocket',
   <>
     <path d="M8 14c-.2-5.2 4.6-9.8 11.2-10.5.9-.1 1.4.4 1.3 1.3C19.8 11.4 15.2 16.2 10 16ZM9 8.5c-3-.2-4.8 1.5-5.5 4.5l4.5 1m7.5 1c.2 3-1.5 4.8-4.5 5.5L10 16M5.5 18.5 3.5 20.5" />
@@ -379,12 +379,12 @@ export const RocketIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const GuideBookIcon = /*#__PURE__*/ createIcon(
+export const DvGuideBook = /*#__PURE__*/ createIcon(
   'guidebook',
   <path d="M12 5.5C9.7 4.1 7 3.8 4.4 4.5c-.7.2-1 .6-1.1 1.4-.3 3.6-.3 7.1 0 10.7.1.8.5 1.2 1.3 1 2.7-.5 5.2 0 7.4 1.5 2.2-1.5 4.7-2 7.4-1.5.8.2 1.2-.2 1.3-1 .3-3.6.3-7.1 0-10.7-.1-.8-.4-1.2-1.1-1.4-2.6-.7-5.3-.4-7.6 1Zm0 0v13.6" />,
 );
 
-export const FormFieldsIcon = /*#__PURE__*/ createIcon(
+export const DvFormFields = /*#__PURE__*/ createIcon(
   'formfields',
   <>
     <path d="M7.5 3.5c3-.2 6-.2 9 0 2.5.2 3.5 1.1 3.7 3.4v.2c-.2 2.3-1.2 3.2-3.7 3.4-3 .2-6 .2-9 0C5 10.3 4 9.4 3.8 7.1v-.2C4 4.6 5 3.7 7.5 3.5ZM7.5 13.5c3-.2 6-.2 9 0 2.5.2 3.5 1.1 3.7 3.4v.2c-.2 2.3-1.2 3.2-3.7 3.4-3 .2-6 .2-9 0-2.5-.2-3.5-1.1-3.7-3.4v-.2c.2-2.3 1.2-3.2 3.7-3.4Z" />
@@ -392,22 +392,22 @@ export const FormFieldsIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const UserIcon = /*#__PURE__*/ createIcon(
+export const DvUser = /*#__PURE__*/ createIcon(
   'user',
   <path d="M8.2 7.5c0-2.5 1.3-3.8 3.8-3.8s3.8 1.3 3.8 3.8-1.3 3.8-3.8 3.8-3.8-1.3-3.8-3.8ZM4.5 20c.3-4.1 2.8-6.1 7.5-6.1s7.2 2 7.5 6.1" />,
 );
 
-export const IntegrationsIcon = /*#__PURE__*/ createIcon(
+export const DvIntegrations = /*#__PURE__*/ createIcon(
   'integrations',
   <path d="M8.5 4c1.9.1 2.6.9 2.7 2.8v2.4c-.1 1.9-.8 2.7-2.7 2.8H6c-1.9-.1-2.6-.9-2.7-2.8V6.8C3.4 4.9 4.1 4.1 6 4h2.5ZM18 12c1.9.1 2.6.9 2.7 2.8v2.4c-.1 1.9-.8 2.7-2.7 2.8h-2.5c-1.9-.1-2.6-.9-2.7-2.8v-2.4c.1-1.9.8-2.7 2.7-2.8H18ZM11.2 8h2.6c2.1 0 3.2 1.1 3.2 3.2v.8M12.8 16h-2.6C8.1 16 7 14.9 7 12.8V12" />,
 );
 
-export const UsersIcon = /*#__PURE__*/ createIcon(
+export const DvUsers = /*#__PURE__*/ createIcon(
   'users',
   <path d="M6.4 7.4c0-2.4 1.2-3.6 3.6-3.6s3.6 1.2 3.6 3.6S12.4 11 10 11 6.4 9.8 6.4 7.4ZM3.3 19.8c.3-3.9 2.5-5.8 6.7-5.8s6.4 1.9 6.7 5.8M17 4.3c2 .3 3 1.4 3 3.3s-1 3-3 3.3M19 14.7c1.5 1 2.2 2.7 2.2 5.1" />,
 );
 
-export const HelpIcon = /*#__PURE__*/ createIcon(
+export const DvHelp = /*#__PURE__*/ createIcon(
   'help',
   <>
     <path d="M7.8 3.5c2.8-.3 5.6-.3 8.4 0 2.8.3 4 1.5 4.3 4.3.3 2.8.3 5.6 0 8.4-.3 2.8-1.5 4-4.3 4.3-2.8.3-5.6.3-8.4 0-2.8-.3-4-1.5-4.3-4.3-.3-2.8-.3-5.6 0-8.4.3-2.8 1.5-4 4.3-4.3ZM9.2 8.9c.2-1.4 1.2-2.1 2.8-2.1 1.8 0 2.8.9 2.8 2.4 0 2-2.8 2.2-2.8 4.2" />
@@ -415,7 +415,7 @@ export const HelpIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const SunIcon = /*#__PURE__*/ createIcon(
+export const DvSun = /*#__PURE__*/ createIcon(
   'sun',
   <>
     <path d="M7.4 12c0-3 1.6-4.6 4.6-4.6s4.6 1.6 4.6 4.6-1.6 4.6-4.6 4.6-4.6-1.6-4.6-4.6Z" />
@@ -423,23 +423,23 @@ export const SunIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const MoonIcon = /*#__PURE__*/ createIcon(
+export const DvMoon = /*#__PURE__*/ createIcon(
   'moon',
   <path d="M20.1 14.4c-1.1 3.8-4 6-8 6-5.2 0-8.5-3.3-8.5-8.5 0-4 2.2-6.9 6-8-1 3.2-.5 6.1 1.6 8.2s5 2.6 8.2 1.6c.6-.2.9.1.7.7Z" />,
 );
 
-export const SignOutIcon = /*#__PURE__*/ createIcon(
+export const DvSignOut = /*#__PURE__*/ createIcon(
   'signout',
   <path d="M12.5 4c-1.8-.3-3.6-.4-5.4-.2-2.4.2-3.3 1.2-3.5 3.7-.2 3-.2 6 0 9 .2 2.5 1.1 3.5 3.5 3.7 1.8.2 3.6.1 5.4-.2M10 12h10.3M16.6 7.3c1.6 1 3 2.3 4.1 3.9.4.5.4 1.1 0 1.6-1.1 1.6-2.5 2.9-4.1 3.9" />,
 );
 
-export const CrownIcon = /*#__PURE__*/ createIcon(
+export const DvCrown = /*#__PURE__*/ createIcon(
   'crown',
   <path d="M5.5 16.8C4.1 14 3.4 11 3.3 8c0-.8.5-1 1.1-.5 1.4 1.3 2.7 2 3.6 1.7 1.4-.4 1.8-3.6 3.3-5.3.4-.5 1-.5 1.4 0 1.5 1.7 1.9 4.9 3.3 5.3.9.3 2.2-.4 3.6-1.7.6-.5 1.1-.3 1.1.5-.1 3-.8 6-2.2 8.8-4.3-.8-8.7-.8-13 0ZM6.5 20c3.6-.5 7.4-.5 11 0" />,
 );
 
-/** Original color avatar artwork; shares the Soft Icons sizing and naming contract. */
-export const ColorUserIcon = /*#__PURE__*/ createIcon(
+/** Original color avatar artwork; shares the Devvarena Icons sizing and naming contract. */
+export const DvColorUser = /*#__PURE__*/ createIcon(
   'coloruser',
   <g stroke="none">
     <path
@@ -459,15 +459,15 @@ export const ColorUserIcon = /*#__PURE__*/ createIcon(
   </g>,
 );
 
-export const MicrophoneIcon = /*#__PURE__*/ createIcon(
+export const DvMicrophone = /*#__PURE__*/ createIcon(
   'microphone',
   <path d="M8.5 6.9c0-2.6 1.2-3.9 3.5-3.9s3.5 1.3 3.5 3.9v4.2c0 2.6-1.2 3.9-3.5 3.9s-3.5-1.3-3.5-3.9V6.9ZM5 11c0 4.7 2.3 7 7 7s7-2.3 7-7M12 18v3m-3.5 0h7" />,
 );
-export const VideoIcon = /*#__PURE__*/ createIcon(
+export const DvVideo = /*#__PURE__*/ createIcon(
   'video',
   <path d="M7.3 5.4c1.7-.2 3.3-.2 5 0 2.6.2 3.5 1.3 3.7 3.9.1 1.8.1 3.6 0 5.4-.2 2.6-1.1 3.7-3.7 3.9-1.7.2-3.3.2-5 0-2.6-.2-3.5-1.3-3.7-3.9-.1-1.8-.1-3.6 0-5.4.2-2.6 1.1-3.7 3.7-3.9ZM16.1 9.7l3.4-2.3c.7-.5 1.2-.2 1.2.6.2 2.7.2 5.3 0 8 0 .8-.5 1.1-1.2.6l-3.4-2.3" />,
 );
-export const MonitorIcon = /*#__PURE__*/ createIcon(
+export const DvMonitor = /*#__PURE__*/ createIcon(
   'monitor',
   <path d="M7.5 3.8c3-.3 6-.3 9 0 2.8.3 3.8 1.4 4 4.2.1 1.6.1 3.2 0 4.8-.2 2.8-1.2 3.9-4 4.2-3 .3-6 .3-9 0-2.8-.3-3.8-1.4-4-4.2-.1-1.6-.1-3.2 0-4.8.2-2.8 1.2-3.9 4-4.2ZM9.5 17l-1 3.2m6-3.2 1 3.2M7 20.5c3.3-.3 6.7-.3 10 0" />,
 );
@@ -477,22 +477,22 @@ const PHONE_PATH = (
     d="M18.61 15.64V8.36c0-2.92 0-4.38-.82-5.36a4 4 0 0 0-.43-.43c-.98-.82-2.44-.82-5.36-.82s-4.38 0-5.36.82q-.24.2-.43.43c-.82.98-.82 2.44-.82 5.36v7.28c0 2.92 0 4.38.82 5.36q.2.24.43.43c.98.82 2.44.82 5.36.82s4.38 0 5.36-.82q.2.24.43-.43c.82-.98.82-2.44.82-5.36M14.56 5.16H9.44"
   />
 );
-export const PhoneIcon = /*#__PURE__*/ createIcon('phone', PHONE_PATH);
-export const TabletIcon = /*#__PURE__*/ createIcon(
+export const DvPhone = /*#__PURE__*/ createIcon('phone', PHONE_PATH);
+export const DvTablet = /*#__PURE__*/ createIcon(
   'tablet',
   <g transform="translate(12 0) scale(1.38 1) translate(-12 0)">{PHONE_PATH}</g>,
 );
 
-export const StopIcon = /*#__PURE__*/ createIcon(
+export const DvStop = /*#__PURE__*/ createIcon(
   'stop',
   <path d="M8 4.5c2.7-.3 5.3-.3 8 0 2.3.2 3.3 1.2 3.5 3.5.3 2.7.3 5.3 0 8-.2 2.3-1.2 3.3-3.5 3.5-2.7.3-5.3.3-8 0-2.3-.2-3.3-1.2-3.5-3.5-.3-2.7-.3-5.3 0-8 .2-2.3 1.2-3.3 3.5-3.5Z" />,
 );
 
-export const BellIcon = /*#__PURE__*/ createIcon(
+export const DvBell = /*#__PURE__*/ createIcon(
   'bell',
   <path d="M5.2 15.3c.8-1.2 1-2.8 1-5C6.2 6.1 8.1 4 12 4s5.8 2.1 5.8 6.3c0 2.2.2 3.8 1 5 .6.9.3 1.5-.8 1.7-4 .6-8 .6-12 0-1.1-.2-1.4-.8-.8-1.7ZM9.5 20c1.5 1.3 3.5 1.3 5 0M12 2v2" />,
 );
-export const ArchiveIcon = /*#__PURE__*/ createIcon(
+export const DvArchive = /*#__PURE__*/ createIcon(
   'archive',
   <path d="M6.2 4c3.9-.3 7.7-.3 11.6 0 2 .1 2.7.8 2.7 2.5s-.7 2.4-2.7 2.5c-3.9.3-7.7.3-11.6 0-2-.1-2.7-.8-2.7-2.5S4.2 4.1 6.2 4ZM5 9v6.6c.2 3 1.4 4.2 4.4 4.4 1.7.1 3.5.1 5.2 0 3-.2 4.2-1.4 4.4-4.4V9M9.5 13h5" />,
 );
@@ -510,7 +510,7 @@ function fileArtwork(glyph: ReactNode) {
   );
 }
 
-export const FileImageIcon = /*#__PURE__*/ createIcon(
+export const DvFileImage = /*#__PURE__*/ createIcon(
   'fileImage',
   fileArtwork(
     <>
@@ -519,11 +519,11 @@ export const FileImageIcon = /*#__PURE__*/ createIcon(
     </>,
   ),
 );
-export const FileVideoIcon = /*#__PURE__*/ createIcon(
+export const DvFileVideo = /*#__PURE__*/ createIcon(
   'fileVideo',
   fileArtwork(<path d="M10 13c0-.5.4-.7.8-.4l4.1 2.1c.4.2.4.6 0 .8l-4.1 2.1c-.4.3-.8.1-.8-.4Z" />),
 );
-export const FileAudioIcon = /*#__PURE__*/ createIcon(
+export const DvFileAudio = /*#__PURE__*/ createIcon(
   'fileAudio',
   fileArtwork(
     <>
@@ -532,7 +532,7 @@ export const FileAudioIcon = /*#__PURE__*/ createIcon(
     </>,
   ),
 );
-export const FilePdfIcon = /*#__PURE__*/ createIcon(
+export const DvFilePdf = /*#__PURE__*/ createIcon(
   'filePdf',
   fileArtwork(
     <path
@@ -541,43 +541,43 @@ export const FilePdfIcon = /*#__PURE__*/ createIcon(
     />,
   ),
 );
-export const FileDocumentIcon = /*#__PURE__*/ createIcon(
+export const DvFileDocument = /*#__PURE__*/ createIcon(
   'fileDocument',
   fileArtwork(<path d="M8 12.5h3m-3 2.7h8M8 18h5" />),
 );
-export const FileTextIcon = /*#__PURE__*/ createIcon(
+export const DvFileText = /*#__PURE__*/ createIcon(
   'fileText',
   fileArtwork(<path d="M9 13h6m-3 0v5m-1.5 0h3" />),
 );
-export const FileSpreadsheetIcon = /*#__PURE__*/ createIcon(
+export const DvFileSpreadsheet = /*#__PURE__*/ createIcon(
   'fileSpreadsheet',
   fileArtwork(<path d="M8 12.5h8V18H8Zm0 2.7h8m-4-2.7V18" />),
 );
-export const FilePresentationIcon = /*#__PURE__*/ createIcon(
+export const DvFilePresentation = /*#__PURE__*/ createIcon(
   'filePresentation',
   fileArtwork(<path d="M8 12.5h8v3.8H8Zm4 3.8V18m-1.5 0h3" />),
 );
-export const FileArchiveIcon = /*#__PURE__*/ createIcon(
+export const DvFileArchive = /*#__PURE__*/ createIcon(
   'fileArchive',
   fileArtwork(<path d="M10.5 12.5h1.5m0 2h1.5m-3 2H12m0 2h1.5" />),
 );
-export const FileCodeIcon = /*#__PURE__*/ createIcon(
+export const DvFileCode = /*#__PURE__*/ createIcon(
   'fileCode',
   fileArtwork(<path d="m10 13-2 2.3 2 2.2m4-4.5 2 2.3-2 2.2" />),
 );
-export const FileDesignIcon = /*#__PURE__*/ createIcon(
+export const DvFileDesign = /*#__PURE__*/ createIcon(
   'fileDesign',
   fileArtwork(<path d="m12 12.5 3.5 2.7L12 18l-3.5-2.8Zm0 0v2.7" />),
 );
-export const FileFontIcon = /*#__PURE__*/ createIcon(
+export const DvFileFont = /*#__PURE__*/ createIcon(
   'fileFont',
   fileArtwork(<path d="m8.5 18 3.5-5.5 3.5 5.5m-5.4-2h3.8" />),
 );
-export const FileModelIcon = /*#__PURE__*/ createIcon(
+export const DvFileModel = /*#__PURE__*/ createIcon(
   'fileModel',
   fileArtwork(<path d="m12 12.3 3.5 1.8v3L12 19l-3.5-1.9v-3Zm0 3.6V19m-3.5-4.9 3.5 1.8 3.5-1.8" />),
 );
-export const FileDatabaseIcon = /*#__PURE__*/ createIcon(
+export const DvFileDatabase = /*#__PURE__*/ createIcon(
   'fileDatabase',
   fileArtwork(
     <>
@@ -586,12 +586,12 @@ export const FileDatabaseIcon = /*#__PURE__*/ createIcon(
     </>,
   ),
 );
-export const FileExecutableIcon = /*#__PURE__*/ createIcon(
+export const DvFileExecutable = /*#__PURE__*/ createIcon(
   'fileExecutable',
   fileArtwork(<path d="m8.5 13 2.5 2.3-2.5 2.2m4.5 0h3" />),
 );
 
-export const MailIcon = /*#__PURE__*/ createIcon(
+export const DvMail = /*#__PURE__*/ createIcon(
   'mail',
   <>
     <path d="M12 5c7.1 0 8.5.8 8.5 7s-1.4 7-8.5 7-8.5-.8-8.5-7S4.9 5 12 5Z" />
@@ -599,7 +599,7 @@ export const MailIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const CalendarIcon = /*#__PURE__*/ createIcon(
+export const DvCalendar = /*#__PURE__*/ createIcon(
   'calendar',
   <>
     <path d="M7 3v4m10-4v4M3.5 10h17M3.5 8c0-3 1.5-3.5 8.5-3.5s8.5.5 8.5 3.5v8c0 3.5-1.5 4.5-8.5 4.5S3.5 19.5 3.5 16Z" />
@@ -607,46 +607,46 @@ export const CalendarIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const PlayIcon = /*#__PURE__*/ createIcon(
+export const DvPlay = /*#__PURE__*/ createIcon(
   'play',
   <path d="M6.4 6.2c.1-2 1.1-2.8 2.9-2 3.6 1.5 6.7 3.6 9.5 6.1 1.2 1.1 1.2 2.3 0 3.4-2.8 2.5-5.9 4.6-9.5 6.1-1.8.8-2.8 0-2.9-2-.4-3.8-.4-7.8 0-11.6Z" />,
 );
-export const PauseIcon = /*#__PURE__*/ createIcon(
+export const DvPause = /*#__PURE__*/ createIcon(
   'pause',
   <>
     <path d="M4.8 6.5c.1-1.7.8-2.3 2.5-2.3s2.4.6 2.5 2.3c.3 3.7.3 7.3 0 11-.1 1.7-.8 2.3-2.5 2.3s-2.4-.6-2.5-2.3c-.3-3.7-.3-7.3 0-11Z" />
     <path d="M14.2 6.5c.1-1.7.8-2.3 2.5-2.3s2.4.6 2.5 2.3c.3 3.7.3 7.3 0 11-.1 1.7-.8 2.3-2.5 2.3s-2.4-.6-2.5-2.3c-.3-3.7-.3-7.3 0-11Z" />
   </>,
 );
-export const VolumeIcon = /*#__PURE__*/ createIcon(
+export const DvVolume = /*#__PURE__*/ createIcon(
   'volume',
   <>
     <path d="M10.3 5.2c1.2-.8 2-.4 2.1 1 .3 3.9.3 7.7 0 11.6-.1 1.4-.9 1.8-2.1 1-1.6-1-2.8-2-4-3.2-.5-.4-1-.5-1.9-.5-1.5 0-2.1-.6-2.2-2.1v-2c.1-1.5.7-2.1 2.2-2.1.9 0 1.4-.1 1.9-.5 1.2-1.2 2.4-2.2 4-3.2Z" />
     <path d="M16 8.6c1.7 1.8 1.7 5 0 6.8M19.1 5.9c3.2 3.1 3.2 9.1 0 12.2" />
   </>,
 );
-export const VolumeOffIcon = /*#__PURE__*/ createIcon(
+export const DvVolumeOff = /*#__PURE__*/ createIcon(
   'volumeoff',
   <>
     <path d="M10.3 5.2c1.2-.8 2-.4 2.1 1 .3 3.9.3 7.7 0 11.6-.1 1.4-.9 1.8-2.1 1-1.6-1-2.8-2-4-3.2-.5-.4-1-.5-1.9-.5-1.5 0-2.1-.6-2.2-2.1v-2c.1-1.5.7-2.1 2.2-2.1.9 0 1.4-.1 1.9-.5 1.2-1.2 2.4-2.2 4-3.2Z" />
     <path d="M17 9.5c1.3 1.5 2.6 3.3 4 5m0-5c-1.4 1.7-2.7 3.5-4 5" />
   </>,
 );
-export const MusicIcon = /*#__PURE__*/ createIcon(
+export const DvMusic = /*#__PURE__*/ createIcon(
   'music',
   <>
     <path d="M9 17.3c-.3-3.6-.3-7.2-.1-10.8.1-1.2.5-1.8 1.6-2.1 2.4-.7 4.9-1.3 7.5-1.6 1.2-.2 1.8.4 1.9 1.6.3 3.7.3 7.3 0 11M9 9.3c3.6-1.1 7.2-1.9 10.9-2.4" />
     <path d="M3 17.4c.2-1.5 1.3-2.3 3.1-2.3 1.9 0 2.9.7 2.9 2.2s-1.1 2.6-3.1 2.6c-1.8 0-3-1-2.9-2.5Zm11-1.9c.2-1.5 1.3-2.3 3.1-2.3 1.9 0 2.9.7 2.9 2.2S18.9 18 16.9 18c-1.8 0-3-1-2.9-2.5Z" />
   </>,
 );
-export const RepeatIcon = /*#__PURE__*/ createIcon(
+export const DvRepeat = /*#__PURE__*/ createIcon(
   'repeat',
   <>
     <path d="M3.5 10V9c0-2.8 1.5-4 4.5-4h12M20.5 14v1c0 2.8-1.5 4-4.5 4H4" />
     <path d="M17 2.5 20 5l-3 2.5M7 16.5 4 19l3 2.5" />
   </>,
 );
-export const ShuffleIcon = /*#__PURE__*/ createIcon(
+export const DvShuffle = /*#__PURE__*/ createIcon(
   'shuffle',
   <>
     <path d="M3.5 5.5H5c5 0 9 13 14 13h1.5M3.5 18.5H5c1.8 0 3.6-1.7 5.2-4M13.8 9.5c1.6-2.3 3.4-4 5.2-4h1.5" />
@@ -654,14 +654,14 @@ export const ShuffleIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const NextTrackIcon = /*#__PURE__*/ createIcon(
+export const DvNextTrack = /*#__PURE__*/ createIcon(
   'nexttrack',
   <>
     <path d="M5.2 6c.1-1.4 1-1.9 2.2-1.2 3 1.5 5.7 3.5 8 5.8.9.9.9 1.9 0 2.8-2.3 2.3-5 4.3-8 5.8-1.2.7-2.1.2-2.2-1.2-.3-4-.3-8 0-12Z" />
     <path d="M19 5c.3 4.7.3 9.3 0 14" />
   </>,
 );
-export const PreviousTrackIcon = /*#__PURE__*/ createIcon(
+export const DvPreviousTrack = /*#__PURE__*/ createIcon(
   'previoustrack',
   <>
     <path d="M18.8 6c-.1-1.4-1-1.9-2.2-1.2-3 1.5-5.7 3.5-8 5.8-.9.9-.9 1.9 0 2.8 2.3 2.3 5 4.3 8 5.8 1.2.7 2.1.2 2.2-1.2.3-4 .3-8 0-12Z" />
@@ -669,23 +669,23 @@ export const PreviousTrackIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const HeartIcon = /*#__PURE__*/ createIcon(
+export const DvHeart = /*#__PURE__*/ createIcon(
   'heart',
   <path d="M12 20.2c-.6 0-1.1-.3-1.7-.7C7 17.1 3.2 14.2 3 9.7c-.2-3 1.6-5.1 4.2-5.1 2.1 0 3.5 1.2 4.8 2.7 1.3-1.5 2.7-2.7 4.8-2.7 2.6 0 4.4 2.1 4.2 5.1-.2 4.5-4 7.4-7.3 9.8-.6.4-1.1.7-1.7.7Z" />,
 );
 
-export const FullscreenIcon = /*#__PURE__*/ createIcon(
+export const DvFullscreen = /*#__PURE__*/ createIcon(
   'fullscreen',
   <path d="M8.5 3.8H6c-1.5 0-2.2.7-2.2 2.2v2.5m11.7-4.7H18c1.5 0 2.2.7 2.2 2.2v2.5M3.8 15.5V18c0 1.5.7 2.2 2.2 2.2h2.5m11.7-4.7V18c0 1.5-.7 2.2-2.2 2.2h-2.5" />,
 );
-export const PictureInPictureIcon = /*#__PURE__*/ createIcon(
+export const DvPictureInPicture = /*#__PURE__*/ createIcon(
   'pictureinpicture',
   <>
     <path d="M20.2 10V7c0-3-1.6-3.8-8.2-3.8S3.8 4 3.8 7v10c0 3 1.6 3.8 6.2 3.8" />
     <path d="M12.5 14.4c0-1.8.8-2.2 4-2.2s4 .4 4 2.2v3.4c0 1.8-.8 2.2-4 2.2s-4-.4-4-2.2Z" />
   </>,
 );
-export const CaptionsIcon = /*#__PURE__*/ createIcon(
+export const DvCaptions = /*#__PURE__*/ createIcon(
   'captions',
   <>
     <path d="M3.5 8c0-3.2 1.8-4.3 8.5-4.3s8.5 1.1 8.5 4.3v8c0 3.2-1.8 4.3-8.5 4.3S3.5 19.2 3.5 16Z" />
@@ -693,188 +693,188 @@ export const CaptionsIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const CommandIcon = /*#__PURE__*/ createIcon(
+export const DvCommand = /*#__PURE__*/ createIcon(
   'command',
   <path d="M9 9h6v6H9V9Zm0 0V6.5a2.5 2.5 0 1 0-2.5 2.5H9Zm6 0V6.5a2.5 2.5 0 1 1 2.5 2.5H15Zm0 6v2.5a2.5 2.5 0 1 0 2.5-2.5H15Zm-6 0v2.5a2.5 2.5 0 1 1-2.5-2.5H9Z" />,
 );
 
-export const TerminalIcon = /*#__PURE__*/ createIcon(
+export const DvTerminal = /*#__PURE__*/ createIcon(
   'terminal',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM7.8 9.2 10.6 12l-2.8 2.8M12.5 14.8h3.7" />,
 );
 
-export const InboxIcon = /*#__PURE__*/ createIcon(
+export const DvInbox = /*#__PURE__*/ createIcon(
   'inbox',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM3.5 13h4.2c.6 0 1 .3 1.3.9.5 1 1.6 1.6 3 1.6s2.5-.6 3-1.6c.3-.6.7-.9 1.3-.9h4.2" />,
 );
 
-export const PaperclipIcon = /*#__PURE__*/ createIcon(
+export const DvPaperclip = /*#__PURE__*/ createIcon(
   'paperclip',
   <path d="m15.8 7.4-6.4 6.4a2.2 2.2 0 1 0 3.1 3.1l7-7a4.2 4.2 0 0 0-6-6l-7.4 7.4a6 6 0 0 0 8.5 8.5l5.4-5.4" />,
 );
 
-export const StickyNoteIcon = /*#__PURE__*/ createIcon(
+export const DvStickyNote = /*#__PURE__*/ createIcon(
   'stickynote',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.2 2.1.2 4.2.1 6.3 0 .8-.3 1.4-.9 2L16 19.8c-.6.6-1.2.9-2 .9-2.1.1-4.2.1-6.3-.1-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM14.5 20.5v-3.8c0-1.5.7-2.2 2.2-2.2h3.8" />,
 );
 
-export const KanbanIcon = /*#__PURE__*/ createIcon(
+export const DvKanban = /*#__PURE__*/ createIcon(
   'kanban',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM8.2 7.5V16M12 7.5v5M15.8 7.5v6.8" />,
 );
 
-export const CreditCardIcon = /*#__PURE__*/ createIcon(
+export const DvCreditCard = /*#__PURE__*/ createIcon(
   'creditcard',
   <path d="M7.2 5c3.2-.3 6.4-.3 9.6 0 2.8.3 3.8 1.4 4 4.2.1 1.9.1 3.7 0 5.6-.2 2.8-1.2 3.9-4 4.2-3.2.3-6.4.3-9.6 0-2.8-.3-3.8-1.4-4-4.2-.1-1.9-.1-3.7 0-5.6.2-2.8 1.2-3.9 4-4.2ZM3.4 9.6h17.2M7.2 14.5h3.6" />,
 );
 
-export const ReceiptIcon = /*#__PURE__*/ createIcon(
+export const DvReceipt = /*#__PURE__*/ createIcon(
   'receipt',
   <path d="M7.6 3.4c2.9-.2 5.9-.2 8.8 0 2.3.2 3.2 1.2 3.4 3.6.2 3.8.2 7.6 0 11.4 0 .9-.6 1.3-1.3.9l-2-1.2c-.5-.3-1-.3-1.5 0l-2.2 1.3c-.5.3-1.1.3-1.6 0L9 18.1c-.5-.3-1-.3-1.5 0l-2 1.2c-.7.4-1.3 0-1.3-.9-.2-3.8-.2-7.6 0-11.4.2-2.4 1.1-3.4 3.4-3.6ZM8.2 8.8h7.6M8.2 12.6h5" />,
 );
 
-export const CompassIcon = /*#__PURE__*/ createIcon(
+export const DvCompass = /*#__PURE__*/ createIcon(
   'compass',
   <path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Zm-5.1-3.4-1.9 4.9-4.9 1.9 1.9-4.9 4.9-1.9Z" />,
 );
 
-export const DatabaseIcon = /*#__PURE__*/ createIcon(
+export const DvDatabase = /*#__PURE__*/ createIcon(
   'database',
   <path d="M19.5 6.8c0 1.8-3.4 3.2-7.5 3.2S4.5 8.6 4.5 6.8 7.9 3.6 12 3.6s7.5 1.4 7.5 3.2ZM4.5 6.8v10.4c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2V6.8M4.5 12c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2" />,
 );
 
-export const QrCodeIcon = /*#__PURE__*/ createIcon(
+export const DvQrCode = /*#__PURE__*/ createIcon(
   'qrcode',
   <path d="M5.6 3.8c1-.1 1.8-.1 2.8 0 1 .1 1.5.6 1.6 1.6.1 1 .1 1.8 0 2.8-.1 1-.6 1.5-1.6 1.6-1 .1-1.8.1-2.8 0-1-.1-1.5-.6-1.6-1.6-.1-1-.1-1.8 0-2.8.1-1 .6-1.5 1.6-1.6Zm10 0c1-.1 1.8-.1 2.8 0 1 .1 1.5.6 1.6 1.6.1 1 .1 1.8 0 2.8-.1 1-.6 1.5-1.6 1.6-1 .1-1.8.1-2.8 0-1-.1-1.5-.6-1.6-1.6-.1-1-.1-1.8 0-2.8.1-1 .6-1.5 1.6-1.6Zm-10 10.4c1-.1 1.8-.1 2.8 0 1 .1 1.5.6 1.6 1.6.1 1 .1 1.8 0 2.8-.1 1-.6 1.5-1.6 1.6-1 .1-1.8.1-2.8 0-1-.1-1.5-.6-1.6-1.6-.1-1-.1-1.8 0-2.8.1-1 .6-1.5 1.6-1.6ZM14.5 14.5h.01M19.5 14.5h.01M17 17h.01M14.5 19.5h.01M19.5 19.5h.01" />,
 );
 
-export const PaletteIcon = /*#__PURE__*/ createIcon(
+export const DvPalette = /*#__PURE__*/ createIcon(
   'palette',
   <path d="M12 3.5c-4.9 0-8.5 3.6-8.5 8.5s3.6 8.5 8.5 8.5c1.5 0 2.4-.8 2.4-2 0-.6-.2-1.1-.5-1.5-.3-.4-.5-.8-.5-1.3 0-1.1.9-1.9 2.1-1.9h1.6c2.1 0 3.4-1.3 3.4-3.5 0-3.9-3.6-6.8-8.5-6.8ZM8.2 10.2h.01M11.5 7.6h.01M15.4 9.5h.01" />,
 );
 
-export const BentoGridIcon = /*#__PURE__*/ createIcon(
+export const DvBentoGrid = /*#__PURE__*/ createIcon(
   'bentogrid',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM11.5 3.3v17.4M11.5 12h9.2" />,
 );
 
-export const FingerprintIcon = /*#__PURE__*/ createIcon(
+export const DvFingerprint = /*#__PURE__*/ createIcon(
   'fingerprint',
   <path d="M4.6 13.6c-.2-.7-.3-1.4-.3-2.1 0-4.3 3.4-7.5 7.7-7.5s7.7 3.2 7.7 7.5c0 2.1-.3 4.2-1 6.1M7.2 17.2c.7-1.6 1.1-3.4 1.1-5.7 0-2.2 1.6-3.8 3.7-3.8s3.7 1.6 3.7 3.8c0 2.6-.5 5.2-1.5 7.6M12 11.5v2.2c0 2.3-.7 4.4-2 6.2" />,
 );
 
-export const CpuIcon = /*#__PURE__*/ createIcon(
+export const DvCpu = /*#__PURE__*/ createIcon(
   'cpu',
   <path d="M9 6c2-.2 4-.2 6 0 2.1.2 2.8.9 3 3 .2 2 .2 4 0 6-.2 2.1-.9 2.8-3 3-2 .2-4 .2-6 0-2.1-.2-2.8-.9-3-3-.2-2-.2-4 0-6 .2-2.1.9-2.8 3-3Zm2 3.8c.7-.1 1.3-.1 2 0 .8.1 1.1.4 1.2 1.2.1.7.1 1.3 0 2-.1.8-.4 1.1-1.2 1.2-.7.1-1.3.1-2 0-.8-.1-1.1-.4-1.2-1.2-.1-.7-.1-1.3 0-2 .1-.8.4-1.1 1.2-1.2ZM9.5 3.2v2.6m5-2.6v2.6m-5 12.4v2.6m5-2.6v2.6M3.2 9.5h2.6M3.2 14.5h2.6m12.4-5h2.6m-2.6 5h2.6" />,
 );
 
-export const LayersIcon = /*#__PURE__*/ createIcon(
+export const DvLayers = /*#__PURE__*/ createIcon(
   'layers',
   <path d="M7.8 3.6c2.8-.3 5.6-.3 8.4 0 2.7.3 3.7 1.3 3.9 3.9.1 1.1.1 2.1 0 3.2-.2 2.6-1.2 3.6-3.9 3.9-2.8.3-5.6.3-8.4 0-2.7-.3-3.7-1.3-3.9-3.9-.1-1.1-.1-2.1 0-3.2.2-2.6 1.2-3.6 3.9-3.9ZM5.6 17.2c4.2.5 8.6.5 12.8 0M7.8 20.2c2.8.4 5.6.4 8.4 0" />,
 );
-export const AppGridIcon = /*#__PURE__*/ createIcon(
+export const DvAppGrid = /*#__PURE__*/ createIcon(
   'appgrid',
   <path d="M5.4 3.7c1.1-.1 2.1-.1 3.2 0 1.2.1 1.7.6 1.8 1.8.1 1.1.1 2.1 0 3.2-.1 1.2-.6 1.7-1.8 1.8-1.1.1-2.1.1-3.2 0-1.2-.1-1.7-.6-1.8-1.8-.1-1.1-.1-2.1 0-3.2.1-1.2.6-1.7 1.8-1.8Zm10 0c1.1-.1 2.1-.1 3.2 0 1.2.1 1.7.6 1.8 1.8.1 1.1.1 2.1 0 3.2-.1 1.2-.6 1.7-1.8 1.8-1.1.1-2.1.1-3.2 0-1.2-.1-1.7-.6-1.8-1.8-.1-1.1-.1-2.1 0-3.2.1-1.2.6-1.7 1.8-1.8Zm-10 10c1.1-.1 2.1-.1 3.2 0 1.2.1 1.7.6 1.8 1.8.1 1.1.1 2.1 0 3.2-.1 1.2-.6 1.7-1.8 1.8-1.1.1-2.1.1-3.2 0-1.2-.1-1.7-.6-1.8-1.8-.1-1.1-.1-2.1 0-3.2.1-1.2.6-1.7 1.8-1.8Zm10 0c1.1-.1 2.1-.1 3.2 0 1.2.1 1.7.6 1.8 1.8.1 1.1.1 2.1 0 3.2-.1 1.2-.6 1.7-1.8 1.8-1.1.1-2.1.1-3.2 0-1.2-.1-1.7-.6-1.8-1.8-.1-1.1-.1-2.1 0-3.2.1-1.2.6-1.7 1.8-1.8Z" />,
 );
 
-export const ToggleOnIcon = /*#__PURE__*/ createIcon(
+export const DvToggleOn = /*#__PURE__*/ createIcon(
   'toggleon',
   <path d="M8.5 6.8c2.3-.2 4.7-.2 7 0 3.4.3 5.2 2 5.2 5.2s-1.8 4.9-5.2 5.2c-2.3.2-4.7.2-7 0-3.4-.3-5.2-2-5.2-5.2s1.8-4.9 5.2-5.2ZM15.5 9.6c1.8 0 2.4.6 2.4 2.4s-.6 2.4-2.4 2.4-2.4-.6-2.4-2.4.6-2.4 2.4-2.4Z" />,
 );
 
-export const ChartBarIcon = /*#__PURE__*/ createIcon(
+export const DvChartBar = /*#__PURE__*/ createIcon(
   'chartbar',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM8.2 16.5v-3.8M12 16.5V7.8m3.8 8.7v-5.8" />,
 );
 
-export const TrendUpIcon = /*#__PURE__*/ createIcon(
+export const DvTrendUp = /*#__PURE__*/ createIcon(
   'trendup',
   <path d="M3.8 16.5c2.2-2.3 4.1-4.2 5.2-5.1.6-.5 1.3-.5 1.9.1l1.7 1.7c.6.6 1.3.6 1.9 0l5.3-5.5M14.5 7.2h4.7c.9 0 1.3.4 1.3 1.3v4.7" />,
 );
 
-export const CodeIcon = /*#__PURE__*/ createIcon(
+export const DvCode = /*#__PURE__*/ createIcon(
   'code',
   <path d="M8 7.5C6.4 8.7 5 10.1 3.9 11.4c-.3.4-.3.8 0 1.2C5 13.9 6.4 15.3 8 16.5m8-9c1.6 1.2 3 2.6 4.1 3.9.3.4.3.8 0 1.2-1.1 1.3-2.5 2.7-4.1 3.9M13.6 5.8l-3.2 12.4" />,
 );
 
-export const GitBranchIcon = /*#__PURE__*/ createIcon(
+export const DvGitBranch = /*#__PURE__*/ createIcon(
   'gitbranch',
   <path d="M7 3.8c1.9 0 2.5.6 2.5 2.5S8.9 8.8 7 8.8s-2.5-.6-2.5-2.5S5.1 3.8 7 3.8Zm0 11.4c1.9 0 2.5.6 2.5 2.5s-.6 2.5-2.5 2.5-2.5-.6-2.5-2.5.6-2.5 2.5-2.5Zm10-11.4c1.9 0 2.5.6 2.5 2.5s-.6 2.5-2.5 2.5-2.5-.6-2.5-2.5.6-2.5 2.5-2.5ZM7 8.8v6.4m10-6.4c0 3.8-2.2 5-6 5-2 0-3.4.5-4 1.4" />,
 );
 
-export const BriefcaseIcon = /*#__PURE__*/ createIcon(
+export const DvBriefcase = /*#__PURE__*/ createIcon(
   'briefcase',
   <path d="M7.5 7.6c3-.3 6-.3 9 0 2.8.3 3.8 1.3 4 4.1.2 1.6.2 3.2 0 4.8-.2 2.8-1.2 3.8-4 4.1-3 .3-6 .3-9 0-2.8-.3-3.8-1.3-4-4.1-.2-1.6-.2-3.2 0-4.8.2-2.8 1.2-3.8 4-4.1ZM8.8 7.5V6.2c0-1.7.8-2.4 3.2-2.4s3.2.7 3.2 2.4v1.3M3.6 12.6c5.6.9 11.2.9 16.8 0M12 12v2.2" />,
 );
 
-export const ShieldAlertIcon = /*#__PURE__*/ createIcon(
+export const DvShieldAlert = /*#__PURE__*/ createIcon(
   'shieldalert',
   <path d="M11.4 3.4c.4-.2.8-.2 1.2 0 2.1 1.3 4 2 6.4 2.3.7.1 1 .4 1.1 1.1.3 1.4.3 3 .1 4.5-.5 4.7-3.3 7.6-7.3 9.4-.6.3-1.2.3-1.8 0-4-1.8-6.8-4.7-7.3-9.4-.2-1.5-.2-3.1.1-4.5.1-.7.4-1 1.1-1.1 2.4-.3 4.3-1 6.4-2.3ZM12 8.2v4.3m0 3.2h.01" />,
 );
 
-export const CameraIcon = /*#__PURE__*/ createIcon(
+export const DvCamera = /*#__PURE__*/ createIcon(
   'camera',
   <path d="M7.4 6.8h1.1l.8-1.6c.4-.8 1-1.2 1.9-1.2h1.6c.9 0 1.5.4 1.9 1.2l.8 1.6h1.1c2.7.2 3.8 1.3 4 4 .2 1.7.2 3.3 0 5-.2 2.7-1.3 3.8-4 4-3 .3-6.2.3-9.2 0-2.7-.2-3.8-1.3-4-4-.2-1.7-.2-3.3 0-5 .2-2.7 1.3-3.8 4-4ZM12 10.1c2.4 0 3.1.7 3.1 3.1s-.7 3.1-3.1 3.1-3.1-.7-3.1-3.1.7-3.1 3.1-3.1Z" />,
 );
 
-export const HeadphonesIcon = /*#__PURE__*/ createIcon(
+export const DvHeadphones = /*#__PURE__*/ createIcon(
   'headphones',
   <path d="M4.2 13.8v-1.6C4.2 7.2 7.5 4 12 4s7.8 3.2 7.8 8.2v1.6M5.8 12.6c1.7 0 2.4.7 2.4 2.5v2.2c0 1.8-.7 2.5-2.4 2.5s-2.4-.7-2.4-2.5v-2.2c0-1.8.7-2.5 2.4-2.5Zm12.4 0c1.7 0 2.4.7 2.4 2.5v2.2c0 1.8-.7 2.5-2.4 2.5s-2.4-.7-2.4-2.5v-2.2c0-1.8.7-2.5 2.4-2.5Z" />,
 );
 
-export const BatteryIcon = /*#__PURE__*/ createIcon(
+export const DvBattery = /*#__PURE__*/ createIcon(
   'battery',
   <path d="M6.8 7.2c2.6-.3 5.2-.3 7.8 0 2.5.2 3.4 1.2 3.6 3.6.1.8.1 1.6 0 2.4-.2 2.4-1.1 3.4-3.6 3.6-2.6.3-5.2.3-7.8 0-2.5-.2-3.4-1.2-3.6-3.6-.1-.8-.1-1.6 0-2.4.2-2.4 1.1-3.4 3.6-3.6ZM20.8 10.2v3.6M7.2 10.4v3.2m3.5-3.2v3.2" />,
 );
 
-export const PrinterIcon = /*#__PURE__*/ createIcon(
+export const DvPrinter = /*#__PURE__*/ createIcon(
   'printer',
   <path d="M7.5 8V5.3c0-1.2.6-1.8 1.9-1.8h5.2c1.3 0 1.9.6 1.9 1.8V8M7.5 16.8h-.7c-2.3-.2-3.2-1.1-3.4-3.4-.1-1-.1-1.9 0-2.9.2-2.3 1.1-3.2 3.4-3.4 3.5-.2 6.9-.2 10.4 0 2.3.2 3.2 1.1 3.4 3.4.1 1 .1 1.9 0 2.9-.2 2.3-1.1 3.2-3.4 3.4h-.7M7.5 13.8h9v4.9c0 1.2-.6 1.8-1.9 1.8H9.4c-1.3 0-1.9-.6-1.9-1.8v-4.9Z" />,
 );
 
-export const PackageIcon = /*#__PURE__*/ createIcon(
+export const DvPackage = /*#__PURE__*/ createIcon(
   'package',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM3.5 9.2h17M10 3.4v5.8m4-5.8v5.8" />,
 );
 
-export const ShoppingBagIcon = /*#__PURE__*/ createIcon(
+export const DvShoppingBag = /*#__PURE__*/ createIcon(
   'shoppingbag',
   <path d="M7.6 7.8c2.9-.2 5.9-.2 8.8 0 2.5.2 3.3 1.2 3.5 3.8.2 1.8.2 3.6 0 5.4-.2 2.5-1.1 3.4-3.7 3.6-2.8.2-5.6.2-8.4 0-2.6-.2-3.5-1.1-3.7-3.6-.2-1.8-.2-3.6 0-5.4.2-2.6 1-3.6 3.5-3.8ZM8.6 7.8V6.5c0-2.1 1.3-3.2 3.4-3.2s3.4 1.1 3.4 3.2v1.3" />,
 );
 
-export const GiftIcon = /*#__PURE__*/ createIcon(
+export const DvGift = /*#__PURE__*/ createIcon(
   'gift',
   <path d="M5.6 6.8c4.3-.3 8.5-.3 12.8 0 1.6.1 2.2.7 2.2 2s-.6 1.9-2.2 2c-4.3.3-8.5.3-12.8 0-1.6-.1-2.2-.7-2.2-2s.6-1.9 2.2-2ZM4.8 10.8v5.8c.2 2.5 1.2 3.6 3.8 3.8 2.3.2 4.5.2 6.8 0 2.6-.2 3.6-1.3 3.8-3.8v-5.8M12 6.6v13.8M12 6.6c-1.8 0-3.5-.7-3.5-2 0-1.1 1.1-1.5 2-.9.8.5 1.2 1.6 1.5 2.9Zm0 0c1.8 0 3.5-.7 3.5-2 0-1.1-1.1-1.5-2-.9-.8.5-1.2 1.6-1.5 2.9Z" />,
 );
 
-export const PinIcon = /*#__PURE__*/ createIcon(
+export const DvPin = /*#__PURE__*/ createIcon(
   'pin',
   <path d="M8.2 4.2c2.5-.3 5.1-.3 7.6 0M9.2 4.2l-.6 5.2c-1.9.7-3 2-3.2 3.8 0 .6.4 1 1 1.1 3.7.3 7.5.3 11.2 0 .6-.1 1-.5 1-1.1-.2-1.8-1.3-3.1-3.2-3.8l-.6-5.2M12 14.5v6" />,
 );
 
-export const NotebookIcon = /*#__PURE__*/ createIcon(
+export const DvNotebook = /*#__PURE__*/ createIcon(
   'notebook',
   <path d="M8.8 3.4c2.4-.2 4.8-.2 7.2 0 2.7.3 3.7 1.4 3.9 4.1.2 3 .2 6 0 9-.2 2.7-1.2 3.8-3.9 4.1-2.4.2-4.8.2-7.2 0-2.1-.2-3-1.2-3.1-3.5-.1-3.4-.1-6.8 0-10.2.1-2.3 1-3.3 3.1-3.5ZM4 7.5h3.2M4 12h3.2M4 16.5h3.2M10.5 8.5h5.2m-5.2 3.5h3.2" />,
 );
 
-export const StopwatchIcon = /*#__PURE__*/ createIcon(
+export const DvStopwatch = /*#__PURE__*/ createIcon(
   'stopwatch',
   <path d="M19.4 13.2a7.4 7.4 0 1 1-14.8 0 7.4 7.4 0 0 1 14.8 0ZM9.5 3.2h5M12 3.2v2.5M12 9.5v3.7l2.5 1.6" />,
 );
 
-export const PlugIcon = /*#__PURE__*/ createIcon(
+export const DvPlug = /*#__PURE__*/ createIcon(
   'plug',
   <path d="M9 3.5v4.3m6-4.3v4.3M7.8 7.8c2.8-.2 5.6-.2 8.4 0 1.4.1 2 .7 2.1 2.1.1 1.3-.2 2.7-.8 3.8-1 1.8-2.9 2.8-5.5 2.8s-4.5-1-5.5-2.8c-.6-1.1-.9-2.5-.8-3.8.1-1.4.7-2 2.1-2.1ZM12 16.5v4" />,
 );
 // Controls & Actions
-export const MinusIcon = /*#__PURE__*/ createIcon('minus', <path d="M5 12h14" />);
+export const DvMinus = /*#__PURE__*/ createIcon('minus', <path d="M5 12h14" />);
 
-export const MenuIcon = /*#__PURE__*/ createIcon(
+export const DvMenu = /*#__PURE__*/ createIcon(
   'menu',
   <path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h15" />,
 );
 
-export const DotsVerticalIcon = /*#__PURE__*/ createIcon(
+export const DvDotsVertical = /*#__PURE__*/ createIcon(
   'dotsvertical',
   <g fill="currentColor">
     <circle cx="12" cy="5.5" r="0.65" />
@@ -883,266 +883,266 @@ export const DotsVerticalIcon = /*#__PURE__*/ createIcon(
   </g>,
 );
 
-export const ToggleOffIcon = /*#__PURE__*/ createIcon(
+export const DvToggleOff = /*#__PURE__*/ createIcon(
   'toggleoff',
   <path d="M8.5 6.8c2.3-.2 4.7-.2 7 0 3.4.3 5.2 2 5.2 5.2s-1.8 4.9-5.2 5.2c-2.3.2-4.7.2-7 0-3.4-.3-5.2-2-5.2-5.2s1.8-4.9 5.2-5.2ZM8.5 9.6c1.8 0 2.4.6 2.4 2.4s-.6 2.4-2.4 2.4-2.4-.6-2.4-2.4.6-2.4 2.4-2.4Z" />,
 );
 
-export const ZoomInIcon = /*#__PURE__*/ createIcon(
+export const DvZoomIn = /*#__PURE__*/ createIcon(
   'zoomin',
   <path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Zm-1.5 5 4.8 4.8M10.5 8v5M8 10.5h5" />,
 );
 
-export const ZoomOutIcon = /*#__PURE__*/ createIcon(
+export const DvZoomOut = /*#__PURE__*/ createIcon(
   'zoomout',
   <path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Zm-1.5 5 4.8 4.8M8 10.5h5" />,
 );
 
-export const MaximizeIcon = /*#__PURE__*/ createIcon(
+export const DvMaximize = /*#__PURE__*/ createIcon(
   'maximize',
   <path d="M14.5 4h4.2c.9 0 1.3.4 1.3 1.3v4.2M19.5 4.5 14 10M9.5 20H5.3c-.9 0-1.3-.4-1.3-1.3v-4.2M4.5 19.5 10 14" />,
 );
 
-export const MinimizeIcon = /*#__PURE__*/ createIcon(
+export const DvMinimize = /*#__PURE__*/ createIcon(
   'minimize',
   <path d="M4 9.5h4.2c.9 0 1.3-.4 1.3-1.3V4M9 9 3.8 3.8M20 14.5h-4.2c-.9 0-1.3.4-1.3 1.3V20M15 15l5.2 5.2" />,
 );
 
-export const RotateRightIcon = /*#__PURE__*/ createIcon(
+export const DvRotateRight = /*#__PURE__*/ createIcon(
   'rotateright',
   <path d="M20 9a8 8 0 1 0-.5 7m1-11.5V9c0 .6-.3.9-.9.9H15" />,
 );
 
-export const SignInIcon = /*#__PURE__*/ createIcon(
+export const DvSignIn = /*#__PURE__*/ createIcon(
   'signin',
   <path d="M11.5 4c1.8-.3 3.6-.4 5.4-.2 2.4.2 3.3 1.2 3.5 3.7.2 3 .2 6 0 9-.2 2.5-1.1 3.5-3.5 3.7-1.8.2-3.6.1-5.4-.2M3.7 12H14M10.4 7.3c1.6 1 3 2.3 4.1 3.9.4.5.4 1.1 0 1.6-1.1 1.6-2.5 2.9-4.1 3.9" />,
 );
 
 // Media & Devices
-export const MicrophoneOffIcon = /*#__PURE__*/ createIcon(
+export const DvMicrophoneOff = /*#__PURE__*/ createIcon(
   'microphoneoff',
   <path d="m4 4 16 16M8.5 8.5v2.6c0 2.2.9 3.5 2.8 3.8M9 4.5C9.7 3.5 10.7 3 12 3c2.3 0 3.5 1.3 3.5 3.9v3.6M5 11c0 4.7 2.3 7 7 7 1.4 0 2.7-.2 3.7-.7M18.8 12.8c.1-.6.2-1.2.2-1.8M12 18v3m-3.5 0h7" />,
 );
 
-export const VideoOffIcon = /*#__PURE__*/ createIcon(
+export const DvVideoOff = /*#__PURE__*/ createIcon(
   'videooff',
   <path d="m4 4 16 16M9.5 5.3c.9-.1 1.9-.1 2.8.1 2.6.2 3.5 1.3 3.7 3.9v1.5M4.5 6.8c-.6.7-.8 1.6-.9 2.5-.1 1.8-.1 3.6 0 5.4.2 2.6 1.1 3.7 3.7 3.9 1.7.2 3.3.2 5 0 1.2-.1 2.1-.4 2.7-1M16.1 9.7l3.4-2.3c.7-.5 1.2-.2 1.2.6.1 2.1.2 4.1.1 6.2" />,
 );
 
-export const BellOffIcon = /*#__PURE__*/ createIcon(
+export const DvBellOff = /*#__PURE__*/ createIcon(
   'belloff',
   <path d="m4 4 16 16M8.6 4.9C9.6 4.3 10.7 4 12 4c3.9 0 5.8 2.1 5.8 6.3 0 1.4.1 2.6.4 3.6M6.2 9.2v1.1c0 2.2-.2 3.8-1 5-.6.9-.3 1.5.8 1.7 3.2.5 6.4.6 9.6.3M9.5 20c1.5 1.3 3.5 1.3 5 0M12 2v2" />,
 );
 
-export const BatteryChargingIcon = /*#__PURE__*/ createIcon(
+export const DvBatteryCharging = /*#__PURE__*/ createIcon(
   'batterycharging',
   <path d="M8.5 7.1H6.8c-2.5.2-3.4 1.2-3.6 3.6-.1.8-.1 1.6 0 2.4.2 2.4 1.1 3.4 3.6 3.6h1.7m6.1-9.6c2.5.2 3.4 1.2 3.6 3.6.1.8.1 1.6 0 2.4-.2 2.4-1.1 3.4-3.6 3.6M20.8 10.2v3.6M12.2 7.5 9.8 12h3.4l-2.4 4.5" />,
 );
 
-export const LaptopIcon = /*#__PURE__*/ createIcon(
+export const DvLaptop = /*#__PURE__*/ createIcon(
   'laptop',
   <path d="M7.6 5c2.9-.2 5.9-.2 8.8 0 2.4.2 3.3 1.2 3.5 3.6.1 2.1.1 4.2 0 6.3H4.1c-.1-2.1-.1-4.2 0-6.3.2-2.4 1.1-3.4 3.5-3.6ZM3 17.6c6 .4 12 .4 18 0" />,
 );
 
-export const SpeakerIcon = /*#__PURE__*/ createIcon(
+export const DvSpeaker = /*#__PURE__*/ createIcon(
   'speaker',
   <path d="M8.5 3.4c2.3-.2 4.7-.2 7 0 2.5.2 3.4 1.2 3.6 3.7.2 3.3.2 6.5 0 9.8-.2 2.5-1.1 3.5-3.6 3.7-2.3.2-4.7.2-7 0-2.5-.2-3.4-1.2-3.6-3.7-.2-3.3-.2-6.5 0-9.8.2-2.5 1.1-3.5 3.6-3.7ZM12 7.5h.01M12 11.4c2.1 0 2.8.7 2.8 2.8S14.1 17 12 17s-2.8-.7-2.8-2.8.7-2.8 2.8-2.8Z" />,
 );
 
-export const TvIcon = /*#__PURE__*/ createIcon(
+export const DvTv = /*#__PURE__*/ createIcon(
   'tv',
   <path d="M7.5 4.4c3-.3 6-.3 9 0 2.8.3 3.8 1.4 4 4.2.1 1.6.1 3.2 0 4.8-.2 2.8-1.2 3.9-4 4.2-3 .3-6 .3-9 0-2.8-.3-3.8-1.4-4-4.2-.1-1.6-.1-3.2 0-4.8.2-2.8 1.2-3.9 4-4.2ZM8.5 17.6 7 20.5m8.5-2.9 1.5 2.9" />,
 );
 
-export const KeyboardIcon = /*#__PURE__*/ createIcon(
+export const DvKeyboard = /*#__PURE__*/ createIcon(
   'keyboard',
   <path d="M7.2 5.4c3.2-.3 6.4-.3 9.6 0 2.8.3 3.8 1.4 4 4.2.1 1.6.1 3.2 0 4.8-.2 2.8-1.2 3.9-4 4.2-3.2.3-6.4.3-9.6 0-2.8-.3-3.8-1.4-4-4.2-.1-1.6-.1-3.2 0-4.8.2-2.8 1.2-3.9 4-4.2ZM7.5 9.5h.01M10.5 9.5h.01M13.5 9.5h.01M16.5 9.5h.01M8.5 12.5h.01M12 12.5h.01M15.5 12.5h.01M8.5 15.5h7" />,
 );
 
 // Data, Charts & Finance
-export const ChartPieIcon = /*#__PURE__*/ createIcon(
+export const DvChartPie = /*#__PURE__*/ createIcon(
   'chartpie',
   <path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5h-7.2c-.8 0-1.3-.5-1.3-1.3V3.5ZM15.2 4.1a8.5 8.5 0 0 1 4.7 4.7" />,
 );
 
-export const TrendDownIcon = /*#__PURE__*/ createIcon(
+export const DvTrendDown = /*#__PURE__*/ createIcon(
   'trenddown',
   <path d="M3.8 7.5c2.2 2.3 4.1 4.2 5.2 5.1.6.5 1.3.5 1.9-.1l1.7-1.7c.6-.6 1.3-.6 1.9 0l5.3 5.5M14.5 16.8h4.7c.9 0 1.3-.4 1.3-1.3v-4.7" />,
 );
 
-export const ActivityIcon = /*#__PURE__*/ createIcon(
+export const DvActivity = /*#__PURE__*/ createIcon(
   'activity',
   <path d="M3.5 12h3.2c.6 0 1-.3 1.2-.9l1.8-5.4c.2-.6.8-.6 1 0l2.6 12.6c.2.6.8.6 1 0l1.8-5.4c.2-.6.6-.9 1.2-.9h3.2" />,
 );
 
-export const DollarIcon = /*#__PURE__*/ createIcon(
+export const DvDollar = /*#__PURE__*/ createIcon(
   'dollar',
   <path d="M12 3v18m4.5-13.8c-.6-1.3-2.1-2-4.2-2-2.4 0-4.3 1.1-4.3 3.2 0 4.2 8.8 2.6 8.8 7 0 2.2-1.9 3.4-4.5 3.4-2.4 0-4-.8-4.8-2.2" />,
 );
 
-export const PercentIcon = /*#__PURE__*/ createIcon(
+export const DvPercent = /*#__PURE__*/ createIcon(
   'percent',
   <path d="M18.5 5.5 5.5 18.5M7.5 5.2c1.8 0 2.3.5 2.3 2.3s-.5 2.3-2.3 2.3-2.3-.5-2.3-2.3.5-2.3 2.3-2.3Zm9 9c1.8 0 2.3.5 2.3 2.3s-.5 2.3-2.3 2.3-2.3-.5-2.3-2.3.5-2.3 2.3-2.3Z" />,
 );
 
-export const CalculatorIcon = /*#__PURE__*/ createIcon(
+export const DvCalculator = /*#__PURE__*/ createIcon(
   'calculator',
   <path d="M8.5 3.4c2.3-.2 4.7-.2 7 0 2.5.2 3.4 1.2 3.6 3.7.2 3.3.2 6.5 0 9.8-.2 2.5-1.1 3.5-3.6 3.7-2.3.2-4.7.2-7 0-2.5-.2-3.4-1.2-3.6-3.7-.2-3.3-.2-6.5 0-9.8.2-2.5 1.1-3.5 3.6-3.7ZM8.5 7.8h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.8h.01M12 15.8h.01M15.5 15.8h.01" />,
 );
 
-export const BankIcon = /*#__PURE__*/ createIcon(
+export const DvBank = /*#__PURE__*/ createIcon(
   'bank',
   <path d="M4.2 8.6 11.2 4c.5-.3 1.1-.3 1.6 0l7 4.6c.7.5.5 1.2-.4 1.2H4.6c-.9 0-1.1-.7-.4-1.2ZM6.5 10v7m5.5-7v7m5.5-7v7M4 20.2c5.3-.3 10.7-.3 16 0" />,
 );
 
-export const CoinsIcon = /*#__PURE__*/ createIcon(
+export const DvCoins = /*#__PURE__*/ createIcon(
   'coins',
   <path d="M9.5 4.5c3.6 0 5 1.4 5 5s-1.4 5-5 5-5-1.4-5-5 1.4-5 5-5Zm5.2 5.2c3.2.2 4.8 1.6 4.8 4.8 0 3.6-1.4 5-5 5-3.2 0-4.6-1.6-4.8-4.8" />,
 );
 
 // Communication & Social
-export const AtSignIcon = /*#__PURE__*/ createIcon(
+export const DvAtSign = /*#__PURE__*/ createIcon(
   'atsign',
   <path d="M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Zm0 0v1.4c0 1.4 1 2.4 2.3 2.4 1.6 0 2.7-1.4 2.7-3.8A8.5 8.5 0 1 0 12 20.5c1.8 0 3.5-.5 4.8-1.4" />,
 );
 
-export const HashIcon = /*#__PURE__*/ createIcon(
+export const DvHash = /*#__PURE__*/ createIcon(
   'hash',
   <path d="M4.5 9h15M4.5 15h15M10 4 8 20m8-16-2 16" />,
 );
 
-export const PhoneCallIcon = /*#__PURE__*/ createIcon(
+export const DvPhoneCall = /*#__PURE__*/ createIcon(
   'phonecall',
   <path d="M6.4 4.2c1.1-.5 2.1-.1 2.7 1l1.1 2.1c.5 1 .3 1.9-.5 2.6l-1 .8c.9 1.9 2.4 3.4 4.3 4.3l.8-1c.7-.8 1.6-1 2.6-.5l2.1 1.1c1.1.6 1.5 1.6 1 2.7-.8 1.8-2.4 2.8-4.4 2.6-5.2-.5-10.5-5.8-11-11-.2-2 .8-3.6 2.3-4.7Z" />,
 );
 
-export const MegaphoneIcon = /*#__PURE__*/ createIcon(
+export const DvMegaphone = /*#__PURE__*/ createIcon(
   'megaphone',
   <path d="M17.2 4.8c1.1-.5 2 .1 2.1 1.3.2 3.1.2 6.3 0 9.4-.1 1.2-1 1.8-2.1 1.3-2.6-1.2-5.4-2-8.2-2.2H6.5c-1.8 0-2.7-.9-2.8-2.7v-2.2c.1-1.8 1-2.7 2.8-2.7H9c2.8-.2 5.6-1 8.2-2.2ZM7.5 14.6l1.3 4.6c.2.8.9 1.2 1.7 1h.5" />,
 );
 
-export const ThumbsUpIcon = /*#__PURE__*/ createIcon(
+export const DvThumbsUp = /*#__PURE__*/ createIcon(
   'thumbsup',
   <path d="M7.5 10.5H5.2c-1 0-1.5.5-1.6 1.5-.1 2-.1 4 0 6 .1 1 .6 1.5 1.6 1.5h2.3m0-9v9m0-9 2.9-5.3c.6-1.1 1.9-1.3 2.8-.4.6.6.8 1.4.6 2.3l-.5 2.6h4.2c1.8 0 2.8 1.1 2.6 2.9l-.6 4.4c-.3 1.9-1.4 2.9-3.3 2.9H7.5" />,
 );
 
-export const ThumbsDownIcon = /*#__PURE__*/ createIcon(
+export const DvThumbsDown = /*#__PURE__*/ createIcon(
   'thumbsdown',
   <path d="M7.5 13.5H5.2c-1 0-1.5-.5-1.6-1.5-.1-2-.1-4 0-6 .1-1 .6-1.5 1.6-1.5h2.3m0 9v-9m0 9 2.9 5.3c.6 1.1 1.9 1.3 2.8.4.6-.6.8-1.4.6-2.3l-.5-2.6h4.2c1.8 0 2.8-1.1 2.6-2.9l-.6-4.4c-.3-1.9-1.4-2.9-3.3-2.9H7.5" />,
 );
 
-export const FlagIcon = /*#__PURE__*/ createIcon(
+export const DvFlag = /*#__PURE__*/ createIcon(
   'flag',
   <path d="M5.5 20.5V4.8m0 .4c3-1.3 5.5-1.3 8 0s5 1.3 5.5 0v8.6c-.5 1.3-3 1.3-5.5 0s-5-1.3-8 0" />,
 );
 
 // Files, Text & Editing
-export const FolderPlusIcon = /*#__PURE__*/ createIcon(
+export const DvFolderPlus = /*#__PURE__*/ createIcon(
   'folderplus',
   <path d="M3.2 9.3V7.5c0-2.2 1.1-3.3 3.3-3.3h1.7c.9 0 1.4.3 1.9 1l.7 1c.4.6 1 .9 1.8.9h4.9c2.1 0 3.1 1 3.3 3.1.2 2.2.2 4.5 0 6.7-.2 2.3-1.2 3.2-3.6 3.4-3.5.2-6.9.2-10.4 0-2.4-.2-3.4-1.1-3.6-3.4-.2-2.5-.2-5.1 0-7.6ZM12 11.2v4.6M9.7 13.5h4.6" />,
 );
 
-export const FolderOpenIcon = /*#__PURE__*/ createIcon(
+export const DvFolderOpen = /*#__PURE__*/ createIcon(
   'folderopen',
   <path d="M3.5 17.2V7.4c0-2.1 1.1-3.2 3.2-3.2h1.6c.9 0 1.4.3 1.9 1l.7 1c.4.6 1 .9 1.8.9h4.1c1.8 0 2.7.8 2.9 2.5M6.2 10.6h12.2c1.6 0 2.4.9 2.1 2.5l-.8 4.1c-.4 1.9-1.4 2.7-3.4 2.8-3 .2-6 .2-9 0-2.2-.1-3.2-1-3.5-3.1l-.4-3.2c-.2-1.9.8-3.1 2.8-3.1Z" />,
 );
 
-export const ScissorsIcon = /*#__PURE__*/ createIcon(
+export const DvScissors = /*#__PURE__*/ createIcon(
   'scissors',
   <path d="M6.8 4.4c1.9 0 2.4.5 2.4 2.4s-.5 2.4-2.4 2.4-2.4-.5-2.4-2.4.5-2.4 2.4-2.4Zm0 10.4c1.9 0 2.4.5 2.4 2.4s-.5 2.4-2.4 2.4-2.4-.5-2.4-2.4.5-2.4 2.4-2.4Zm2 1 10.7-9.6M13.6 13.4l5.9 5.3M8.8 8.2l3 2.7" />,
 );
 
-export const CropIcon = /*#__PURE__*/ createIcon(
+export const DvCrop = /*#__PURE__*/ createIcon(
   'crop',
   <path d="M7.5 3.5v10.2c0 2 .8 2.8 2.8 2.8h10.2M3.5 7.5h10.2c2 0 2.8.8 2.8 2.8v10.2" />,
 );
 
-export const BoldIcon = /*#__PURE__*/ createIcon(
+export const DvBold = /*#__PURE__*/ createIcon(
   'bold',
   <path d="M6.5 4.8h6.2c2.4 0 4 1.3 4 3.5s-1.5 3.5-3.8 3.5H6.5V4.8Zm0 7h7c2.6 0 4.2 1.4 4.2 3.7s-1.6 3.7-4.2 3.7h-7v-7.4Z" />,
 );
 
-export const ItalicIcon = /*#__PURE__*/ createIcon(
+export const DvItalic = /*#__PURE__*/ createIcon(
   'italic',
   <path d="M10.5 4.5h7M6.5 19.5h7M14.2 4.5l-4.4 15" />,
 );
 
-export const AlignLeftIcon = /*#__PURE__*/ createIcon(
+export const DvAlignLeft = /*#__PURE__*/ createIcon(
   'alignleft',
   <path d="M4.5 6h15M4.5 10h10M4.5 14h15M4.5 18h10" />,
 );
 
-export const ListIcon = /*#__PURE__*/ createIcon(
+export const DvList = /*#__PURE__*/ createIcon(
   'list',
   <path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10M5 6.5h.01M5 12h.01M5 17.5h.01" />,
 );
 
 // Objects, Weather & Utility
-export const CloudIcon = /*#__PURE__*/ createIcon(
+export const DvCloud = /*#__PURE__*/ createIcon(
   'cloud',
   <path d="M7.5 18.5H6.8a3.8 3.8 0 0 1-.6-7.5A6.2 6.2 0 0 1 18 9a4.6 4.6 0 0 1 .4 9.2c-3.6.3-7.3.4-10.9.3Z" />,
 );
 
-export const CloudDownloadIcon = /*#__PURE__*/ createIcon(
+export const DvCloudDownload = /*#__PURE__*/ createIcon(
   'clouddownload',
   <path d="M6.7 17.5H6a3.7 3.7 0 0 1-.7-7.3A6.2 6.2 0 0 1 17.4 8a4.8 4.8 0 0 1 .6 9.5h-.7M12 11.2V21m-3.5-3.5 2.8 2.8c.4.4 1 .4 1.4 0l2.8-2.8" />,
 );
 
-export const FlameIcon = /*#__PURE__*/ createIcon(
+export const DvFlame = /*#__PURE__*/ createIcon(
   'flame',
   <path d="M12.2 3.5c2.6 2.5 6.3 5.8 6.3 10.1 0 4.1-2.8 6.9-6.5 6.9s-6.5-2.8-6.5-6.9c0-2.4 1.1-4.5 2.6-6.2.4 1.4 1.3 2.2 2.4 2.4-.5-2.3.1-4.5 1.7-6.3Z" />,
 );
 
-export const AwardIcon = /*#__PURE__*/ createIcon(
+export const DvAward = /*#__PURE__*/ createIcon(
   'award',
   <path d="M12 3.5c4 0 5.5 1.5 5.5 5.5s-1.5 5.5-5.5 5.5S6.5 13 6.5 9 8 3.5 12 3.5Zm-3.2 10.6-.8 6.2c-.1.6.4.9.9.6l3.1-1.9 3.1 1.9c.5.3 1 0 .9-.6l-.8-6.2" />,
 );
 
-export const TargetIcon = /*#__PURE__*/ createIcon(
+export const DvTarget = /*#__PURE__*/ createIcon(
   'target',
   <path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Zm-4.2 0a4.3 4.3 0 1 1-8.6 0 4.3 4.3 0 0 1 8.6 0ZM12 12h.01" />,
 );
 
-export const LightbulbIcon = /*#__PURE__*/ createIcon(
+export const DvLightbulb = /*#__PURE__*/ createIcon(
   'lightbulb',
   <path d="M9.2 16.5c-.2-1.4-.9-2.4-1.8-3.4A6.2 6.2 0 0 1 12 3.5a6.2 6.2 0 0 1 4.6 9.6c-.9 1-1.6 2-1.8 3.4M9.2 17h5.6M10 20.2c1.3.2 2.7.2 4 0" />,
 );
-export const WifiIcon = /*#__PURE__*/ createIcon(
+export const DvWifi = /*#__PURE__*/ createIcon(
   'wifi',
   <path d="M3.6 9.2a12 12 0 0 1 16.8 0M6.4 12.4a8.2 8.2 0 0 1 11.2 0M9.2 15.6a4.4 4.4 0 0 1 5.6 0M12 18.8h.01" />,
 );
 
-export const WifiOffIcon = /*#__PURE__*/ createIcon(
+export const DvWifiOff = /*#__PURE__*/ createIcon(
   'wifioff',
   <path d="m4 4 16 16M3.6 9.2c.6-.5 1.3-.9 2-1.3m4.9-1.7a12 12 0 0 1 9.9 3M6.4 12.4a8.2 8.2 0 0 1 2.2-1.3m5.6-.5a8.2 8.2 0 0 1 3.4 1.8M9.2 15.6a4.4 4.4 0 0 1 3.6-1M12 18.8h.01" />,
 );
 
-export const WatchIcon = /*#__PURE__*/ createIcon(
+export const DvWatch = /*#__PURE__*/ createIcon(
   'watch',
   <path d="M9 6.2c2-.2 4-.2 6 0 2.2.2 3 1 3.2 3.2.2 1.7.2 3.5 0 5.2-.2 2.2-1 3-3.2 3.2-2 .2-4 .2-6 0-2.2-.2-3-1-3.2-3.2-.2-1.7-.2-3.5 0-5.2.2-2.2 1-3 3.2-3.2Zm.2-.1.4-1.8c.2-.8.7-1.1 1.6-1.1h1.6c.9 0 1.4.3 1.6 1.1l.4 1.8m-5.6 11.8.4 1.8c.2.8.7 1.1 1.6 1.1h1.6c.9 0 1.4-.3 1.6-1.1l.4-1.8M12 9.4V12l1.8 1.2" />,
 );
 
-export const TrophyIcon = /*#__PURE__*/ createIcon(
+export const DvTrophy = /*#__PURE__*/ createIcon(
   'trophy',
   <path d="M7.2 4.2c3.2-.3 6.4-.3 9.6 0 .4 0 .7.3.7.8.1 5-1.1 9-5.5 9s-5.6-4-5.5-9c0-.5.3-.8.7-.8ZM6.5 6.4H5.2c-1.2 0-1.7.6-1.7 1.8 0 1.9 1.2 3.1 3.3 3.4m10.7-5.2h1.3c1.2 0 1.7.6 1.7 1.8 0 1.9-1.2 3.1-3.3 3.4M12 14v5.6M8.2 19.8c2.5-.3 5.1-.3 7.6 0" />,
 );
 
-export const AgentIcon = /*#__PURE__*/ createIcon(
+export const DvAgent = /*#__PURE__*/ createIcon(
   'agent',
   <path d="M8.2 7.6c2.5-.2 5.1-.2 7.6 0 2.6.2 3.5 1.2 3.7 3.8.2 1.6.2 3.2 0 4.8-.2 2.6-1.1 3.6-3.7 3.8-2.5.2-5.1.2-7.6 0-2.6-.2-3.5-1.2-3.7-3.8-.2-1.6-.2-3.2 0-4.8.2-2.6 1.1-3.6 3.7-3.8ZM12 3.8v3.6M2.8 13.8h1.6m15.2 0h1.6M9.2 13v1.6m5.6-1.6v1.6" />,
 );
 
-export const UsageIcon = /*#__PURE__*/ createIcon(
+export const DvUsage = /*#__PURE__*/ createIcon(
   'usage',
   <path d="M5.1 18.3a8.4 8.4 0 1 1 13.8 0M13.8 13.5a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 0 1 3.6 0Zm-.5-1.3L16 9.5" />,
 );
 
-export const JsonIcon = /*#__PURE__*/ createIcon(
+export const DvJson = /*#__PURE__*/ createIcon(
   'json',
   <path d="M9 4.2C7.2 4.2 6.4 5.1 6.4 7v2.4c0 1.3-.6 2.1-2 2.6 1.4.5 2 1.3 2 2.6V17c0 1.9.8 2.8 2.6 2.8m6-15.6c1.8 0 2.6.9 2.6 2.8v2.4c0 1.3.6 2.1 2 2.6-1.4.5-2 1.3-2 2.6V17c0 1.9-.8 2.8-2.6 2.8M12 9.8h.01M12 14.2h.01" />,
 );
 
-export const DragIcon = /*#__PURE__*/ createIcon(
+export const DvDrag = /*#__PURE__*/ createIcon(
   'drag',
   <g fill="currentColor">
     <circle cx="8.8" cy="5.5" r="0.65" />
@@ -1154,127 +1154,127 @@ export const DragIcon = /*#__PURE__*/ createIcon(
   </g>,
 );
 
-export const TokenIcon = /*#__PURE__*/ createIcon(
+export const DvToken = /*#__PURE__*/ createIcon(
   'token',
   <path d="M12 3.5c5.8 0 8.5 2.7 8.5 8.5s-2.7 8.5-8.5 8.5-8.5-2.7-8.5-8.5 2.7-8.5 8.5-8.5Zm0 4.3c.5 2.1 2.1 3.7 4.2 4.2-2.1.5-3.7 2.1-4.2 4.2-.5-2.1-2.1-3.7-4.2-4.2 2.1-.5 3.7-2.1 4.2-4.2Z" />,
 );
 
-export const ServerIcon = /*#__PURE__*/ createIcon(
+export const DvServer = /*#__PURE__*/ createIcon(
   'server',
   <path d="M7.5 3.5c3-.2 6-.2 9 0 2.5.2 3.5 1.1 3.7 3.4v.2c-.2 2.3-1.2 3.2-3.7 3.4-3 .2-6 .2-9 0C5 10.3 4 9.4 3.8 7.1v-.2C4 4.6 5 3.7 7.5 3.5Zm0 10c3-.2 6-.2 9 0 2.5.2 3.5 1.1 3.7 3.4v.2c-.2 2.3-1.2 3.2-3.7 3.4-3 .2-6 .2-9 0-2.5-.2-3.5-1.1-3.7-3.4v-.2c.2-2.3 1.2-3.2 3.7-3.4ZM7.5 7h.01M11.5 7h5M7.5 17h.01M11.5 17h5" />,
 );
 
-export const TableIcon = /*#__PURE__*/ createIcon(
+export const DvTable = /*#__PURE__*/ createIcon(
   'table',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM3.4 9.2h17.2M3.4 14.8h17.2M10.2 9.2v11.4" />,
 );
 
-export const ColumnsIcon = /*#__PURE__*/ createIcon(
+export const DvColumns = /*#__PURE__*/ createIcon(
   'columns',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM12 3.3v17.4" />,
 );
 
-export const FocusIcon = /*#__PURE__*/ createIcon(
+export const DvFocus = /*#__PURE__*/ createIcon(
   'focus',
   <path d="M8.5 3.8H6.2c-1.6 0-2.4.8-2.4 2.4v2.3m11.7-4.7h2.3c1.6 0 2.4.8 2.4 2.4v2.3M3.8 15.5v2.3c0 1.6.8 2.4 2.4 2.4h2.3m11.7-4.7v2.3c0 1.6-.8 2.4-2.4 2.4h-2.3M12 9.2c2.1 0 2.8.7 2.8 2.8s-.7 2.8-2.8 2.8-2.8-.7-2.8-2.8.7-2.8 2.8-2.8Z" />,
 );
 
-export const HistoryIcon = /*#__PURE__*/ createIcon(
+export const DvHistory = /*#__PURE__*/ createIcon(
   'history',
   <path d="M4.3 9.2a8.2 8.2 0 1 1 .6 6.9M3.6 4.6v4.2c0 .6.3.9.9.9h4.2M12 7.8V12l2.8 1.8" />,
 );
 
-export const UndoIcon = /*#__PURE__*/ createIcon(
+export const DvUndo = /*#__PURE__*/ createIcon(
   'undo',
   <path d="M5.5 9.2h9.2c3.2 0 5.3 2 5.3 5s-2.1 5-5.3 5H9.5M9.2 5.2C7.6 6.3 6.2 7.5 5 8.8c-.3.3-.3.7 0 1 1.2 1.3 2.6 2.5 4.2 3.6" />,
 );
 
-export const RedoIcon = /*#__PURE__*/ createIcon(
+export const DvRedo = /*#__PURE__*/ createIcon(
   'redo',
   <path d="M18.5 9.2H9.3c-3.2 0-5.3 2-5.3 5s2.1 5 5.3 5h5.2M14.8 5.2c1.6 1.1 3 2.3 4.2 3.6.3.3.3.7 0 1-1.2 1.3-2.6 2.5-4.2 3.6" />,
 );
 
-export const SortIcon = /*#__PURE__*/ createIcon(
+export const DvSort = /*#__PURE__*/ createIcon(
   'sort',
   <path d="M8 19.5V5M4.4 8.2c1-1.3 2.1-2.5 3.2-3.5.3-.3.5-.3.8 0 1.1 1 2.2 2.2 3.2 3.5M16 4.5V19m-3.6-3.2c1 1.3 2.1 2.5 3.2 3.5.3.3.5.3.8 0 1.1-1 2.2-2.2 3.2-3.5" />,
 );
 
-export const BroadcastIcon = /*#__PURE__*/ createIcon(
+export const DvBroadcast = /*#__PURE__*/ createIcon(
   'broadcast',
   <path d="M12 10.2c1.3 0 1.8.5 1.8 1.8s-.5 1.8-1.8 1.8-1.8-.5-1.8-1.8.5-1.8 1.8-1.8ZM8.1 8.5a5.2 5.2 0 0 0 0 7m7.8-7a5.2 5.2 0 0 1 0 7M5.8 5.8a8.8 8.8 0 0 0 0 12.4m12.4-12.4a8.8 8.8 0 0 1 0 12.4" />,
 );
 
-export const UserPlusIcon = /*#__PURE__*/ createIcon(
+export const DvUserPlus = /*#__PURE__*/ createIcon(
   'userplus',
   <path d="M5.9 7.4c0-2.4 1.2-3.6 3.6-3.6s3.6 1.2 3.6 3.6S11.9 11 9.5 11 5.9 9.8 5.9 7.4ZM3.2 19.8c.3-3.9 2.3-5.8 6.3-5.8s6 1.9 6.3 5.8M18.5 8v5M16 10.5h5" />,
 );
 
-export const ShieldIcon = /*#__PURE__*/ createIcon(
+export const DvShield = /*#__PURE__*/ createIcon(
   'shield',
   <path d="M11.4 3.4c.4-.2.8-.2 1.2 0 2.1 1.3 4 2 6.4 2.3.7.1 1 .4 1.1 1.1.3 1.4.3 3 .1 4.5-.5 4.7-3.3 7.6-7.3 9.4-.6.3-1.2.3-1.8 0-4-1.8-6.8-4.7-7.3-9.4-.2-1.5-.2-3.1.1-4.5.1-.7.4-1 1.1-1.1 2.4-.3 4.3-1 6.4-2.3Z" />,
 );
 
-export const MailOpenIcon = /*#__PURE__*/ createIcon(
+export const DvMailOpen = /*#__PURE__*/ createIcon(
   'mailopen',
   <path d="M20.4 9.5c.1 2.4.1 4.7 0 7.1-.2 2.5-1.3 3.5-4 3.8-2.9.2-5.9.2-8.8 0-2.7-.3-3.8-1.3-4-3.8-.1-2.4-.1-4.7 0-7.1 0-.7.3-1.2.9-1.6l6.4-4.1c.7-.4 1.5-.4 2.2 0l6.4 4.1c.6.4.9.9.9 1.6ZM4 9.5l6.5 4.4c1 .7 2 .7 3 0L20 9.5" />,
 );
 
-export const BugIcon = /*#__PURE__*/ createIcon(
+export const DvBug = /*#__PURE__*/ createIcon(
   'bug',
   <path d="M9.5 8.2c1.7-.2 3.3-.2 5 0 2 .2 2.7 1.1 2.9 3.3.2 1.8.2 3.6 0 5.4-.2 2.3-1.1 3.3-3.4 3.5-1.3.1-2.7.1-4 0-2.3-.2-3.2-1.2-3.4-3.5-.2-1.8-.2-3.6 0-5.4.2-2.2.9-3.1 2.9-3.3ZM9 8.1v-.4c0-1.9 1.1-2.9 3-2.9s3 1 3 2.9v.4M9.8 5.2 8.2 3.4m6 1.8 1.6-1.8M12 12.2v8M6.7 11.2H3.8M6.7 15.6H3.8m13.5-4.4h2.9m-2.9 4.4h2.9" />,
 );
 
-export const DiffIcon = /*#__PURE__*/ createIcon(
+export const DvDiff = /*#__PURE__*/ createIcon(
   'diff',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM12 7v4.8M9.6 9.4h4.8M9.6 16h4.8" />,
 );
 
-export const CubeIcon = /*#__PURE__*/ createIcon(
+export const DvCube = /*#__PURE__*/ createIcon(
   'cube',
   <path d="M10.7 4.1c.8-.5 1.8-.5 2.6 0l5 2.9c.8.5 1.3 1.3 1.3 2.2v5.6c0 .9-.5 1.7-1.3 2.2l-5 2.9c-.8.5-1.8.5-2.6 0l-5-2.9c-.8-.5-1.3-1.3-1.3-2.2V9.2c0-.9.5-1.7 1.3-2.2l5-2.9ZM4.9 8.1 12 12l7.1-3.9M12 12v8.2" />,
 );
 // Form & Inputs
-export const ButtonIcon = /*#__PURE__*/ createIcon(
+export const DvButton = /*#__PURE__*/ createIcon(
   'button',
   <path d="M7.2 7.2c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.2 4 3.8.1.7.1 1.3 0 2-.2 2.6-1.3 3.6-4 3.8-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.2-4-3.8-.1-.7-.1-1.3 0-2 .2-2.6 1.3-3.6 4-3.8ZM9 12h6" />,
 );
 
-export const ButtonGroupIcon = /*#__PURE__*/ createIcon(
+export const DvButtonGroup = /*#__PURE__*/ createIcon(
   'buttongroup',
   <path d="M7.2 7.2c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.2 4 3.8.1.7.1 1.3 0 2-.2 2.6-1.3 3.6-4 3.8-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.2-4-3.8-.1-.7-.1-1.3 0-2 .2-2.6 1.3-3.6 4-3.8ZM9.3 7.2v9.6m5.4-9.6v9.6" />,
 );
 
-export const CheckboxIcon = /*#__PURE__*/ createIcon(
+export const DvCheckbox = /*#__PURE__*/ createIcon(
   'checkbox',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM8.2 12.2l2.4 2.5c.3.3.7.3 1 0l4.6-5.2" />,
 );
 
-export const DatePickerIcon = /*#__PURE__*/ createIcon(
+export const DvDatePicker = /*#__PURE__*/ createIcon(
   'datepicker',
   <path d="M7.5 3.2v3m9-3v3M7.7 5c2.9-.2 5.7-.2 8.6 0 2.9.3 3.9 1.3 4.1 4.1.2 2.5.2 5 0 7.5-.2 2.8-1.2 3.8-4.1 4.1-2.9.2-5.7.2-8.6 0-2.9-.3-3.9-1.3-4.1-4.1-.2-2.5-.2-5 0-7.5.2-2.8 1.2-3.8 4.1-4.1ZM3.6 9.8h16.8M13.8 13.5c1.3 0 1.8.5 1.8 1.8s-.5 1.8-1.8 1.8-1.8-.5-1.8-1.8.5-1.8 1.8-1.8ZM8 15.3h.01" />,
 );
 
-export const FileUploadIcon = /*#__PURE__*/ createIcon(
+export const DvFileUpload = /*#__PURE__*/ createIcon(
   'fileupload',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM12 16.2V8.4m-3 2.9 2.5-2.5c.3-.3.7-.3 1 0l2.5 2.5" />,
 );
 
-export const InputIcon = /*#__PURE__*/ createIcon(
+export const DvInput = /*#__PURE__*/ createIcon(
   'input',
   <path d="M7.2 6.8c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.2 4 3.9.1.9.1 1.7 0 2.6-.2 2.7-1.3 3.7-4 3.9-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.2-4-3.9-.1-.9-.1-1.7 0-2.6.2-2.7 1.3-3.7 4-3.9ZM8 9.8v4.4M11.2 12h4.6" />,
 );
 
-export const NumberInputIcon = /*#__PURE__*/ createIcon(
+export const DvNumberInput = /*#__PURE__*/ createIcon(
   'numberinput',
   <path d="M7.2 6.8c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.2 4 3.9.1.9.1 1.7 0 2.6-.2 2.7-1.3 3.7-4 3.9-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.2-4-3.9-.1-.9-.1-1.7 0-2.6.2-2.7 1.3-3.7 4-3.9ZM6.4 12h2.8m5.6 0h2.8m-1.4-1.4v2.8" />,
 );
 
-export const OtpInputIcon = /*#__PURE__*/ createIcon(
+export const DvOtpInput = /*#__PURE__*/ createIcon(
   'otpinput',
   <path d="M4 7c.5-.1 1.1-.1 1.6 0 1 .1 1.4.6 1.5 1.8.1 2.1.1 4.3 0 6.4-.1 1.2-.5 1.7-1.5 1.8-.5.1-1.1.1-1.6 0-1-.1-1.4-.6-1.5-1.8-.1-2.1-.1-4.3 0-6.4.1-1.2.5-1.7 1.5-1.8Zm7.2 0c.5-.1 1.1-.1 1.6 0 1 .1 1.4.6 1.5 1.8.1 2.1.1 4.3 0 6.4-.1 1.2-.5 1.7-1.5 1.8-.5.1-1.1.1-1.6 0-1-.1-1.4-.6-1.5-1.8-.1-2.1-.1-4.3 0-6.4.1-1.2.5-1.7 1.5-1.8Zm7.2 0c.5-.1 1.1-.1 1.6 0 1 .1 1.4.6 1.5 1.8.1 2.1.1 4.3 0 6.4-.1 1.2-.5 1.7-1.5 1.8-.5.1-1.1.1-1.6 0-1-.1-1.4-.6-1.5-1.8-.1-2.1-.1-4.3 0-6.4.1-1.2.5-1.7 1.5-1.8Z" />,
 );
 
-export const RadioIcon = /*#__PURE__*/ createIcon(
+export const DvRadio = /*#__PURE__*/ createIcon(
   'radio',
   <>
     <path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z" />
@@ -1282,17 +1282,17 @@ export const RadioIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const RatingIcon = /*#__PURE__*/ createIcon(
+export const DvRating = /*#__PURE__*/ createIcon(
   'rating',
   <path d="M12 3.5c.9 0 1 2.2 2.2 3.1 1.2.9 3.2.2 3.5 1 .3.8-1.7 1.5-2.2 2.9-.5 1.4.8 3.1.1 3.6-.7.5-1.9-1.2-3.6-1.2s-2.9 1.7-3.6 1.2c-.7-.5.6-2.2.1-3.6-.5-1.4-2.5-2.1-2.2-2.9.3-.8 2.3-.1 3.5-1 1.2-.9 1.3-3.1 2.2-3.1ZM6.5 19.5h.01M12 19.5h.01M17.5 19.5h.01" />,
 );
 
-export const SelectIcon = /*#__PURE__*/ createIcon(
+export const DvSelect = /*#__PURE__*/ createIcon(
   'select',
   <path d="M7.2 6.8c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.2 4 3.9.1.9.1 1.7 0 2.6-.2 2.7-1.3 3.7-4 3.9-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.2-4-3.9-.1-.9-.1-1.7 0-2.6.2-2.7 1.3-3.7 4-3.9ZM6.8 12h4.2m3.2-1c.5.7 1.1 1.3 1.7 1.8.2.2.4.2.6 0 .6-.5 1.2-1.1 1.7-1.8" />,
 );
 
-export const SwitchIcon = /*#__PURE__*/ createIcon(
+export const DvSwitch = /*#__PURE__*/ createIcon(
   'switch',
   <>
     <path d="M8.5 6.8c2.3-.2 4.7-.2 7 0 3.4.3 5.2 2 5.2 5.2s-1.8 4.9-5.2 5.2c-2.3.2-4.7.2-7 0-3.4-.3-5.2-2-5.2-5.2s1.8-4.9 5.2-5.2Z" />
@@ -1300,100 +1300,100 @@ export const SwitchIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const ToggleIcon = /*#__PURE__*/ createIcon(
+export const DvToggle = /*#__PURE__*/ createIcon(
   'toggle',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM12 9c2.2 0 3 .8 3 3s-.8 3-3 3-3-.8-3-3 .8-3 3-3Z" />,
 );
 
-export const TokenInputIcon = /*#__PURE__*/ createIcon(
+export const DvTokenInput = /*#__PURE__*/ createIcon(
   'tokeninput',
   <path d="M7.2 5.6c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.3 4 4 .1 1.6.1 3.2 0 4.8-.2 2.7-1.3 3.8-4 4-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.3-4-4-.1-1.6-.1-3.2 0-4.8.2-2.7 1.3-3.8 4-4Zm1 3.7c1-.1 2-.1 3 0 1 .1 1.5.6 1.6 1.7.1.7.1 1.3 0 2-.1 1.1-.6 1.6-1.6 1.7-1 .1-2 .1-3 0-1-.1-1.5-.6-1.6-1.7-.1-.7-.1-1.3 0-2 .1-1.1.6-1.6 1.6-1.7ZM16.4 9.6v4.8" />,
 );
 
 // Sliders & Media
-export const SliderIcon = /*#__PURE__*/ createIcon(
+export const DvSlider = /*#__PURE__*/ createIcon(
   'slider',
   <path d="M3.5 12h7m6 0h4M13.5 9c2.2 0 3 .8 3 3s-.8 3-3 3-3-.8-3-3 .8-3 3-3Z" />,
 );
 
-export const EnergySliderIcon = /*#__PURE__*/ createIcon(
+export const DvEnergySlider = /*#__PURE__*/ createIcon(
   'energyslider',
   <path d="M3.5 17.5h6.5m4 0h6.5M12 15.5c1.5 0 2 .5 2 2s-.5 2-2 2-2-.5-2-2 .5-2 2-2Zm.4-12-3.6 4.8c-.4.5-.1 1 .5 1h2.4l-.6 3.2 3.6-4.8c.4-.5.1-1-.5-1h-2.4l.6-3.2Z" />,
 );
 
-export const AudioPlayerIcon = /*#__PURE__*/ createIcon(
+export const DvAudioPlayer = /*#__PURE__*/ createIcon(
   'audioplayer',
   <path d="M7.2 5.4c3.2-.3 6.4-.3 9.6 0 2.8.3 3.8 1.4 4 4.2.1 1.6.1 3.2 0 4.8-.2 2.8-1.2 3.9-4 4.2-3.2.3-6.4.3-9.6 0-2.8-.3-3.8-1.4-4-4.2-.1-1.6-.1-3.2 0-4.8.2-2.8 1.2-3.9 4-4.2Zm.2 4.5c0-.6.5-.8 1-.5l2.6 1.7c.5.3.5.9 0 1.2L8.4 14c-.5.3-1 .1-1-.5V9.9ZM13.8 12h3.8" />,
 );
 
-export const AudioVisualizerIcon = /*#__PURE__*/ createIcon(
+export const DvAudioVisualizer = /*#__PURE__*/ createIcon(
   'audiovisualizer',
   <path d="M4.4 10v4M8.2 6.8v10.4M12 4.2v15.6M15.8 7.8v8.4M19.6 10.5v3" />,
 );
 
-export const VideoPlayerIcon = /*#__PURE__*/ createIcon(
+export const DvVideoPlayer = /*#__PURE__*/ createIcon(
   'videoplayer',
   <path d="M7.5 4.4c3-.3 6-.3 9 0 2.8.3 3.8 1.4 4 4.2.2 2.3.2 4.5 0 6.8-.2 2.8-1.2 3.9-4 4.2-3 .3-6 .3-9 0-2.8-.3-3.8-1.4-4-4.2-.2-2.3-.2-4.5 0-6.8.2-2.8 1.2-3.9 4-4.2Zm2.5 5.1c0-.7.6-1 1.2-.6l3.5 2.2c.6.4.6 1.2 0 1.6l-3.5 2.2c-.6.4-1.2.1-1.2-.6V9.5Z" />,
 );
 
-export const ImageComparisonIcon = /*#__PURE__*/ createIcon(
+export const DvImageComparison = /*#__PURE__*/ createIcon(
   'imagecomparison',
   <path d="M7.7 4.2c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.4 4.3 4.2.2 2.4.2 4.8 0 7.2-.3 2.8-1.3 3.9-4.3 4.2-2.9.3-5.7.3-8.6 0-3-.3-4-1.4-4.3-4.2-.2-2.4-.2-4.8 0-7.2.3-2.8 1.3-3.9 4.3-4.2ZM12 2.8v18.4M8.4 10.4 6.8 12l1.6 1.6m7.2-3.2L17.2 12l-1.6 1.6" />,
 );
 
 // Overlays & Navigation
-export const AccordionIcon = /*#__PURE__*/ createIcon(
+export const DvAccordion = /*#__PURE__*/ createIcon(
   'accordion',
   <path d="M7.4 3.6c3.1-.2 6.1-.2 9.2 0 2.4.2 3.3.9 3.6 2.4-.3 1.5-1.2 2.2-3.6 2.4-3.1.2-6.1.2-9.2 0C5 8.2 4.1 7.5 3.8 6c.3-1.5 1.2-2.2 3.6-2.4Zm0 8c3.1-.2 6.1-.2 9.2 0 2.6.2 3.5 1.1 3.7 3.4v1.8c-.2 2.3-1.1 3.2-3.7 3.4-3.1.2-6.1.2-9.2 0-2.6-.2-3.5-1.1-3.7-3.4V15c.2-2.3 1.1-3.2 3.7-3.4ZM7.8 16h5.8" />,
 );
 
-export const DialogIcon = /*#__PURE__*/ createIcon(
+export const DvDialog = /*#__PURE__*/ createIcon(
   'dialog',
   <path d="M7.5 4.4c3-.3 6-.3 9 0 2.8.3 3.8 1.4 4 4.2.2 2.3.2 4.5 0 6.8-.2 2.8-1.2 3.9-4 4.2-3 .3-6 .3-9 0-2.8-.3-3.8-1.4-4-4.2-.2-2.3-.2-4.5 0-6.8.2-2.8 1.2-3.9 4-4.2ZM7.2 9h4.6m3.6-.8 1.8 1.8m0-1.8-1.8 1.8M13.2 15.5h4" />,
 );
 
-export const DropdownMenuIcon = /*#__PURE__*/ createIcon(
+export const DvDropdownMenu = /*#__PURE__*/ createIcon(
   'dropdownmenu',
   <path d="M7.4 3.4c3.1-.2 6.1-.2 9.2 0 2.3.2 3.2.8 3.5 2.2-.3 1.4-1.2 2-3.5 2.2-3.1.2-6.1.2-9.2 0-2.3-.2-3.2-.8-3.5-2.2.3-1.4 1.2-2 3.5-2.2Zm0 7.6c3.1-.2 6.1-.2 9.2 0 2.6.2 3.5 1.1 3.7 3.5v2.6c-.2 2.4-1.1 3.3-3.7 3.5-3.1.2-6.1.2-9.2 0-2.6-.2-3.5-1.1-3.7-3.5v-2.6c.2-2.4 1.1-3.3 3.7-3.5ZM7.8 14.3h6.4m-6.4 3.2h4" />,
 );
 
-export const PopoverIcon = /*#__PURE__*/ createIcon(
+export const DvPopover = /*#__PURE__*/ createIcon(
   'popover',
   <path d="M7.5 3.8c3-.3 6-.3 9 0 2.6.2 3.7 1.2 3.9 3.8.1 1.4.1 2.8 0 4.2-.2 2.5-1.3 3.5-3.9 3.8h-2.3l-1.5 1.8c-.4.5-1 .5-1.4 0l-1.5-1.8H7.5c-2.6-.3-3.7-1.3-3.9-3.8-.1-1.4-.1-2.8 0-4.2.2-2.6 1.3-3.6 3.9-3.8ZM8 9.8h8M9.8 20.8h4.4" />,
 );
 
-export const TabsIcon = /*#__PURE__*/ createIcon(
+export const DvTabs = /*#__PURE__*/ createIcon(
   'tabs',
   <path d="M7.7 4.2c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.4 4.3 4.2.2 2.4.2 4.8 0 7.2-.3 2.8-1.3 3.9-4.3 4.2-2.9.3-5.7.3-8.6 0-3-.3-4-1.4-4.3-4.2-.2-2.4-.2-4.8 0-7.2.3-2.8 1.3-3.9 4.3-4.2ZM3.6 9.6h16.8M11 4.2v5.4" />,
 );
 
-export const TooltipIcon = /*#__PURE__*/ createIcon(
+export const DvTooltip = /*#__PURE__*/ createIcon(
   'tooltip',
   <path d="M7.8 5.6c2.8-.2 5.6-.2 8.4 0 2.5.2 3.5 1.1 3.7 3.4v1.6c-.2 2.3-1.2 3.2-3.7 3.4h-2l-1.5 2c-.4.5-1 .5-1.4 0l-1.5-2h-2c-2.5-.2-3.5-1.1-3.7-3.4V9c.2-2.3 1.2-3.2 3.7-3.4ZM8.5 9.8h7" />,
 );
 
 // Data Display & Feedback
-export const AlertIcon = /*#__PURE__*/ createIcon(
+export const DvAlert = /*#__PURE__*/ createIcon(
   'alert',
   <path d="M7.2 5.6c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.3 4 4 .1 1.6.1 3.2 0 4.8-.2 2.7-1.3 3.8-4 4-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.3-4-4-.1-1.6-.1-3.2 0-4.8.2-2.7 1.3-3.8 4-4Zm.5 3.6v2.8m0 2.8h.01M11.4 12h5.8" />,
 );
 
-export const BadgeIcon = /*#__PURE__*/ createIcon(
+export const DvBadge = /*#__PURE__*/ createIcon(
   'badge',
   <path d="M8.5 7.4c2.3-.2 4.7-.2 7 0 2.9.2 4.3 1.6 4.3 4.6s-1.4 4.4-4.3 4.6c-2.3.2-4.7.2-7 0-2.9-.2-4.3-1.6-4.3-4.6s1.4-4.4 4.3-4.6ZM8.4 12h.01M11.4 12h4.4" />,
 );
 
-export const CardIcon = /*#__PURE__*/ createIcon(
+export const DvCard = /*#__PURE__*/ createIcon(
   'card',
   <path d="M7.7 3.6c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.4 4.3 4.2.2 2.8.2 5.6 0 8.4-.3 2.8-1.3 3.9-4.3 4.2-2.9.3-5.7.3-8.6 0-3-.3-4-1.4-4.3-4.2-.2-2.8-.2-5.6 0-8.4.3-2.8 1.3-3.9 4.3-4.2ZM3.6 10.5h16.8M7.5 14h9m-9 3.2h5.2" />,
 );
 
-export const CodeBlockIcon = /*#__PURE__*/ createIcon(
+export const DvCodeBlock = /*#__PURE__*/ createIcon(
   'codeblock',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3Zm1.8 5.8L6.8 12l2.7 2.8m5-5.6L17.2 12l-2.7 2.8" />,
 );
 
-export const EmptyStateIcon = /*#__PURE__*/ createIcon(
+export const DvEmptyState = /*#__PURE__*/ createIcon(
   'emptystate',
   <>
     <path
@@ -1404,38 +1404,38 @@ export const EmptyStateIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const ListViewIcon = /*#__PURE__*/ createIcon(
+export const DvListView = /*#__PURE__*/ createIcon(
   'listview',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM7.5 8.2h.01M10.8 8.2h5.7M7.5 12h.01M10.8 12h5.7M7.5 15.8h.01M10.8 15.8h5.7" />,
 );
 
-export const SeparatorIcon = /*#__PURE__*/ createIcon(
+export const DvSeparator = /*#__PURE__*/ createIcon(
   'separator',
   <path d="M3.5 12h17M7.5 4.2c3-.2 6-.2 9 0 1.8.1 2.5.7 2.7 2.1v1.4H4.8V6.3c.2-1.4.9-2 2.7-2.1Zm0 15.6c3 .2 6 .2 9 0 1.8-.1 2.5-.7 2.7-2.1v-1.4H4.8v1.4c.2 1.4.9 2 2.7 2.1Z" />,
 );
 
-export const TicketCardIcon = /*#__PURE__*/ createIcon(
+export const DvTicketCard = /*#__PURE__*/ createIcon(
   'ticketcard',
   <path d="M7.5 5.2c3-.3 6-.3 9 0 2.6.2 3.7 1.2 3.9 3.8v.6c0 .4-.2.6-.6.8a2 2 0 0 0 0 3.2c.4.2.6.4.6.8v.6c-.2 2.6-1.3 3.6-3.9 3.8-3 .3-6 .3-9 0-2.6-.2-3.7-1.2-3.9-3.8v-.6c0-.4.2-.6.6-.8a2 2 0 0 0 0-3.2c-.4-.2-.6-.4-.6-.8V9c.2-2.6 1.3-3.6 3.9-3.8ZM15 5.4v2m0 3.6v2m0 3.6v2M7.5 10.4h4m-4 3.2h2.4" />,
 );
 
-export const TimelineIcon = /*#__PURE__*/ createIcon(
+export const DvTimeline = /*#__PURE__*/ createIcon(
   'timeline',
   <path d="M6.5 3.7c1.4 0 1.8.4 1.8 1.8s-.4 1.8-1.8 1.8-1.8-.4-1.8-1.8.4-1.8 1.8-1.8Zm0 6.5c1.4 0 1.8.4 1.8 1.8s-.4 1.8-1.8 1.8-1.8-.4-1.8-1.8.4-1.8 1.8-1.8Zm0 6.5c1.4 0 1.8.4 1.8 1.8s-.4 1.8-1.8 1.8-1.8-.4-1.8-1.8.4-1.8 1.8-1.8Zm0-9.4v2.9m0 3.6v2.9M11.4 5.5h8.6m-8.6 6.5h6.2m-6.2 6.5h8.6" />,
 );
 
-export const WalletCardIcon = /*#__PURE__*/ createIcon(
+export const DvWalletCard = /*#__PURE__*/ createIcon(
   'walletcard',
   <path d="M6.2 6.2c3.8-.4 7.8-.4 11.6 0M7.4 9.2c3.1-.3 6.1-.3 9.2 0 2.7.2 3.8 1.2 4 3.8.1 1.1.1 2.2 0 3.3-.2 2.6-1.3 3.6-4 3.8-3.1.3-6.1.3-9.2 0-2.7-.2-3.8-1.2-4-3.8-.1-1.1-.1-2.2 0-3.3.2-2.6 1.3-3.6 4-3.8Zm1.4 3.7c1.2 0 1.6.4 1.6 1.7s-.4 1.7-1.6 1.7-1.6-.4-1.6-1.7.4-1.7 1.6-1.7Z" />,
 );
 
 // Blocks / Recipes
-export const AccountDropdownIcon = /*#__PURE__*/ createIcon(
+export const DvAccountDropdown = /*#__PURE__*/ createIcon(
   'accountdropdown',
   <path d="M7.5 3.6c1.9 0 2.6.7 2.6 2.6s-.7 2.6-2.6 2.6-2.6-.7-2.6-2.6.7-2.6 2.6-2.6Zm7.6 2c.6.7 1.2 1.3 1.8 1.8.2.2.4.2.6 0 .6-.5 1.2-1.1 1.8-1.8M7.4 12c3.1-.2 6.1-.2 9.2 0 2.6.2 3.5 1.1 3.7 3.4v1.6c-.2 2.3-1.1 3.2-3.7 3.4-3.1.2-6.1.2-9.2 0-2.6-.2-3.5-1.1-3.7-3.4v-1.6c.2-2.3 1.1-3.2 3.7-3.4ZM7.8 16.2h8.4" />,
 );
 
-export const AppearanceSettingsIcon = /*#__PURE__*/ createIcon(
+export const DvAppearanceSettings = /*#__PURE__*/ createIcon(
   'appearancesettings',
   <>
     <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3Z" />
@@ -1444,12 +1444,12 @@ export const AppearanceSettingsIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const DeviceAccessIcon = /*#__PURE__*/ createIcon(
+export const DvDeviceAccess = /*#__PURE__*/ createIcon(
   'deviceaccess',
   <path d="M7.5 3.8c3-.3 6-.3 9 0 2.8.3 3.8 1.4 4 4.2.1 1.6.1 3.2 0 4.8-.2 2.8-1.2 3.9-4 4.2-3 .3-6 .3-9 0-2.8-.3-3.8-1.4-4-4.2-.1-1.6-.1-3.2 0-4.8.2-2.8 1.2-3.9 4-4.2ZM12 17v3.2M8.5 20.4c2.3-.2 4.7-.2 7 0M9.2 10.4l1.9 1.9 3.7-4" />,
 );
 
-export const NotificationInboxIcon = /*#__PURE__*/ createIcon(
+export const DvNotificationInbox = /*#__PURE__*/ createIcon(
   'notificationinbox',
   <>
     <path d="M13.5 3.4c-1.9-.1-3.9-.1-5.8 0-3 .3-4 1.5-4.3 4.3-.3 2.9-.3 5.7 0 8.6.3 2.8 1.3 4 4.3 4.3 2.9.3 5.7.3 8.6 0 3-.3 4-1.5 4.3-4.3.1-2 .1-4.1 0-6.1M3.5 13.4h4.2c.6 0 1 .3 1.3.9.5 1 1.6 1.6 3 1.6s2.5-.6 3-1.6c.3-.6.7-.9 1.3-.9h4.2" />
@@ -1457,100 +1457,100 @@ export const NotificationInboxIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const TeamAccessIcon = /*#__PURE__*/ createIcon(
+export const DvTeamAccess = /*#__PURE__*/ createIcon(
   'teamaccess',
   <path d="M6 7.4c0-2.3 1.2-3.5 3.5-3.5S13 5.1 13 7.4s-1.2 3.5-3.5 3.5S6 9.7 6 7.4ZM3.3 19.6c.3-3.7 2.4-5.5 6.2-5.5.7 0 1.4.1 2 .2m6.1-2.9c1 .6 2 .9 3 .9.2 1.2.2 2.4 0 3.6-.3 2.1-1.4 3.5-3 4.3-1.6-.8-2.7-2.2-3-4.3-.2-1.2-.2-2.4 0-3.6 1 0 2-.3 3-.9Z" />,
 );
 
 // Shared Asset Packs
-export const SoftIconsIcon = /*#__PURE__*/ createIcon(
-  'softicons',
+export const DvIcons = /*#__PURE__*/ createIcon(
+  'dvicons',
   <path d="M5.4 3.7c1-.1 2-.1 3 0 1.2.1 1.7.6 1.8 1.8.1 1 .1 2 0 3-.1 1.2-.6 1.7-1.8 1.8-1 .1-2 .1-3 0-1.2-.1-1.7-.6-1.8-1.8-.1-1-.1-2 0-3 .1-1.2.6-1.7 1.8-1.8Zm15 3.3a3.3 3.3 0 1 1-6.6 0 3.3 3.3 0 0 1 6.6 0ZM6.9 13.8c.4 1.6 1.6 2.8 3.2 3.2-1.6.4-2.8 1.6-3.2 3.2-.4-1.6-1.6-2.8-3.2-3.2 1.6-.4 2.8-1.6 3.2-3.2Zm9.5.4c.4-.6 1-.6 1.4 0l2.1 3.8c.4.8 0 1.5-.9 1.6-1.3.1-2.5.1-3.8 0-.9-.1-1.3-.8-.9-1.6l2.1-3.8Z" />,
 );
 
-export const SoftIllustrationsIcon = /*#__PURE__*/ createIcon(
-  'softillustrations',
+export const DvIllustrations = /*#__PURE__*/ createIcon(
+  'dvillustrations',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM17.2 8.4a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 0 1 3.6 0ZM3.6 16.5c3.5-3.8 7.2-3.8 11.2 0m-2.6-1.7c2.6-2.2 5.4-2.2 8.2.2" />,
 );
 
 // Bonus UI Component Icons
-export const BreadcrumbIcon = /*#__PURE__*/ createIcon(
+export const DvBreadcrumb = /*#__PURE__*/ createIcon(
   'breadcrumb',
   <path d="M3.5 12h4.2m2.8-2.8c.8.8 1.6 1.7 2.2 2.5.2.2.2.4 0 .6-.6.8-1.4 1.7-2.2 2.5M15.8 12h4.7" />,
 );
 
-export const PaginationIcon = /*#__PURE__*/ createIcon(
+export const DvPagination = /*#__PURE__*/ createIcon(
   'pagination',
   <path d="M5.5 9.2c-.8.8-1.5 1.7-2.1 2.5-.2.2-.2.4 0 .6.6.8 1.3 1.7 2.1 2.5m13-5.6c.8.8 1.5 1.7 2.1 2.5.2.2.2.4 0 .6-.6.8-1.3 1.7-2.1 2.5M12 8.8c2.2 0 3 .8 3 3.2s-.8 3.2-3 3.2-3-.8-3-3.2.8-3.2 3-3.2Z" />,
 );
 
-export const ProgressIcon = /*#__PURE__*/ createIcon(
+export const DvProgress = /*#__PURE__*/ createIcon(
   'progress',
   <path d="M7.5 8.6c3-.2 6-.2 9 0 2.7.2 3.8 1.1 4 3.4-.2 2.3-1.3 3.2-4 3.4-3 .2-6 .2-9 0-2.7-.2-3.8-1.1-4-3.4.2-2.3 1.3-3.2 4-3.4ZM6.8 12h6.6" />,
 );
 
-export const SkeletonIcon = /*#__PURE__*/ createIcon(
+export const DvSkeleton = /*#__PURE__*/ createIcon(
   'skeleton',
   <path d="M9.8 7.2a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM13 5.8h7.2M13 9.4h4.8M7.4 13.6c3.1-.2 6.1-.2 9.2 0 2.4.2 3.3 1 3.5 3.1-.2 2.1-1.1 2.9-3.5 3.1-3.1.2-6.1.2-9.2 0-2.4-.2-3.3-1-3.5-3.1.2-2.1 1.1-2.9 3.5-3.1Z" />,
 );
 
-export const ToastIcon = /*#__PURE__*/ createIcon(
+export const DvToast = /*#__PURE__*/ createIcon(
   'toast',
   <path d="M6.2 6.4c3.8-.4 7.8-.4 11.6 0M7.4 9.6c3.1-.3 6.1-.3 9.2 0 2.7.2 3.8 1.2 4 3.8.1.9.1 1.7 0 2.6-.2 2.6-1.3 3.6-4 3.8-3.1.3-6.1.3-9.2 0-2.7-.2-3.8-1.2-4-3.8-.1-.9-.1-1.7 0-2.6.2-2.6 1.3-3.6 4-3.8Zm-.2 5 1.4 1.4 2.6-2.8m2.6 1.5h3.4" />,
 );
 
-export const AvatarIcon = /*#__PURE__*/ createIcon(
+export const DvAvatar = /*#__PURE__*/ createIcon(
   'avatar',
   <path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Zm-5.9-2.8a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0ZM6.4 18.2c1.2-2.4 3.1-3.5 5.6-3.5s4.4 1.1 5.6 3.5" />,
 );
 
 // Form & Inputs
-export const AutocompleteIcon = /*#__PURE__*/ createIcon(
+export const DvAutocomplete = /*#__PURE__*/ createIcon(
   'autocomplete',
   <path d="M7.4 3.4c3.1-.2 6.1-.2 9.2 0 2.3.2 3.2.8 3.5 2.4-.3 1.6-1.2 2.2-3.5 2.4-3.1.2-6.1.2-9.2 0-2.3-.2-3.2-.8-3.5-2.4.3-1.6 1.2-2.2 3.5-2.4Zm0 7.8c3.1-.2 6.1-.2 9.2 0 2.6.2 3.5 1.1 3.7 3.5v2.4c-.2 2.4-1.1 3.3-3.7 3.5-3.1.2-6.1.2-9.2 0-2.6-.2-3.5-1.1-3.7-3.5v-2.4c.2-2.4 1.1-3.3 3.7-3.5ZM7.5 5.8h4.5m-4.5 8.6h9m-9 3.2h5" />,
 );
 
-export const ColorPickerIcon = /*#__PURE__*/ createIcon(
+export const DvColorPicker = /*#__PURE__*/ createIcon(
   'colorpicker',
   <path d="m12.8 8.2 2.6-2.6a2.12 2.12 0 1 1 3 3l-2.6 2.6m-4.4-4.4 5.8 5.8m-4.4-4.4-6.4 6.4c-.6.6-1 1.3-1.2 2.1l-.5 2.1c-.2.7.2 1.1.9.9l2.1-.5c.8-.2 1.5-.6 2.1-1.2l6.4-6.4" />,
 );
 
-export const ComboboxIcon = /*#__PURE__*/ createIcon(
+export const DvCombobox = /*#__PURE__*/ createIcon(
   'combobox',
   <path d="M7.2 5.6c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.3 4 4 .1 1.6.1 3.2 0 4.8-.2 2.7-1.3 3.8-4 4-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.3-4-4-.1-1.6-.1-3.2 0-4.8.2-2.7 1.3-3.8 4-4ZM7 12h4.5m2.7-1.8L16 8.4l1.8 1.8m-3.6 3.6L16 15.6l1.8-1.8" />,
 );
 
-export const DateInputIcon = /*#__PURE__*/ createIcon(
+export const DvDateInput = /*#__PURE__*/ createIcon(
   'dateinput',
   <path d="M7.2 6.4c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.2 4 3.9.1 1.1.1 2.3 0 3.4-.2 2.7-1.3 3.7-4 3.9-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.2-4-3.9-.1-1.1-.1-2.3 0-3.4.2-2.7 1.3-3.7 4-3.9ZM6.8 12h2.4m2.2 2.2 1.4-4.4M15 12h2.4" />,
 );
 
-export const FieldIcon = /*#__PURE__*/ createIcon(
+export const DvField = /*#__PURE__*/ createIcon(
   'field',
   <path d="M4.2 5.4h6.8M7.4 8.8c3.1-.3 6.1-.3 9.2 0 2.7.2 3.8 1.2 4 3.8.1.7.1 1.5 0 2.2-.2 2.6-1.3 3.6-4 3.8-3.1.3-6.1.3-9.2 0-2.7-.2-3.8-1.2-4-3.8-.1-.7-.1-1.5 0-2.2.2-2.6 1.3-3.6 4-3.8Zm0 4.9h5.2" />,
 );
 
-export const FileInputIcon = /*#__PURE__*/ createIcon(
+export const DvFileInput = /*#__PURE__*/ createIcon(
   'fileinput',
   <path d="M7.2 6.4c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.2 4 3.9.1 1.1.1 2.3 0 3.4-.2 2.7-1.3 3.7-4 3.9-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.2-4-3.9-.1-1.1-.1-2.3 0-3.4.2-2.7 1.3-3.7 4-3.9ZM11.2 6.4v11.2M7.2 10.6v2.8M5.8 12h2.8M14 12h3.8" />,
 );
 
-export const LabelIcon = /*#__PURE__*/ createIcon(
+export const DvLabel = /*#__PURE__*/ createIcon(
   'label',
   <path d="M6.6 6.8c2.6-.2 5.2-.2 7.8 0 1.1.1 1.9.5 2.6 1.3l2.9 3.1c.5.5.5 1.1 0 1.6L17 15.9c-.7.8-1.5 1.2-2.6 1.3-2.6.2-5.2.2-7.8 0-2.1-.2-3-1.2-3.2-3.5-.1-1.1-.1-2.3 0-3.4.2-2.3 1.1-3.3 3.2-3.5ZM7.5 12h6.2" />,
 );
 
-export const ListboxIcon = /*#__PURE__*/ createIcon(
+export const DvListbox = /*#__PURE__*/ createIcon(
   'listbox',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM7.2 7.6h9.6M7 12h4.5m2.7-.1 1.2 1.2 2.2-2.3M7.2 16.4h9.6" />,
 );
 
-export const PasswordInputIcon = /*#__PURE__*/ createIcon(
+export const DvPasswordInput = /*#__PURE__*/ createIcon(
   'passwordinput',
   <path d="M7.2 6.8c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.2 4 3.9.1.9.1 1.7 0 2.6-.2 2.7-1.3 3.7-4 3.9-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.2-4-3.9-.1-.9-.1-1.7 0-2.6.2-2.7 1.3-3.7 4-3.9ZM7.8 12h.01M12 12h.01M16.2 12h.01" />,
 );
 
-export const SegmentedControlIcon = /*#__PURE__*/ createIcon(
+export const DvSegmentedControl = /*#__PURE__*/ createIcon(
   'segmentedcontrol',
   <>
     <path d="M7.2 6.4c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.2 4 3.9.1 1.1.1 2.3 0 3.4-.2 2.7-1.3 3.7-4 3.9-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.2-4-3.9-.1-1.1-.1-2.3 0-3.4.2-2.7 1.3-3.7 4-3.9ZM15.4 12h2.2" />
@@ -1558,28 +1558,28 @@ export const SegmentedControlIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const TextareaIcon = /*#__PURE__*/ createIcon(
+export const DvTextarea = /*#__PURE__*/ createIcon(
   'textarea',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM7.4 8h9.2M7.4 11.6h6m4 2.6-3.2 3.2" />,
 );
 
-export const TimeInputIcon = /*#__PURE__*/ createIcon(
+export const DvTimeInput = /*#__PURE__*/ createIcon(
   'timeinput',
   <path d="M7.2 6.4c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.2 4 3.9.1 1.1.1 2.3 0 3.4-.2 2.7-1.3 3.7-4 3.9-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.2-4-3.9-.1-1.1-.1-2.3 0-3.4.2-2.7 1.3-3.7 4-3.9ZM6.8 12h2.2M12 10.2h.01M12 13.8h.01M15 12h2.2" />,
 );
 
 // Overlays, Menus & Navigation
-export const AlertDialogIcon = /*#__PURE__*/ createIcon(
+export const DvAlertDialog = /*#__PURE__*/ createIcon(
   'alertdialog',
   <path d="M7.5 4.4c3-.3 6-.3 9 0 2.8.3 3.8 1.4 4 4.2.2 2.3.2 4.5 0 6.8-.2 2.8-1.2 3.9-4 4.2-3 .3-6 .3-9 0-2.8-.3-3.8-1.4-4-4.2-.2-2.3-.2-4.5 0-6.8.2-2.8 1.2-3.9 4-4.2Zm.7 3.8v3.2m0 3.2h.01M12.2 9.5h4.6m-4.6 5h4.6" />,
 );
 
-export const DrawerIcon = /*#__PURE__*/ createIcon(
+export const DvDrawer = /*#__PURE__*/ createIcon(
   'drawer',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM3.4 12.2h17.2M9.8 15.6h4.4" />,
 );
 
-export const HoverCardIcon = /*#__PURE__*/ createIcon(
+export const DvHoverCard = /*#__PURE__*/ createIcon(
   'hovercard',
   <>
     <path d="M7.5 3.8c3-.3 6-.3 9 0 2.7.2 3.8 1.3 4 4 .1 1.4.1 2.8 0 4.2-.2 2.7-1.3 3.7-4 4-3 .2-6 .2-9 0-2.7-.3-3.8-1.3-4-4-.1-1.4-.1-2.8 0-4.2.2-2.7 1.3-3.8 4-4Zm3.7 4.4h5.6m-9.6 4h9.6M8.5 19.8h7" />
@@ -1587,72 +1587,72 @@ export const HoverCardIcon = /*#__PURE__*/ createIcon(
   </>,
 );
 
-export const MenubarIcon = /*#__PURE__*/ createIcon(
+export const DvMenubar = /*#__PURE__*/ createIcon(
   'menubar',
   <path d="M7.4 4.2c3.1-.2 6.1-.2 9.2 0 2.5.2 3.5.9 3.7 3.1-.2 2.2-1.2 2.9-3.7 3.1-3.1.2-6.1.2-9.2 0-2.5-.2-3.5-.9-3.7-3.1.2-2.2 1.2-2.9 3.7-3.1ZM6.5 7.3h1.8m2.8 0h1.8m2.8 0h1.8M6.6 13.4c1.2-.1 2.4-.1 3.6 0 2 .2 2.8 1 3 3v1c-.2 2-1 2.8-3 3-1.2.1-2.4.1-3.6 0-2-.2-2.8-1-3-3v-1c.2-2 1-2.8 3-3Zm-.1 3.5h3.8" />,
 );
 
-export const NavigationMenuIcon = /*#__PURE__*/ createIcon(
+export const DvNavigationMenu = /*#__PURE__*/ createIcon(
   'navigationmenu',
   <path d="M7.4 3.6c3.1-.2 6.1-.2 9.2 0 2.5.2 3.5.9 3.7 3-.2 2.1-1.2 2.8-3.7 3-3.1.2-6.1.2-9.2 0-2.5-.2-3.5-.9-3.7-3 .2-2.1 1.2-2.8 3.7-3ZM6.8 6.6h4.2m3.4 0h2.8M7.4 12.6c3.1-.2 6.1-.2 9.2 0 2.6.2 3.5 1.1 3.7 3.4v1c-.2 2.3-1.1 3.2-3.7 3.4-3.1.2-6.1.2-9.2 0-2.6-.2-3.5-1.1-3.7-3.4v-1c.2-2.3 1.1-3.2 3.7-3.4ZM12 12.6v7.8M6.5 16.5h2.5m6 0h2.5" />,
 );
 
-export const ToolbarIcon = /*#__PURE__*/ createIcon(
+export const DvToolbar = /*#__PURE__*/ createIcon(
   'toolbar',
   <path d="M7.2 6.8c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.2 4 3.9.1.9.1 1.7 0 2.6-.2 2.7-1.3 3.7-4 3.9-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.2-4-3.9-.1-.9-.1-1.7 0-2.6.2-2.7 1.3-3.7 4-3.9ZM7.2 12h.01M11 12h.01M14 9.8v4.4M17 12h.01" />,
 );
 
-export const TriggerMenuIcon = /*#__PURE__*/ createIcon(
+export const DvTriggerMenu = /*#__PURE__*/ createIcon(
   'triggermenu',
   <path d="M6.4 3.6c1.1-.1 2.1-.1 3.2 0 1.8.2 2.6.8 2.8 2.6-.2 1.8-1 2.4-2.8 2.6-1.1.1-2.1.1-3.2 0-1.8-.2-2.6-.8-2.8-2.6.2-1.8 1-2.4 2.8-2.6Zm.4 2.6h2.4m1.4 5.6c2.2-.2 4.4-.2 6.6 0 2.2.2 3 1.1 3.2 3.4v2c-.2 2.3-1 3.2-3.2 3.4-2.2.2-4.4.2-6.6 0-2.2-.2-3-1.1-3.2-3.4v-2c.2-2.3 1-3.2 3.2-3.4Zm.2 3h6.2m-6.2 3h4" />,
 );
 
 // Layout, Media & Data Display
-export const CarouselIcon = /*#__PURE__*/ createIcon(
+export const DvCarousel = /*#__PURE__*/ createIcon(
   'carousel',
   <path d="M9.6 4.4c1.6-.2 3.2-.2 4.8 0 2.1.2 2.9 1.2 3.1 3.5.2 2.7.2 5.5 0 8.2-.2 2.3-1 3.3-3.1 3.5-1.6.2-3.2.2-4.8 0-2.1-.2-2.9-1.2-3.1-3.5-.2-2.7-.2-5.5 0-8.2.2-2.3 1-3.3 3.1-3.5ZM3.3 7c-.2 3.3-.2 6.7 0 10m17.4-10c.2 3.3.2 6.7 0 10" />,
 );
 
-export const CollapsibleIcon = /*#__PURE__*/ createIcon(
+export const DvCollapsible = /*#__PURE__*/ createIcon(
   'collapsible',
   <path d="M5 12h14M8.6 7.4c1.1-1.3 2.2-2.4 3.1-3.1.2-.2.4-.2.6 0 .9.7 2 1.8 3.1 3.1m-6.8 9.2c1.1 1.3 2.2 2.4 3.1 3.1.2.2.4.2.6 0 .9-.7 2-1.8 3.1-3.1" />,
 );
 
-export const ImageCropperIcon = /*#__PURE__*/ createIcon(
+export const DvImageCropper = /*#__PURE__*/ createIcon(
   'imagecropper',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3Zm-.5 6.8V8.4c0-.8.4-1.2 1.2-1.2h1.8m3.6 0h1.8c.8 0 1.2.4 1.2 1.2v1.8m-9.6 3.6v1.8c0 .8.4 1.2 1.2 1.2h1.8m3.6 0h1.8c.8 0 1.2-.4 1.2-1.2v-1.8" />,
 );
 
-export const MeterIcon = /*#__PURE__*/ createIcon(
+export const DvMeter = /*#__PURE__*/ createIcon(
   'meter',
   <path d="M7.5 6.2c3-.2 6-.2 9 0 2.7.2 3.8 1.1 4 3.4-.2 2.3-1.3 3.2-4 3.4-3 .2-6 .2-9 0-2.7-.2-3.8-1.1-4-3.4.2-2.3 1.3-3.2 4-3.4Zm-.7 3.4H14M6.5 16.8v1.6M12 16.8v2.2m5.5-2.2v1.6" />,
 );
 
-export const PreferencesIcon = /*#__PURE__*/ createIcon(
+export const DvPreferences = /*#__PURE__*/ createIcon(
   'preferences',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM7 9h2m5 0h3m-5.5-1.6v3.2M7 15h4.5m5.5 0h0m-2.5-1.6v3.2" />,
 );
 
-export const ResizableIcon = /*#__PURE__*/ createIcon(
+export const DvResizable = /*#__PURE__*/ createIcon(
   'resizable',
   <path d="M5.4 4c.5-.1 1-.1 1.5 0 1.4.2 2 1 2.1 2.7.1 3.5.1 7.1 0 10.6-.1 1.7-.7 2.5-2.1 2.7-.5.1-1 .1-1.5 0-1.4-.2-2-1-2.1-2.7-.1-3.5-.1-7.1 0-10.6.1-1.7.7-2.5 2.1-2.7Zm11.7 0c.5-.1 1-.1 1.5 0 1.4.2 2 1 2.1 2.7.1 3.5.1 7.1 0 10.6-.1 1.7-.7 2.5-2.1 2.7-.5.1-1 .1-1.5 0-1.4-.2-2-1-2.1-2.7-.1-3.5-.1-7.1 0-10.6.1-1.7.7-2.5 2.1-2.7ZM12 8.5v7" />,
 );
 
-export const ScrollAreaIcon = /*#__PURE__*/ createIcon(
+export const DvScrollArea = /*#__PURE__*/ createIcon(
   'scrollarea',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM7.2 8.5h6.6M7.2 12h6.6m-6.6 3.5h4.2m5.8-8.3v5.4" />,
 );
 
-export const TreeIcon = /*#__PURE__*/ createIcon(
+export const DvTree = /*#__PURE__*/ createIcon(
   'tree',
   <path d="M6.5 4.2c1.8 0 2.3.5 2.3 2.3s-.5 2.3-2.3 2.3-2.3-.5-2.3-2.3.5-2.3 2.3-2.3Zm5.5 2.3h7.7M6.5 8.8v6.8c0 1.5.7 2.2 2.2 2.2H11M6.5 12.6H11m3.2 0h5.5m-5.5 5.2h5.5" />,
 );
 
-export const WaterfallIcon = /*#__PURE__*/ createIcon(
+export const DvWaterfall = /*#__PURE__*/ createIcon(
   'waterfall',
   <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM6.8 8H11m-1.2 4h4.4M13 16h4.2" />,
 );
-export const InputGroupIcon = /*#__PURE__*/ createIcon(
+export const DvInputGroup = /*#__PURE__*/ createIcon(
   'inputgroup',
   <path d="M7.2 6.4c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.2 4 3.9.1 1.1.1 2.3 0 3.4-.2 2.7-1.3 3.7-4 3.9-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.2-4-3.9-.1-1.1-.1-2.3 0-3.4.2-2.7 1.3-3.7 4-3.9ZM9.4 6.3v11.4M6.3 12h.01M12.8 9.6v4.8M16 12h1.6" />,
 );

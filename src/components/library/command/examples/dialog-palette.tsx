@@ -24,13 +24,13 @@ import {
   DialogTrigger,
 } from '@/components/library/dialog';
 import {
-  FileDocumentIcon,
-  FolderIcon,
-  PlusIcon,
-  SearchIcon,
-  SettingsIcon,
-  UsersIcon,
-} from '@/components/library/soft-icons';
+  DvFileDocument,
+  DvFolder,
+  DvPlus,
+  DvSearch,
+  DvSettings,
+  DvUsers,
+} from '@/components/library/dv-icons';
 
 function CommandDialogPaletteDemo() {
   const [open, setOpen] = useState(false);
@@ -44,7 +44,7 @@ function CommandDialogPaletteDemo() {
           variant="outline"
           className="w-full max-w-xs justify-start text-muted-foreground"
         >
-          <SearchIcon aria-hidden="true" />
+          <DvSearch aria-hidden="true" />
           <span className="flex-1 text-start font-normal">Search workspace…</span>
           <DialogShortcut className="ms-auto inline-flex min-h-6 min-w-6 items-center justify-center rounded-lg border border-border/60 bg-muted/60 px-1.5 font-sans text-xs text-muted-foreground" />
         </DialogTrigger>
@@ -77,14 +77,14 @@ function CommandDialogPaletteDemo() {
                   <CommandGroupLabel>Quick create</CommandGroupLabel>
                   <CommandItem value="New document" shortcut="mod+n">
                     <CommandItemIcon>
-                      <PlusIcon />
+                      <DvPlus />
                     </CommandItemIcon>
                     <CommandItemText>New document</CommandItemText>
                     <CommandShortcut shortcut="mod+n" />
                   </CommandItem>
                   <CommandItem value="New project">
                     <CommandItemIcon>
-                      <FolderIcon />
+                      <DvFolder />
                     </CommandItemIcon>
                     <CommandItemText>New project</CommandItemText>
                   </CommandItem>
@@ -94,19 +94,19 @@ function CommandDialogPaletteDemo() {
                   <CommandGroupLabel>Workspace</CommandGroupLabel>
                   <CommandItem value="Q4 Launch Spec">
                     <CommandItemIcon>
-                      <FileDocumentIcon />
+                      <DvFileDocument />
                     </CommandItemIcon>
                     <CommandItemText>Q4 Launch Spec</CommandItemText>
                   </CommandItem>
                   <CommandItem value="Team directory">
                     <CommandItemIcon>
-                      <UsersIcon />
+                      <DvUsers />
                     </CommandItemIcon>
                     <CommandItemText>Team directory</CommandItemText>
                   </CommandItem>
                   <CommandItem value="Settings">
                     <CommandItemIcon>
-                      <SettingsIcon />
+                      <DvSettings />
                     </CommandItemIcon>
                     <CommandItemText>Settings</CommandItemText>
                   </CommandItem>

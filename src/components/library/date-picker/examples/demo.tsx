@@ -13,7 +13,7 @@ import {
   DatePickerSidebar,
   DatePickerTitle,
 } from '@/components/library/date-picker';
-import { CalendarIcon } from '@/components/library/soft-icons';
+import { DvCalendar } from '@/components/library/dv-icons';
 
 function DatePickerDemo() {
   const titleId = useId();
@@ -24,7 +24,7 @@ function DatePickerDemo() {
       <DatePickerContent aria-labelledby={titleId} aria-describedby={descriptionId}>
         <DatePickerHeader>
           <DatePickerTitle id={titleId}>
-            <CalendarIcon aria-hidden="true" className="size-4 text-muted-foreground" />A date that
+            <DvCalendar aria-hidden="true" className="size-4 text-muted-foreground" />A date that
             works
           </DatePickerTitle>
           <DatePickerDescription id={descriptionId}>

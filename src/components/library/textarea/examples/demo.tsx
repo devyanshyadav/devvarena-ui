@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Badge } from '@/components/library/badge';
-import { FileTextIcon } from '@/components/library/soft-icons';
+import { DvFileText } from '@/components/library/dv-icons';
 import { Textarea } from '@/components/library/textarea';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
 import type { StandardControlSize } from '@/lib/devvarena-ui';
@@ -19,7 +19,7 @@ function TextareaDemo() {
         <Textarea
           size={size}
           label="Release notes"
-          icon={<FileTextIcon />}
+          icon={<DvFileText />}
           value={value}
           onValueChange={setValue}
           placeholder="Summarize what changed in this release…"

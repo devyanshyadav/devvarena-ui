@@ -12,7 +12,7 @@ import { RatingStatesDemo } from '@/components/library/rating/examples/states';
 <ExamplePreview name="Rating" installation={<ComponentSetup name="rating" />} examples={[
   { id: 'default', title: 'Default', description: 'Half-star deselectable rating with live xs to lg sizing and an animated sentiment badge.', preview: <RatingDemo />, code: <ExampleSource file="src/components/library/rating/examples/demo.tsx" /> },
   { id: 'review-form', title: 'Review Form', description: 'Delivery review form combining Rating, Textarea, createRatingController focus, and native FormData submit/reset.', preview: <RatingReviewFormDemo />, code: <ExampleSource file="src/components/library/rating/examples/review-form.tsx" /> },
-  { id: 'states', title: 'Display, Custom Icons & States', description: 'Read-only product average, custom SparkleIcon rating, invalid state, and disabled rating.', preview: <RatingStatesDemo />, code: <ExampleSource file="src/components/library/rating/examples/states.tsx" /> },
+  { id: 'states', title: 'Display, Custom Icons & States', description: 'Read-only product average, custom DvSparkle rating, invalid state, and disabled rating.', preview: <RatingStatesDemo />, code: <ExampleSource file="src/components/library/rating/examples/states.tsx" /> },
 ]}>
 <div className="component-detail">
 
@@ -29,7 +29,7 @@ Place `RatingItem` inside `Rating` to provide the item template. UI SDK repeats 
 | Part / Prop | Purpose |
 | --- | --- |
 | `Rating` | Root group (`value`, `defaultValue`, `onValueChange`, `max`, `step`, `deselectable`, `disabled`, `readOnly`, `required`, `name`, `form`, `loop`, `getValueLabel`, `controller`, `debug`, `size`) |
-| `RatingItem` | Repeated item (`icon` default `<StarIcon />`, JSX or state-based `({ fill, checked, highlighted, disabled, readOnly }) => ReactNode` children, and SDK render props) |
+| `RatingItem` | Repeated item (`icon` default `<DvStar />`, JSX or state-based `({ fill, checked, highlighted, disabled, readOnly }) => ReactNode` children, and SDK render props) |
 | `size` | `xs` (26px), `sm` (32px), `md` (36px), `lg` (40px) — sets `--rating-size` |
 | `createRatingController()` | Programmatic `getValue()`, `setValue(value, details?)`, and `focus()` |
 

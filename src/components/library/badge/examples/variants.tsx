@@ -1,8 +1,8 @@
 import { Badge } from '@/components/library/badge';
 import {
-  PullRequestIcon as GitPullRequest,
-  ShieldCheckIcon as ShieldCheck,
-} from '@/components/library/soft-icons';
+  DvPullRequest as GitPullRequest,
+  DvShieldCheck as ShieldCheck,
+} from '@/components/library/dv-icons';
 
 export function BadgeIconsDemo() {
   return (

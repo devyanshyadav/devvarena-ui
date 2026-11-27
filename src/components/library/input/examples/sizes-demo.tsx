@@ -1,5 +1,5 @@
+import { DvUser } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
-import { UserIcon } from '@/components/library/soft-icons';
 
 export function InputSizesDemo() {
   return (
@@ -9,7 +9,7 @@ export function InputSizesDemo() {
         label="Extra small"
         labelVariant="floating"
         name="xsName"
-        icon={<UserIcon />}
+        icon={<DvUser />}
         description="h-7 — 28px control height."
       />
       <Input
@@ -17,7 +17,7 @@ export function InputSizesDemo() {
         label="Small"
         labelVariant="floating"
         name="smallName"
-        icon={<UserIcon />}
+        icon={<DvUser />}
         description="h-8 — 32px control height."
       />
       <Input
@@ -25,7 +25,7 @@ export function InputSizesDemo() {
         label="Default"
         labelVariant="floating"
         name="defaultName"
-        icon={<UserIcon />}
+        icon={<DvUser />}
         description="h-10 — 40px control height."
       />
       <Input
@@ -33,7 +33,7 @@ export function InputSizesDemo() {
         label="Large"
         labelVariant="wave"
         name="largeName"
-        icon={<UserIcon />}
+        icon={<DvUser />}
         description="h-12 — 48px control height."
       />
     </div>

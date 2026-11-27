@@ -14,15 +14,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/library/dropdown-menu';
-import { Separator } from '@/components/library/separator';
 import {
-  DotsIcon,
-  ExternalLinkIcon,
-  GitBranchIcon,
-  LinkIcon,
-  RefreshIcon,
-  RotateLeftIcon,
-} from '@/components/library/soft-icons';
+  DvDots,
+  DvExternalLink,
+  DvGitBranch,
+  DvLink,
+  DvRefresh,
+  DvRotateLeft,
+} from '@/components/library/dv-icons';
+import { Separator } from '@/components/library/separator';
 
 type Deployment = {
   id: string;
@@ -103,7 +103,7 @@ function DropdownMenuDeploymentsDemo() {
                   </Badge>
                 </div>
                 <p className="m-0 mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
-                  <GitBranchIcon aria-hidden="true" className="size-3 shrink-0" />
+                  <DvGitBranch aria-hidden="true" className="size-3 shrink-0" />
                   <span className="truncate font-mono">{deployment.branch}</span>
                 </p>
               </div>
@@ -115,7 +115,7 @@ function DropdownMenuDeploymentsDemo() {
                 size="icon-sm"
                 aria-label={`Actions for ${deployment.env}`}
               >
-                <DotsIcon aria-hidden="true" />
+                <DvDots aria-hidden="true" />
               </DropdownMenuTrigger>
             </li>
           </Fragment>
@@ -150,13 +150,13 @@ function DropdownMenuDeploymentsDemo() {
                   </DropdownMenuLabel>
                   <DropdownMenuItem value="redeploy">
                     <DropdownMenuItemIcon>
-                      <RefreshIcon />
+                      <DvRefresh />
                     </DropdownMenuItemIcon>
                     Redeploy build
                   </DropdownMenuItem>
                   <DropdownMenuItem value="copy-url">
                     <DropdownMenuItemIcon>
-                      <LinkIcon />
+                      <DvLink />
                     </DropdownMenuItemIcon>
                     Copy deployment URL
                   </DropdownMenuItem>
@@ -170,7 +170,7 @@ function DropdownMenuDeploymentsDemo() {
                     }
                   >
                     <DropdownMenuItemIcon>
-                      <ExternalLinkIcon />
+                      <DvExternalLink />
                     </DropdownMenuItemIcon>
                     Inspect logs
                   </DropdownMenuItem>
@@ -178,7 +178,7 @@ function DropdownMenuDeploymentsDemo() {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem value="rollback" destructive disabled={!payload.canRollback}>
                   <DropdownMenuItemIcon>
-                    <RotateLeftIcon />
+                    <DvRotateLeft />
                   </DropdownMenuItemIcon>
                   Rollback release
                 </DropdownMenuItem>

@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { DvUser } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
-import { UserIcon } from '@/components/library/soft-icons';
 
 export function InputControlledDemo() {
   const [username, setUsername] = useState('');
@@ -19,7 +19,7 @@ export function InputControlledDemo() {
         onValueChange={setUsername}
         maxLength={24}
         aria-invalid={invalid}
-        icon={<UserIcon />}
+        icon={<DvUser />}
         description={
           invalid
             ? 'Use at least 3 characters.'

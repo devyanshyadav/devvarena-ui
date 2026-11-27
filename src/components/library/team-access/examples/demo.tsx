@@ -19,6 +19,19 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/library/dropdown-menu';
+import {
+  DvClock,
+  DvCopy,
+  DvDots,
+  DvMail,
+  DvRotateLeft,
+  DvSend,
+  DvShieldCheck,
+  DvTrash,
+  DvUser,
+  DvUsers,
+} from '@/components/library/dv-icons';
+import { DvCanvasGrid, DvTray } from '@/components/library/dv-illustrations';
 import { Input } from '@/components/library/input';
 import {
   List,
@@ -42,22 +55,6 @@ import {
   SelectValue,
 } from '@/components/library/select';
 import { Separator } from '@/components/library/separator';
-import {
-  ClockIcon,
-  CopyIcon,
-  DotsIcon,
-  MailIcon,
-  RotateLeftIcon,
-  SendIcon,
-  ShieldCheckIcon,
-  TrashIcon,
-  UserIcon,
-  UsersIcon,
-} from '@/components/library/soft-icons';
-import {
-  EmptyInboxIllustration,
-  EmptyWorkspaceIllustration,
-} from '@/components/library/soft-illustrations';
 import {
   inviteFormClassName,
   memberInitials,
@@ -104,8 +101,8 @@ export function TeamAccessDemo() {
       <CardHeader>
         <CardHeaderText>
           <CardTitle as="h2" id={`${id}-title`} className="flex max-w-none items-center gap-2.5">
-            <UsersIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />A
-            little room for your team
+            <DvUsers aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />A little
+            room for your team
           </CardTitle>
           <CardDescription>
             Invite someone to your workspace and choose what they can access.
@@ -137,7 +134,7 @@ export function TeamAccessDemo() {
             label="Email address"
             labelVariant="floating"
             variant="outline"
-            icon={<MailIcon />}
+            icon={<DvMail />}
             name="email"
             type="email"
             autoComplete="email"
@@ -154,18 +151,18 @@ export function TeamAccessDemo() {
               mobileTitle="Invitation role"
               className="md:min-w-44"
             >
-              <SelectItem value="member" icon={<UserIcon />}>
+              <SelectItem value="member" icon={<DvUser />}>
                 <SelectItemText>Member</SelectItemText>
                 <SelectItemIndicator />
               </SelectItem>
-              <SelectItem value="admin" icon={<ShieldCheckIcon />}>
+              <SelectItem value="admin" icon={<DvShieldCheck />}>
                 <SelectItemText>Admin</SelectItemText>
                 <SelectItemIndicator />
               </SelectItem>
             </SelectContent>
           </Select>
           <Button type="submit">
-            <SendIcon aria-hidden="true" />
+            <DvSend aria-hidden="true" />
             Invite
           </Button>
         </form>
@@ -183,9 +180,9 @@ export function TeamAccessDemo() {
                   className="m-0 flex w-full items-center gap-2 text-sm font-medium"
                 >
                   {pending ? (
-                    <ClockIcon aria-hidden="true" className="size-4 text-muted-foreground" />
+                    <DvClock aria-hidden="true" className="size-4 text-muted-foreground" />
                   ) : (
-                    <UsersIcon aria-hidden="true" className="size-4 text-muted-foreground" />
+                    <DvUsers aria-hidden="true" className="size-4 text-muted-foreground" />
                   )}
                   {pending ? 'Pending invitations' : 'People with access'}
                   <Badge size="sm" icon={null} className="ms-auto tabular-nums">
@@ -230,7 +227,7 @@ export function TeamAccessDemo() {
                             <Badge
                               size="sm"
                               status={person.role === 'admin' ? 'success' : 'neutral'}
-                              icon={person.role === 'admin' ? <ShieldCheckIcon /> : <UserIcon />}
+                              icon={person.role === 'admin' ? <DvShieldCheck /> : <DvUser />}
                             >
                               {person.role === 'admin' ? 'Admin' : 'Member'}
                             </Badge>
@@ -240,7 +237,7 @@ export function TeamAccessDemo() {
                                 size="icon"
                                 aria-label={`Manage ${person.name}`}
                               >
-                                <DotsIcon aria-hidden="true" />
+                                <DvDots aria-hidden="true" />
                               </DropdownMenuTrigger>
                               <DropdownMenuContent mobileTitle={`Manage ${person.name}`}>
                                 <DropdownMenuItem
@@ -258,7 +255,7 @@ export function TeamAccessDemo() {
                                     setMessage(`Role updated for ${person.name}.`);
                                   }}
                                 >
-                                  <ShieldCheckIcon aria-hidden="true" />
+                                  <DvShieldCheck aria-hidden="true" />
                                   Make {person.role === 'admin' ? 'member' : 'admin'}
                                 </DropdownMenuItem>
                                 {pending && (
@@ -269,7 +266,7 @@ export function TeamAccessDemo() {
                                       )
                                     }
                                   >
-                                    <RotateLeftIcon aria-hidden="true" />
+                                    <DvRotateLeft aria-hidden="true" />
                                     Resend invitation
                                   </DropdownMenuItem>
                                 )}
@@ -285,7 +282,7 @@ export function TeamAccessDemo() {
                                     }
                                   }}
                                 >
-                                  <CopyIcon aria-hidden="true" />
+                                  <DvCopy aria-hidden="true" />
                                   Copy email address
                                 </DropdownMenuItem>
                                 <Separator className="my-1" />
@@ -309,7 +306,7 @@ export function TeamAccessDemo() {
                                     );
                                   }}
                                 >
-                                  <TrashIcon aria-hidden="true" />
+                                  <DvTrash aria-hidden="true" />
                                   {pending ? 'Revoke invitation' : 'Remove access'}
                                 </DropdownMenuItem>
                               </DropdownMenuContent>
@@ -323,9 +320,9 @@ export function TeamAccessDemo() {
               ) : (
                 <ListEmpty className="flex-row items-center gap-4 py-5 text-start md:gap-4">
                   {pending ? (
-                    <EmptyInboxIllustration className="w-28 shrink-0" />
+                    <DvTray className="w-28 shrink-0" />
                   ) : (
-                    <EmptyWorkspaceIllustration className="w-28 shrink-0" />
+                    <DvCanvasGrid className="w-28 shrink-0" />
                   )}
                   <div className="min-w-0 space-y-1">
                     <p className="m-0 text-sm font-medium text-foreground">

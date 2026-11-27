@@ -1,15 +1,15 @@
 import { useId } from 'react';
 import { Button } from '@/components/library/button';
-import { EmptyInboxIllustration } from '@/components/library/soft-illustrations';
+import { DvTray } from '@/components/library/dv-illustrations';
 
-export function SoftIllustrationsEmptyDemo() {
+export function DvIllustrationsEmptyDemo() {
   const titleId = useId();
   return (
     <section
       aria-labelledby={titleId}
       className="flex w-full max-w-sm flex-col items-center rounded-xl border border-border bg-card px-6 py-8 text-center"
     >
-      <EmptyInboxIllustration className="mb-3 w-44" />
+      <DvTray className="mb-3 w-44" />
       <h3 id={titleId} className="text-sm font-semibold">
         You're all caught up
       </h3>

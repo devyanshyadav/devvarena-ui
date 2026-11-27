@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
+import { DvCloudUpload, DvPause, DvPlay, DvRotateLeft } from '@/components/library/dv-icons';
 import {
   Progress,
   ProgressLabel,
@@ -10,12 +11,6 @@ import {
   ProgressValue,
   type ProgressVariant,
 } from '@/components/library/progress';
-import {
-  CloudUploadIcon,
-  PauseIcon,
-  PlayIcon,
-  RotateLeftIcon,
-} from '@/components/library/soft-icons';
 
 type TransferPhase = 'connecting' | 'uploading' | 'paused' | 'complete';
 
@@ -71,7 +66,7 @@ function ProgressLiveTransferDemo({ startComplete = false }: { startComplete?: b
     <div className="w-full max-w-md space-y-4 rounded-lg border border-border bg-card p-4 shadow-sm">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          <CloudUploadIcon aria-hidden="true" className="size-4 shrink-0 text-primary" />
+          <DvCloudUpload aria-hidden="true" className="size-4 shrink-0 text-primary" />
           <span className="truncate text-sm font-medium text-foreground">release-v2.14.tar.gz</span>
         </div>
         <Badge size="xs" status={badgeStatus} icon={null}>
@@ -107,7 +102,7 @@ function ProgressLiveTransferDemo({ startComplete = false }: { startComplete?: b
       <div className="flex flex-wrap items-center gap-2">
         {phase === 'uploading' ? (
           <Button size="xs" variant="secondary" onClick={() => setPhase('paused')}>
-            <PauseIcon aria-hidden="true" />
+            <DvPause aria-hidden="true" />
             Pause
           </Button>
         ) : (
@@ -121,7 +116,7 @@ function ProgressLiveTransferDemo({ startComplete = false }: { startComplete?: b
               setPhase('uploading');
             }}
           >
-            <PlayIcon aria-hidden="true" />
+            <DvPlay aria-hidden="true" />
             {phase === 'complete' ? 'Replay' : 'Resume'}
           </Button>
         )}
@@ -133,7 +128,7 @@ function ProgressLiveTransferDemo({ startComplete = false }: { startComplete?: b
             setPhase('connecting');
           }}
         >
-          <RotateLeftIcon aria-hidden="true" />
+          <DvRotateLeft aria-hidden="true" />
           Restart (indeterminate)
         </Button>
       </div>

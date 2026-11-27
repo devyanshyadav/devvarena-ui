@@ -1,6 +1,7 @@
 //#region imports
 'use client';
 
+import { DvFolder, DvGlobe, DvWindow } from '@/components/library/dv-icons';
 import {
   Select,
   SelectClear,
@@ -20,12 +21,11 @@ import {
   SelectValue,
   SelectValueIcon,
 } from '@/components/library/select';
-import { FolderIcon, GlobeIcon, WindowIcon } from '@/components/library/soft-icons';
 
 const sources = [
-  { id: 'workspace', label: 'Workspace files', Icon: FolderIcon },
-  { id: 'page', label: 'Current page', Icon: WindowIcon },
-  { id: 'web', label: 'Public web', Icon: GlobeIcon },
+  { id: 'workspace', label: 'Workspace files', Icon: DvFolder },
+  { id: 'page', label: 'Current page', Icon: DvWindow },
+  { id: 'web', label: 'Public web', Icon: DvGlobe },
 ];
 
 const projectGroups = [

@@ -10,20 +10,20 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/library/dialog';
-import { CloudUploadIcon, SparkleIcon } from '@/components/library/soft-icons';
+import { DvCloudUpload, DvSparkle } from '@/components/library/dv-icons';
 
 function DialogDemo() {
   return (
     <Dialog closeOnOutsidePress={false}>
       <DialogTrigger variant="primary">
-        <CloudUploadIcon aria-hidden="true" />
+        <DvCloudUpload aria-hidden="true" />
         Deploy to production
       </DialogTrigger>
       <DialogContent>
         <DialogHeader className="bg-none">
           <div className="flex items-center gap-2">
             <span className="flex size-7 items-center justify-center rounded-md bg-primary/10 text-primary">
-              <SparkleIcon aria-hidden="true" className="size-4" />
+              <DvSparkle aria-hidden="true" className="size-4" />
             </span>
             <DialogTitle>Deploy project changes</DialogTitle>
           </div>

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
+import { DvUser } from '@/components/library/dv-icons';
 import {
   Select,
   SelectContent,
@@ -14,7 +15,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/library/select';
-import { UserIcon } from '@/components/library/soft-icons';
 
 type Member = {
   id: number;
@@ -74,7 +74,7 @@ function SelectTriageFormDemo() {
                 <SelectItem
                   key={member.id}
                   value={member}
-                  icon={<UserIcon />}
+                  icon={<DvUser />}
                   description={member.email}
                 >
                   <SelectItemText>{member.name}</SelectItemText>

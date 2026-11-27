@@ -3,8 +3,8 @@
 import { Fragment, useEffect, useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
+import { DvArchive, DvLink, DvRotateLeft } from '@/components/library/dv-icons';
 import { Separator } from '@/components/library/separator';
-import { ArchiveIcon, LinkIcon, RotateLeftIcon } from '@/components/library/soft-icons';
 import { createToaster, ToastRegion } from '@/components/library/toast';
 
 type Project = {
@@ -91,7 +91,7 @@ function ToastDemo() {
                   aria-label={`Share ${project.name}`}
                   onClick={() => shareProject(project)}
                 >
-                  <LinkIcon aria-hidden="true" />
+                  <DvLink aria-hidden="true" />
                 </Button>
                 {project.archived ? (
                   <Button
@@ -106,12 +106,12 @@ function ToastDemo() {
                       setEventLog(`Restored ${project.name}.`);
                     }}
                   >
-                    <RotateLeftIcon aria-hidden="true" />
+                    <DvRotateLeft aria-hidden="true" />
                     Restore
                   </Button>
                 ) : (
                   <Button size="xs" variant="secondary" onClick={() => archiveProject(project)}>
-                    <ArchiveIcon aria-hidden="true" />
+                    <DvArchive aria-hidden="true" />
                     Archive
                   </Button>
                 )}

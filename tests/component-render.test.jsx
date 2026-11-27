@@ -901,10 +901,10 @@ test('notification swipe is enabled by actions alone and omitted without actions
   expect(swipe).toContain('aria-expanded="false"');
 });
 
-describe('soft illustration render contracts', () => {
+describe('Dv illustration render contracts', () => {
   test('all scenes are decorative by default and accept accessible names and native props', async () => {
     const { illustrationRegistry } = await import(
-      '../src/components/library/soft-illustrations/registry'
+      '../src/components/library/dv-illustrations/registry'
     );
     for (const Illustration of Object.values(illustrationRegistry)) {
       const decorative = render(<Illustration />);
@@ -919,11 +919,11 @@ describe('soft illustration render contracts', () => {
     }
   });
   test('multiple scenes have independent gradient IDs and preserve local theme overrides', async () => {
-    const { EmptyInboxIllustration } = await import('../src/components/library/soft-illustrations');
+    const { DvTray } = await import('../src/components/library/dv-illustrations');
     const html = render(
       <>
-        <EmptyInboxIllustration style={{ '--illustration-accent': 'var(--chart-2)' }} />
-        <EmptyInboxIllustration aria-labelledby="state-title" />
+        <DvTray style={{ '--illustration-accent': 'var(--chart-2)' }} />
+        <DvTray aria-labelledby="state-title" />
       </>,
     );
     const ids = [...html.matchAll(/<linearGradient id="([^"]+)"/g)].map((match) => match[1]);

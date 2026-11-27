@@ -9,8 +9,8 @@ import {
   AccordionTrigger,
 } from '@/components/library/accordion';
 import { Badge } from '@/components/library/badge';
+import { DvSearch } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
-import { SearchIcon } from '@/components/library/soft-icons';
 
 const articles = [
   {
@@ -82,7 +82,7 @@ function AccordionFaqSearchDemo() {
       <div className="flex items-center gap-2">
         <Input
           size="sm"
-          icon={<SearchIcon />}
+          icon={<DvSearch />}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search help articles (try “SSO” or “audit”)…"

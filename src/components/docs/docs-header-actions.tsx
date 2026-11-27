@@ -13,7 +13,7 @@ import {
 } from 'react';
 import { flushSync } from 'react-dom';
 import { Button } from '@/components/library/button';
-import { MoonIcon, SunIcon } from '@/components/library/soft-icons';
+import { DvMoon, DvSun } from '@/components/library/dv-icons';
 import { SiteThemeContext, SiteThemePicker } from '@/components/theme/site-theme';
 import { type SiteTheme, siteThemeVars } from '@/lib/theme/site-themes';
 import { cn } from '@/lib/utils';
@@ -157,7 +157,7 @@ export function DocsThemeControls({ stageRef }: { stageRef?: RefObject<HTMLEleme
           }}
         >
           <span aria-hidden="true" className="relative">
-            <MoonIcon
+            <DvMoon
               className={cn(
                 'absolute inset-0',
                 isDark
@@ -165,7 +165,7 @@ export function DocsThemeControls({ stageRef }: { stageRef?: RefObject<HTMLEleme
                   : 'motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-75 motion-safe:spin-in-[-90deg] duration-200',
               )}
             />
-            <SunIcon
+            <DvSun
               className={cn(
                 'absolute inset-0',
                 isDark

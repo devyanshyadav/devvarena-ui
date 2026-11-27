@@ -14,8 +14,8 @@ import { notFound } from 'next/navigation';
 import { ComponentDocsPage } from '@/components/docs/component-docs-page';
 import { getMDXComponents } from '@/components/docs/mdx';
 import { Button, buttonVariants } from '@/components/library/button';
+import { DvArrowLeft, DvArrowRight } from '@/components/library/dv-icons';
 import { InputGroup, InputGroupItem } from '@/components/library/input-group';
-import { ArrowLeftIcon, ArrowRightIcon } from '@/components/library/soft-icons';
 import { docsShowcaseRoots } from '@/lib/docs/docs-path';
 import { appName, getPageImageUrl, getPageMarkdownUrl } from '@/lib/docs/shared';
 import { source } from '@/lib/docs/source';
@@ -102,11 +102,11 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
                   title={typeof previous.name === 'string' ? previous.name : undefined}
                   className={buttonVariants({ variant: 'outline', size: 'icon-sm' })}
                 >
-                  <ArrowLeftIcon aria-hidden="true" />
+                  <DvArrowLeft aria-hidden="true" />
                 </Link>
               ) : (
                 <Button variant="outline" size="icon-sm" disabled aria-label="No previous page">
-                  <ArrowLeftIcon aria-hidden="true" />
+                  <DvArrowLeft aria-hidden="true" />
                 </Button>
               )}
             </InputGroupItem>
@@ -118,11 +118,11 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
                   title={typeof next.name === 'string' ? next.name : undefined}
                   className={buttonVariants({ variant: 'outline', size: 'icon-sm' })}
                 >
-                  <ArrowRightIcon aria-hidden="true" />
+                  <DvArrowRight aria-hidden="true" />
                 </Link>
               ) : (
                 <Button variant="outline" size="icon-sm" disabled aria-label="No next page">
-                  <ArrowRightIcon aria-hidden="true" />
+                  <DvArrowRight aria-hidden="true" />
                 </Button>
               )}
             </InputGroupItem>

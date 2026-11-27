@@ -19,13 +19,13 @@ import {
   DropdownMenuTrigger,
 } from '@/components/library/dropdown-menu';
 import {
-  DotsIcon,
-  DownloadIcon,
-  HeadphonesIcon,
-  PlusIcon,
-  ShareIcon,
-  TrashIcon,
-} from '@/components/library/soft-icons';
+  DvDots,
+  DvDownload,
+  DvHeadphones,
+  DvPlus,
+  DvShare,
+  DvTrash,
+} from '@/components/library/dv-icons';
 
 function DropdownMenuActionSheetDemo() {
   const [open, setOpen] = useState(false);
@@ -39,7 +39,7 @@ function DropdownMenuActionSheetDemo() {
       <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-3.5 py-2.5 shadow-sm">
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-            <HeadphonesIcon aria-hidden="true" className="size-5" />
+            <DvHeadphones aria-hidden="true" className="size-5" />
           </span>
           <div className="min-w-0">
             <p className="m-0 truncate text-sm font-medium text-foreground">Midnight Frequencies</p>
@@ -58,7 +58,7 @@ function DropdownMenuActionSheetDemo() {
               focusableWhenDisabled
               aria-label="Share unavailable offline"
             >
-              <ShareIcon aria-hidden="true" />
+              <DvShare aria-hidden="true" />
             </DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuItem value="share">Share</DropdownMenuItem>
@@ -76,14 +76,14 @@ function DropdownMenuActionSheetDemo() {
             onAction={(value) => setStatus(`Selected "${value}" for Midnight Frequencies.`)}
           >
             <DropdownMenuTrigger variant="ghost" size="icon-sm" aria-label="Track options">
-              <DotsIcon aria-hidden="true" />
+              <DvDots aria-hidden="true" />
             </DropdownMenuTrigger>
             <DropdownMenuContent mobileTitle="Midnight Frequencies" aria-label="Track options">
               <DropdownMenuGroup>
                 <DropdownMenuSub delay={120}>
                   <DropdownMenuSubTrigger>
                     <DropdownMenuItemIcon>
-                      <PlusIcon />
+                      <DvPlus />
                     </DropdownMenuItemIcon>
                     Add to playlist
                   </DropdownMenuSubTrigger>
@@ -103,7 +103,7 @@ function DropdownMenuActionSheetDemo() {
                   onCheckedChange={setOffline}
                 >
                   <DropdownMenuItemIcon>
-                    <DownloadIcon />
+                    <DvDownload />
                   </DropdownMenuItemIcon>
                   Keep downloaded
                   <DropdownMenuItemIndicator keepMounted />
@@ -126,7 +126,7 @@ function DropdownMenuActionSheetDemo() {
 
               <DropdownMenuItem value="Remove from queue" destructive>
                 <DropdownMenuItemIcon>
-                  <TrashIcon />
+                  <DvTrash />
                 </DropdownMenuItemIcon>
                 Remove from queue
               </DropdownMenuItem>

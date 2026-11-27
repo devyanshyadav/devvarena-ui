@@ -12,6 +12,7 @@ import {
   useState,
 } from 'react';
 import { Button } from '@/components/library/button';
+import { DvCaretLeft, DvCaretRight } from '@/components/library/dv-icons';
 import { InputGroup, InputGroupItem } from '@/components/library/input-group';
 import {
   Select,
@@ -22,7 +23,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/library/select';
-import { CaretLeftIcon, CaretRightIcon } from '@/components/library/soft-icons';
 import { getPreviewAgent } from '@/lib/preview/preview-agent';
 import { parseSiteTheme, type SiteTheme, siteThemeVars } from '@/lib/theme/site-themes';
 import { cn } from '@/lib/utils';
@@ -379,7 +379,7 @@ function HomeThemePreview({ children }: { children: ReactNode }) {
                   if (previous) setSelection(previous.value);
                 }}
               >
-                <CaretLeftIcon aria-hidden="true" className="rtl:rotate-180" />
+                <DvCaretLeft aria-hidden="true" className="rtl:rotate-180" />
               </Button>
             </InputGroupItem>
             <InputGroupItem>
@@ -432,7 +432,7 @@ function HomeThemePreview({ children }: { children: ReactNode }) {
                   if (next) setSelection(next.value);
                 }}
               >
-                <CaretRightIcon aria-hidden="true" className="rtl:rotate-180" />
+                <DvCaretRight aria-hidden="true" className="rtl:rotate-180" />
               </Button>
             </InputGroupItem>
           </InputGroup>

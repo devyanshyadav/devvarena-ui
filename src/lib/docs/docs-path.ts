@@ -1,6 +1,6 @@
 const REGISTRY_DOCS_SECTION = {
-  'soft-icons': 'icons',
-  'soft-illustrations': 'illustrations',
+  'dv-icons': 'icons',
+  'dv-illustrations': 'illustrations',
 } as const satisfies Record<string, 'icons' | 'illustrations'>;
 
 export const docsShowcaseRoots = new Set(['components', 'icons', 'illustrations']);

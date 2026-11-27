@@ -1,5 +1,6 @@
 'use client';
 
+import { DvStar } from '@/components/library/dv-icons';
 import {
   Select,
   SelectContent,
@@ -11,7 +12,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/library/select';
-import { StarIcon } from '@/components/library/soft-icons';
 
 const views = [
   { value: 'list', label: 'List' },
@@ -32,7 +32,7 @@ function SelectCustomIndicatorDemo() {
             <SelectItem key={value} value={value}>
               <SelectItemText>{label}</SelectItemText>
               <SelectItemIndicator>
-                <StarIcon className="size-4 fill-current" />
+                <DvStar className="size-4 fill-current" />
               </SelectItemIndicator>
             </SelectItem>
           ))}

@@ -8,28 +8,28 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from '@/components/library/accordion';
-import { ClockIcon, GlobeIcon, PackageIcon } from '@/components/library/soft-icons';
+import { DvClock, DvGlobe, DvPackage } from '@/components/library/dv-icons';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
 import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 const faqs = [
   {
     value: 'delivery',
-    icon: PackageIcon,
+    icon: DvPackage,
     question: 'When will my order arrive?',
     answer:
       'Standard orders ship within 24 hours and arrive in 3–5 business days. Express orders placed before 2 PM ship the same day.',
   },
   {
     value: 'returns',
-    icon: ClockIcon,
+    icon: DvClock,
     question: 'How do returns and exchanges work?',
     answer:
       'Start a prepaid return from your order history within 30 days of delivery. Refunds reach your original payment method in 3–5 business days.',
   },
   {
     value: 'international',
-    icon: GlobeIcon,
+    icon: DvGlobe,
     question: 'Do you ship internationally?',
     answer:
       'Yes — we ship to 45+ countries with duties and taxes calculated upfront at checkout so there are no surprise customs fees.',

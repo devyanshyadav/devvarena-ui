@@ -21,6 +21,15 @@ import {
   CodeBlockHeader,
   CodeBlockTitle,
 } from '@/components/library/code-block';
+import {
+  DvAgent,
+  DvClock,
+  DvDrag,
+  DvJson,
+  DvRefresh,
+  DvRotateLeft,
+  DvSliders,
+} from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
 import { InputGroup, InputGroupItem } from '@/components/library/input-group';
 import {
@@ -34,15 +43,6 @@ import {
   PopoverTrigger,
 } from '@/components/library/popover';
 import { Separator } from '@/components/library/separator';
-import {
-  AgentIcon,
-  ClockIcon,
-  DragIcon,
-  JsonIcon,
-  RefreshIcon,
-  RotateLeftIcon,
-  SlidersIcon,
-} from '@/components/library/soft-icons';
 import { Tabs, TabsList, TabsTab, TabsTabIcon, TabsTabLabel } from '@/components/library/tabs';
 import { getComponentIcon } from '@/lib/docs/component-icons';
 import { getPreviewAgent, snapshotWithin } from '@/lib/preview/preview-agent';
@@ -376,7 +376,7 @@ export function PreviewAgentButton({
         aria-keyshortcuts={ariaKeyshortcuts('mod+shift+a')}
       >
         {' '}
-        <AgentIcon aria-hidden="true" />
+        <DvAgent aria-hidden="true" />
         Agent
       </PopoverTrigger>
       <ConsoleWindow className="contents">
@@ -419,7 +419,7 @@ export function PreviewAgentButton({
                   title="Drag or use arrow keys to move. Double-click to reset."
                   className="grid size-6 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted focus-visible:outline-2 active:cursor-grabbing"
                 >
-                  <DragIcon aria-hidden="true" className="pointer-events-none size-3.5" />
+                  <DvDrag aria-hidden="true" className="pointer-events-none size-3.5" />
                 </ConsoleMoveHandle>
                 <PopoverTitle className="whitespace-nowrap text-xs font-semibold">
                   Agent Console
@@ -433,13 +433,13 @@ export function PreviewAgentButton({
                   <TabsList variant="pill" size="xs" aria-label="Agent console view">
                     <TabsTab value="ui">
                       <TabsTabIcon>
-                        <SlidersIcon aria-hidden="true" />
+                        <DvSliders aria-hidden="true" />
                       </TabsTabIcon>
                       <TabsTabLabel>UI</TabsTabLabel>
                     </TabsTab>
                     <TabsTab value="history">
                       <TabsTabIcon>
-                        <ClockIcon aria-hidden="true" />
+                        <DvClock aria-hidden="true" />
                       </TabsTabIcon>
                       <TabsTabLabel>
                         History{historyEntries.length > 0 ? ` (${historyEntries.length})` : ''}
@@ -447,7 +447,7 @@ export function PreviewAgentButton({
                     </TabsTab>
                     <TabsTab value="json">
                       <TabsTabIcon>
-                        <JsonIcon aria-hidden="true" />
+                        <DvJson aria-hidden="true" />
                       </TabsTabIcon>
                       <TabsTabLabel>JSON</TabsTabLabel>
                     </TabsTab>
@@ -461,7 +461,7 @@ export function PreviewAgentButton({
                   className="text-muted-foreground"
                   onClick={() => void refresh()}
                 >
-                  <RefreshIcon />
+                  <DvRefresh />
                 </Button>
               </div>
             </PopoverHeader>
@@ -488,7 +488,7 @@ export function PreviewAgentButton({
                           )
                         }
                       >
-                        <RotateLeftIcon aria-hidden="true" />
+                        <DvRotateLeft aria-hidden="true" />
                         Undo agent
                       </Button>
                       <Button

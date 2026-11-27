@@ -1,6 +1,6 @@
 'use client';
 
-import { FileTextIcon, FolderIcon } from '@/components/library/soft-icons';
+import { DvFileText, DvFolder } from '@/components/library/dv-icons';
 import {
   Tree,
   TreeGroup,
@@ -20,26 +20,26 @@ export function TreeDemo() {
       <TreeItem value="src">
         <TreeItemLabel>
           <TreeItemIndicator />
-          <FolderIcon aria-hidden="true" />
+          <DvFolder aria-hidden="true" />
           src
         </TreeItemLabel>
         <TreeGroup>
           <TreeItem value="src/index.ts">
             <TreeItemLabel>
-              <FileTextIcon aria-hidden="true" />
+              <DvFileText aria-hidden="true" />
               index.ts
             </TreeItemLabel>
           </TreeItem>
           <TreeItem value="src/components">
             <TreeItemLabel>
               <TreeItemIndicator />
-              <FolderIcon aria-hidden="true" />
+              <DvFolder aria-hidden="true" />
               components
             </TreeItemLabel>
             <TreeGroup>
               <TreeItem value="src/components/button.tsx">
                 <TreeItemLabel>
-                  <FileTextIcon aria-hidden="true" />
+                  <DvFileText aria-hidden="true" />
                   button.tsx
                 </TreeItemLabel>
               </TreeItem>
@@ -49,7 +49,7 @@ export function TreeDemo() {
       </TreeItem>
       <TreeItem value="README.md">
         <TreeItemLabel>
-          <FileTextIcon aria-hidden="true" />
+          <DvFileText aria-hidden="true" />
           README.md
         </TreeItemLabel>
       </TreeItem>

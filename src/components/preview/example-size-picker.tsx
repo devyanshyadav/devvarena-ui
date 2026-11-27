@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { Button } from '@/components/library/button';
+import { DvCaretLeft, DvCaretRight } from '@/components/library/dv-icons';
 import { InputGroup, InputGroupItem } from '@/components/library/input-group';
 import {
   Select,
@@ -13,7 +14,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/library/select';
-import { CaretLeftIcon, CaretRightIcon } from '@/components/library/soft-icons';
 import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 const sizeItems: { value: StandardControlSize; label: string }[] = [
@@ -44,7 +44,7 @@ function ExampleSizePicker({ label, size, onSizeChange }: ExampleSizePickerProps
           disabled={!previous}
           onClick={() => previous && onSizeChange(previous.value)}
         >
-          <CaretLeftIcon aria-hidden="true" className="rtl:rotate-180" />
+          <DvCaretLeft aria-hidden="true" className="rtl:rotate-180" />
         </Button>
       </InputGroupItem>
       <InputGroupItem>
@@ -79,7 +79,7 @@ function ExampleSizePicker({ label, size, onSizeChange }: ExampleSizePickerProps
           disabled={!next}
           onClick={() => next && onSizeChange(next.value)}
         >
-          <CaretRightIcon aria-hidden="true" className="rtl:rotate-180" />
+          <DvCaretRight aria-hidden="true" className="rtl:rotate-180" />
         </Button>
       </InputGroupItem>
     </InputGroup>

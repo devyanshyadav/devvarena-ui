@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
+import { DvArrowRight, DvSparkle } from '@/components/library/dv-icons';
 import { Separator } from '@/components/library/separator';
-import { ArrowRightIcon, SparkleIcon } from '@/components/library/soft-icons';
 import { createInputController, Textarea } from '@/components/library/textarea';
 
 const quickPrompts = [
@@ -32,7 +32,7 @@ function TextareaComposerDemo() {
       <div className="grid gap-2 rounded-lg border border-border bg-card p-3">
         <div className="flex items-center justify-between gap-2">
           <span className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-            <SparkleIcon aria-hidden="true" className="size-3.5 text-primary" />
+            <DvSparkle aria-hidden="true" className="size-3.5 text-primary" />
             Release thread
           </span>
           <Badge variant="soft" size="xs">
@@ -95,7 +95,7 @@ function TextareaComposerDemo() {
             onClick={() => send(draft)}
           >
             Send
-            <ArrowRightIcon aria-hidden="true" className="size-3.5 rtl:rotate-180" />
+            <DvArrowRight aria-hidden="true" className="size-3.5 rtl:rotate-180" />
           </Button>
         </div>
       </div>

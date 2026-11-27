@@ -1,6 +1,7 @@
 'use client';
 import { useId, useState } from 'react';
 import { Button } from '@/components/library/button';
+import { DvBolt } from '@/components/library/dv-icons';
 import {
   EnergySlider,
   EnergySliderControl,
@@ -12,7 +13,6 @@ import {
   EnergySliderTrack,
   EnergySliderValue,
 } from '@/components/library/energy-slider';
-import { BoltIcon } from '@/components/library/soft-icons';
 
 export function EnergySliderControlledDemo() {
   const id = useId();
@@ -37,7 +37,7 @@ export function EnergySliderControlledDemo() {
           <EnergySliderTrack>
             <EnergySliderIndicator />
             <EnergySliderThumb aria-describedby={id}>
-              <BoltIcon />
+              <DvBolt />
             </EnergySliderThumb>
           </EnergySliderTrack>
         </EnergySliderControl>

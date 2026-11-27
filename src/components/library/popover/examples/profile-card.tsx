@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
+import { DvDots, DvUser } from '@/components/library/dv-icons';
 import {
   Popover,
   PopoverBody,
@@ -15,7 +16,6 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from '@/components/library/popover';
-import { DotsIcon, UserIcon } from '@/components/library/soft-icons';
 
 function PopoverProfileCardDemo() {
   const [following, setFollowing] = useState(false);
@@ -41,7 +41,7 @@ function PopoverProfileCardDemo() {
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <UserIcon aria-hidden="true" className="size-4" />
+                    <DvUser aria-hidden="true" className="size-4" />
                   </span>
                   <div className="min-w-0">
                     <PopoverTitle>Kofi Mensah</PopoverTitle>
@@ -80,7 +80,7 @@ function PopoverProfileCardDemo() {
 
               <Popover open={nestedOpen} onOpenChange={setNestedOpen} presentation="popover">
                 <PopoverTrigger size="icon-xs" variant="ghost" aria-label="More options for @kofi">
-                  <DotsIcon aria-hidden="true" />
+                  <DvDots aria-hidden="true" />
                 </PopoverTrigger>
                 <PopoverContent arrow side="right" align="end" sideOffset={8} className="w-56">
                   <PopoverHeader>

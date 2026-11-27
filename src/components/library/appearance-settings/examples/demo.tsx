@@ -19,6 +19,7 @@ import {
   CardHeaderText,
   CardTitle,
 } from '@/components/library/card';
+import { DvImage, DvSparkle, DvSwatch, DvVideo } from '@/components/library/dv-icons';
 import {
   List,
   ListItem,
@@ -39,7 +40,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/library/select';
-import { ImageIcon, SparkleIcon, SwatchIcon, VideoIcon } from '@/components/library/soft-icons';
 import { Switch, SwitchThumb } from '@/components/library/switch';
 
 const defaults = {
@@ -162,9 +162,9 @@ const accents = [
   { value: 'rose', label: 'Rose', color: '#cd7db4' },
 ];
 const toggles = [
-  { key: 'reduceMotion', label: 'Reduce motion', icon: SparkleIcon },
-  { key: 'autoplay', label: 'Auto play', icon: VideoIcon },
-  { key: 'highQuality', label: 'High quality images', icon: ImageIcon },
+  { key: 'reduceMotion', label: 'Reduce motion', icon: DvSparkle },
+  { key: 'autoplay', label: 'Auto play', icon: DvVideo },
+  { key: 'highQuality', label: 'High quality images', icon: DvImage },
 ] as const;
 
 export function AppearanceSettingsDemo() {
@@ -235,7 +235,7 @@ export function AppearanceSettingsDemo() {
                 id={`${id}-title`}
                 className="flex max-w-none items-center gap-2.5"
               >
-                <SwatchIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+                <DvSwatch aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
                 {t('appearance')}
               </CardTitle>
               <CardDescription>{t('intro')}</CardDescription>

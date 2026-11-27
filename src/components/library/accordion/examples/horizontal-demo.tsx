@@ -12,16 +12,16 @@ import {
 import { Badge, type BadgeStatus } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
 import { Checkbox } from '@/components/library/checkbox';
+import {
+  DvArrowRight,
+  DvCheckCircle,
+  DvChecklist,
+  DvPackage,
+  DvShieldCheck,
+  DvSparkle,
+} from '@/components/library/dv-icons';
 import { Progress, ProgressIndicator, ProgressTrack } from '@/components/library/progress';
 import { Separator } from '@/components/library/separator';
-import {
-  ArrowRightIcon,
-  CheckCircleIcon,
-  ChecklistIcon,
-  PackageIcon,
-  ShieldCheckIcon,
-  SparkleIcon,
-} from '@/components/library/soft-icons';
 import { Switch } from '@/components/library/switch';
 
 type Phase = 'build' | 'checks' | 'canary' | 'ship';
@@ -101,7 +101,7 @@ function AccordionHorizontalDemo({
                 </span>
               </span>
               {done ? (
-                <CheckCircleIcon aria-hidden="true" className="size-4 text-primary" />
+                <DvCheckCircle aria-hidden="true" className="size-4 text-primary" />
               ) : (
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-muted-foreground/40" />
               )}
@@ -114,7 +114,7 @@ function AccordionHorizontalDemo({
                 <div className="grid gap-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-2 font-medium text-foreground">
-                      <PackageIcon aria-hidden="true" className="size-4 text-primary" />
+                      <DvPackage aria-hidden="true" className="size-4 text-primary" />
                       01 · Production Build
                     </span>
                     <Badge status="success" size="xs">
@@ -140,7 +140,7 @@ function AccordionHorizontalDemo({
                 <div className="flex justify-end">
                   <Button size="xs" variant="secondary" onClick={() => controller.open('checks')}>
                     Next: Checks
-                    <ArrowRightIcon aria-hidden="true" className="size-3.5 rtl:rotate-180" />
+                    <DvArrowRight aria-hidden="true" className="size-3.5 rtl:rotate-180" />
                   </Button>
                 </div>
               </div>
@@ -151,7 +151,7 @@ function AccordionHorizontalDemo({
                 <div className="grid gap-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-2 font-medium text-foreground">
-                      <ChecklistIcon aria-hidden="true" className="size-4 text-primary" />
+                      <DvChecklist aria-hidden="true" className="size-4 text-primary" />
                       02 · Pre-Flight Checks
                     </span>
                     <Badge status={allChecksDone ? 'success' : 'progress'} size="xs">
@@ -188,7 +188,7 @@ function AccordionHorizontalDemo({
                 <div className="flex justify-end">
                   <Button size="xs" variant="secondary" onClick={() => controller.open('canary')}>
                     Next: Canary
-                    <ArrowRightIcon aria-hidden="true" className="size-3.5 rtl:rotate-180" />
+                    <DvArrowRight aria-hidden="true" className="size-3.5 rtl:rotate-180" />
                   </Button>
                 </div>
               </div>
@@ -199,7 +199,7 @@ function AccordionHorizontalDemo({
                 <div className="grid gap-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-2 font-medium text-foreground">
-                      <ShieldCheckIcon aria-hidden="true" className="size-4 text-primary" />
+                      <DvShieldCheck aria-hidden="true" className="size-4 text-primary" />
                       03 · Canary Guardrails
                     </span>
                     <Badge status="info" size="xs">
@@ -238,7 +238,7 @@ function AccordionHorizontalDemo({
                 <div className="flex justify-end">
                   <Button size="xs" variant="secondary" onClick={() => controller.open('ship')}>
                     Next: Ship
-                    <ArrowRightIcon aria-hidden="true" className="size-3.5 rtl:rotate-180" />
+                    <DvArrowRight aria-hidden="true" className="size-3.5 rtl:rotate-180" />
                   </Button>
                 </div>
               </div>
@@ -249,7 +249,7 @@ function AccordionHorizontalDemo({
                 <div className="grid gap-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-2 font-medium text-foreground">
-                      <SparkleIcon aria-hidden="true" className="size-4 text-primary" />
+                      <DvSparkle aria-hidden="true" className="size-4 text-primary" />
                       04 · Release v2.4.0
                     </span>
                     <Badge

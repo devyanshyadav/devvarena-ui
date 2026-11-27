@@ -2,6 +2,12 @@
 
 import { useId } from 'react';
 import {
+  DvFile as HiOutlineDocumentText,
+  DvPaintBrush as HiOutlinePaintBrush,
+  DvImage as HiOutlinePhoto,
+  DvSwatch as HiOutlineSwatch,
+} from '@/components/library/dv-icons';
+import {
   Select,
   SelectContent,
   SelectField,
@@ -12,12 +18,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/library/select';
-import {
-  FileIcon as HiOutlineDocumentText,
-  PaintBrushIcon as HiOutlinePaintBrush,
-  ImageIcon as HiOutlinePhoto,
-  SwatchIcon as HiOutlineSwatch,
-} from '@/components/library/soft-icons';
 
 const tools = [
   { value: 'canvas', label: 'Canvas' },

@@ -11,6 +11,7 @@ import {
   useState,
 } from 'react';
 import { Button } from '@/components/library/button';
+import { DvCaretLeft, DvCaretRight, DvSwatch } from '@/components/library/dv-icons';
 import {
   Popover,
   PopoverBody,
@@ -29,7 +30,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/library/select';
-import { CaretLeftIcon, CaretRightIcon, SwatchIcon } from '@/components/library/soft-icons';
 import { parseSiteTheme, type SiteTheme, siteThemeCss } from '@/lib/theme/site-themes';
 
 const storageKey = 'component-lib:site-theme:v1';
@@ -161,7 +161,7 @@ export function SiteThemePicker() {
         aria-label="Customize theme"
         title="Customize theme"
       >
-        <SwatchIcon aria-hidden="true" />
+        <DvSwatch aria-hidden="true" />
       </PopoverTrigger>
       <PopoverContent align="center" side="bottom">
         <PopoverHeader className="flex-row items-center justify-between">
@@ -176,7 +176,7 @@ export function SiteThemePicker() {
               disabled={loading || options.length < 2}
               onClick={() => stepTheme(-1)}
             >
-              <CaretLeftIcon aria-hidden="true" />
+              <DvCaretLeft aria-hidden="true" />
             </Button>
             <Button
               type="button"
@@ -187,7 +187,7 @@ export function SiteThemePicker() {
               disabled={loading || options.length < 2}
               onClick={() => stepTheme(1)}
             >
-              <CaretRightIcon aria-hidden="true" />
+              <DvCaretRight aria-hidden="true" />
             </Button>
           </div>
         </PopoverHeader>

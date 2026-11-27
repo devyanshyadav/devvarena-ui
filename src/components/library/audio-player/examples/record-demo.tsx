@@ -24,7 +24,7 @@ import {
 } from '@/components/library/audio-player';
 
 import { Button } from '@/components/library/button';
-import { RepeatIcon } from '@/components/library/soft-icons';
+import { DvRepeat } from '@/components/library/dv-icons';
 
 const tracks = [
   {
@@ -178,7 +178,7 @@ function RecordSegment() {
           title={`${formatAudioTime(selected.start)} – ${formatAudioTime(selected.end)}`}
           onActiveChange={(active) => setRange({ ...selected, active })}
         >
-          <RepeatIcon aria-hidden="true" />
+          <DvRepeat aria-hidden="true" />
         </AudioPlayerLoopSegment>
       ) : (
         <Button
@@ -198,7 +198,7 @@ function RecordSegment() {
               setRange({ ...selected, end: position, active: true });
           }}
         >
-          <RepeatIcon aria-hidden="true" />
+          <DvRepeat aria-hidden="true" />
         </Button>
       )}
     </div>

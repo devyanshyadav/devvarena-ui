@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-
+import { DvCloudDrop } from '@/components/library/dv-illustrations';
 import {
   FileUpload,
   FileUploadBody,
@@ -27,8 +27,6 @@ import {
   FileUploadTitle,
   FileUploadTrigger,
 } from '@/components/library/file-upload';
-
-import { UploadFilesIllustration } from '@/components/library/soft-illustrations';
 
 import type { StandardControlSize } from '@/lib/devvarena-ui';
 
@@ -73,7 +71,7 @@ function FileUploadSingleDemo({ size }: { size?: StandardControlSize }) {
         <FileUploadDropzone>
           <FileUploadTrigger aria-describedby={`${descriptionId} ${hintId}`}>
             <FileUploadGraphic>
-              <UploadFilesIllustration />
+              <DvCloudDrop />
             </FileUploadGraphic>
             <FileUploadPrompt />
           </FileUploadTrigger>

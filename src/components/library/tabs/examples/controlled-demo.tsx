@@ -1,6 +1,6 @@
 'use client';
 
-import { FolderIcon, SparkleIcon, UsersIcon } from '@/components/library/soft-icons';
+import { DvFolder, DvSparkle, DvUsers } from '@/components/library/dv-icons';
 import { Tabs, TabsList, TabsPanel, TabsTab, TabsViewport } from '@/components/library/tabs';
 
 function TabsControlledDemo() {
@@ -9,15 +9,15 @@ function TabsControlledDemo() {
       <Tabs orientation="vertical" defaultValue="projects">
         <TabsList aria-label="Workspace content">
           <TabsTab value="projects">
-            <FolderIcon aria-hidden="true" />
+            <DvFolder aria-hidden="true" />
             Projects
           </TabsTab>
           <TabsTab value="team">
-            <UsersIcon aria-hidden="true" />
+            <DvUsers aria-hidden="true" />
             Team
           </TabsTab>
           <TabsTab value="activity">
-            <SparkleIcon aria-hidden="true" />
+            <DvSparkle aria-hidden="true" />
             Activity
           </TabsTab>
         </TabsList>
@@ -45,15 +45,15 @@ function TabsControlledDemo() {
           className="w-40 rounded-none border-0"
         >
           <TabsTab value="projects">
-            <FolderIcon aria-hidden="true" />
+            <DvFolder aria-hidden="true" />
             Projects
           </TabsTab>
           <TabsTab value="team">
-            <UsersIcon aria-hidden="true" />
+            <DvUsers aria-hidden="true" />
             Team
           </TabsTab>
           <TabsTab value="activity">
-            <SparkleIcon aria-hidden="true" />
+            <DvSparkle aria-hidden="true" />
             Activity
           </TabsTab>
         </TabsList>

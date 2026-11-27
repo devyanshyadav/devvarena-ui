@@ -19,7 +19,7 @@ import {
   ComboboxSeparator,
   ComboboxTrigger,
 } from '@/components/library/combobox';
-import { UserIcon } from '@/components/library/soft-icons';
+import { DvUser } from '@/components/library/dv-icons';
 
 type Owner = {
   id: number;
@@ -94,7 +94,7 @@ function ComboboxGroupedFormDemo() {
                           keywords={[owner.email, owner.team]}
                         >
                           <ComboboxItemIcon>
-                            <UserIcon />
+                            <DvUser />
                           </ComboboxItemIcon>
                           <div className="min-w-0 flex-1">
                             <ComboboxItemText className="block">{owner.name}</ComboboxItemText>

@@ -1,5 +1,6 @@
 'use client';
 
+import { DvFolder } from '@/components/library/dv-icons';
 import {
   List,
   ListDescription,
@@ -13,7 +14,6 @@ import {
   ListItemTitle,
   ListTitle,
 } from '@/components/library/list';
-import { FolderIcon } from '@/components/library/soft-icons';
 
 function ListVariantsDemo() {
   return (
@@ -48,7 +48,7 @@ function ListVariantsDemo() {
           <ListDescription>Empty list fallback with custom icon and copy.</ListDescription>
         </ListHeader>
         <ListEmpty>
-          <FolderIcon aria-hidden="true" className="mb-2 size-6 text-muted-foreground/70" />
+          <DvFolder aria-hidden="true" className="mb-2 size-6 text-muted-foreground/70" />
           <p className="m-0 font-medium text-foreground">No archived releases</p>
           <p className="m-0 mt-1 text-xs text-muted-foreground">
             Completed deployments moved to archive will appear here.

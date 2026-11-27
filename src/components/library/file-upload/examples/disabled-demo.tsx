@@ -1,7 +1,7 @@
 'use client';
 
 import { useId } from 'react';
-
+import { DvCloudDrop } from '@/components/library/dv-illustrations';
 import {
   FileUpload,
   FileUploadBody,
@@ -17,8 +17,6 @@ import {
   FileUploadTitle,
   FileUploadTrigger,
 } from '@/components/library/file-upload';
-
-import { UploadFilesIllustration } from '@/components/library/soft-illustrations';
 
 export function FileUploadDisabledDemo() {
   const titleId = useId();
@@ -41,7 +39,7 @@ export function FileUploadDisabledDemo() {
         <FileUploadDropzone>
           <FileUploadTrigger aria-describedby={`${descriptionId} ${hintId}`}>
             <FileUploadGraphic>
-              <UploadFilesIllustration />
+              <DvCloudDrop />
             </FileUploadGraphic>
             <FileUploadPrompt />
           </FileUploadTrigger>

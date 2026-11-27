@@ -1,10 +1,10 @@
 'use client';
 
-import { MoonIcon, SunIcon } from '@/components/library/soft-icons';
+import { DvMoon, DvSun } from '@/components/library/dv-icons';
 import { Switch, SwitchThumb } from '@/components/library/switch';
 
-const day = <SunIcon aria-hidden="true" className="size-3" />;
-const night = <MoonIcon aria-hidden="true" className="size-3" />;
+const day = <DvSun aria-hidden="true" className="size-3" />;
+const night = <DvMoon aria-hidden="true" className="size-3" />;
 
 function SwitchRenderingDemo({ defaultChecked = false }: { defaultChecked?: boolean } = {}) {
   return (

@@ -18,7 +18,7 @@ import {
   DatePickerTitle,
   type DatePickerValue,
 } from '@/components/library/date-picker';
-import { CalendarIcon } from '@/components/library/soft-icons';
+import { DvCalendar } from '@/components/library/dv-icons';
 
 const presets: { label: string; value: [string, string] }[] = [
   { label: 'Today', value: ['2026-11-16', '2026-11-16'] },
@@ -65,7 +65,7 @@ function DatePickerRangeDemo() {
       >
         <DatePickerHeader>
           <DatePickerTitle id={titleId}>
-            <CalendarIcon aria-hidden="true" className="size-4 text-muted-foreground" />
+            <DvCalendar aria-hidden="true" className="size-4 text-muted-foreground" />
             Choose a date range
           </DatePickerTitle>
           <DatePickerDescription id={descriptionId}>

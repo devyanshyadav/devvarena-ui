@@ -2,7 +2,7 @@
 
 import { useSearchContext } from 'fumadocs-ui/contexts/search';
 import { Button } from '@/components/library/button';
-import { SearchIcon } from '@/components/library/soft-icons';
+import { DvSearch } from '@/components/library/dv-icons';
 import { cn } from '@/lib/utils';
 
 type HeaderSearchTriggerProps = {
@@ -22,7 +22,7 @@ function HeaderSearchTrigger({ compact = false, className }: HeaderSearchTrigger
         onClick={() => setOpenSearch(true)}
         className={className}
       >
-        <SearchIcon aria-hidden="true" />
+        <DvSearch aria-hidden="true" />
       </Button>
     );
   }
@@ -39,7 +39,7 @@ function HeaderSearchTrigger({ compact = false, className }: HeaderSearchTrigger
       )}
     >
       <span className="inline-flex items-center gap-2">
-        <SearchIcon aria-hidden="true" className="size-3.5 shrink-0" />
+        <DvSearch aria-hidden="true" className="size-3.5 shrink-0" />
         <span>Search</span>
       </span>
       <span className="inline-flex items-center gap-0.5">

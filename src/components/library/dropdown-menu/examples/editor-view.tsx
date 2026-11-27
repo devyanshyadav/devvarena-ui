@@ -16,12 +16,7 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from '@/components/library/dropdown-menu';
-import {
-  CaretDownIcon,
-  SlidersIcon,
-  ZoomInIcon,
-  ZoomOutIcon,
-} from '@/components/library/soft-icons';
+import { DvCaretDown, DvSliders, DvZoomIn, DvZoomOut } from '@/components/library/dv-icons';
 
 function DropdownMenuEditorViewDemo() {
   const [lineNumbers, setLineNumbers] = useState(true);
@@ -38,9 +33,9 @@ function DropdownMenuEditorViewDemo() {
         </span>
         <DropdownMenu loop={false}>
           <DropdownMenuTrigger size="sm">
-            <SlidersIcon aria-hidden="true" />
+            <DvSliders aria-hidden="true" />
             View
-            <CaretDownIcon aria-hidden="true" />
+            <DvCaretDown aria-hidden="true" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-60" mobileTitle="Editor view">
             <DropdownMenuGroup>
@@ -108,7 +103,7 @@ function DropdownMenuEditorViewDemo() {
                 onSelect={() => setZoom((z) => Math.min(150, z + 10))}
               >
                 <DropdownMenuItemIcon>
-                  <ZoomInIcon />
+                  <DvZoomIn />
                 </DropdownMenuItemIcon>
                 Zoom in
                 <DropdownMenuShortcut>⌘+</DropdownMenuShortcut>
@@ -121,7 +116,7 @@ function DropdownMenuEditorViewDemo() {
                 onSelect={() => setZoom((z) => Math.max(70, z - 10))}
               >
                 <DropdownMenuItemIcon>
-                  <ZoomOutIcon />
+                  <DvZoomOut />
                 </DropdownMenuItemIcon>
                 Zoom out
                 <DropdownMenuShortcut>⌘-</DropdownMenuShortcut>

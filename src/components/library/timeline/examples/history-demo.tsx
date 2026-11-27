@@ -1,10 +1,10 @@
 import {
-  CalendarIcon,
-  CheckIcon,
-  FileDocumentIcon,
-  SendIcon,
-  UsersIcon,
-} from '@/components/library/soft-icons';
+  DvCalendar,
+  DvCheck,
+  DvFileDocument,
+  DvSend,
+  DvUsers,
+} from '@/components/library/dv-icons';
 import {
   Timeline,
   TimelineBody,
@@ -28,7 +28,7 @@ export function TimelineHistoryDemo() {
       <TimelineHeader>
         <div>
           <TimelineSurfaceTitle id="history-timeline-title">
-            <CalendarIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />{' '}
+            <DvCalendar aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />{' '}
             Release journal
           </TimelineSurfaceTitle>
           <TimelineSurfaceDescription>
@@ -41,7 +41,7 @@ export function TimelineHistoryDemo() {
           <TimelineItem status="current">
             <TimelineConnector />
             <TimelineMarker>
-              <CheckIcon />
+              <DvCheck />
             </TimelineMarker>
             <TimelineContent>
               <TimelineTitle>Version 2.4 is live</TimelineTitle>
@@ -53,7 +53,7 @@ export function TimelineHistoryDemo() {
           <TimelineItem variant="card">
             <TimelineConnector />
             <TimelineMarker>
-              <SendIcon />
+              <DvSend />
             </TimelineMarker>
             <TimelineContent>
               <TimelineTitle>Release notes sent to the team</TimelineTitle>
@@ -74,7 +74,7 @@ export function TimelineHistoryDemo() {
               <Timeline aria-label="Related release updates" className="pt-3">
                 <TimelineItem>
                   <TimelineMarker>
-                    <FileDocumentIcon />
+                    <DvFileDocument />
                   </TimelineMarker>
                   <TimelineConnector />
 
@@ -90,7 +90,7 @@ export function TimelineHistoryDemo() {
                 </TimelineItem>
                 <TimelineItem status="complete">
                   <TimelineMarker>
-                    <CheckIcon />
+                    <DvCheck />
                   </TimelineMarker>
                   <TimelineContent>
                     <h4 className="text-sm font-medium">Accessibility review completed</h4>
@@ -104,7 +104,7 @@ export function TimelineHistoryDemo() {
           </TimelineItem>
           <TimelineItem>
             <TimelineMarker>
-              <UsersIcon />
+              <DvUsers />
             </TimelineMarker>
             <TimelineContent>
               <TimelineTitle>Sam joined the release team</TimelineTitle>
@@ -116,7 +116,7 @@ export function TimelineHistoryDemo() {
           <TimelineItem variant="card" status="upcoming">
             <TimelineConnector />
             <TimelineMarker>
-              <CalendarIcon />
+              <DvCalendar />
             </TimelineMarker>
             <TimelineContent>
               <TimelineTitle>Community walkthrough</TimelineTitle>

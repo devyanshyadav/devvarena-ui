@@ -1,18 +1,18 @@
 'use client';
 
 import { lazy } from 'react';
-import { BookmarkIcon, CalendarIcon, SparkleIcon } from '@/components/library/soft-icons';
+import { DvBookmark, DvCalendar, DvSparkle } from '@/components/library/dv-icons';
 
-function SoftIconPreview() {
+function DvIconPreview() {
   return (
     <div
       role="img"
       aria-label="Bookmark, calendar, and sparkle icons"
       className="flex items-center gap-5"
     >
-      <BookmarkIcon aria-hidden="true" className="size-8" />
-      <CalendarIcon aria-hidden="true" className="size-8" />
-      <SparkleIcon aria-hidden="true" className="size-8" />
+      <DvBookmark aria-hidden="true" className="size-8" />
+      <DvCalendar aria-hidden="true" className="size-8" />
+      <DvSparkle aria-hidden="true" className="size-8" />
     </div>
   );
 }
@@ -210,7 +210,7 @@ const examples = [
         default: module.TreeDemo,
       })),
   ],
-  ['soft-icons', 'Soft icons', async () => ({ default: SoftIconPreview })],
+  ['dv-icons', 'Dv Icons', async () => ({ default: DvIconPreview })],
 ] as const;
 
 const catalogTiles = examples.map(([slug, label, load]) => {

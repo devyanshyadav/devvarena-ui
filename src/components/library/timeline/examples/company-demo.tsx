@@ -12,15 +12,15 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/library/dropdown-menu';
-import { Separator } from '@/components/library/separator';
 import {
-  CalendarIcon,
-  FileDocumentIcon,
-  FolderIcon,
-  SlidersIcon,
-  SummaryIcon,
-  UsersIcon,
-} from '@/components/library/soft-icons';
+  DvCalendar,
+  DvFileDocument,
+  DvFolder,
+  DvSliders,
+  DvSummary,
+  DvUsers,
+} from '@/components/library/dv-icons';
+import { Separator } from '@/components/library/separator';
 import {
   Timeline,
   TimelineBody,
@@ -48,7 +48,7 @@ export function TimelineCompanyDemo() {
       action: 'added a file to the workspace',
       time: 'Today, 10:20 AM UTC',
       date: '2026-11-01T10:20:00Z',
-      icon: FileDocumentIcon,
+      icon: DvFileDocument,
     },
     {
       id: 'collection',
@@ -58,7 +58,7 @@ export function TimelineCompanyDemo() {
       action: 'added Northstar to Customer success',
       time: 'Today, 9:45 AM UTC',
       date: '2026-11-01T09:45:00Z',
-      icon: FolderIcon,
+      icon: DvFolder,
     },
     {
       id: 'comment',
@@ -68,7 +68,7 @@ export function TimelineCompanyDemo() {
       action: 'left a handoff note',
       time: 'Yesterday, 4:00 PM UTC',
       date: '2026-10-31T16:00:00Z',
-      icon: SummaryIcon,
+      icon: DvSummary,
     },
   ];
   const visible = recent.filter((event) => filter === 'all' || event.kind === filter);
@@ -78,7 +78,7 @@ export function TimelineCompanyDemo() {
       <TimelineHeader>
         <div>
           <TimelineSurfaceTitle id="company-activity-title">
-            <UsersIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />{' '}
+            <DvUsers aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />{' '}
             Northstar activity
           </TimelineSurfaceTitle>
           <TimelineSurfaceDescription>
@@ -87,7 +87,7 @@ export function TimelineCompanyDemo() {
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger variant="outline" size="sm">
-            <SlidersIcon aria-hidden="true" /> Filters
+            <DvSliders aria-hidden="true" /> Filters
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" mobileTitle="Filter activity">
             <DropdownMenuGroup>
@@ -136,11 +136,11 @@ export function TimelineCompanyDemo() {
               <TimelineItem variant="card" status="upcoming">
                 <TimelineConnector />
                 <TimelineMarker variant="outline">
-                  <CalendarIcon />
+                  <DvCalendar />
                 </TimelineMarker>
                 <TimelineContent>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Badge status="warning" size="sm" icon={<CalendarIcon />}>
+                    <Badge status="warning" size="sm" icon={<DvCalendar />}>
                       Scheduled
                     </Badge>
                     <TimelineTime dateTime="2026-11-02T16:00:00Z">
@@ -186,7 +186,7 @@ export function TimelineCompanyDemo() {
                     <TimelineItem status="upcoming">
                       <TimelineConnector />
                       <TimelineMarker variant="plain">
-                        <CalendarIcon />
+                        <DvCalendar />
                       </TimelineMarker>
                       <TimelineContent>
                         <h5 className="text-sm font-medium">Customer onboarding walkthrough</h5>
@@ -197,7 +197,7 @@ export function TimelineCompanyDemo() {
                     </TimelineItem>
                     <TimelineItem status="upcoming">
                       <TimelineMarker variant="plain">
-                        <UsersIcon />
+                        <DvUsers />
                       </TimelineMarker>
                       <TimelineContent>
                         <h5 className="text-sm font-medium">Success team introduction</h5>
@@ -244,7 +244,7 @@ export function TimelineCompanyDemo() {
                     </div>
                     {id === 'file' && (
                       <span className="mt-2 inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-background px-2 py-1 text-xs">
-                        <FileDocumentIcon
+                        <DvFileDocument
                           aria-hidden="true"
                           className="size-3.5 shrink-0 text-muted-foreground"
                         />

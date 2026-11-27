@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/components/library/button';
-import { SparkleIcon } from '@/components/library/soft-icons';
+import { DvSparkle } from '@/components/library/dv-icons';
 import {
   Tooltip,
   TooltipArrow,
@@ -30,7 +30,7 @@ export function TooltipVariantsDemo() {
 
       <Tooltip delay={150}>
         <TooltipTrigger render={<Button variant="outline" />}>
-          <SparkleIcon aria-hidden="true" />
+          <DvSparkle aria-hidden="true" />
           Fancy
         </TooltipTrigger>
         <TooltipContent variant="fancy">

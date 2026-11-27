@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { buttonVariants } from '@/components/library/button';
-import { ArrowUpRightIcon } from '@/components/library/soft-icons';
+import { DvArrowUpRight } from '@/components/library/dv-icons';
 
 function HomeCta() {
   return (
@@ -21,7 +21,7 @@ function HomeCta() {
       </div>
       <div className="flex flex-wrap gap-3">
         <Link href="/docs/components" className={buttonVariants({ size: 'md' })}>
-          Browse components <ArrowUpRightIcon aria-hidden="true" data-icon="inline-end" />
+          Browse components <DvArrowUpRight aria-hidden="true" data-icon="inline-end" />
         </Link>
         <Link
           href="/docs/getting-started"

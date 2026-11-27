@@ -1,6 +1,6 @@
 'use client';
 
-import { FolderIcon } from '@/components/library/soft-icons';
+import { DvFolder } from '@/components/library/dv-icons';
 import {
   Tabs,
   TabsIndicator,
@@ -36,7 +36,7 @@ function TabsCustomRenderingDemo() {
               <>
                 {value === 'inbox' && (
                   <TabsTabIcon>
-                    <FolderIcon />
+                    <DvFolder />
                   </TabsTabIcon>
                 )}
                 {label}

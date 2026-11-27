@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
+import { DvBookmark, DvCheck, DvCopy, DvShare } from '@/components/library/dv-icons';
 import { InputGroup, InputGroupItem } from '@/components/library/input-group';
-import { BookmarkIcon, CheckIcon, CopyIcon, ShareIcon } from '@/components/library/soft-icons';
 import {
   createTooltipController,
   Tooltip,
@@ -36,7 +36,7 @@ export function TooltipDemo() {
               setTimeout(() => setCopied(false), 1600);
             }}
           >
-            {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+            {copied ? <DvCheck aria-hidden="true" /> : <DvCopy aria-hidden="true" />}
           </TooltipTrigger>
         </InputGroupItem>
 
@@ -49,7 +49,7 @@ export function TooltipDemo() {
             aria-pressed={saved}
             onClick={() => setSaved((value) => !value)}
           >
-            <BookmarkIcon aria-hidden="true" className={saved ? 'fill-current' : undefined} />
+            <DvBookmark aria-hidden="true" className={saved ? 'fill-current' : undefined} />
           </TooltipTrigger>
         </InputGroupItem>
 
@@ -60,7 +60,7 @@ export function TooltipDemo() {
             render={<Button variant="ghost" size="icon" />}
             aria-label="Share"
           >
-            <ShareIcon aria-hidden="true" />
+            <DvShare aria-hidden="true" />
           </TooltipTrigger>
         </InputGroupItem>
       </InputGroup>

@@ -3,6 +3,7 @@
 import { Fragment, useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
+import { DvPencil } from '@/components/library/dv-icons';
 import {
   createPopoverController,
   Popover,
@@ -25,7 +26,6 @@ import {
   SelectValue,
 } from '@/components/library/select';
 import { Separator } from '@/components/library/separator';
-import { PencilIcon } from '@/components/library/soft-icons';
 
 type Member = {
   id: string;
@@ -117,7 +117,7 @@ function PopoverTeamRolesDemo() {
                     : `Edit role for ${member.name}`
                 }
               >
-                <PencilIcon aria-hidden="true" />
+                <DvPencil aria-hidden="true" />
               </PopoverTrigger>
             </li>
           </Fragment>

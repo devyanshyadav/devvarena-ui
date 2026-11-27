@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Badge } from '@/components/library/badge';
 import { buttonVariants } from '@/components/library/button';
-import { ArrowUpRightIcon } from '@/components/library/soft-icons';
+import { DvArrowUpRight } from '@/components/library/dv-icons';
 
 function HomeHero() {
   return (
@@ -35,7 +35,7 @@ function HomeHero() {
           href="/docs/components"
           className={buttonVariants({ size: 'lg', className: 'w-full md:w-auto' })}
         >
-          Explore components <ArrowUpRightIcon aria-hidden="true" data-icon="inline-end" />
+          Explore components <DvArrowUpRight aria-hidden="true" data-icon="inline-end" />
         </Link>
         <Link
           href="/docs/getting-started"

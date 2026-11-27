@@ -22,6 +22,17 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/library/dropdown-menu';
+import {
+  DvCaretDown,
+  DvCopy,
+  DvLink,
+  DvMail,
+  DvRotateLeft,
+  DvSend,
+  DvShieldCheck,
+  DvTrash,
+  DvUsers,
+} from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
 import {
   List,
@@ -44,17 +55,6 @@ import {
   SelectValue,
 } from '@/components/library/select';
 import { Separator } from '@/components/library/separator';
-import {
-  CaretDownIcon,
-  CopyIcon,
-  LinkIcon,
-  MailIcon,
-  RotateLeftIcon,
-  SendIcon,
-  ShieldCheckIcon,
-  TrashIcon,
-  UsersIcon,
-} from '@/components/library/soft-icons';
 import {
   inviteFormClassName,
   memberInitials,
@@ -110,7 +110,7 @@ export function TeamAccessProjectDemo() {
       <CardHeader>
         <CardHeaderText>
           <CardTitle as="h2" id={`${id}-title`} className="flex max-w-none items-center gap-2.5">
-            <UsersIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+            <DvUsers aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
             Invite to your project
           </CardTitle>
           <CardDescription>Bring your collaborators into the conversation.</CardDescription>
@@ -124,7 +124,7 @@ export function TeamAccessProjectDemo() {
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
             <div>
               <h3 id={`${id}-link`} className="m-0 flex items-center gap-2 text-sm font-medium">
-                <LinkIcon aria-hidden="true" className="size-4" />
+                <DvLink aria-hidden="true" className="size-4" />
                 Link to share
               </h3>
               <p className="m-0 mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -167,14 +167,14 @@ export function TeamAccessProjectDemo() {
               label="Project link"
               labelVariant="floating"
               variant="outline"
-              icon={<LinkIcon />}
+              icon={<DvLink />}
               containerProps={{ className: 'min-w-0 flex-1' }}
               value={shareUrl}
               readOnly
               onFocus={(event) => event.currentTarget.select()}
             />
             <Button variant="outline" onClick={copyLink}>
-              <CopyIcon aria-hidden="true" />
+              <DvCopy aria-hidden="true" />
               Copy link
             </Button>
           </div>
@@ -210,7 +210,7 @@ export function TeamAccessProjectDemo() {
               label="Email address"
               labelVariant="floating"
               variant="outline"
-              icon={<MailIcon />}
+              icon={<DvMail />}
               name="email"
               type="email"
               autoComplete="email"
@@ -248,7 +248,7 @@ export function TeamAccessProjectDemo() {
             </div>
           </div>
           <Button type="submit">
-            <SendIcon aria-hidden="true" />
+            <DvSend aria-hidden="true" />
             Send invite
           </Button>
         </form>
@@ -307,7 +307,7 @@ export function TeamAccessProjectDemo() {
                     </ListItemContent>
                     <ListItemAction>
                       {person.permission === 'owner' ? (
-                        <Badge size="sm" status="success" icon={<ShieldCheckIcon />}>
+                        <Badge size="sm" status="success" icon={<DvShieldCheck />}>
                           Owner
                         </Badge>
                       ) : (
@@ -320,7 +320,7 @@ export function TeamAccessProjectDemo() {
                             <span className="whitespace-nowrap">
                               {person.permission === 'edit' ? 'Can edit' : 'Can view'}
                             </span>
-                            <CaretDownIcon aria-hidden="true" />
+                            <DvCaretDown aria-hidden="true" />
                           </DropdownMenuTrigger>
                           <DropdownMenuContent mobileTitle={`Permissions for ${person.name}`}>
                             <DropdownMenuRadioGroup
@@ -356,7 +356,7 @@ export function TeamAccessProjectDemo() {
                                     )
                                   }
                                 >
-                                  <RotateLeftIcon aria-hidden="true" />
+                                  <DvRotateLeft aria-hidden="true" />
                                   Resend invitation
                                 </DropdownMenuItem>
                               </>
@@ -382,7 +382,7 @@ export function TeamAccessProjectDemo() {
                                 );
                               }}
                             >
-                              <TrashIcon aria-hidden="true" />
+                              <DvTrash aria-hidden="true" />
                               {person.pending ? 'Revoke invitation' : 'Remove access'}
                             </DropdownMenuItem>
                           </DropdownMenuContent>

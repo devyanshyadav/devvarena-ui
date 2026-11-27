@@ -13,8 +13,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/library/dialog';
+import { DvTrash, DvWarning } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
-import { TrashIcon, WarningIcon } from '@/components/library/soft-icons';
 
 function DialogDestructiveDemo() {
   const [open, setOpen] = useState(false);
@@ -37,14 +37,14 @@ function DialogDestructiveDemo() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger variant="destructive-soft">
-        <TrashIcon aria-hidden="true" />
+        <DvTrash aria-hidden="true" />
         Delete cluster
       </DialogTrigger>
       <DialogContent size="sm">
         <DialogHeader>
           <div className="flex items-center gap-2">
             <span className="flex size-7 items-center justify-center rounded-md bg-destructive/10 text-destructive">
-              <WarningIcon aria-hidden="true" className="size-4" />
+              <DvWarning aria-hidden="true" className="size-4" />
             </span>
             <DialogTitle>Delete cluster instance</DialogTitle>
           </div>

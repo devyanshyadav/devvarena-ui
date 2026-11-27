@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
-import { ClockIcon, InfoIcon } from '@/components/library/soft-icons';
+import { DvClock, DvInfo } from '@/components/library/dv-icons';
 import {
   Tooltip,
   TooltipArrow,
@@ -41,11 +41,11 @@ export function TooltipStatesDemo() {
 
       <Tooltip toggleable>
         <TooltipTrigger render={<Button variant="outline" />}>
-          <InfoIcon aria-hidden="true" />
+          <DvInfo aria-hidden="true" />
           SLA info
         </TooltipTrigger>
         <TooltipContent side="bottom" className="gap-2">
-          <ClockIcon aria-hidden="true" />
+          <DvClock aria-hidden="true" />
           <span>99.95% uptime · 15m response</span>
           <TooltipArrow />
         </TooltipContent>

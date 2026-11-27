@@ -2,16 +2,16 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { resolveRegistryDependencies } from '../src/lib/registry/registry-dependencies.mjs';
 
-const localNames = new Set(['soft-icons', 'button', 'file-upload']);
+const localNames = new Set(['dv-icons', 'button', 'file-upload']);
 
 test('custom registry dependencies use the requested origin, including a local test port', () => {
   assert.deepEqual(
-    resolveRegistryDependencies(['button', 'soft-icons'], localNames, 'http://localhost:3017'),
-    ['http://localhost:3017/api/r/button', 'http://localhost:3017/api/r/soft-icons'],
+    resolveRegistryDependencies(['button', 'dv-icons'], localNames, 'http://localhost:3017'),
+    ['http://localhost:3017/api/r/button', 'http://localhost:3017/api/r/dv-icons'],
   );
   assert.deepEqual(
-    resolveRegistryDependencies(['soft-icons'], localNames, 'https://ui.example.com'),
-    ['https://ui.example.com/api/r/soft-icons'],
+    resolveRegistryDependencies(['dv-icons'], localNames, 'https://ui.example.com'),
+    ['https://ui.example.com/api/r/dv-icons'],
   );
 });
 test('upstream URLs and namespaces survive local name collisions', () => {
@@ -30,7 +30,7 @@ test('dependency resolution is optional and does not mutate manifest arrays', ()
     resolveRegistryDependencies(undefined, localNames, 'https://ui.example.com'),
     undefined,
   );
-  const input = Object.freeze(['soft-icons']);
+  const input = Object.freeze(['dv-icons']);
   resolveRegistryDependencies(input, localNames, 'https://ui.example.com');
-  assert.deepEqual(input, ['soft-icons']);
+  assert.deepEqual(input, ['dv-icons']);
 });

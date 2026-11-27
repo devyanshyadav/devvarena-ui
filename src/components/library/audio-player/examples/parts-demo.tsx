@@ -34,7 +34,7 @@ import {
   AudioPlayerVisualizer,
   AudioPlayerVolume,
 } from '@/components/library/audio-player';
-import { MusicIcon } from '@/components/library/soft-icons';
+import { DvMusic } from '@/components/library/dv-icons';
 
 export function AudioPlayerPartsDemo() {
   return (
@@ -49,7 +49,7 @@ export function AudioPlayerPartsDemo() {
         <div className="flex flex-col gap-2">
           <code className="text-xs text-muted-foreground">Artwork</code>
           <AudioPlayerArtwork className="size-12" aria-hidden="true">
-            <MusicIcon className="m-3 size-6" />
+            <DvMusic className="m-3 size-6" />
           </AudioPlayerArtwork>
         </div>
         <div className="flex flex-col gap-2">

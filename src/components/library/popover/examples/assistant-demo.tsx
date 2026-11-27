@@ -2,6 +2,13 @@
 
 import { useState } from 'react';
 import {
+  DvCaretRight,
+  DvChecklist,
+  DvRoute,
+  DvSparkle,
+  DvSummary,
+} from '@/components/library/dv-icons';
+import {
   Popover,
   PopoverAction,
   PopoverBody,
@@ -13,29 +20,22 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from '@/components/library/popover';
-import {
-  CaretRightIcon,
-  ChecklistIcon,
-  RouteIcon,
-  SparkleIcon,
-  SummaryIcon,
-} from '@/components/library/soft-icons';
 
 const suggestions = [
   {
     title: 'Summarize the role',
-    icon: SummaryIcon,
+    icon: DvSummary,
     answer: 'This role focuses on product craft, collaboration, and building reusable interfaces.',
   },
   {
     title: 'What should I prepare?',
-    icon: ChecklistIcon,
+    icon: DvChecklist,
     answer:
       'Bring two projects that explain your decisions, the constraints, and what you learned.',
   },
   {
     title: 'Explore the next step',
-    icon: RouteIcon,
+    icon: DvRoute,
     answer:
       'Read the full role description, then tailor your portfolio to the work that interests you.',
   },
@@ -46,12 +46,12 @@ function PopoverAssistantDemo() {
   return (
     <Popover>
       <PopoverTrigger aria-label="Open role insights">
-        <SparkleIcon aria-hidden="true" className="size-5" />
+        <DvSparkle aria-hidden="true" className="size-5" />
       </PopoverTrigger>
       <PopoverContent side="top" align="end">
         <PopoverHeader>
           <PopoverTitle className="flex items-center gap-2">
-            <SparkleIcon aria-hidden="true" className="size-4 text-primary" /> A little perspective
+            <DvSparkle aria-hidden="true" className="size-4 text-primary" /> A little perspective
           </PopoverTitle>
           <PopoverClose aria-label="Close role insights" />
           <PopoverDescription>
@@ -64,7 +64,7 @@ function PopoverAssistantDemo() {
               <PopoverAction key={suggestion.title} onClick={() => setAnswer(suggestion.answer)}>
                 <suggestion.icon aria-hidden="true" className="size-4 text-muted-foreground" />
                 <span className="flex-1">{suggestion.title}</span>
-                <CaretRightIcon
+                <DvCaretRight
                   aria-hidden="true"
                   className="size-3.5 text-muted-foreground rtl:rotate-180"
                 />

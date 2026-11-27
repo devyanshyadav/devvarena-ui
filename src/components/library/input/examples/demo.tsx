@@ -1,5 +1,5 @@
+import { DvLink, DvScanSearch, DvUser } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
-import { LinkIcon, ScanSearchIcon, UserIcon } from '@/components/library/soft-icons';
 
 export function InputDemo() {
   return (
@@ -9,7 +9,7 @@ export function InputDemo() {
         name="name"
         autoComplete="name"
         placeholder="Alex Morgan"
-        icon={<UserIcon />}
+        icon={<DvUser />}
         description="The name your teammates will see."
       />
       <Input
@@ -19,7 +19,7 @@ export function InputDemo() {
         name="website"
         autoComplete="url"
         placeholder="https://studio.example"
-        icon={<LinkIcon />}
+        icon={<DvLink />}
         iconPosition="end"
       />
       <Input
@@ -28,7 +28,7 @@ export function InputDemo() {
         type="search"
         name="search"
         placeholder="Find a project"
-        icon={<ScanSearchIcon />}
+        icon={<DvScanSearch />}
       />
       <Input variant="underline" label="Project name" name="project" placeholder="A new idea" />
     </div>

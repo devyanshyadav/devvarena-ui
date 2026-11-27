@@ -14,6 +14,15 @@ import {
   DropdownMenuTrigger,
 } from '@/components/library/dropdown-menu';
 import {
+  DvArchive,
+  DvBell,
+  DvCheck,
+  DvDots,
+  DvRotateLeft,
+  DvSliders,
+} from '@/components/library/dv-icons';
+import { DvMagnifier, DvTray } from '@/components/library/dv-illustrations';
+import {
   NotificationInbox,
   NotificationInboxActions,
   NotificationInboxAvatar,
@@ -32,18 +41,6 @@ import {
   NotificationInboxViewport,
 } from '@/components/library/notification-inbox';
 import { Separator } from '@/components/library/separator';
-import {
-  ArchiveIcon,
-  BellIcon,
-  CheckIcon,
-  DotsIcon,
-  RotateLeftIcon,
-  SlidersIcon,
-} from '@/components/library/soft-icons';
-import {
-  EmptyInboxIllustration,
-  NoResultsIllustration,
-} from '@/components/library/soft-illustrations';
 import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 type Notice = {
@@ -139,7 +136,7 @@ export function NotificationInboxDemo({ size = 'md' }: { size?: StandardControlS
     <>
       <NotificationInboxHeader>
         <NotificationInboxTitle id={`${id}-title`} className="flex items-center gap-2.5">
-          <BellIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+          <DvBell aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
           Notifications
         </NotificationInboxTitle>
         <Button
@@ -180,7 +177,7 @@ export function NotificationInboxDemo({ size = 'md' }: { size?: StandardControlS
               aria-label={`Filter notifications: ${filter}`}
               className="me-1 shrink-0"
             >
-              <SlidersIcon aria-hidden="true" />
+              <DvSliders aria-hidden="true" />
               {filter !== 'all' && (
                 <span
                   aria-hidden="true"
@@ -276,7 +273,7 @@ export function NotificationInboxDemo({ size = 'md' }: { size?: StandardControlS
                                 aria-label={`More actions for ${notice.actor}'s notification`}
                                 title="More actions"
                               >
-                                <DotsIcon aria-hidden="true" className="size-5 rotate-90" />
+                                <DvDots aria-hidden="true" className="size-5 rotate-90" />
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end" mobileTitle="Notification actions">
                                 <DropdownMenuItem
@@ -289,7 +286,7 @@ export function NotificationInboxDemo({ size = 'md' }: { size?: StandardControlS
                                     );
                                   }}
                                 >
-                                  <CheckIcon aria-hidden="true" />
+                                  <DvCheck aria-hidden="true" />
                                   {notice.unread ? 'Mark as read' : 'Mark as unread'}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
@@ -303,9 +300,9 @@ export function NotificationInboxDemo({ size = 'md' }: { size?: StandardControlS
                                   }}
                                 >
                                   {notice.archived ? (
-                                    <RotateLeftIcon aria-hidden="true" />
+                                    <DvRotateLeft aria-hidden="true" />
                                   ) : (
-                                    <ArchiveIcon aria-hidden="true" />
+                                    <DvArchive aria-hidden="true" />
                                   )}
                                   {notice.archived ? 'Restore to inbox' : 'Archive'}
                                 </DropdownMenuItem>
@@ -344,9 +341,9 @@ export function NotificationInboxDemo({ size = 'md' }: { size?: StandardControlS
                 ) : (
                   <NotificationInboxEmpty>
                     {filter === 'all' ? (
-                      <EmptyInboxIllustration className="mx-auto mb-3 w-36" />
+                      <DvTray className="mx-auto mb-3 w-36" />
                     ) : (
-                      <NoResultsIllustration className="mx-auto mb-3 w-36" />
+                      <DvMagnifier className="mx-auto mb-3 w-36" />
                     )}
                     {filter === 'all' ? "You're all caught up." : 'No matching notifications.'}
                     <br />

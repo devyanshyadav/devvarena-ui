@@ -8,17 +8,17 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
 } from '@/components/library/dropdown-menu';
-import { Separator } from '@/components/library/separator';
 import {
-  CrownIcon,
-  HelpIcon,
-  IntegrationsIcon,
-  MoonIcon,
-  SignOutIcon,
-  SlidersIcon,
-  UserIcon,
-  UsersIcon,
-} from '@/components/library/soft-icons';
+  DvCrown,
+  DvHelp,
+  DvIntegrations,
+  DvMoon,
+  DvSignOut,
+  DvSliders,
+  DvUser,
+  DvUsers,
+} from '@/components/library/dv-icons';
+import { Separator } from '@/components/library/separator';
 import { Switch, SwitchThumb } from '@/components/library/switch';
 
 function AccountMenuDemo({ variant, size }: Pick<AccountMenuProps, 'variant' | 'size'>) {
@@ -35,21 +35,21 @@ function AccountMenuDemo({ variant, size }: Pick<AccountMenuProps, 'variant' | '
           className="w-full border border-black/5 bg-[#f3b5cc] bg-[linear-gradient(110deg,#ffbf8c_0%,#f3a9c3_48%,#bca7f3_100%)] font-semibold text-[#102d38] data-highlighted:text-[#102d38] shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_1px_2px_rgb(0_0_0/0.06)] [text-shadow:none] hover:bg-[#f3b5cc] hover:brightness-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           onSelect={() => setMessage('Upgrade requested. Connect your billing flow here.')}
         >
-          <CrownIcon aria-hidden="true" />
+          <DvCrown aria-hidden="true" />
           Upgrade profile
         </DropdownMenuItem>
         <Separator className="my-1" />
         <DropdownMenuGroup>
           <DropdownMenuItem render={<a href="/docs/components/job-card" />}>
-            <UserIcon aria-hidden="true" />
+            <DvUser aria-hidden="true" />
             My profile
           </DropdownMenuItem>
           <DropdownMenuItem render={<a href="/docs/components" />}>
-            <IntegrationsIcon aria-hidden="true" />
+            <DvIntegrations aria-hidden="true" />
             Integrations
           </DropdownMenuItem>
           <DropdownMenuItem render={<a href="/docs/components/select" />}>
-            <SlidersIcon aria-hidden="true" />
+            <DvSliders aria-hidden="true" />
             Settings
           </DropdownMenuItem>
         </DropdownMenuGroup>
@@ -60,11 +60,11 @@ function AccountMenuDemo({ variant, size }: Pick<AccountMenuProps, 'variant' | '
               setMessage('Community requested. Connect your community destination here.')
             }
           >
-            <UsersIcon aria-hidden="true" />
+            <DvUsers aria-hidden="true" />
             Community
           </DropdownMenuItem>
           <DropdownMenuItem render={<a href="/docs" />}>
-            <HelpIcon aria-hidden="true" />
+            <DvHelp aria-hidden="true" />
             Help center
           </DropdownMenuItem>
         </DropdownMenuGroup>
@@ -76,7 +76,7 @@ function AccountMenuDemo({ variant, size }: Pick<AccountMenuProps, 'variant' | '
           closeOnSelect={false}
           className="pe-2.5"
         >
-          <MoonIcon aria-hidden="true" />
+          <DvMoon aria-hidden="true" />
           Dark mode
           <span aria-hidden="true" inert className="pointer-events-none ms-auto">
             <Switch size="sm" checked={dark} readOnly tabIndex={-1}>
@@ -91,7 +91,7 @@ function AccountMenuDemo({ variant, size }: Pick<AccountMenuProps, 'variant' | '
             setMessage('Sign-out requested. Connect your authentication provider here.')
           }
         >
-          <SignOutIcon aria-hidden="true" />
+          <DvSignOut aria-hidden="true" />
           Sign out
         </DropdownMenuItem>
       </AccountMenu>

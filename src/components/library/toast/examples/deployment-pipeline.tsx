@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
-import { RocketIcon, ShieldAlertIcon } from '@/components/library/soft-icons';
+import { DvRocket, DvShieldAlert } from '@/components/library/dv-icons';
 import { createToaster, ToastRegion } from '@/components/library/toast';
 
 function ToastDeploymentPipelineDemo() {
@@ -111,7 +111,7 @@ function ToastDeploymentPipelineDemo() {
       <div className="space-y-3 rounded-lg border border-border bg-card p-4 shadow-sm">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <RocketIcon aria-hidden="true" className="size-4 text-primary" />
+            <DvRocket aria-hidden="true" className="size-4 text-primary" />
             <span className="text-sm font-medium text-foreground">Release pipeline</span>
           </div>
           <Badge size="xs" status="neutral" icon={null}>
@@ -144,7 +144,7 @@ function ToastDeploymentPipelineDemo() {
             </Button>
           )}
           <Button size="sm" variant="outline" onClick={triggerPersistentAlert}>
-            <ShieldAlertIcon aria-hidden="true" />
+            <DvShieldAlert aria-hidden="true" />
             Persistent alert
           </Button>
         </div>

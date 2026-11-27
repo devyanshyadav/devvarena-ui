@@ -1,4 +1,6 @@
 import { Button } from '@/components/library/button';
+import { DvPlus } from '@/components/library/dv-icons';
+import { DvCanvasGrid } from '@/components/library/dv-illustrations';
 import {
   EmptyState,
   EmptyStateActions,
@@ -8,15 +10,13 @@ import {
   EmptyStateMedia,
   EmptyStateTitle,
 } from '@/components/library/empty-state';
-import { PlusIcon } from '@/components/library/soft-icons';
-import { EmptyWorkspaceIllustration } from '@/components/library/soft-illustrations';
 
 export function EmptyStateDemo() {
   return (
     <EmptyState className="max-w-xl border border-border bg-card text-card-foreground">
       <EmptyStateHeader>
         <EmptyStateMedia>
-          <EmptyWorkspaceIllustration />
+          <DvCanvasGrid />
         </EmptyStateMedia>
         <EmptyStateTitle>A little space for your next idea</EmptyStateTitle>
         <EmptyStateDescription>
@@ -26,7 +26,7 @@ export function EmptyStateDemo() {
       <EmptyStateContent>
         <EmptyStateActions>
           <Button render={<a href="/docs/components/team-access" />}>
-            <PlusIcon aria-hidden="true" /> Explore team access
+            <DvPlus aria-hidden="true" /> Explore team access
           </Button>
           <Button variant="outline" render={<a href="/docs/components/file-upload" />}>
             Explore file upload

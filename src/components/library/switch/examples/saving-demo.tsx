@@ -2,7 +2,7 @@
 
 import { Field, FieldLabel } from '@ui-sdk/react/field';
 import { useRef, useState } from 'react';
-import { LoaderIcon } from '@/components/library/soft-icons';
+import { DvLoader } from '@/components/library/dv-icons';
 import { createSwitchController, Switch, SwitchThumb } from '@/components/library/switch';
 
 function SwitchSavingDemo() {
@@ -28,9 +28,7 @@ function SwitchSavingDemo() {
         }}
       >
         <SwitchThumb render={<span className="grid place-items-center" />}>
-          {saving && (
-            <LoaderIcon aria-hidden="true" className="size-3.5 motion-safe:animate-spin" />
-          )}
+          {saving && <DvLoader aria-hidden="true" className="size-3.5 motion-safe:animate-spin" />}
         </SwitchThumb>
       </Switch>
       <FieldLabel>{saving ? 'Saving sync setting…' : 'Sync across devices'}</FieldLabel>

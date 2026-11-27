@@ -4,7 +4,7 @@ import { useTheme } from 'fumadocs-ui/provider/base';
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Button } from '@/components/library/button';
-import { MoonIcon, SunIcon } from '@/components/library/soft-icons';
+import { DvMoon, DvSun } from '@/components/library/dv-icons';
 import { cn } from '@/lib/utils';
 
 function runThemeWipe(doc: Document | null | undefined, update: () => void) {
@@ -45,7 +45,7 @@ function ThemeToggle({ className }: { className?: string }) {
       onClick={() => runThemeWipe(document, () => setTheme(isDark ? 'light' : 'dark'))}
     >
       <span aria-hidden="true" className="relative flex size-4 items-center justify-center">
-        <MoonIcon
+        <DvMoon
           className={cn(
             'absolute inset-0 size-4',
             isDark
@@ -53,7 +53,7 @@ function ThemeToggle({ className }: { className?: string }) {
               : 'motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-75 motion-safe:spin-in-[-90deg] duration-200',
           )}
         />
-        <SunIcon
+        <DvSun
           className={cn(
             'absolute inset-0 size-4',
             isDark

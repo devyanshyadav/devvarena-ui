@@ -16,8 +16,8 @@ import { type ButtonProps, buttonVariants } from '@/components/library/button';
 import {
   clampWaveDelay,
   controlHeights,
-  focusRing,
   controlTextSizes,
+  focusRing,
   getTextFieldIconPadding,
   partClass,
   type StandardControlSize,
@@ -115,9 +115,9 @@ function Input({
   const graphemes =
     animated && labelVariant === 'wave' && label
       ? Array.from(textFieldLabelSegmenter.segment(label), (part) => ({
-        text: part.segment,
-        offset: part.index,
-      }))
+          text: part.segment,
+          offset: part.index,
+        }))
       : [];
   const delay = clampWaveDelay(waveDelay, graphemes.length);
   const underline = variant === 'underline';

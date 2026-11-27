@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
-import { FileTextIcon, InfoIcon } from '@/components/library/soft-icons';
+import { DvFileText, DvInfo } from '@/components/library/dv-icons';
 import {
   createTooltipController,
   Tooltip,
@@ -33,7 +33,7 @@ export function TooltipTruncationAnchorDemo() {
             render={<Button variant="ghost" size="icon-xs" />}
             aria-label="Deployment details"
           >
-            <InfoIcon aria-hidden="true" />
+            <DvInfo aria-hidden="true" />
           </TooltipTrigger>
           <TooltipContent anchor={statusBadge} side="top" size="sm">
             Deployed 4m ago · us-east-1
@@ -55,7 +55,7 @@ export function TooltipTruncationAnchorDemo() {
               />
             }
           >
-            <FileTextIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+            <DvFileText aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
             <span data-truncate="" className="min-w-0 flex-1 truncate">
               {file}
             </span>

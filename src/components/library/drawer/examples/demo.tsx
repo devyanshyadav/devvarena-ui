@@ -15,8 +15,8 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/library/drawer';
+import { DvActivity } from '@/components/library/dv-icons';
 import { Separator } from '@/components/library/separator';
-import { ActivityIcon } from '@/components/library/soft-icons';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
 import type { StandardControlSize } from '@/lib/devvarena-ui';
 
@@ -86,7 +86,7 @@ function DrawerDemo() {
     <ExampleSizeLayout label="Drawer size" size={size} onSizeChange={setSize}>
       <Drawer side="end" size={size}>
         <DrawerTrigger>
-          <ActivityIcon aria-hidden="true" />
+          <DvActivity aria-hidden="true" />
           Workspace activity
         </DrawerTrigger>
         <DrawerBackdrop />

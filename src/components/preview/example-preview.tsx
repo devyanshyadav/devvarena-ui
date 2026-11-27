@@ -10,8 +10,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/library/dialog';
+import { DvCode } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
-import { CodeIcon } from '@/components/library/soft-icons';
 import { TabsPanel } from '@/components/library/tabs';
 import { PreviewFrame } from '@/components/preview/preview-frame';
 import { siteUrl } from '@/lib/registry/registry';
@@ -63,7 +63,7 @@ export function ExamplePreview({ name, examples, installation, children }: Previ
                     variant="ghost"
                     aria-label={`Usage for ${example.title}`}
                   >
-                    <CodeIcon aria-hidden="true" />
+                    <DvCode aria-hidden="true" />
                     Usage
                   </DialogTrigger>
                   <DialogContent size="lg">

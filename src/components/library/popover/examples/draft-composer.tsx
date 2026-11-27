@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
+import { DvStickyNote } from '@/components/library/dv-icons';
 import {
   Popover,
   PopoverBody,
@@ -21,7 +22,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/library/select';
-import { StickyNoteIcon } from '@/components/library/soft-icons';
 import { Textarea } from '@/components/library/textarea';
 
 type ModalMode = 'false' | 'trap-focus' | 'true';
@@ -90,7 +90,7 @@ function PopoverDraftComposerDemo() {
           }}
         >
           <PopoverTrigger>
-            <StickyNoteIcon aria-hidden="true" />
+            <DvStickyNote aria-hidden="true" />
             Add note
             {hasDraft && (
               <Badge size="xs" status="warning" icon={null}>

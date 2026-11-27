@@ -22,15 +22,15 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from '@/components/library/collapsible';
-import { Separator } from '@/components/library/separator';
 import {
-  CaretDownIcon,
-  CheckIcon,
-  CloseCircleIcon,
-  CopyIcon,
-  FileCodeIcon,
-  WarningIcon,
-} from '@/components/library/soft-icons';
+  DvCaretDown,
+  DvCheck,
+  DvCloseCircle,
+  DvCopy,
+  DvFileCode,
+  DvWarning,
+} from '@/components/library/dv-icons';
+import { Separator } from '@/components/library/separator';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/library/tooltip';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
@@ -138,7 +138,7 @@ function CodeBlockTitle({ className, children, ...props }: ComponentProps<'span'
         className,
       )}
     >
-      <FileCodeIcon aria-hidden="true" className="text-muted-foreground" />
+      <DvFileCode aria-hidden="true" className="text-muted-foreground" />
       <span className="truncate">{children}</span>
     </span>
   );
@@ -340,9 +340,9 @@ function CodeLineView({
           )}
         >
           {line.level === 'error' ? (
-            <CloseCircleIcon className="size-3.5" />
+            <DvCloseCircle className="size-3.5" />
           ) : line.level === 'warning' ? (
-            <WarningIcon className="size-3.5" />
+            <DvWarning className="size-3.5" />
           ) : line.level === 'info' ? (
             'i'
           ) : line.change === 'added' ? (
@@ -409,7 +409,7 @@ function CodeBlockPreview({
             onClick={() => setExpanded((value) => !value)}
             className="text-muted-foreground"
           >
-            <CaretDownIcon
+            <DvCaretDown
               aria-hidden="true"
               className={cn(
                 'size-3.5 transition-transform duration-150 motion-reduce:transition-none',
@@ -606,11 +606,7 @@ function CodeBlockCopyButton({
         }}
       >
         {children ??
-          (feedback === 'copied' ? (
-            <CheckIcon aria-hidden="true" />
-          ) : (
-            <CopyIcon aria-hidden="true" />
-          ))}
+          (feedback === 'copied' ? <DvCheck aria-hidden="true" /> : <DvCopy aria-hidden="true" />)}
       </TooltipTrigger>
       <TooltipContent side="top">
         {feedback === 'copied' ? 'Copied' : feedback === 'error' ? 'Copy failed' : 'Copy code'}

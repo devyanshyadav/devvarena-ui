@@ -1,6 +1,7 @@
 'use client';
 
 import { Button } from '@/components/library/button';
+import { DvInbox } from '@/components/library/dv-icons';
 import {
   EmptyState,
   EmptyStateActions,
@@ -9,7 +10,6 @@ import {
   EmptyStateMedia,
   EmptyStateTitle,
 } from '@/components/library/empty-state';
-import { InboxIcon } from '@/components/library/soft-icons';
 
 export function EmptyStateVariantsDemo() {
   return (
@@ -17,7 +17,7 @@ export function EmptyStateVariantsDemo() {
       <EmptyState variant="plain" size="sm">
         <EmptyStateHeader>
           <EmptyStateMedia variant="icon">
-            <InboxIcon aria-hidden="true" />
+            <DvInbox aria-hidden="true" />
           </EmptyStateMedia>
           <EmptyStateTitle>Plain surface</EmptyStateTitle>
           <EmptyStateDescription>
@@ -29,7 +29,7 @@ export function EmptyStateVariantsDemo() {
       <EmptyState variant="card" size="sm">
         <EmptyStateHeader>
           <EmptyStateMedia variant="icon">
-            <InboxIcon aria-hidden="true" />
+            <DvInbox aria-hidden="true" />
           </EmptyStateMedia>
           <EmptyStateTitle>Card surface</EmptyStateTitle>
           <EmptyStateDescription>

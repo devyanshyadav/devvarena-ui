@@ -1,11 +1,5 @@
 import { Badge } from '@/components/library/badge';
-import {
-  ArchiveIcon,
-  ArrowRightIcon,
-  CheckIcon,
-  ClockIcon,
-  RouteIcon,
-} from '@/components/library/soft-icons';
+import { DvArchive, DvArrowRight, DvCheck, DvClock, DvRoute } from '@/components/library/dv-icons';
 import {
   Timeline,
   TimelineBody,
@@ -28,8 +22,8 @@ export function TimelineDeliveryDemo() {
       <TimelineHeader>
         <div>
           <TimelineSurfaceTitle id="delivery-timeline-title">
-            <RouteIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" /> On
-            its way
+            <DvRoute aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" /> On its
+            way
           </TimelineSurfaceTitle>
           <TimelineSurfaceDescription>Shipment ST–2048 · Expected today</TimelineSurfaceDescription>
         </div>
@@ -46,7 +40,7 @@ export function TimelineDeliveryDemo() {
               time: 'Today, 9:15 AM',
               date: '2026-11-01T09:15:00Z',
               state: 'current' as const,
-              icon: ArrowRightIcon,
+              icon: DvArrowRight,
             },
             {
               title: 'Arrived at the local depot',
@@ -54,7 +48,7 @@ export function TimelineDeliveryDemo() {
               time: 'Yesterday, 6:20 PM',
               date: '2026-10-31T18:20:00Z',
               state: 'complete' as const,
-              icon: CheckIcon,
+              icon: DvCheck,
             },
             {
               title: 'Collected from the sender',
@@ -62,7 +56,7 @@ export function TimelineDeliveryDemo() {
               time: 'October 30, 2:00 PM',
               date: '2026-10-30T14:00:00Z',
               state: 'complete' as const,
-              icon: ArchiveIcon,
+              icon: DvArchive,
             },
             {
               title: 'Shipping label created',
@@ -70,7 +64,7 @@ export function TimelineDeliveryDemo() {
               time: 'October 30, 10:00 AM',
               date: '2026-10-30T10:00:00Z',
               state: 'complete' as const,
-              icon: ClockIcon,
+              icon: DvClock,
             },
           ].map(({ title, detail, time, date, state, icon: Icon }) => (
             <TimelineItem key={date} status={state}>

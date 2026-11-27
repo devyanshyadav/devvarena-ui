@@ -5,6 +5,7 @@ import { elementOf } from '@ui-sdk/react/observe';
 import { type RefObject, useCallback, useEffect, useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
+import { DvAgent, DvPlay } from '@/components/library/dv-icons';
 import {
   Popover,
   PopoverBody,
@@ -14,7 +15,6 @@ import {
   PopoverTrigger,
 } from '@/components/library/popover';
 import { Separator } from '@/components/library/separator';
-import { AgentIcon, PlayIcon } from '@/components/library/soft-icons';
 import { Switch } from '@/components/library/switch';
 import { ValueTransition } from '@/hooks/use-value-transition';
 import { getPreviewAgent } from '@/lib/preview/preview-agent';
@@ -198,7 +198,7 @@ export function HomeAgentActivity({
         className="h-auto max-w-full min-w-0 gap-2.5 rounded-2xl py-1.5 ps-1.5 pe-3.5 text-start"
       >
         <span className="relative flex size-8 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
-          <AgentIcon aria-hidden="true" className="size-4.5" />
+          <DvAgent aria-hidden="true" className="size-4.5" />
           <span className="absolute -end-0.5 -bottom-0.5 flex size-2.5 items-center justify-center rounded-2xl bg-background">
             <span
               className={cn(
@@ -221,7 +221,7 @@ export function HomeAgentActivity({
       <PopoverContent align="start" side="bottom" className="w-[min(24rem,calc(100vw-2rem))]">
         <PopoverHeader separator className="flex-row items-center justify-between gap-3">
           <PopoverTitle className="flex items-center gap-1.5 text-xs font-semibold">
-            <AgentIcon aria-hidden="true" className="size-3.5 text-primary" />
+            <DvAgent aria-hidden="true" className="size-3.5 text-primary" />
             Live UI SDK Agent Bridge
           </PopoverTitle>
           <div className="flex items-center gap-2">
@@ -279,7 +279,7 @@ export function HomeAgentActivity({
                 ])
               }
             >
-              <PlayIcon aria-hidden="true" className="size-3" />
+              <DvPlay aria-hidden="true" className="size-3" />
               {selectControl?.open ? 'setOpen(false)' : 'setOpen(true)'}
             </Button>
             <Button
@@ -294,7 +294,7 @@ export function HomeAgentActivity({
                 ]);
               }}
             >
-              <PlayIcon aria-hidden="true" className="size-3" />
+              <DvPlay aria-hidden="true" className="size-3" />
               setValue(random)
             </Button>
             <Button
@@ -302,7 +302,7 @@ export function HomeAgentActivity({
               variant="secondary"
               onClick={() => void onRunSteps([{ ref: 'Next theme', action: 'press' }])}
             >
-              <PlayIcon aria-hidden="true" className="size-3" />
+              <DvPlay aria-hidden="true" className="size-3" />
               press(&quot;Next&quot;)
             </Button>
           </div>

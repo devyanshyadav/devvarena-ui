@@ -8,8 +8,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/library/dropdown-menu';
+import { DvCaretDown } from '@/components/library/dv-icons';
 import { InputGroup, InputGroupItem } from '@/components/library/input-group';
-import { CaretDownIcon } from '@/components/library/soft-icons';
 
 const actions = [
   { id: 'merge', label: 'Create a merge commit' },
@@ -36,7 +36,7 @@ export function InputGroupSplitActionDemo() {
         <InputGroupItem>
           <DropdownMenu>
             <DropdownMenuTrigger variant="primary" size="icon" aria-label="Choose merge strategy">
-              <CaretDownIcon aria-hidden="true" />
+              <DvCaretDown aria-hidden="true" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               {actions.map((action) => (

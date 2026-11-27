@@ -1,15 +1,15 @@
 'use client';
 
 import { Fragment } from 'react';
-import { Separator } from '@/components/library/separator';
 import {
-  CalendarIcon,
-  FolderIcon,
-  SendIcon,
-  SparkleIcon,
-  SummaryIcon,
-  UsersIcon,
-} from '@/components/library/soft-icons';
+  DvCalendar,
+  DvFolder,
+  DvSend,
+  DvSparkle,
+  DvSummary,
+  DvUsers,
+} from '@/components/library/dv-icons';
+import { Separator } from '@/components/library/separator';
 import {
   Tabs,
   TabsList,
@@ -21,33 +21,33 @@ import {
 } from '@/components/library/tabs';
 
 const compactViews = [
-  { value: 'home', label: 'Home', Icon: SummaryIcon, content: 'See what’s new in your workspace.' },
+  { value: 'home', label: 'Home', Icon: DvSummary, content: 'See what’s new in your workspace.' },
   {
     value: 'messages',
     label: 'Messages',
-    Icon: SendIcon,
+    Icon: DvSend,
     content: 'Catch up on recent conversations.',
   },
-  { value: 'calendar', label: 'Calendar', Icon: CalendarIcon, content: 'Review upcoming events.' },
+  { value: 'calendar', label: 'Calendar', Icon: DvCalendar, content: 'Review upcoming events.' },
 ] as const;
 
 const workspaceSections = [
   {
     value: 'projects',
     label: 'Projects',
-    Icon: FolderIcon,
+    Icon: DvFolder,
     content: 'Pick up where you left off with your recent projects.',
   },
   {
     value: 'team',
     label: 'Team',
-    Icon: UsersIcon,
+    Icon: DvUsers,
     content: 'Manage team members and shared access.',
   },
   {
     value: 'activity',
     label: 'Activity',
-    Icon: SparkleIcon,
+    Icon: DvSparkle,
     content: 'See the latest changes across your workspace.',
   },
 ] as const;

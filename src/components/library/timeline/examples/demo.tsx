@@ -1,11 +1,5 @@
 import { Badge } from '@/components/library/badge';
-import {
-  BoltIcon,
-  CheckIcon,
-  ClockIcon,
-  FileDocumentIcon,
-  UsersIcon,
-} from '@/components/library/soft-icons';
+import { DvBolt, DvCheck, DvClock, DvFileDocument, DvUsers } from '@/components/library/dv-icons';
 import {
   Timeline,
   TimelineBody,
@@ -28,8 +22,8 @@ export function TimelineDemo() {
       <TimelineHeader>
         <div>
           <TimelineSurfaceTitle id="project-activity-title">
-            <ClockIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />{' '}
-            Project activity
+            <DvClock aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" /> Project
+            activity
           </TimelineSurfaceTitle>
           <TimelineSurfaceDescription>
             A little momentum, one update at a time.
@@ -41,7 +35,7 @@ export function TimelineDemo() {
           <TimelineItem status="current">
             <TimelineConnector />
             <TimelineMarker>
-              <BoltIcon />
+              <DvBolt />
             </TimelineMarker>
             <TimelineContent>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -56,7 +50,7 @@ export function TimelineDemo() {
           <TimelineItem variant="card" status="complete">
             <TimelineConnector />
             <TimelineMarker>
-              <FileDocumentIcon />
+              <DvFileDocument />
             </TimelineMarker>
             <TimelineContent>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -79,7 +73,7 @@ export function TimelineDemo() {
           <TimelineItem status="complete">
             <TimelineConnector />
             <TimelineMarker>
-              <CheckIcon />
+              <DvCheck />
             </TimelineMarker>
             <TimelineContent>
               <TimelineTitle>Sam approved the final review</TimelineTitle>
@@ -90,7 +84,7 @@ export function TimelineDemo() {
           </TimelineItem>
           <TimelineItem>
             <TimelineMarker>
-              <UsersIcon />
+              <DvUsers />
             </TimelineMarker>
             <TimelineContent>
               <TimelineTitle>Jordan joined the workspace</TimelineTitle>

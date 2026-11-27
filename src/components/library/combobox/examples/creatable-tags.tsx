@@ -20,7 +20,7 @@ import {
   ComboboxSeparator,
   ComboboxValue,
 } from '@/components/library/combobox';
-import { CheckIcon, LoaderIcon, MinusIcon, PlusIcon } from '@/components/library/soft-icons';
+import { DvCheck, DvLoader, DvMinus, DvPlus } from '@/components/library/dv-icons';
 
 const initialTags = [
   'Accessibility',
@@ -70,11 +70,9 @@ function ComboboxCreatableTagsDemo() {
               {(state) => (
                 <>
                   <span className="flex-1">Select all</span>
-                  {state.checked && (
-                    <CheckIcon aria-hidden="true" className="size-4 text-primary" />
-                  )}
+                  {state.checked && <DvCheck aria-hidden="true" className="size-4 text-primary" />}
                   {state.indeterminate && (
-                    <MinusIcon aria-hidden="true" className="size-4 text-primary" />
+                    <DvMinus aria-hidden="true" className="size-4 text-primary" />
                   )}
                 </>
               )}
@@ -97,12 +95,12 @@ function ComboboxCreatableTagsDemo() {
               {(state) =>
                 state.pending ? (
                   <>
-                    <LoaderIcon aria-hidden="true" className="size-4 motion-safe:animate-spin" />
+                    <DvLoader aria-hidden="true" className="size-4 motion-safe:animate-spin" />
                     Creating “{state.query}”…
                   </>
                 ) : (
                   <>
-                    <PlusIcon aria-hidden="true" className="size-4 text-primary" />
+                    <DvPlus aria-hidden="true" className="size-4 text-primary" />
                     <span className="min-w-0 flex-1">
                       Create “{state.query}”
                       {state.error ? (

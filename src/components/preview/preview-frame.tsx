@@ -3,15 +3,15 @@
 import { Slider, SliderControl, SliderThumb, SliderTrack } from '@ui-sdk/react/slider';
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { DocsThemeControls } from '@/components/docs/docs-header-actions';
+import { DvMonitor, DvPhone, DvTablet } from '@/components/library/dv-icons';
 import { Separator } from '@/components/library/separator';
-import { MonitorIcon, PhoneIcon, TabletIcon } from '@/components/library/soft-icons';
 import { Tabs, TabsList, TabsTab, TabsTabIcon, TabsTabLabel } from '@/components/library/tabs';
 import { PreviewAgentButton } from '@/components/preview/preview-agent-inspector';
 
 const VIEWPORTS = [
-  { id: 'desktop', label: 'Desktop', size: 100, icon: MonitorIcon },
-  { id: 'tablet', label: 'Tablet', size: 50, icon: TabletIcon },
-  { id: 'mobile', label: 'Mobile', size: 0, icon: PhoneIcon },
+  { id: 'desktop', label: 'Desktop', size: 100, icon: DvMonitor },
+  { id: 'tablet', label: 'Tablet', size: 50, icon: DvTablet },
+  { id: 'mobile', label: 'Mobile', size: 0, icon: DvPhone },
 ] as const;
 
 const MOBILE_QUERIES = new Set([

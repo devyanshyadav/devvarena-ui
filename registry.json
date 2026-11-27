@@ -162,8 +162,8 @@
         "src/components/library/code-block/highlighter.ts",
         "src/components/library/button/index.tsx",
         "src/components/library/collapsible/index.tsx",
+        "src/components/library/dv-icons/index.tsx",
         "src/components/library/separator/index.tsx",
-        "src/components/library/soft-icons/index.tsx",
         "src/components/library/tooltip/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
@@ -224,8 +224,8 @@
       "files": [
         "src/components/library/account-menu/index.tsx",
         "src/components/library/dropdown-menu/index.tsx",
+        "src/components/library/dv-icons/index.tsx",
         "src/components/library/separator/index.tsx",
-        "src/components/library/soft-icons/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
@@ -590,19 +590,19 @@
       ]
     },
     {
-      "name": "soft-icons",
+      "name": "dv-icons",
       "description": "Original rounded outline icons on a consistent 24px grid.",
       "files": [
-        "src/components/library/soft-icons/index.tsx",
-        "src/components/library/soft-icons/registry.ts"
+        "src/components/library/dv-icons/index.tsx",
+        "src/components/library/dv-icons/registry.ts"
       ]
     },
     {
-      "name": "soft-illustrations",
+      "name": "dv-illustrations",
       "description": "Original theme-aware SVG scenes for empty states, errors, permissions and success.",
       "files": [
-        "src/components/library/soft-illustrations/index.tsx",
-        "src/components/library/soft-illustrations/registry.ts"
+        "src/components/library/dv-illustrations/index.tsx",
+        "src/components/library/dv-illustrations/registry.ts"
       ]
     },
     {

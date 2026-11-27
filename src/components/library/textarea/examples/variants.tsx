@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
-import { MessageIcon } from '@/components/library/soft-icons';
+import { DvMessage } from '@/components/library/dv-icons';
 import { Textarea } from '@/components/library/textarea';
 
 const surfaces = ['filled', 'outline', 'ghost', 'underline'] as const;
@@ -35,7 +35,7 @@ function TextareaVariantsDemo() {
             variant={variant}
             label={`${variant[0].toUpperCase()}${variant.slice(1)} note`}
             labelVariant={labelVariant}
-            icon={<MessageIcon />}
+            icon={<DvMessage />}
             rows={2}
             placeholder="Write a quick update…"
           />

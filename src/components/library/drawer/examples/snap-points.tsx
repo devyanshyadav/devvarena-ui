@@ -15,8 +15,8 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/library/drawer';
+import { DvMapPin } from '@/components/library/dv-icons';
 import { Separator } from '@/components/library/separator';
-import { MapPinIcon } from '@/components/library/soft-icons';
 
 const updates = [
   { time: 'Today, 09:42', title: 'Out for delivery', location: 'San Francisco, CA', active: true },
@@ -32,7 +32,7 @@ function DrawerSnapPointsDemo() {
   return (
     <Drawer snapPoints={[0.38, 0.78]} defaultSnapPoint={0.38} expandOnScroll>
       <DrawerTrigger>
-        <MapPinIcon aria-hidden="true" />
+        <DvMapPin aria-hidden="true" />
         Track delivery
       </DrawerTrigger>
       <DrawerBackdrop />

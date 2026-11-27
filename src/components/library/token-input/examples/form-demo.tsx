@@ -3,7 +3,7 @@
 import { Field, FieldLabel } from '@ui-sdk/react/field';
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
-import { FileDocumentIcon } from '@/components/library/soft-icons';
+import { DvFileDocument } from '@/components/library/dv-icons';
 import {
   createTokenInputController,
   TokenInput,
@@ -13,7 +13,7 @@ import {
 
 const draft: TokenInputValue = [
   'Review ',
-  { type: 'file', value: 'brief.md', label: 'brief.md', icon: <FileDocumentIcon /> },
+  { type: 'file', value: 'brief.md', label: 'brief.md', icon: <DvFileDocument /> },
   ' before publishing.',
 ];
 

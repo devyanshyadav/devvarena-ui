@@ -15,7 +15,7 @@ import {
   ComboboxList,
   ComboboxTrigger,
 } from '@/components/library/combobox';
-import { UserIcon } from '@/components/library/soft-icons';
+import { DvUser } from '@/components/library/dv-icons';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
 import type { StandardControlSize } from '@/lib/devvarena-ui';
 
@@ -53,7 +53,7 @@ function ComboboxDemo() {
                   disabled={person.disabled}
                 >
                   <ComboboxItemIcon>
-                    <UserIcon />
+                    <DvUser />
                   </ComboboxItemIcon>
                   <ComboboxItemText>{person.label}</ComboboxItemText>
                   <span className="text-xs text-muted-foreground">{person.role}</span>

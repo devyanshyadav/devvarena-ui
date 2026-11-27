@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/components/library/button';
-import { ArrowUpRightIcon as ArrowUpRight } from '@/components/library/soft-icons';
+import { DvArrowUpRight as ArrowUpRight } from '@/components/library/dv-icons';
 
 function ButtonDemo() {
   return (

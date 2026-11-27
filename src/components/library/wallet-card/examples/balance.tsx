@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
-import { EyeIcon as Eye, EyeOffIcon as EyeOff } from '@/components/library/soft-icons';
+import { DvEye as Eye, DvEyeOff as EyeOff } from '@/components/library/dv-icons';
 import {
   WalletCard,
   WalletCardAccount,
