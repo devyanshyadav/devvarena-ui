@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/library/button';
 import { PlusIcon } from '@/components/library/soft-icons';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function ButtonSizesDemo() {
   const [size, setSize] = useState<StandardControlSize>('md');

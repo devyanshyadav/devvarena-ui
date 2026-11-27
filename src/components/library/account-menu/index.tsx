@@ -11,8 +11,13 @@ import {
 } from '@/components/library/dropdown-menu';
 import { Separator } from '@/components/library/separator';
 import { CaretDownIcon, ColorUserIcon } from '@/components/library/soft-icons';
-import { controlHeights, controlTextSizes, type StandardControlSize } from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+import {
+  controlHeights,
+  controlTextSizes,
+  partClass,
+  type StandardControlSize,
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const triggerSizes = cva('max-w-full ps-3', {
   variants: {

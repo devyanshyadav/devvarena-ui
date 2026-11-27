@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Slider } from '@/components/library/slider';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function SliderSizesDemo() {
   const [size, setSize] = useState<StandardControlSize>('md');

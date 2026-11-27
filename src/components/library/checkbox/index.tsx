@@ -24,8 +24,13 @@ import {
 import { cva } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { buttonSurfaces } from '@/components/library/button';
-import { compactControlHeights, focusRing, type StandardControlSize } from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+import {
+  compactControlHeights,
+  focusRing,
+  partClass,
+  type StandardControlSize,
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 function checkboxSurface(checked: boolean) {
   return checked ? buttonSurfaces.primary : cn(buttonSurfaces.secondary, 'border-ring/40');
@@ -47,7 +52,7 @@ function CheckboxMark({ mixed, animated = true }: { mixed?: boolean; animated?: 
         d="M5 11L11 17L21 7"
         className={cn(
           animated &&
-          'motion-safe:transition-[stroke-dashoffset] motion-safe:duration-300 motion-safe:group-data-unchecked/checkbox-indicator:[stroke-dashoffset:24] motion-safe:starting:[stroke-dashoffset:24]',
+            'motion-safe:transition-[stroke-dashoffset] motion-safe:duration-300 motion-safe:group-data-unchecked/checkbox-indicator:[stroke-dashoffset:24] motion-safe:starting:[stroke-dashoffset:24]',
         )}
       />
     </svg>
@@ -115,7 +120,7 @@ function CheckboxIndicator({
       className={partClass(
         'group/checkbox-indicator pointer-events-none grid size-[var(--checkbox-icon-size,1.0625rem)] place-items-center data-unchecked:opacity-0 [&>svg]:size-full',
         animated &&
-        'transition-[opacity,scale] duration-150 data-starting-style:scale-75 data-starting-style:opacity-0 data-ending-style:scale-75 data-ending-style:opacity-0 motion-reduce:transition-none',
+          'transition-[opacity,scale] duration-150 data-starting-style:scale-75 data-starting-style:opacity-0 data-ending-style:scale-75 data-ending-style:opacity-0 motion-reduce:transition-none',
         className,
       )}
     >

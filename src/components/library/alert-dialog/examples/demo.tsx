@@ -11,7 +11,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/library/alert-dialog';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function AlertDialogDemo({ size = 'md' }: { size?: StandardControlSize }) {
   return (

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Badge, type BadgeStatus } from '@/components/library/badge';
 import { Rating } from '@/components/library/rating';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function getSentiment(value: number | null): { label: string; status: BadgeStatus } {
   if (value === null) return { label: 'Not rated', status: 'neutral' };

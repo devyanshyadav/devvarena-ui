@@ -3,7 +3,7 @@
 import { useId, useState } from 'react';
 import { Radio, RadioGroup } from '@/components/library/radio';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function RadioSizesDemo() {
   const id = useId();

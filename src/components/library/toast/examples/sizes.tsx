@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/library/button';
 import { createToaster, ToastRegion } from '@/components/library/toast';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function ToastSizesDemo() {
   const [size, setSize] = useState<StandardControlSize>('md');

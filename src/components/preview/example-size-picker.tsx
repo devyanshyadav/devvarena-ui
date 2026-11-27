@@ -14,7 +14,7 @@ import {
   SelectValue,
 } from '@/components/library/select';
 import { CaretLeftIcon, CaretRightIcon } from '@/components/library/soft-icons';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 const sizeItems: { value: StandardControlSize; label: string }[] = [
   { value: 'xs', label: 'Extra small (xs)' },

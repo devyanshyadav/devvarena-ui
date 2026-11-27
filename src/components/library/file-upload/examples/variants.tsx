@@ -30,7 +30,7 @@ import {
 
 import { UploadFilesIllustration } from '@/components/library/soft-illustrations';
 
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function FileUploadSingleDemo({ size }: { size?: StandardControlSize }) {
   const titleId = useId();

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 import { AlertDialogDemo } from './demo';
 
 function AlertDialogSizesDemo() {

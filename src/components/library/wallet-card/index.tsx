@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { ChevronDown } from 'lucide-react';
 import type { ComponentProps, CSSProperties } from 'react';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const walletCardSizes = cva(

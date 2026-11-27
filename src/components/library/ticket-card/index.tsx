@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import JsBarcode from 'jsbarcode';
 import type { ComponentProps, CSSProperties } from 'react';
-import { controlTextSizes, type StandardControlSize } from '@/lib/surface-inset';
+import { controlTextSizes, type StandardControlSize } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const ticketCardSizes = cva(

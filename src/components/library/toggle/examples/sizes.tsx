@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Toggle, ToggleGroup } from '@/components/library/toggle';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function ToggleSizesDemo() {
   const [size, setSize] = useState<StandardControlSize>('md');

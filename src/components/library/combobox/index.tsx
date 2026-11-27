@@ -39,11 +39,11 @@ import {
   concentricRadius,
   controlMinHeights,
   controlTextSizes,
+  partClass,
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
-} from '@/lib/surface-inset';
-import type { textFieldSurfaces } from '@/lib/text-field-styles';
-import { partClass } from '@/lib/utils';
+  type textFieldSurfaces,
+} from '@/lib/devvarena-ui';
 
 const ComboboxSizeContext = createContext<StandardControlSize>('md');
 

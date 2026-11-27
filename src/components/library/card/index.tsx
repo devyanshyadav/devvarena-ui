@@ -8,7 +8,7 @@ import {
   surfaceHeaderRadius,
   surfacePadding,
   surfaceRegionInset,
-} from '@/lib/surface-inset';
+} from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const cardSizes = cva(null, {

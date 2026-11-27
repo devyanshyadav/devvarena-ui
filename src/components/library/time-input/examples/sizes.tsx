@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { TimeInput } from '@/components/library/time-input';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function TimeInputSizesDemo() {
   const [size, setSize] = useState<StandardControlSize>('md');

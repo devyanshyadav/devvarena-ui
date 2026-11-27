@@ -16,14 +16,15 @@ import { Button } from '@/components/library/button';
 import { Separator } from '@/components/library/separator';
 import {
   focusRing,
+  partClass,
   type StandardControlSize,
   surfaceBodyPadding,
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
   surfaceRegionInset,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const timelineSurfaceSizes = cva(
   'flex min-w-0 w-full flex-col gap-2 rounded-lg border border-border bg-card text-card-foreground shadow-sm [--timeline-marker:2rem] [--timeline-gap:0.75rem] [--timeline-row-gap:1.5rem] [--timeline-icon:1rem] [--timeline-text:0.875rem] [--timeline-card-padding:0.75rem] md:[--timeline-card-padding:1rem]',

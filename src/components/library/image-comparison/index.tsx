@@ -4,8 +4,8 @@ import { Slider, SliderControl, SliderThumb, SliderTrack } from '@ui-sdk/react/s
 import { cva } from 'class-variance-authority';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { ComponentProps, CSSProperties, PointerEvent, ReactNode } from 'react';
-import type { StandardControlSize } from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+import { partClass, type StandardControlSize } from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const imageComparisonSizes = cva(
   'group/comparison w-full min-w-0 rounded-lg border border-border bg-muted text-foreground shadow-sm data-disabled:opacity-50',

@@ -903,7 +903,9 @@ test('notification swipe is enabled by actions alone and omitted without actions
 
 describe('soft illustration render contracts', () => {
   test('all scenes are decorative by default and accept accessible names and native props', async () => {
-    const { illustrationRegistry } = await import('../src/lib/illustration-registry');
+    const { illustrationRegistry } = await import(
+      '../src/components/library/soft-illustrations/registry'
+    );
     for (const Illustration of Object.values(illustrationRegistry)) {
       const decorative = render(<Illustration />);
       expect(decorative).toContain('aria-hidden="true"');

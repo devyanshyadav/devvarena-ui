@@ -8,11 +8,12 @@ import {
   controlHeights,
   controlTextSizes,
   focusRing,
+  partClass,
   type StandardControlSize,
   slidingHighlight,
-} from '@/lib/surface-inset';
-import { textFieldSurfaces } from '@/lib/text-field-styles';
-import { cn, partClass } from '@/lib/utils';
+  textFieldSurfaces,
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const timeInputVariants = cva(
   `inline-flex min-w-0 items-center rounded-lg border shadow-sm transition-[border-color,background-color,box-shadow,filter] duration-200 motion-reduce:transition-none ${focusRing} [&_[data-slot=time-input-segment]]:rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] [&_[data-slot=time-input-segment]]:text-center [&_[data-slot=time-input-segment]]:outline-none [&_[data-slot=time-input-segment]]:select-none [&_[data-slot=time-input-segment]:focus]:bg-accent [&_[data-slot=time-input-segment]:focus]:text-accent-foreground [&_[data-slot=time-input-segment]:focus-visible]:bg-transparent [&_[data-slot=time-input-segment]]:selection:bg-accent [&_[data-slot=time-input-segment]]:selection:text-accent-foreground [&_[data-type=literal]]:text-muted-foreground [&_[data-empty]]:text-muted-foreground`,

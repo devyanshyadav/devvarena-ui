@@ -18,8 +18,7 @@ import { Loader2 } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
 import { DialogBody, DialogFooter, DialogHeader } from '@/components/library/dialog';
-import { type StandardControlSize, surfacePadding } from '@/lib/surface-inset';
-import { partClass } from '@/lib/utils';
+import { partClass, type StandardControlSize, surfacePadding } from '@/lib/devvarena-ui';
 
 const contentStyles = cva(
   'fixed inset-0 m-auto isolate flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col rounded-lg border border-border bg-background text-foreground shadow-sm outline-none transition-[opacity,scale,filter] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-[0.98] motion-safe:data-starting-style:blur-xs motion-safe:data-ending-style:blur-xs motion-reduce:transition-none',

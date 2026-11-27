@@ -50,6 +50,7 @@ import {
   concentricRadius,
   controlTextSizes,
   focusRing,
+  partClass,
   type StandardControlSize,
   slidingHighlight,
   surfaceBodyPadding,
@@ -57,8 +58,8 @@ import {
   surfaceHeaderRadius,
   surfacePadding,
   surfaceRegionInset,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 import {
   defaultLabels,
   EMPTY_FILES,

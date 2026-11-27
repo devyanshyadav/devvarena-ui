@@ -20,14 +20,15 @@ import { Separator } from '@/components/library/separator';
 import {
   compactControlMinHeights,
   focusRing,
+  partClass,
   type StandardControlSize,
   surfaceBodyPadding,
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
   surfaceRegionInset,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const DrawerSizeContext = createContext<StandardControlSize>('md');
 

@@ -33,13 +33,14 @@ import {
   concentricRadius,
   controlMinHeights,
   controlTextSizes,
+  partClass,
   type StandardControlSize,
   slidingHighlight,
   surfaceBodyPadding,
   surfacePadding,
   surfaceRegionInset,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const itemSurface =
   '[&>[data-slot=accordion-item]]:overflow-hidden [&>[data-slot=accordion-item]]:rounded-lg [&>[data-slot=accordion-item]]:border [&>[data-slot=accordion-item]]:border-border [&>[data-slot=accordion-item]]:bg-card [&>[data-slot=accordion-item]]:p-1 [&>[data-slot=accordion-item]]:text-card-foreground';

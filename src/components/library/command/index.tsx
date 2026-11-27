@@ -21,23 +21,22 @@ import { inputVariants } from '@/components/library/input';
 import { Separator } from '@/components/library/separator';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
+  clampWaveDelay,
   compactControlMinHeights,
   concentricRadius,
   controlMinHeights,
   controlTextSizes,
+  getTextFieldIconPadding,
+  partClass,
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
-} from '@/lib/surface-inset';
-import {
-  clampWaveDelay,
-  getTextFieldIconPadding,
   textFieldLabelMotion,
   textFieldLabelSegmenter,
-  textFieldSizeConfig,
+  textFieldLayout,
   type textFieldSurfaces,
   textFieldWaveMotion,
-} from '@/lib/text-field-styles';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const CommandSizeContext = createContext<StandardControlSize>('md');
 
@@ -120,18 +119,15 @@ function CommandInput({
   const inputSize = size ?? contextSize;
   const animated = Boolean(label) && labelVariant !== 'standard';
   const underline = variant === 'underline';
-  const tokens = textFieldSizeConfig[inputSize];
   const graphemes =
     animated && labelVariant === 'wave' && label
       ? Array.from(textFieldLabelSegmenter.segment(label), (part) => ({
-        text: part.segment,
-        offset: part.index,
-      }))
+          text: part.segment,
+          offset: part.index,
+        }))
       : [];
   const delay = clampWaveDelay(waveDelay, graphemes.length);
-  const paddingForIcon = icon
-    ? getTextFieldIconPadding(inputSize, iconPosition, underline)
-    : undefined;
+  const paddingForIcon = icon ? getTextFieldIconPadding(iconPosition, underline) : undefined;
 
   const inputElement = (
     <SDKCommandInput
@@ -162,7 +158,7 @@ function CommandInput({
           data-slot="command-input-label"
           className={cn(
             'mb-2 block font-medium leading-5 text-foreground',
-            tokens.label,
+            controlTextSizes[inputSize],
             props.disabled && 'opacity-50',
           )}
         >
@@ -183,16 +179,16 @@ function CommandInput({
             className={cn(
               'pointer-events-none absolute top-1/2 -translate-y-1/2 leading-5 text-muted-foreground motion-reduce:transition-none',
               labelVariant === 'floating' &&
-              'transition-[top,color] duration-200 ease-out group-has-[input:focus]/field:top-0 group-has-[input:focus]/field:text-primary group-has-[input:not(:placeholder-shown)]/field:top-0',
+                'transition-[top,color] duration-200 ease-out group-has-[input:focus]/field:top-0 group-has-[input:focus]/field:text-primary group-has-[input:not(:placeholder-shown)]/field:top-0',
               'max-w-[calc(100%-1.5rem)]',
-              tokens.floatingText,
+              controlTextSizes[inputSize],
               icon && iconPosition === 'start'
                 ? underline
-                  ? tokens.floatingUnderlineIcon
-                  : tokens.floatingWithIcon
+                  ? textFieldLayout.floatingUnderlineIcon
+                  : textFieldLayout.floatingWithIcon
                 : underline
                   ? '-start-1'
-                  : tokens.floatingStart,
+                  : textFieldLayout.floatingStart,
               icon && 'max-w-[calc(100%-3.25rem)]',
               props.disabled && 'opacity-50',
             )}
@@ -223,14 +219,14 @@ function CommandInput({
             aria-hidden="true"
             className={cn(
               'pointer-events-none absolute top-1/2 inline-flex -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors duration-200 group-has-[input:focus]/field:text-primary motion-reduce:transition-none [&>svg]:size-full',
-              tokens.icon,
+              textFieldLayout.icon,
               iconPosition === 'start'
                 ? underline
                   ? 'start-0'
-                  : tokens.iconStart
+                  : textFieldLayout.iconStart
                 : underline
                   ? 'end-0'
-                  : tokens.iconEnd,
+                  : textFieldLayout.iconEnd,
               props.disabled && 'opacity-50',
             )}
           >

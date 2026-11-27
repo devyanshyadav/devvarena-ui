@@ -43,7 +43,7 @@ bun run registry:sync:deps
 ## Engineering Guidelines
 
 - **Semantic tokens only** — Use shadcn theme tokens (`bg-card`, `text-foreground`, `border-border`, `rounded-lg`, etc.) so components adapt automatically to any light/dark or custom theme.
-- **Shared layout & motion tokens** — Source control sizes, focus rings, concentric inner radii (`concentricRadius`), surface insets (`surfacePadding`), and sliding highlights (`slidingHighlight`) from `src/lib/surface-inset.ts`.
+- **Shared layout & motion tokens** — Source control sizes, focus rings, concentric inner radii (`concentricRadius`), surface insets (`surfacePadding`), `partClass`, and sliding highlights (`slidingHighlight`) from `src/lib/devvarena-ui.ts`.
 - **Icons** — Use `lucide-react` inside library components so installed registry files stay lightweight.
 - **Accessibility & RTL** — Use logical CSS properties (`ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`), preserve keyboard navigation and ARIA semantics, and respect `prefers-reduced-motion`.
 - **Server-safe boundaries** — Omit `'use client'` on pure layout/styling components with no hooks or browser event handlers.

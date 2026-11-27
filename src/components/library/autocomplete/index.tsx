@@ -18,15 +18,17 @@ import { type ButtonProps, buttonVariants } from '@/components/library/button';
 import { inputVariants } from '@/components/library/input';
 import { Separator } from '@/components/library/separator';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
-import { type StandardControlSize, slidingHighlight } from '@/lib/surface-inset';
 import {
   clampWaveDelay,
+  partClass,
+  type StandardControlSize,
+  slidingHighlight,
   textFieldLabelMotion,
   textFieldLabelSegmenter,
   type textFieldSurfaces,
   textFieldWaveMotion,
-} from '@/lib/text-field-styles';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 type AutocompleteProps = ComponentProps<typeof SDKAutocomplete>;
 

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { DatePicker, DatePickerContent, DatePickerField } from '@/components/library/date-picker';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function DatePickerSizesDemo() {
   const [size, setSize] = useState<StandardControlSize>('md');

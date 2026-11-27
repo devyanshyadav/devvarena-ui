@@ -1,6 +1,6 @@
 import { Separator as SDKSeparator } from '@ui-sdk/react/separator';
 import type { ComponentProps } from 'react';
-import { partClass } from '@/lib/utils';
+import { partClass } from '@/lib/devvarena-ui';
 
 type SeparatorProps = ComponentProps<typeof SDKSeparator> & { variant?: 'fade' | 'solid' };
 

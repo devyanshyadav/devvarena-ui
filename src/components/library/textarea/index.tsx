@@ -4,20 +4,19 @@ import { Textarea as SDKTextarea } from '@ui-sdk/react/textarea';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { type ComponentProps, type ReactNode, useId, useMemo } from 'react';
 import {
+  clampWaveDelay,
   controlMinHeights,
   controlTextSizes,
   focusRing,
-  type StandardControlSize,
-} from '@/lib/surface-inset';
-import {
-  clampWaveDelay,
   getTextFieldIconPadding,
+  partClass,
+  type StandardControlSize,
   textFieldLabelSegmenter,
-  textFieldSizeConfig,
+  textFieldLayout,
   textFieldSurfaces,
   textFieldUnderlineMotion,
-} from '@/lib/text-field-styles';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const textareaVariants = cva(
   `block w-full min-w-0 rounded-lg border py-2 shadow-sm [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] transition-[border-color,background-color,box-shadow,filter] duration-200 ${focusRing} disabled:cursor-not-allowed disabled:opacity-50 read-only:cursor-default motion-reduce:transition-none`,
@@ -108,10 +107,7 @@ function Textarea({
   const delay = clampWaveDelay(waveDelay, graphemes.length);
   const underline = variant === 'underline';
   const resolvedSize: TextareaSize = size ?? 'md';
-  const tokens = textFieldSizeConfig[resolvedSize];
-  const paddingForIcon = icon
-    ? getTextFieldIconPadding(resolvedSize, iconPosition, underline)
-    : undefined;
+  const paddingForIcon = icon ? getTextFieldIconPadding(iconPosition, underline) : undefined;
   return (
     <div
       {...containerProps}
@@ -127,7 +123,7 @@ function Textarea({
           htmlFor={textareaId}
           className={cn(
             'mb-2 block font-medium leading-5',
-            tokens.label,
+            controlTextSizes[resolvedSize],
             invalid && 'text-destructive',
             props.disabled && 'opacity-50',
           )}
@@ -168,14 +164,14 @@ function Textarea({
               labelVariant === 'floating' &&
                 'transition-[top] duration-200 ease-out group-has-[textarea:focus]/field:top-0 group-has-[textarea:focus]/field:-translate-y-1/2 group-has-[textarea:not(:placeholder-shown)]/field:top-0 group-has-[textarea:not(:placeholder-shown)]/field:-translate-y-1/2',
               'max-w-[calc(100%-1.5rem)]',
-              tokens.floatingText,
+              controlTextSizes[resolvedSize],
               icon && iconPosition === 'start'
                 ? underline
-                  ? tokens.floatingUnderlineIcon
-                  : tokens.floatingWithIcon
+                  ? textFieldLayout.floatingUnderlineIcon
+                  : textFieldLayout.floatingWithIcon
                 : underline
                   ? '-start-1'
-                  : tokens.floatingStart,
+                  : textFieldLayout.floatingStart,
               icon && 'max-w-[calc(100%-3.25rem)]',
               props.disabled && 'opacity-50',
             )}
@@ -206,14 +202,14 @@ function Textarea({
             aria-hidden="true"
             className={cn(
               'pointer-events-none absolute top-2.5 inline-flex items-center justify-center text-muted-foreground transition-colors duration-200 group-has-[textarea:focus]/field:text-primary group-data-invalid/field:text-destructive motion-reduce:transition-none [&>svg]:size-full',
-              tokens.icon,
+              textFieldLayout.icon,
               iconPosition === 'start'
                 ? underline
                   ? 'start-0'
-                  : tokens.iconStart
+                  : textFieldLayout.iconStart
                 : underline
                   ? 'end-0'
-                  : tokens.iconEnd,
+                  : textFieldLayout.iconEnd,
               props.disabled && 'opacity-50',
             )}
           >

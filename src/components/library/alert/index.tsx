@@ -13,7 +13,7 @@ import {
   useState,
 } from 'react';
 import { Button, type ButtonProps } from '@/components/library/button';
-import { controlTextSizes, surfaceRegionInset } from '@/lib/surface-inset';
+import { controlTextSizes, surfaceRegionInset } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const tones = {

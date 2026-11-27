@@ -10,8 +10,8 @@ import {
 import { cva } from 'class-variance-authority';
 import { type ComponentProps, createContext, useContext, useMemo } from 'react';
 import { ValueTransition } from '@/hooks/use-value-transition';
-import { controlTextSizes, type StandardControlSize } from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+import { controlTextSizes, partClass, type StandardControlSize } from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const progressIndeterminateKeyframes =
   '@keyframes progress-sweep{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}';

@@ -14,11 +14,12 @@ import {
   controlHeights,
   controlMinHeights,
   controlTextSizes,
+  partClass,
   type StandardControlSize,
   surfacePadding,
   surfaceRegionInset,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const SizeContext = createContext<StandardControlSize>('md');
 

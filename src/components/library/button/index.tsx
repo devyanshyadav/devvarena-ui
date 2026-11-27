@@ -3,7 +3,7 @@ import { Button as ButtonPrimitive } from '@ui-sdk/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Loader2 } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
-import { controlHeights, controlTextSizes, focusRing } from '@/lib/surface-inset';
+import { controlHeights, controlTextSizes, focusRing } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 /*

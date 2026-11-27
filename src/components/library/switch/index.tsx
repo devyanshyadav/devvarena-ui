@@ -9,8 +9,12 @@ import {
 import { cva } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { buttonSurfaces } from '@/components/library/button';
-import { compactControlHeights, focusRing, type StandardControlSize } from '@/lib/surface-inset';
-import { partClass } from '@/lib/utils';
+import {
+  compactControlHeights,
+  focusRing,
+  partClass,
+  type StandardControlSize,
+} from '@/lib/devvarena-ui';
 
 const switchVariants = cva(
   [

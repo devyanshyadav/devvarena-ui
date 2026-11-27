@@ -8,7 +8,7 @@
       "description": "Join fields, autocomplete, and buttons in one control row.",
       "files": [
         "src/components/library/input-group/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1"
@@ -21,7 +21,7 @@
         "src/components/library/pagination/index.tsx",
         "src/components/library/button/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -36,7 +36,7 @@
       "files": [
         "src/components/library/collapsible/index.tsx",
         "src/components/library/separator/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.3",
@@ -51,7 +51,7 @@
         "src/components/library/tree/index.tsx",
         "src/components/library/checkbox/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -66,8 +66,7 @@
       "files": [
         "src/components/library/time-input/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts",
-        "src/lib/text-field-styles.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.3",
@@ -83,8 +82,7 @@
         "src/components/library/input/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts",
-        "src/lib/text-field-styles.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -100,7 +98,7 @@
         "src/components/library/timeline/index.tsx",
         "src/components/library/button/index.tsx",
         "src/components/library/separator/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -120,7 +118,7 @@
         "src/components/library/input/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-value-transition.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -135,7 +133,7 @@
       "files": [
         "src/components/library/audio-visualizer/index.tsx",
         "src/components/library/audio-visualizer/analyzer.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1"
@@ -146,7 +144,7 @@
       "description": "A tactile Base UI button with an inset edge highlight, soft gradient, and raised shadow.",
       "files": [
         "src/components/library/button/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -168,7 +166,7 @@
         "src/components/library/soft-icons/index.tsx",
         "src/components/library/tooltip/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@shikijs/magic-move@4.5.0",
@@ -186,7 +184,7 @@
       "files": [
         "src/components/library/slider/index.tsx",
         "src/hooks/use-value-transition.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -203,7 +201,7 @@
         "src/components/library/input-group/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -228,7 +226,7 @@
         "src/components/library/dropdown-menu/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/components/library/soft-icons/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -245,7 +243,7 @@
         "src/components/library/button/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -259,7 +257,7 @@
       "description": "Server-compatible compound empty states with optional media, descriptions, supporting content, and actions.",
       "files": [
         "src/components/library/empty-state/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1"
@@ -270,7 +268,7 @@
       "description": "UI SDK rating with fractional stars, custom icons, and native form support.",
       "files": [
         "src/components/library/rating/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -286,7 +284,7 @@
         "src/components/library/accordion/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -302,7 +300,7 @@
         "src/components/library/toggle/index.tsx",
         "src/components/library/button/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -317,7 +315,7 @@
       "files": [
         "src/components/library/radio/index.tsx",
         "src/components/library/button/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -332,7 +330,7 @@
       "files": [
         "src/components/library/checkbox/index.tsx",
         "src/components/library/button/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -347,7 +345,7 @@
       "files": [
         "src/components/library/energy-slider/index.tsx",
         "src/hooks/use-value-transition.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -364,8 +362,7 @@
         "src/components/library/badge/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts",
-        "src/lib/text-field-styles.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -382,7 +379,7 @@
         "src/components/library/button/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
         "src/hooks/use-value-transition.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -398,7 +395,7 @@
         "src/components/library/number-input/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -411,8 +408,7 @@
       "files": [
         "src/components/library/input/index.tsx",
         "src/components/library/button/index.tsx",
-        "src/lib/surface-inset.ts",
-        "src/lib/text-field-styles.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -426,8 +422,7 @@
       "description": "Multiline UI SDK text field with Input variants, labels, and automatic resizing.",
       "files": [
         "src/components/library/textarea/index.tsx",
-        "src/lib/surface-inset.ts",
-        "src/lib/text-field-styles.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.3",
@@ -445,8 +440,7 @@
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
         "src/hooks/use-value-transition.tsx",
-        "src/lib/surface-inset.ts",
-        "src/lib/text-field-styles.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -466,7 +460,7 @@
         "src/components/library/button/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -480,7 +474,7 @@
       "description": "Composable before/after comparison with native slider interaction.",
       "files": [
         "src/components/library/image-comparison/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -495,7 +489,7 @@
       "files": [
         "src/components/library/card/index.tsx",
         "src/components/library/separator/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.3",
@@ -508,7 +502,7 @@
       "files": [
         "src/components/library/alert/index.tsx",
         "src/components/library/button/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -526,7 +520,7 @@
         "src/components/library/separator/index.tsx",
         "src/components/library/tabs/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -541,7 +535,7 @@
       "files": [
         "src/components/library/switch/index.tsx",
         "src/components/library/button/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -558,7 +552,7 @@
         "src/components/library/button/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -575,7 +569,7 @@
         "src/components/library/button/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -588,7 +582,8 @@
       "name": "separator",
       "description": "A server-compatible theme-derived gradient rule with horizontal and vertical orientations.",
       "files": [
-        "src/components/library/separator/index.tsx"
+        "src/components/library/separator/index.tsx",
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.3"
@@ -599,7 +594,7 @@
       "description": "Original rounded outline icons on a consistent 24px grid.",
       "files": [
         "src/components/library/soft-icons/index.tsx",
-        "src/lib/icon-registry.ts"
+        "src/components/library/soft-icons/registry.ts"
       ]
     },
     {
@@ -607,7 +602,7 @@
       "description": "Original theme-aware SVG scenes for empty states, errors, permissions and success.",
       "files": [
         "src/components/library/soft-illustrations/index.tsx",
-        "src/lib/illustration-registry.ts"
+        "src/components/library/soft-illustrations/registry.ts"
       ]
     },
     {
@@ -616,7 +611,7 @@
       "files": [
         "src/components/library/badge/index.tsx",
         "src/hooks/use-value-transition.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.3",
@@ -629,7 +624,7 @@
       "description": "Native server-compatible compound receipt parts with paper texture, cutouts, reflective payment summary, and real barcode encoding.",
       "files": [
         "src/components/library/ticket-card/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
@@ -641,7 +636,7 @@
       "description": "Compact compound tooltips with curved pointers, theme-aware surfaces, and UI SDK hover and focus behavior.",
       "files": [
         "src/components/library/tooltip/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -663,7 +658,7 @@
       "files": [
         "src/components/library/wallet-card/index.tsx",
         "src/hooks/use-value-transition.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
@@ -677,7 +672,7 @@
         "src/components/library/alert-dialog/index.tsx",
         "src/components/library/button/index.tsx",
         "src/components/library/dialog/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -693,7 +688,7 @@
         "src/components/library/dialog/index.tsx",
         "src/components/library/button/index.tsx",
         "src/components/library/separator/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -709,7 +704,7 @@
         "src/components/library/list/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.3",
@@ -721,8 +716,7 @@
       "description": "Give form controls a consistent label, description, and error message.",
       "files": [
         "src/components/library/field/index.tsx",
-        "src/lib/surface-inset.ts",
-        "src/lib/text-field-styles.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.3"
@@ -739,8 +733,7 @@
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
         "src/hooks/use-value-transition.tsx",
-        "src/lib/surface-inset.ts",
-        "src/lib/text-field-styles.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -757,8 +750,7 @@
         "src/components/library/input/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
-        "src/lib/surface-inset.ts",
-        "src/lib/text-field-styles.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.3",
@@ -773,7 +765,7 @@
         "src/components/library/drawer/index.tsx",
         "src/components/library/button/index.tsx",
         "src/components/library/separator/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -788,7 +780,7 @@
       "files": [
         "src/components/library/toast/index.tsx",
         "src/components/library/button/index.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
@@ -803,7 +795,7 @@
       "files": [
         "src/components/library/progress/index.tsx",
         "src/hooks/use-value-transition.tsx",
-        "src/lib/surface-inset.ts"
+        "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.3",

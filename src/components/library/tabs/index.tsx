@@ -33,10 +33,11 @@ import {
   controlMinHeights,
   controlTextSizes,
   focusRing,
+  partClass,
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 type TabsSize = StandardControlSize;
 
@@ -197,7 +198,7 @@ function TabsList({
                 className={cn(
                   slidingHighlightClass,
                   variant === 'connected' &&
-                  '[clip-path:none] group-data-[orientation=horizontal]/tabs-list:rounded-b-none group-data-[orientation=vertical]/tabs-list:rounded-r-none',
+                    '[clip-path:none] group-data-[orientation=horizontal]/tabs-list:rounded-b-none group-data-[orientation=vertical]/tabs-list:rounded-r-none',
                 )}
               />
             )}

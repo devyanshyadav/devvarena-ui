@@ -25,6 +25,7 @@ import {
   compactControlMinHeights,
   concentricRadius,
   controlTextSizes,
+  partClass,
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
   surfaceBodyPadding,
@@ -32,8 +33,8 @@ import {
   surfaceHeaderRadius,
   surfacePadding,
   surfaceRegionInset,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 type PopoverProps = PopoverOptions & {
   children?: ReactNode;

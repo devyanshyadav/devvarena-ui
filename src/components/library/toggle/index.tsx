@@ -28,10 +28,11 @@ import {
   controlMinHeights,
   controlTextSizes,
   focusRing,
+  partClass,
   type StandardControlSize,
   slidingHighlight,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const toggleGroupVariants = cva(
   [
@@ -123,11 +124,11 @@ function Toggle({ size: sizeProp, variant = 'outline', className, ...props }: To
         toggleStyles({ size }),
         inGroup
           ? cn(
-            'h-full min-h-0',
-            concentricRadius,
-            groupedToggleMinWidthClasses[size],
-            orientation === 'vertical' && cn('h-auto w-full', controlMinHeights[size]),
-          )
+              'h-full min-h-0',
+              concentricRadius,
+              groupedToggleMinWidthClasses[size],
+              orientation === 'vertical' && cn('h-auto w-full', controlMinHeights[size]),
+            )
           : standaloneToggleSizeClasses[size],
         focusRing,
         (state: ToggleState) => (state.pressed ? surface.pressed : surface.idle),

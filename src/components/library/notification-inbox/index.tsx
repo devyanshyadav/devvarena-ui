@@ -32,14 +32,15 @@ import {
   concentricRadius,
   controlHeights,
   controlTextSizes,
+  partClass,
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
   surfaceRegionInset,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const LIST_HIGHLIGHT_SELECTOR =
   '[data-slot="notification-inbox-item"]:not([inert]):not(:has([data-slot="notification-inbox-swipe-row"][data-open]))';

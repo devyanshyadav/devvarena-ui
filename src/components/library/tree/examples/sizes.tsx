@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Tree } from '@/components/library/tree';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 const paths = ['src/index.ts', 'src/components/button.tsx', 'README.md'];
 const expanded = ['src'];

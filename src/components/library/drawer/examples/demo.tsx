@@ -18,7 +18,7 @@ import {
 import { Separator } from '@/components/library/separator';
 import { ActivityIcon } from '@/components/library/soft-icons';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 const events = [
   {

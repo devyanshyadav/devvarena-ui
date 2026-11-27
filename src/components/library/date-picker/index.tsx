@@ -43,6 +43,7 @@ import {
   controlHeights,
   controlTextSizes,
   focusRing,
+  partClass,
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
   surfaceBodyPadding,
@@ -50,8 +51,8 @@ import {
   surfaceHeaderRadius,
   surfacePadding,
   surfaceRegionInset,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const segmentedInputSize = {
   xs: `${controlHeights.xs} ${controlTextSizes.xs}`,

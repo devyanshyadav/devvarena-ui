@@ -16,14 +16,15 @@ import { type ComponentProps, createContext, type ReactNode, useContext, useMemo
 import { Button, type ButtonProps, buttonVariants } from '@/components/library/button';
 import { Separator } from '@/components/library/separator';
 import {
+  partClass,
   type StandardControlSize,
   surfaceBodyPadding,
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
   surfaceRegionInset,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 type DialogSize = StandardControlSize | 'fullscreen';
 type DialogAnimation =

@@ -13,16 +13,20 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import { type ComponentProps, type ReactNode, useId } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
-import { controlHeights, focusRing, type StandardControlSize } from '@/lib/surface-inset';
 import {
   clampWaveDelay,
+  controlHeights,
+  focusRing,
+  controlTextSizes,
   getTextFieldIconPadding,
+  partClass,
+  type StandardControlSize,
   textFieldLabelSegmenter,
-  textFieldSizeConfig,
+  textFieldLayout,
   textFieldSurfaces,
   textFieldUnderlineMotion,
-} from '@/lib/text-field-styles';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const inputVariants = cva(
   `w-full min-w-0 rounded-lg border py-2 shadow-sm transition-[border-color,background-color,box-shadow,filter] duration-200 ${focusRing} disabled:cursor-not-allowed disabled:opacity-50 read-only:cursor-default motion-reduce:transition-none`,
@@ -111,17 +115,14 @@ function Input({
   const graphemes =
     animated && labelVariant === 'wave' && label
       ? Array.from(textFieldLabelSegmenter.segment(label), (part) => ({
-          text: part.segment,
-          offset: part.index,
-        }))
+        text: part.segment,
+        offset: part.index,
+      }))
       : [];
   const delay = clampWaveDelay(waveDelay, graphemes.length);
   const underline = variant === 'underline';
   const resolvedSize: InputSize = size ?? 'md';
-  const tokens = textFieldSizeConfig[resolvedSize];
-  const paddingForIcon = icon
-    ? getTextFieldIconPadding(resolvedSize, iconPosition, underline)
-    : undefined;
+  const paddingForIcon = icon ? getTextFieldIconPadding(iconPosition, underline) : undefined;
   return (
     <div
       {...containerProps}
@@ -135,7 +136,7 @@ function Input({
           htmlFor={inputId}
           className={cn(
             'mb-2 block font-medium leading-5',
-            tokens.label,
+            controlTextSizes[resolvedSize],
             invalid && 'text-destructive',
             props.disabled && 'opacity-50',
           )}
@@ -173,14 +174,14 @@ function Input({
             className={cn(
               'pointer-events-none absolute top-1/2 -translate-y-1/2 leading-5 text-muted-foreground transition-[top] duration-200 ease-out group-has-[input:focus]/input:top-0 group-has-[input:not(:placeholder-shown)]/input:top-0 motion-reduce:transition-none',
               'max-w-[calc(100%-1.5rem)]',
-              tokens.floatingText,
+              controlTextSizes[resolvedSize],
               icon && iconPosition === 'start'
                 ? underline
-                  ? tokens.floatingUnderlineIcon
-                  : tokens.floatingWithIcon
+                  ? textFieldLayout.floatingUnderlineIcon
+                  : textFieldLayout.floatingWithIcon
                 : underline
                   ? '-start-1'
-                  : tokens.floatingStart,
+                  : textFieldLayout.floatingStart,
               icon && 'max-w-[calc(100%-3.25rem)]',
               props.disabled && 'opacity-50',
             )}
@@ -211,14 +212,14 @@ function Input({
             aria-hidden="true"
             className={cn(
               'pointer-events-none absolute top-1/2 inline-flex -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors duration-200 group-has-[input:focus]/input:text-primary group-data-invalid/input:text-destructive motion-reduce:transition-none [&>svg]:size-full',
-              tokens.icon,
+              textFieldLayout.icon,
               iconPosition === 'start'
                 ? underline
                   ? 'start-0'
-                  : tokens.iconStart
+                  : textFieldLayout.iconStart
                 : underline
                   ? 'end-0'
-                  : tokens.iconEnd,
+                  : textFieldLayout.iconEnd,
               props.disabled && 'opacity-50',
             )}
           >

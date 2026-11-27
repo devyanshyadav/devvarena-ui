@@ -19,8 +19,8 @@ import {
   useMemo,
 } from 'react';
 import { ValueTransition } from '@/hooks/use-value-transition';
-import { focusRing, type StandardControlSize } from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+import { focusRing, partClass, type StandardControlSize } from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 type EnergySliderStep = { label: string; color?: string };
 

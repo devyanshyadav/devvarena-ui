@@ -44,7 +44,7 @@ import {
   EmptyInboxIllustration,
   NoResultsIllustration,
 } from '@/components/library/soft-illustrations';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 type Notice = {
   id: string;

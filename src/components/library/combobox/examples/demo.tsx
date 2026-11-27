@@ -17,7 +17,7 @@ import {
 } from '@/components/library/combobox';
 import { UserIcon } from '@/components/library/soft-icons';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 const teammates = [
   { value: 'hollis', label: 'Hollis Grant', role: 'Staff Engineer' },

@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
-import { controlHeights, controlTextSizes, type StandardControlSize } from '@/lib/surface-inset';
+import { controlHeights, controlTextSizes, type StandardControlSize } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const inputGroupSizes = cva('', {

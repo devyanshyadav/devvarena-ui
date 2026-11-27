@@ -35,10 +35,11 @@ import {
   controlHeights,
   controlTextSizes,
   focusRing,
+  partClass,
   type StandardControlSize,
   slidingHighlight,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 type NumberInputProps = ComponentProps<typeof SDKNumberInput> & {
   size?: StandardControlSize;

@@ -8,8 +8,7 @@ import {
 } from '@ui-sdk/react/tooltip';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { type ComponentProps, createContext, useContext, useMemo } from 'react';
-import { compactControlMinHeights } from '@/lib/surface-inset';
-import { partClass } from '@/lib/utils';
+import { compactControlMinHeights, partClass } from '@/lib/devvarena-ui';
 
 const tooltipContentSizeVariants = cva(
   'box-border inline-flex items-center [&_svg:not([class*="size-"])]:shrink-0',

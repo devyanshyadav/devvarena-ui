@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { TokenInput, TokenInputEditor } from '@/components/library/token-input';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 export function TokenInputSizesDemo() {
   const [size, setSize] = useState<StandardControlSize>('md');

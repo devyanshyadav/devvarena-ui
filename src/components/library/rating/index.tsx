@@ -16,8 +16,7 @@ import {
 import { cva } from 'class-variance-authority';
 import { Star } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
-import { focusRing, type StandardControlSize } from '@/lib/surface-inset';
-import { partClass } from '@/lib/utils';
+import { focusRing, partClass, type StandardControlSize } from '@/lib/devvarena-ui';
 
 const defaultIcon = <Star />;
 

@@ -22,10 +22,11 @@ import {
   concentricRadius,
   controlMinHeights,
   controlTextSizes,
+  partClass,
   type StandardControlSize,
   slidingHighlight,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const TreeContext = createContext<{ size: StandardControlSize; checkable: boolean }>({
   size: 'md',

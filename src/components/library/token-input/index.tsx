@@ -38,11 +38,13 @@ import {
   controlMinHeights,
   controlTextSizes,
   focusRing,
+  partClass,
   type StandardControlSize,
   slidingHighlight,
-} from '@/lib/surface-inset';
-import { textFieldSurfaces, textFieldUnderlineMotion } from '@/lib/text-field-styles';
-import { cn, partClass } from '@/lib/utils';
+  textFieldSurfaces,
+  textFieldUnderlineMotion,
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 type Token = SDKToken & { icon?: ReactNode };
 type TokenInputValue = (string | Token)[];

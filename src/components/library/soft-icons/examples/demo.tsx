@@ -1,4 +1,4 @@
-import { iconRegistry } from '@/lib/icon-registry';
+import { iconRegistry } from '@/components/library/soft-icons/registry';
 
 export function SoftIconsDemo() {
   return (

@@ -45,11 +45,11 @@ import {
   controlMinHeights,
   controlTextSizes,
   focusRing,
+  partClass,
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
   surfaceHeaderRadius,
-} from '@/lib/surface-inset';
-import { partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
 
 type DropdownMenuSize = StandardControlSize;
 

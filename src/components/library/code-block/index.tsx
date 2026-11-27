@@ -35,12 +35,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/library/to
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
   controlTextSizes,
+  partClass,
   type StandardControlSize,
   slidingHighlight,
   surfaceFooterRadius,
   surfaceHeaderRadius,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 import {
   type CodeBlockDecoration,
   type CodeBlockThemes,
@@ -248,17 +249,17 @@ function CodeTokenView({
     >
       {showWhitespace
         ? Array.from(token.content.matchAll(/[ \t]|[^ \t]+/g), (match) => (
-          <span
-            key={match.index}
-            className={cn(
-              (match[0] === ' ' || match[0] === '\t') &&
-              'relative after:pointer-events-none after:absolute after:inset-0 after:text-center after:text-muted-foreground/40 after:content-[attr(data-space)]',
-            )}
-            data-space={match[0] === ' ' ? '·' : match[0] === '\t' ? '→' : undefined}
-          >
-            {match[0]}
-          </span>
-        ))
+            <span
+              key={match.index}
+              className={cn(
+                (match[0] === ' ' || match[0] === '\t') &&
+                  'relative after:pointer-events-none after:absolute after:inset-0 after:text-center after:text-muted-foreground/40 after:content-[attr(data-space)]',
+              )}
+              data-space={match[0] === ' ' ? '·' : match[0] === '\t' ? '→' : undefined}
+            >
+              {match[0]}
+            </span>
+          ))
         : token.content}
     </span>
   );
@@ -285,9 +286,9 @@ function CodeLineView({
 }) {
   const leading = indentGuides
     ? (line.tokens
-      .map((token) => token.content)
-      .join('')
-      .match(/^[ \t]*/)?.[0] ?? '')
+        .map((token) => token.content)
+        .join('')
+        .match(/^[ \t]*/)?.[0] ?? '')
     : '';
   // Tabs advance to the next two-column stop, including mixed spaces and tabs.
   const indentWidth = Array.from(leading).reduce(
@@ -304,13 +305,13 @@ function CodeLineView({
       className={cn(
         'flex min-h-6 rounded-none border-0 px-3 ring-0 shadow-none transition-[filter,opacity] duration-200 motion-reduce:transition-none',
         dimmed &&
-        'opacity-50 blur-[1px] hover:opacity-100 hover:blur-none group-focus-within/code-content:opacity-100 group-focus-within/code-content:blur-none motion-reduce:blur-none',
+          'opacity-50 blur-[1px] hover:opacity-100 hover:blur-none group-focus-within/code-content:opacity-100 group-focus-within/code-content:blur-none motion-reduce:blur-none',
         line.change === 'added' &&
-        'bg-[color-mix(in_oklab,var(--status-success,var(--color-green-500))_12%,transparent)]',
+          'bg-[color-mix(in_oklab,var(--status-success,var(--color-green-500))_12%,transparent)]',
         line.change === 'removed' && 'bg-destructive/10',
         !line.level && highlighted && 'bg-primary/8',
         line.level === 'warning' &&
-        'bg-[color-mix(in_oklab,var(--status-warning,var(--color-yellow-500))_12%,transparent)]',
+          'bg-[color-mix(in_oklab,var(--status-warning,var(--color-yellow-500))_12%,transparent)]',
         line.level === 'error' && 'bg-destructive/10',
         line.level === 'info' && 'bg-primary/10',
       )}

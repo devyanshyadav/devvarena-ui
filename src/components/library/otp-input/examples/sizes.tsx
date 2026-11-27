@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { OTPInput, OTPInputGroup, OTPInputSlot } from '@/components/library/otp-input';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function OTPInputSizesDemo() {
   const [size, setSize] = useState<StandardControlSize>('md');

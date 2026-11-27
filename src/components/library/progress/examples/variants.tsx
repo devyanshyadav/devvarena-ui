@@ -10,7 +10,7 @@ import {
   type ProgressVariant,
 } from '@/components/library/progress';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/surface-inset';
+import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 const variants = [
   { variant: 'segmented', label: 'Files migrated' },

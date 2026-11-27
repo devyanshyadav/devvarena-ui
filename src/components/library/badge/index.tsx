@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Bell, CircleCheck, CircleDashed, CircleX, TriangleAlert } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
 import { ValueTransition } from '@/hooks/use-value-transition';
-import { compactControlMinHeights, controlTextSizes } from '@/lib/surface-inset';
+import { compactControlMinHeights, controlTextSizes } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 /** Label (`--badge-color`), fill, and ink align with Alert tone tokens. */
@@ -138,9 +138,9 @@ function Badge({
         className={cn(
           'inline-flex shrink-0 items-center justify-center [&>svg]:size-full [&>svg]:stroke-[1.75]',
           animated &&
-          icon === undefined &&
-          DefaultIcon &&
-          'motion-safe:animate-spin motion-safe:[animation-duration:1.6s]',
+            icon === undefined &&
+            DefaultIcon &&
+            'motion-safe:animate-spin motion-safe:[animation-duration:1.6s]',
         )}
       >
         {content}

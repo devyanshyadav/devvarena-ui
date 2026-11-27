@@ -26,9 +26,10 @@ import {
   controlHeights,
   controlTextSizes,
   focusRing,
+  partClass,
   type StandardControlSize,
-} from '@/lib/surface-inset';
-import { cn, partClass } from '@/lib/utils';
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const SliderContext = createContext<{ pill: boolean; size: StandardControlSize }>({
   pill: true,

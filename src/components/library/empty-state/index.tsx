@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
-import { controlTextSizes, type StandardControlSize } from '@/lib/surface-inset';
+import { controlTextSizes, type StandardControlSize } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const emptyStateVariants = cva(

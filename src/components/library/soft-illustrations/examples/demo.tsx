@@ -1,4 +1,4 @@
-import { illustrationRegistry } from '@/lib/illustration-registry';
+import { illustrationRegistry } from '@/components/library/soft-illustrations/registry';
 
 export function SoftIllustrationsDemo() {
   return (

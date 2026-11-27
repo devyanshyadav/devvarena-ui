@@ -23,7 +23,7 @@ import {
   ToastRegion,
   ToastTitle,
 } from '@/components/library/toast';
-import { surfaceRegionInset } from '@/lib/surface-inset';
+import { surfaceRegionInset } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 type ToastSide = 'top' | 'bottom';
