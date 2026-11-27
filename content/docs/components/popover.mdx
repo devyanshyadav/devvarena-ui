@@ -1,0 +1,99 @@
+---
+title: Popover
+description: Contextual panels with a curved pointer, quiet motion, and composable help and actions.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { PopoverActionsDemo } from '@/components/library/popover/examples/actions-demo';
+import { PopoverAssistantDemo } from '@/components/library/popover/examples/assistant-demo';
+import { PopoverDemo } from '@/components/library/popover/examples/demo';
+import { PopoverDraftComposerDemo } from '@/components/library/popover/examples/draft-composer';
+import { PopoverAnchorDemo, PopoverEditorDemo } from '@/components/library/popover/examples/interaction-demo';
+import { PopoverPlacementDemo } from '@/components/library/popover/examples/placement-demo';
+import { PopoverProfileCardDemo } from '@/components/library/popover/examples/profile-card';
+import { PopoverSizesDemo } from '@/components/library/popover/examples/sizes';
+import { PopoverSupportDemo } from '@/components/library/popover/examples/support-demo';
+import { PopoverTeamRolesDemo } from '@/components/library/popover/examples/team-roles';
+
+<ExamplePreview name="Popover" installation={<ComponentSetup name="popover" />} examples={[
+  { id: 'default', title: 'Default', description: 'Short help copy and a documentation link; click or keyboard.', preview: <PopoverDemo />, code: <ExampleSource file="src/components/library/popover/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Compare trigger size, panel width, and the insets around each region.', preview: <PopoverSizesDemo />, code: <ExampleSource file="src/components/library/popover/examples/sizes.tsx" /> },
+  { id: 'actions', title: 'Actions', description: 'Action list with sliding highlight; selection closes the panel.', preview: <PopoverActionsDemo />, code: <ExampleSource file="src/components/library/popover/examples/actions-demo.tsx" /> },
+  { id: 'assistant', title: 'Prompt Chips', description: 'Compact prompt chips with local sample replies.', preview: <PopoverAssistantDemo />, code: <ExampleSource file="src/components/library/popover/examples/assistant-demo.tsx" /> },
+  { id: 'support', title: 'Help Panel', description: 'Arrowless panel with header, body, and guide links.', preview: <PopoverSupportDemo />, code: <ExampleSource file="src/components/library/popover/examples/support-demo.tsx" /> },
+  { id: 'placement', title: 'Placement', description: 'Anchor sides and collision-aware positioning.', preview: <PopoverPlacementDemo />, code: <ExampleSource file="src/components/library/popover/examples/placement-demo.tsx" /> },
+  { id: 'anchor', title: 'Custom Anchoring', description: 'Position the panel against an external search field instead of the trigger button.', preview: <PopoverAnchorDemo />, code: <ExampleSource file="src/components/library/popover/examples/interaction-demo.tsx" region="anchor" /> },
+  { id: 'sheet', title: 'Sheet', description: 'Use an editor panel in a bottom sheet on any screen.', preview: <PopoverEditorDemo sheet />, code: <ExampleSource file="src/components/library/popover/examples/interaction-demo.tsx" region="editor" /> },
+  { id: 'draft-guard', title: 'Draft Guard & Modal', description: 'Unsaved draft blocks dismissal via dismissible={false} and onDismissAttempt, with live non-modal, trap-focus, and modal modes.', preview: <PopoverDraftComposerDemo />, code: <ExampleSource file="src/components/library/popover/examples/draft-composer.tsx" /> },
+  { id: 'hover-nested', title: 'Hover & Nested', description: 'Profile hover card with openOnHover delays, keyboard shortcut, curved arrow, and a nested confirmation popover.', preview: <PopoverProfileCardDemo />, code: <ExampleSource file="src/components/library/popover/examples/profile-card.tsx" /> },
+  { id: 'shared', title: 'Shared Popover', description: 'Horizontal team bar sharing one controller with typed payloads, arrow, method="dialog" form return values, and programmatic open.', preview: <PopoverTeamRolesDemo />, code: <ExampleSource file="src/components/library/popover/examples/team-roles.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A popover opens a small panel beside the control that triggered it. It’s useful for short explanations, quick settings, or a small set of actions.
+
+## Parts & Composition
+
+Put `PopoverTrigger` and `PopoverContent` inside `Popover`. Use header, body, and footer parts for structured sections. Add a `PopoverTitle` for the accessible name and a `PopoverClose` to provide a dismiss action.
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `Popover` | Root provider (`open`, `defaultOpen`, `onOpenChange`, `controller`, `modal`, hover delays, `dismissible`, `onDismissAttempt`, `onPayloadChange`, `size`: `xs` \| `sm` \| `md` \| `lg` (default `md`, inherited by trigger and content), `presentation`: `auto` \| `popover` \| `sheet`) |
+| `PopoverTrigger` | Button trigger styled via `buttonVariants({ variant, size })` (defaults to `variant="secondary"`, inherits `size` from `Popover`) |
+| `PopoverContent` | Top-layer popup/sheet (`size`: inherits `Popover` `size`, scales width, inherited text, and region insets, `arrow` default `false`, `mobileTitle`, `mobileCloseLabel`, `side`, `sideOffset`, `align`, `alignOffset`, `collisionPadding`, `initialFocus`, `finalFocus`, `anchor`, `container`, `keepMounted`) |
+| `PopoverHeader`, `PopoverTitle`, `PopoverDescription`, `PopoverBody`, `PopoverFooter`, `PopoverClose` | Structured header (`separator` default `false`), accessible name/description, scrollable body, footer (`separator` default `true`), and dismiss button |
+| `PopoverArrow` | Curved pointer SVG (pass `arrow` on `PopoverContent` or compose manually; automatically hidden in `sheet` presentation) |
+| `PopoverList`, `PopoverAction`, `PopoverShortcut` | Action list with `slidingHighlight` (default `true`), native button rows, and keycap hints |
+| `createPopoverController()` | Programmatic shared-popover and multi-trigger control |
+
+### Common props in detail
+
+| Prop | Purpose |
+| --- | --- |
+| `open / defaultOpen / onOpenChange` | Control or initialize visibility independently of the body’s state. |
+| `presentation` | Defaults to `"auto"`. Set `"popover"` for an anchored popover or `"sheet"` for a bottom sheet. |
+| `PopoverContent.keepMounted` | Keep the content mounted across closing when its own state should persist. |
+
+## Interaction states
+
+| State | Behavior |
+| --- | --- |
+| Open / Close | `data-[presentation=popover]` transitions opacity, scale (`0.95` -> `1` -> `0.98`), and blur (`3px`) over `200ms`; shared controller popovers animate `left`/`top` between anchors. |
+| Hover / Focus (`PopoverList`) | `useSlidingHighlight` glides the shared `slidingHighlight` (`bg-primary/10`) across enabled `[data-popover-action]` / `[data-highlight-item]` elements; `slidingHighlight={false}` falls back to `bg-accent`. |
+| Focus | `PopoverAction` applies `focus-visible:ring-3 focus-visible:ring-ring/30`; `PopoverTrigger` inherits `Button` `focusRing`. |
+| Disabled | `disabled` / `data-disabled` sets `opacity-45` and `pointer-events-none` on `PopoverAction`. |
+
+## Theming, Layout & Responsiveness
+
+Uses shadcn semantic tokens (`popover`, `popover-foreground`, `foreground`, `accent`, `accent-foreground`, `muted`, `muted-foreground`, `border`, `ring`) across light, dark, and custom themes.
+
+| Attribute | Meaning |
+| --- | --- |
+| `--surface-padding` | Uses the same scale as Card (`xs` 1rem, `sm` 1.25rem, `md` 1.5rem, `lg` 1.75rem). Inherited by `PopoverHeader`, `PopoverBody` (`surfaceBodyPadding`), and `PopoverFooter` via `surfaceRegionInset`. |
+| `data-presentation="popover" \| "sheet"` | Switches between anchored popover and mobile bottom sheet (`max-h-[85dvh]`, safe-area bottom padding, optional `mobileTitle` header). |
+| `data-side="top" \| "bottom" \| "left" \| "right"` | Rotates `PopoverArrow` automatically to face the anchor. |
+| `data-sliding-highlight` | Present on `PopoverList` when the sliding highlight overlay is active. |
+
+`PopoverAction` heights align with `Button` (`xs` `28px`, `sm` `32px`, `md` `40px`, `lg` `48px`) and enforce `min-h-11` (`44px`) on `@media(pointer:coarse)` touch devices with `touch-manipulation`. `presentation` defaults to `"auto"`, switching to a bottom sheet on small touch screens (`[--sheet-backdrop:rgb(0_0_0/0.4)]`). `PopoverContent` and `PopoverBody` use thin border-colored scrollbars (`[scrollbar-width:thin]`).
+
+## Motion & Accessibility
+
+Use `PopoverTitle` and `PopoverDescription` inside `PopoverContent` to supply `aria-labelledby` and `aria-describedby`. `PopoverAction` keeps standard `<button>` semantics and Tab order while `PopoverList` renders decorative highlight feedback only (`aria-hidden="true"`). Give icon-only `PopoverTrigger` or `PopoverClose` buttons an explicit `aria-label`.
+
+## Guidance for Coding Agents
+
+Install Popover with the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
+
+Use Popover for short, anchored content or controls. Compose the header, body, footer, and close parts as needed. Set responsive presentation on the root and leave placement, dismissal, and focus to the primitive.
+
+Set `presentation` on the root and `size` on the trigger or content, and pass `mobileTitle` on `PopoverContent` so touch-sheet users see a clear title and close button. Pass `variant` and `size` directly to the trigger and close parts so each action has one interactive element.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Popover](https://ui-sdk.dev/docs/react/components/popover).
+
+</div>
+</ExamplePreview>

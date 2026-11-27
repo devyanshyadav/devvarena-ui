@@ -1,0 +1,814 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "devvarena-ui",
+  "homepage": "https://ui.devvarena.com",
+  "items": [
+    {
+      "name": "input-group",
+      "description": "Join fields, autocomplete, and buttons in one control row.",
+      "files": [
+        "src/components/library/input-group/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ]
+    },
+    {
+      "name": "pagination",
+      "description": "UI SDK page navigation with styled controls and composable page ranges.",
+      "files": [
+        "src/components/library/pagination/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "description": "A single UI SDK disclosure panel with styled triggers and measured transitions.",
+      "files": [
+        "src/components/library/collapsible/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "tree",
+      "description": "Expandable UI SDK tree with styled rows, selection, and cascading checkboxes.",
+      "files": [
+        "src/components/library/tree/index.tsx",
+        "src/components/library/checkbox/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "time-input",
+      "description": "UI SDK time entry with localized segments and shared Date Picker styling.",
+      "files": [
+        "src/components/library/time-input/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts",
+        "src/lib/text-field-styles.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "description": "A UI SDK text field with suggestions, adaptive presentation, and component styling.",
+      "files": [
+        "src/components/library/autocomplete/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/input/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts",
+        "src/lib/text-field-styles.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "timeline",
+      "description": "A UI SDK timeline with keyboard navigation, connected markers, and optional feed semantics.",
+      "files": [
+        "src/components/library/timeline/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "audio-player",
+      "description": "A compound native audio player with accessible seeking, playback, volume and speed controls.",
+      "files": [
+        "src/components/library/audio-player/index.tsx",
+        "src/components/library/audio-player/engine.ts",
+        "src/components/library/button/index.tsx",
+        "src/components/library/dropdown-menu/index.tsx",
+        "src/components/library/input/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-value-transition.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "audio-visualizer",
+      "description": "Standalone canvas spectrum with real Web Audio analysis and eight visual modes.",
+      "files": [
+        "src/components/library/audio-visualizer/index.tsx",
+        "src/components/library/audio-visualizer/analyzer.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ]
+    },
+    {
+      "name": "button",
+      "description": "A tactile Base UI button with an inset edge highlight, soft gradient, and raised shadow.",
+      "files": [
+        "src/components/library/button/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "code-block",
+      "description": "Single-module compound code block with lazy Shiki highlighting, annotated diffs, copy and sliding line feedback.",
+      "files": [
+        "src/components/library/code-block/index.tsx",
+        "src/components/library/code-block/animated-code.tsx",
+        "src/components/library/code-block/highlighter.ts",
+        "src/components/library/button/index.tsx",
+        "src/components/library/collapsible/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/components/library/soft-icons/index.tsx",
+        "src/components/library/tooltip/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@shikijs/magic-move@4.5.0",
+        "@shikijs/transformers@4.5.0",
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0",
+        "shiki@^4.5.0"
+      ]
+    },
+    {
+      "name": "slider",
+      "description": "A labeled, full-row slider powered by UI SDK with an inline value, filled track, and thin handle.",
+      "files": [
+        "src/components/library/slider/index.tsx",
+        "src/hooks/use-value-transition.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "description": "Composable date and range selection with a responsive popover and an integrated day grid.",
+      "files": [
+        "src/components/library/date-picker/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/input-group/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "use-device-access",
+      "description": "Headless microphone, camera, and screen capture state with start, stop, and stopAll.",
+      "type": "registry:hook",
+      "files": [
+        "src/hooks/use-device-access.ts"
+      ]
+    },
+    {
+      "name": "account-menu",
+      "description": "Account identity and a responsive menu with app-owned actions.",
+      "files": [
+        "src/components/library/account-menu/index.tsx",
+        "src/components/library/dropdown-menu/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/components/library/soft-icons/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "description": "Compound action menu with rich items, selection controls, submenus, and a shared sliding highlight.",
+      "files": [
+        "src/components/library/dropdown-menu/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "empty-state",
+      "description": "Server-compatible compound empty states with optional media, descriptions, supporting content, and actions.",
+      "files": [
+        "src/components/library/empty-state/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ]
+    },
+    {
+      "name": "rating",
+      "description": "UI SDK rating with fractional stars, custom icons, and native form support.",
+      "files": [
+        "src/components/library/rating/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "accordion",
+      "description": "UI SDK accordion with animated panels, shared sizes, and accessible headings.",
+      "files": [
+        "src/components/library/accordion/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "toggle",
+      "description": "UI SDK pressed buttons and keyboard-navigable groups with component styling.",
+      "files": [
+        "src/components/library/toggle/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "radio",
+      "description": "A UI SDK radio group with shared sizes, animated indicators, and native form support.",
+      "files": [
+        "src/components/library/radio/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "description": "A UI SDK checkbox with shared sizes, mixed state, and native form support.",
+      "files": [
+        "src/components/library/checkbox/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "energy-slider",
+      "description": "A stepped UI SDK slider with a color-matched fill and decorative energy particles.",
+      "files": [
+        "src/components/library/energy-slider/index.tsx",
+        "src/hooks/use-value-transition.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "token-input",
+      "description": "A UI SDK editor for mixed text and atomic mention and file tokens.",
+      "files": [
+        "src/components/library/token-input/index.tsx",
+        "src/components/library/badge/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts",
+        "src/lib/text-field-styles.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "otp-input",
+      "description": "UI SDK verification code input with styled slots, paste, and native forms.",
+      "files": [
+        "src/components/library/otp-input/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/hooks/use-value-transition.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "number-input",
+      "description": "A UI SDK number input with locale formatting, step buttons, scrubbing, and shared sizes.",
+      "files": [
+        "src/components/library/number-input/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3"
+      ]
+    },
+    {
+      "name": "input",
+      "description": "Unified input surfaces with native props, CSS floating and wave labels, icons, and accessible descriptions.",
+      "files": [
+        "src/components/library/input/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/lib/surface-inset.ts",
+        "src/lib/text-field-styles.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "textarea",
+      "description": "Multiline UI SDK text field with Input variants, labels, and automatic resizing.",
+      "files": [
+        "src/components/library/textarea/index.tsx",
+        "src/lib/surface-inset.ts",
+        "src/lib/text-field-styles.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
+    },
+    {
+      "name": "select",
+      "description": "Compound UI SDK Select with theme tokens, flexible labels, grouped options, and adaptive sheets.",
+      "files": [
+        "src/components/library/select/index.tsx",
+        "src/components/library/badge/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/input/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/hooks/use-value-transition.tsx",
+        "src/lib/surface-inset.ts",
+        "src/lib/text-field-styles.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "file-upload",
+      "description": "UI SDK File Input with styled drop zones, file lists, and native forms.",
+      "files": [
+        "src/components/library/file-upload/index.tsx",
+        "src/components/library/file-upload/file-types.ts",
+        "src/components/library/alert/index.tsx",
+        "src/components/library/badge/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "image-comparison",
+      "description": "Composable before/after comparison with native slider interaction.",
+      "files": [
+        "src/components/library/image-comparison/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "card",
+      "description": "Compound display card with composable header, content, footer, optional bookmark toggle, and accent bar.",
+      "files": [
+        "src/components/library/card/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
+    },
+    {
+      "name": "alert",
+      "description": "Compound inline alerts with semantic tones, soft surfaces, actions, controlled dismissal, and optional idle timeout.",
+      "files": [
+        "src/components/library/alert/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "notification-inbox",
+      "description": "Compound notification inbox with native lists, Base UI tabs and shared sliding feedback.",
+      "files": [
+        "src/components/library/notification-inbox/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/components/library/tabs/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "switch",
+      "description": "A theme-aware switch with a wide pill thumb and CSS slide.",
+      "files": [
+        "src/components/library/switch/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "popover",
+      "description": "A compound UI SDK popover with a curved pointer, subtle blur/fade motion, and composable help and action panels.",
+      "files": [
+        "src/components/library/popover/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "tabs",
+      "description": "Compound UI SDK tabs with six theme-aware surface treatments, optional panel sliding and shared hover feedback.",
+      "files": [
+        "src/components/library/tabs/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "separator",
+      "description": "A server-compatible theme-derived gradient rule with horizontal and vertical orientations.",
+      "files": [
+        "src/components/library/separator/index.tsx"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3"
+      ]
+    },
+    {
+      "name": "soft-icons",
+      "description": "Original rounded outline icons on a consistent 24px grid.",
+      "files": [
+        "src/components/library/soft-icons/index.tsx",
+        "src/lib/icon-registry.ts"
+      ]
+    },
+    {
+      "name": "soft-illustrations",
+      "description": "Original theme-aware SVG scenes for empty states, errors, permissions and success.",
+      "files": [
+        "src/components/library/soft-illustrations/index.tsx",
+        "src/lib/illustration-registry.ts"
+      ]
+    },
+    {
+      "name": "badge",
+      "description": "Detailed status badges with semantic colors, custom icons, compact sizes, and optional progress animation.",
+      "files": [
+        "src/components/library/badge/index.tsx",
+        "src/hooks/use-value-transition.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "ticket-card",
+      "description": "Native server-compatible compound receipt parts with paper texture, cutouts, reflective payment summary, and real barcode encoding.",
+      "files": [
+        "src/components/library/ticket-card/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "jsbarcode@^3.12.3"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "description": "Compact compound tooltips with curved pointers, theme-aware surfaces, and UI SDK hover and focus behavior.",
+      "files": [
+        "src/components/library/tooltip/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
+    },
+    {
+      "name": "use-sliding-highlight",
+      "description": "A headless hover and focus highlight for lists and grouped controls.",
+      "type": "registry:hook",
+      "files": [
+        "src/hooks/use-sliding-highlight.ts"
+      ]
+    },
+    {
+      "name": "wallet-card",
+      "description": "Server-compatible compound wallet with layered accounts, a stitched pocket, and a native account disclosure.",
+      "files": [
+        "src/components/library/wallet-card/index.tsx",
+        "src/hooks/use-value-transition.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "description": "UI SDK alert dialog with accessible confirmation and async actions.",
+      "files": [
+        "src/components/library/alert-dialog/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/dialog/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "dialog",
+      "description": "A compound UI SDK modal dialog with responsive viewports, accessible focus trapping, size tiers, and semantic surface detailing.",
+      "files": [
+        "src/components/library/dialog/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "list",
+      "description": "A compound semantic list surface with aligned header and footer regions, row dividers, media slots, and opt-in sliding highlight.",
+      "files": [
+        "src/components/library/list/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
+    },
+    {
+      "name": "field",
+      "description": "Give form controls a consistent label, description, and error message.",
+      "files": [
+        "src/components/library/field/index.tsx",
+        "src/lib/surface-inset.ts",
+        "src/lib/text-field-styles.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3"
+      ]
+    },
+    {
+      "name": "combobox",
+      "description": "Search a set of options and choose one or several values.",
+      "files": [
+        "src/components/library/combobox/index.tsx",
+        "src/components/library/badge/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/input/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/hooks/use-value-transition.tsx",
+        "src/lib/surface-inset.ts",
+        "src/lib/text-field-styles.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "command",
+      "description": "Find and run actions from a searchable list.",
+      "files": [
+        "src/components/library/command/index.tsx",
+        "src/components/library/input/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/surface-inset.ts",
+        "src/lib/text-field-styles.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "drawer",
+      "description": "Open a panel from a screen edge for filters, settings, or details.",
+      "files": [
+        "src/components/library/drawer/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "toast",
+      "description": "Show a short message after an action, with optional follow-up actions such as Undo.",
+      "files": [
+        "src/components/library/toast/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "progress",
+      "description": "Show how much of a task is complete or indicate that work is still underway.",
+      "files": [
+        "src/components/library/progress/index.tsx",
+        "src/hooks/use-value-transition.tsx",
+        "src/lib/surface-inset.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+---
+title: Progress
+description: Show how much of a task is complete or indicate that work is still underway.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { ProgressDemo } from '@/components/library/progress/examples/demo';
+import { ProgressFormatsBoundsDemo } from '@/components/library/progress/examples/formats-bounds';
+import { ProgressLiveTransferDemo } from '@/components/library/progress/examples/live-transfer';
+import { ProgressVariantsDemo } from '@/components/library/progress/examples/variants';
+
+<ExamplePreview name="Progress" installation={<ComponentSetup name="progress" />} examples={[
+  { id: 'default', title: 'Upload progress', description: 'Determinate linear progress bar with animated ValueTransition readout and interactive controls.', preview: <ProgressDemo />, code: <ExampleSource file="src/components/library/progress/examples/demo.tsx" /> },
+  { id: 'variants', title: 'Sizes and variants', description: 'Compare linear, segmented, and circular variants with floating value markers across xs to lg sizes.', preview: <ProgressVariantsDemo />, code: <ExampleSource file="src/components/library/progress/examples/variants.tsx" /> },
+  { id: 'formats', title: 'Formats & Bounds', description: 'Custom min/max bounds, Intl.NumberFormat units and decimal precision, custom time-remaining formatters, locale, and getValueLabel.', preview: <ProgressFormatsBoundsDemo />, code: <ExampleSource file="src/components/library/progress/examples/formats-bounds.tsx" /> },
+  { id: 'live-transfer', title: 'Indeterminate & Live Transfer', description: 'Transitions from indeterminate connecting state (value={null}) to live determinate upload across linear, segmented, and circular variants.', preview: <ProgressLiveTransferDemo />, code: <ExampleSource file="src/components/library/progress/examples/live-transfer.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Show how much of a task is complete or indicate that work is still underway.
+
+## Parts & Composition
+
+Place `ProgressLabel` and `ProgressValue` in `Progress`, followed by `ProgressTrack`. The track supplies the indicator, marker, or centered value for the chosen variant. Pass children into the track to replace its default indicator. Set `showValueMarker` on the root to add a moving badge.
+
+## API & Props
+
+| Prop or part | Purpose |
+| --- | --- |
+| `value` | Current amount of work. Pass `null` if the amount is unknown. |
+| `min`, `max` | Bounds for the task, defaulting to 0 and 100. |
+| `format`, `locale` | Format the value for the visible text and accessible value. |
+| `getValueLabel` | Supply a more descriptive accessible value. |
+| `variant` | `linear` (default), `segmented`, or `circular`. |
+| `showValueMarker` | Adds a floating value badge to the track. On circular progress, the badge sits above the arc and the value label stays centered inside the ring. Defaults to false. |
+| `ProgressTrack.segments` | Number of marks for `segmented`. Defaults to six. |
+| `size` | Adjust track height and text scale from `xs` to `lg`. Defaults to `md`. |
+
+## Theming, Layout & Responsiveness
+
+The bar fills its container, uses semantic rail and fill colors, and follows text direction.
+
+## Motion & Accessibility
+
+The SDK exposes the progressbar role and its range. Give it a visible label or an accessible name. The visible value animates independently of the accessible value. Reduced-motion preferences disable fill and indeterminate motion.
+
+## Guidance for Coding Agents
+
+Install Progress using the command in the **Install** tab and read this Info page. Pass real task progress from the app. Use a numeric value when the total is known and null while work is unmeasured. Choose a visible label and describe the unit when it matters. Follow the [UI SDK Progress reference](https://ui-sdk.dev/docs/react/components/progress) for inherited options and behavior.
+
+</div>
+</ExamplePreview>

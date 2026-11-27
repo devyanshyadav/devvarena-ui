@@ -1,0 +1,90 @@
+/* Fumadocs theme variables and stable layout IDs; showcase internals are ours. */
+#fd-spacious-layout {
+  --showcase-surface: color-mix(in oklab, var(--background) 97%, var(--foreground));
+}
+
+.dark #fd-spacious-layout {
+  --showcase-surface: color-mix(in oklab, var(--background) 97%, var(--foreground));
+}
+
+#nd-sidebar {
+  font-size: 0.9375rem;
+  background-color: transparent;
+}
+
+.example-stage {
+  container: preview / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 70vh;
+  min-width: 0;
+  place-items: center;
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+@media (min-width: 768px) {
+  #fd-spacious-layout {
+    --fd-sidebar-width: clamp(260px, 22vw, 340px);
+  }
+}
+
+.component-setup {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.component-setup [role="tablist"] {
+  font-size: 0.75rem;
+}
+
+.component-install-divider {
+  margin-block: 2rem;
+}
+
+.component-install-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.component-install-manual-files {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.component-install-accordion .component-install-divider {
+  margin-block: 0;
+}
+
+.component-install-manual-files figure {
+  margin: 0;
+}
+
+.component-setup .fd-scroll-container {
+  @apply scroll-fade overscroll-contain;
+}
+
+.component-install-accordion figure.shiki {
+  margin: 0;
+  border-radius: 0;
+  border: none;
+}
+
+@media (min-width: 768px) {
+  #nd-page-panel:has(.docs-header-actions:not([data-collapsed])) {
+    overflow: visible;
+    border-start-end-radius: 0;
+  }
+
+  #nd-page-panel:has(.docs-header-actions:not([data-collapsed])) > header {
+    border-start-start-radius: inherit;
+  }
+
+  .docs-header-actions:not([data-collapsed]) {
+    box-shadow: 2px -2px 0 2px var(--color-fd-card);
+  }
+}

@@ -1,0 +1,82 @@
+---
+title: Switch
+description: A compact switch with a wide pill thumb and a smooth, responsive slide.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { SwitchFormDemo } from '@/components/library/switch/examples/form-demo';
+import { SwitchSavingDemo } from '@/components/library/switch/examples/saving-demo';
+import { SwitchDemo } from '@/components/library/switch/examples/demo';
+import { SwitchReferenceDemo } from '@/components/library/switch/examples/reference-demo';
+import { SwitchControlledDemo } from '@/components/library/switch/examples/controlled-demo';
+import { SwitchSizesDemo } from '@/components/library/switch/examples/sizes';
+import { SwitchStatesDemo } from '@/components/library/switch/examples/states';
+
+import { SwitchRenderingDemo } from '@/components/library/switch/examples/rendering';
+
+<ExamplePreview name="Switch" installation={<ComponentSetup name="switch" />} examples={[
+  { id: 'default', title: 'Default', description: 'Labeled switch using theme primary on the track.', preview: <SwitchDemo />, code: <ExampleSource file="src/components/library/switch/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'xs–lg compact tracks (`h-5` … `h-8`); 44px invisible tap target on every size.', preview: <SwitchSizesDemo />, code: <ExampleSource file="src/components/library/switch/examples/sizes.tsx" /> },
+  { id: 'color', title: 'Custom Color', description: 'Local `--primary` override on `size="lg"`.', preview: <SwitchReferenceDemo />, code: <ExampleSource file="src/components/library/switch/examples/reference-demo.tsx" /> },
+  { id: 'controlled', title: 'Controlled', description: 'Checked state and description owned by the app.', preview: <SwitchControlledDemo />, code: <ExampleSource file="src/components/library/switch/examples/controlled-demo.tsx" /> },
+  { id: 'form', title: 'Form and Validation', description: 'A clickable setting card, a required switch, and a read-only setting. Save or reset to see native form behavior.', preview: <SwitchFormDemo />, code: <ExampleSource file="src/components/library/switch/examples/form-demo.tsx" /> },
+  { id: 'rendering', title: 'Custom Thumb', description: 'Render a day or night icon from SDK checked state.', preview: <SwitchRenderingDemo />, code: <ExampleSource file="src/components/library/switch/examples/rendering.tsx" /> },
+  { id: 'saving', title: 'Save on Toggle', description: 'Keep the previous value while saving, then commit through the switch controller.', preview: <SwitchSavingDemo />, code: <ExampleSource file="src/components/library/switch/examples/saving-demo.tsx" /> },
+  { id: 'states', title: 'States', description: 'Disabled while off and while on.', preview: <SwitchStatesDemo />, code: <ExampleSource file="src/components/library/switch/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A switch turns a setting on or off and shows its current state at a glance.
+
+## Parts & Composition
+
+`Switch` wraps `SwitchThumb`. Pair with a visible label or `aria-label`.
+
+## API & Props
+
+| Part / prop | Purpose |
+| --- | --- |
+| `Switch` | UI SDK Switch props and `size` `xs` / `sm` / `md` / `lg` (defaults to `md`) |
+| `SwitchThumb` | Styled SDK thumb with `render` and state-based classes |
+| `controller` | Focus, toggle, or set the value with `createSwitchController()` |
+| `checked`, `onCheckedChange`, `defaultChecked` | State |
+| `name`, `value`, `form` | Hidden input |
+| `disabled`, `readOnly`, `required` | Native semantics |
+
+### Common props in detail
+
+| Prop | Purpose |
+| --- | --- |
+| `checked / defaultChecked` | Use a boolean to control or initialize switch state. |
+| `onCheckedChange` | Update controlled state from the next checked value and SDK change details. |
+| `name / value / form` | Name the submitted field and provide the value sent for the checked state. |
+
+A checked switch submits its `value`, which defaults to `on`. An unchecked switch is omitted. Reset returns an uncontrolled switch to `defaultChecked`. Use a native label or UI SDK Field to connect help and validation text. Press Space to toggle a focused switch.
+
+## Theming, Layout & Responsiveness
+
+Track: `primary` on, `input` off; thumb: shared secondary bevel surface. The track is recessed and retains its pill shape.
+
+**`size`** uses the **compact surface** family: track **`h-5` / `h-6` / `h-7` / `h-8`** for `xs`–`lg`, aligned with **Tooltip** **`min-h-*`** at the same tier. The default is `md` (`h-7`). Invisible **`::after` hit slop** reaches **44px** on every size.
+
+## Motion & Accessibility
+
+Press scales track/thumb; slide respects reduced motion. RTL reverses travel.
+
+Name via label, `aria-label`, or `aria-labelledby`. `aria-describedby` for help. Keyboard focus uses the shared focus styling.
+
+## Guidance for Coding Agents
+
+Install Switch with the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
+
+Use Switch for a labeled on/off setting with immediate meaning. Keep checked state in the root and treat the thumb as decorative. Apply persistence and rollbacks in the app callback.
+
+Associate `Switch` with a `<label htmlFor>` or pass `aria-label` / `aria-labelledby`, and use `checked` / `onCheckedChange` for controlled state.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Switch](https://ui-sdk.dev/docs/react/components/switch).
+
+</div>
+</ExamplePreview>

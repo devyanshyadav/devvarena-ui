@@ -1,0 +1,76 @@
+---
+title: Pagination
+description: Move between pages of results or other content.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { PaginationSizesDemo } from '@/components/library/pagination/examples/sizes';
+import { PaginationDemo } from '@/components/library/pagination/examples/demo';
+import { PaginationResultsDemo } from '@/components/library/pagination/examples/results';
+import { PaginationStepsDemo } from '@/components/library/pagination/examples/steps';
+import { PaginationLinksDemo } from '@/components/library/pagination/examples/links';
+
+<ExamplePreview name="Pagination" installation={<ComponentSetup name="pagination" />} examples={[
+  { id: 'demo', title: 'Default', description: 'A page range with Previous, Next, and ellipses.', preview: <PaginationDemo />, code: <ExampleSource file="src/components/library/pagination/examples/demo.tsx" /> },
+  { id: "sizes", title: "Sizes", preview: <PaginationSizesDemo />, code: <ExampleSource file="src/components/library/pagination/examples/sizes.tsx" /> },
+  { id: 'results', title: 'Controlled results', description: 'Page through a list using a total and page size.', preview: <PaginationResultsDemo />, code: <ExampleSource file="src/components/library/pagination/examples/results.tsx" /> },
+  { id: 'steps', title: 'First and last', description: 'A custom list with every step control and a compact page summary.', preview: <PaginationStepsDemo />, code: <ExampleSource file="src/components/library/pagination/examples/steps.tsx" /> },
+  { id: 'links', title: 'Page links', description: 'Render actual links with page URLs and a current-page marker.', preview: <PaginationLinksDemo />, code: <ExampleSource file="src/components/library/pagination/examples/links.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Pagination lets people move through pages of content, such as search results or a list of documents. It shows the current page and offers shortcuts to nearby pages.
+
+## Parts & Composition
+
+Place `PaginationList` inside a named `Pagination`. The list renders Previous, the SDK’s page range, and Next by default. To customize it, supply children or use the list’s state callback. Wrap each control in a `PaginationItem`.
+
+| Part | Role |
+| --- | --- |
+| `Pagination` | Navigation landmark that holds page state. |
+| `PaginationList` / `PaginationItem` | List and individual list entries. |
+| `PaginationLink` | Page button or link. The current page uses `aria-current="page"`. |
+| `PaginationPrevious` / `PaginationNext` | Adjacent-page controls with default chevrons. |
+| `PaginationFirst` / `PaginationLast` | Optional controls to jump to either end. |
+| `PaginationEllipsis` | Decorative gap for omitted page numbers. |
+
+## API & Props
+
+| Prop / part | Purpose |
+| --- | --- |
+| `page / defaultPage` | Controlled page or initial page. Page numbers start at 1. |
+| `onPageChange` | Receives the requested page and SDK change details. Call `details.cancel()` to keep the current page and stop link navigation. |
+| `pageCount / total / pageSize` | Supply a page count or let the SDK derive it from item count and page size. |
+| `siblings / boundaries` | Configure the number of nearby pages and pages kept visible at either end. |
+| `getHref` | Maps a page to a URL. When provided, page controls use links. |
+| `size` | the library control sizes `xs` / `sm` / `md` / `lg`. |
+| `PaginationLink.page` | Destination page number. Children override its visible number. |
+| `PaginationList.children` | Custom markup or a callback with `page`, `pageCount`, and numbered or ellipsis `items`. |
+| `controller` | Use `createPaginationController()` to read or set the page or step from app code. |
+| `render / className / ref` | Override the SDK element, supply classes, or access the rendered element. |
+
+Use controlled `page` for paginated data or a URL-backed page. Fetching, slicing results, and updating URL state are application responsibilities. For simple local navigation, initialize with `defaultPage`.
+
+## Theming, Layout & Responsiveness
+
+The the library primary surface slides to the active page when it changes. Other page and step controls use the ghost surface. An accent highlight slides between available page and step controls on hover and keyboard focus. Set `slidingHighlight={false}` on `PaginationList` to use the regular ghost hover.
+
+The list wraps on narrow screens. Use fewer siblings or a custom Previous / Next layout when space is limited.
+
+## Motion & Accessibility
+
+Name the navigation for the content it controls. The default icon-only chevrons have accessible names. Boundary steps are announced as disabled. With buttons, they remain focusable so the user keeps their place when reaching an end.
+
+## Guidance for Coding Agents
+
+Install this component using the command in the **Install** tab, then read this Info page before composing it.
+
+Start with the closest **Preview → Usage** example. Use the default list for a standard range or compose the list callback for custom controls. For URL-driven pages, read the page from the route, pass it as controlled state, and supply `getHref`. Keep one-based page values in the UI and convert to any zero-based API index in the data layer.
+
+Use the API table above for component styling and the [UI SDK Pagination reference](https://ui-sdk.dev/docs/react/components/pagination) for range calculation, link and router behavior, state callbacks, and controller methods.
+
+</div>
+</ExamplePreview>

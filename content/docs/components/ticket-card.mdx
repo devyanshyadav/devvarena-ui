@@ -1,0 +1,70 @@
+---
+title: Ticket Card
+description: A theme-aware receipt with cutouts, clear details, and composable payment, barcode, and action areas.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { TicketCardDemo } from '@/components/library/ticket-card/examples/demo';
+
+<ExamplePreview name="Ticket Card" installation={<ComponentSetup name="ticket-card" />} examples={[
+  {
+    id: 'default',
+    title: 'Default',
+    description: 'Confirmation, payment row, and detachable barcode stub on theme surfaces.',
+    preview: <TicketCardDemo />,
+    code: <ExampleSource file="src/components/library/ticket-card/examples/demo.tsx" />,
+  },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A ticket card presents event details and access information together so people can find what they need at a glance.
+
+## Parts & Composition
+
+Order: **Header** → **Content** → optional **Stub** (barcode, footer). Omit stub for a flat receipt; content closes the bottom border when last.
+
+| Part | Role | Notes |
+| --- | --- | --- |
+| `TicketCard` | `article` | `texture`; padding on parts via `className` |
+| `TicketCardHeader` | `header` | Optional `mesh` |
+| `TicketCardDetails` / `Detail` / `Label` / `Value` | `dl` grid | `span={2}` on detail |
+| `TicketCardPayment` | summary | Consumer content |
+| `TicketCardStub` / `Footer` / `Barcode` | stub region | Optional |
+| `TicketBarcode` | Code 128 | `value`, `showValue` |
+
+Link title with `aria-labelledby` or `aria-label`. `TicketCardTitle` `as` sets heading level (default `h3`). Root `title` is the native tooltip.
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `texture` | `paper` / `none` |
+| `mesh` on Header | `{ colors: [3], opacity? }` (clamped 0–1) |
+
+Parts forward native props, `className`, `style`, `ref`.
+
+## Theming, Layout & Responsiveness
+
+Card, border, primary, radius tokens. `texture="paper"` adds grain (CSS variable overridable).
+
+Fluid to `max-w-sm`. Consistent gap inside content and stub.
+
+## Motion & Accessibility
+
+Optional icon lift and payment reflection on hover/focus-within. Reduced motion respected.
+
+Valid Code 128 for `TicketBarcode`, or supply your own graphic in `TicketCardBarcode`. Payment credentials stay out of barcodes meant for scanning.
+
+## Guidance for Coding Agents
+
+Compose the ticket regions and supply real event and access details. Keep the perforation and other visual details in the component. Use named controls for download or reveal actions, and protect sensitive ticket data.
+
+Pass a valid Code 128 string to `TicketBarcode` (or supply a custom SVG/image inside `TicketCardBarcode`). Keep payment credentials out of the barcode.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options.
+
+</div>
+</ExamplePreview>

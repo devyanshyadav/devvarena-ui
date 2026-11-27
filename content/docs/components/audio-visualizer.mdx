@@ -1,0 +1,72 @@
+---
+title: Audio Visualizer
+description: A standalone canvas spectrum driven by real Web Audio data.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { AudioVisualizerDemo } from '@/components/library/audio-visualizer/examples/demo';
+import { AudioVisualizerMicrophoneDemo } from '@/components/library/audio-visualizer/examples/microphone-demo';
+import { AudioVisualizerNativeDemo } from '@/components/library/audio-visualizer/examples/native-demo';
+
+<ExamplePreview name="Audio Visualizer" installation={<ComponentSetup name="audio-visualizer" />} examples={[
+  { id: 'default', title: 'Default', description: 'Shapes and palettes driven by the Audio Player demo.', preview: <AudioVisualizerDemo />, code: <ExampleSource file="src/components/library/audio-visualizer/examples/demo.tsx" /> },
+  { id: 'player', title: 'With Player', description: 'Visualizer wired to composed Audio Player controls.', preview: <AudioVisualizerNativeDemo />, code: <ExampleSource file="src/components/library/audio-visualizer/examples/native-demo.tsx" /> },
+  { id: 'microphone', title: 'Microphone', description: 'Mic permission, live input, and stop to release the device.', preview: <AudioVisualizerMicrophoneDemo />, code: <ExampleSource file="src/components/library/audio-visualizer/examples/microphone-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+An audio visualizer turns sound into a moving display so people can see how the audio changes as it plays.
+
+## Parts & Composition
+
+Render `AudioVisualizer` alongside the audio source. Connect a media element, stream, or existing analyser, and use children for overlay content such as a label or playback control.
+
+## API & Props
+
+One source: `audioRef`, `mediaStream`, or `analyserNode`. `connect()` from user gesture when using element ref.
+
+| Prop | Purpose |
+| --- | --- |
+| `size` | `xs` (`h-36`), `sm` (`h-52`), `md` (`h-72`, default), or `lg` (`h-96`). |
+| `variant` | `radial`, `halo`, `bars`, `wave`, `silk`, `orb`, `led`, `scope` |
+| `theme` | `classic`, `acoustic`, `neon`, `sunset`, `progress` |
+| `barCount`, `sensitivity`, `smoothing`, `fftSize` | Analysis tuning |
+| `enabled`, `frameRate`, `onTelemetry` | Sampling control |
+
+Ref: `getCanvas()`, `getAnalyser()`. Export `useAudioAnalyzer` for custom canvas.
+
+## State & forms
+
+Remote audio needs `crossOrigin="anonymous"` before load. Consumer owns routing when passing `analyserNode`.
+
+## Theming, Layout & Responsiveness
+
+Transparent canvas; optional CSS background on container. Chart/primary tokens in classic theme.
+
+Default height ~18rem; set via className.
+
+## Motion & Accessibility
+
+Pauses when hidden, paused, or reduced motion (snapshot mode).
+
+Decorative canvas; status belongs in surrounding UI.
+
+## Guidance for Coding Agents
+
+Install this component using the command in the **Install** tab. Read this Info page before implementing.
+
+Connect the visualizer to the media source using the public audio integration. Size its container explicitly and let the player own playback. Use decorative semantics when the animation adds no information beyond the audio.
+
+Keep `AudioVisualizer` decorative (`aria-hidden`) and surface playback/recording status in surrounding UI text or live regions.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options.
+
+## Registry
+
+Client only; no extra animation package.
+
+</div>
+</ExamplePreview>

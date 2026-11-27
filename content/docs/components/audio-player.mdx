@@ -1,0 +1,75 @@
+---
+title: Audio Player
+description: Native audio playback with composable controls, seeking, volume and speed.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { AudioPlayerPartsDemo } from '@/components/library/audio-player/examples/parts-demo';
+import { AudioPlayerPlaylistDemo } from '@/components/library/audio-player/examples/playlist-demo';
+import { AudioPlayerRecordDemo } from '@/components/library/audio-player/examples/record-demo';
+
+<ExamplePreview name="Audio Player" installation={<ComponentSetup name="audio-player" />} examples={[
+  { id: 'default', title: 'Default', description: 'Capsule player, disc rotation toggle, and a four-track queue.', preview: <AudioPlayerRecordDemo />, code: <ExampleSource file="src/components/library/audio-player/examples/record-demo.tsx" /> },
+  { id: 'parts', title: 'Parts', description: 'Labeled parts wired to one `<audio>` element, no composed layout.', preview: <AudioPlayerPartsDemo />, code: <ExampleSource file="src/components/library/audio-player/examples/parts-demo.tsx" /> },
+  { id: 'playlist', title: 'Playlist', description: 'Wave rows, one active track, fixed bottom transport.', preview: <AudioPlayerPlaylistDemo />, code: <ExampleSource file="src/components/library/audio-player/examples/playlist-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+An audio player lets people listen, pause, skip to a different point, and adjust the volume or playback speed. It can also show a queue, captions, or a transcript.
+
+## Parts & Composition
+
+`AudioPlayer` (`src`) → header/artwork → controls → optional footer. Wave seek: `AudioPlayerSeek variant="wave"` / `wave-filled`. Queue parts optional.
+
+## API & Props
+
+| Area | Purpose |
+| --- | --- |
+| `AudioPlayer.src` | Required audio URL. Changing it resets track progress. |
+| `AudioPlayer.size` | `xs`, `sm`, `md` (default), or `lg`. Scales surface padding, typography, spacing, and waveform height. |
+| `AudioPlayer.audioProps / mediaRef` | Pass native audio attributes and receive the underlying audio element. The root ref points to the section. |
+| `AudioPlayer.unstyled` | Removes the root surface styling so you can compose your own layout. Default false. |
+| `defaultVolume / defaultPlaybackRate` | Initial volume and speed. Both default to 1 and persist when the source changes. |
+| Seek / volume | UI SDK sliders. Provide an accessible name for each custom control. |
+| `formatAudioTime` | Display helper |
+| `AudioPlayerSeek.variant / peaks` | Choose `track` (default), `wave`, or `wave-filled`. Supply normalized peaks from 0 to 1, or let the player analyze the source when access and size permit. |
+| Transcript / captions | Cue list or `AudioPlayerCaptions cues` |
+| Queue, Media Session, sleep, loop segment | See Preview examples; consumer callbacks |
+
+`src` change resets track progress; volume/rate persist.
+
+### State & forms
+
+Ended handlers: respect `defaultPrevented` when sleep/segment handles end. Play returns boolean.
+
+## Theming, Layout & Responsiveness
+
+`--audio-waveform-height`, `--audio-waveform-playhead`, `--audio-waveform-unplayed`. Header/footer 4px inset.
+
+Surface padding 16px / 24px; controls wrap.
+
+## Motion & Accessibility
+
+Seek fill interpolates 250ms during playback (not while dragging). Icon cross-fade on transport buttons.
+
+Name sliders; status polite live region optional. Transcript cues seek with button type `button`.
+
+## Guidance for Coding Agents
+
+Install this component using the command in the **Install** tab. Read this Info page before implementing.
+
+Start with the preview closest to your use case and compose the player parts. Supply the audio source and keep custom controls on the public player hooks so playback, time, and queue state stay synchronized. Provide captions or a transcript when available.
+
+Provide an accessible `aria-label` on seek/volume sliders and pass `animated={false}` on `AudioPlayerTime` if you want static timecode updates. Supply an application-owned audio URL or stream.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Slider](https://ui-sdk.dev/docs/react/components/slider).
+
+## Registry
+
+Client module; demo MP3 is docs-only asset.
+
+</div>
+</ExamplePreview>

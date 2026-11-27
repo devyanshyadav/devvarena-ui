@@ -1,0 +1,72 @@
+---
+title: Time Input
+description: Enter a time of day by editing the hour, minute, and optional seconds.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { TimeInputSizesDemo } from '@/components/library/time-input/examples/sizes';
+import { TimeInputDemo } from '@/components/library/time-input/examples/demo';
+import { TimeInputFormatsDemo } from '@/components/library/time-input/examples/formats';
+import { TimeInputFormDemo } from '@/components/library/time-input/examples/form';
+import { TimeInputSegmentsDemo } from '@/components/library/time-input/examples/segments';
+
+<ExamplePreview name="Time Input" installation={<ComponentSetup name="time-input" />} examples={[
+  { id: 'demo', title: 'Default', description: 'A meeting time with an associated label and segmented editing.', preview: <TimeInputDemo />, code: <ExampleSource file="src/components/library/time-input/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Change the size of a live segmented time input.', preview: <TimeInputSizesDemo />, code: <ExampleSource file="src/components/library/time-input/examples/sizes.tsx" /> },
+  { id: 'formats', title: 'Clock formats and sizes', description: 'Compare 12-hour and 24-hour display, and add seconds.', preview: <TimeInputFormatsDemo />, code: <ExampleSource file="src/components/library/time-input/examples/formats.tsx" /> },
+  { id: 'form', title: 'Form and time limits', description: 'Enter a required time within opening hours and submit it.', preview: <TimeInputFormDemo />, code: <ExampleSource file="src/components/library/time-input/examples/form.tsx" /> },
+  { id: 'segments', title: 'Custom segments', description: 'Render the locale’s segments with separate styling for AM and PM.', preview: <TimeInputSegmentsDemo />, code: <ExampleSource file="src/components/library/time-input/examples/segments.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A time input lets people enter a time of day, such as a meeting time or an opening hour. They can edit the hour and minutes separately, with seconds or AM and PM when needed.
+
+## Parts & Composition
+
+Use `TimeInput` on its own with an accessible name, or compose it with UI SDK’s `Field` and `FieldLabel`. It renders the locale’s segments automatically. To customize them, use the root’s render function for children and pass each segment to `TimeInputSegment` in the order supplied.
+
+| Part | Role |
+| --- | --- |
+| `TimeInput` | Named group containing the editable segments and the hidden input used for form submission. |
+| `TimeInputSegment` | An editable unit, such as minutes, or a non-editable separator. |
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `size` | `xs` / `sm` / `md` / `lg`. Uses the same scale as Date Picker’s segmented input. |
+| `value / defaultValue` | Controlled or initial time as `HH:mm`, `HH:mm:ss`, or `null`. The stored value always uses a 24-hour clock. |
+| `onValueChange` | Receives the full time when the required segments are filled, or `null` when a segment is cleared. Use `details.cancel()` to decline a change. |
+| `hourCycle / locale` | Choose a 12-hour or 24-hour display or let the locale decide. |
+| `granularity` | Smallest displayed unit, `hour` / `minute` / `second`. |
+| `min / max` | Earliest and latest valid time in 24-hour format. |
+| `name / form / required` | Name the submitted value, associate an external form, or require a complete time. |
+| `disabled / readOnly` | Disable interaction or allow the time to remain focusable without changes. |
+| `controller` | Use `createTimeInputController()` to read, set, clear, or focus the field from app code. |
+| `className / render` | Style or customize the group while preserving the SDK’s segment behavior. |
+
+### State & forms
+
+Use `name` to submit the time as text. Reset restores the uncontrolled default. A partially filled input or a time outside the allowed range is invalid. The value represents a time of day. Keep time zones and conversion to a date or timestamp in the app.
+
+## Theming, Layout & Responsiveness
+
+Shares the Date Picker segmented field’s border, surface, size scale, and accent highlight for the focused segment. Customize the group or segments with classes and SDK state attributes.
+
+## Motion & Accessibility
+
+A shared highlight slides between editable segments on hover and keyboard focus. Reduced motion switches it immediately.
+
+Give the group a visible `FieldLabel` or an accessible name. UI SDK names each editable segment and handles typing, paste, and keyboard stepping. Up and Down adjust a segment, and Left and Right move between segments.
+
+## Guidance for Coding Agents
+
+Start from **Preview → Usage** and use a visible field label. Keep the value as a 24-hour string even when the display uses AM and PM. Use the default segment rendering unless the design needs customization. Preserve the locale’s order and separators when composing `TimeInputSegment`.
+
+Use the API table above for size and styling options and the [UI SDK Time Input reference](https://ui-sdk.dev/docs/react/components/time-input) for formatting, form validation, controllers, and keyboard behavior.
+
+</div>
+</ExamplePreview>

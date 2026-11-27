@@ -1,0 +1,54 @@
+---
+title: Combobox
+description: Search a set of options and choose one or several values.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { ComboboxAsyncSearchDemo } from '@/components/library/combobox/examples/async-search';
+import { ComboboxCreatableTagsDemo } from '@/components/library/combobox/examples/creatable-tags';
+import { ComboboxDemo } from '@/components/library/combobox/examples/demo';
+import { ComboboxGroupedFormDemo } from '@/components/library/combobox/examples/grouped-form';
+
+<ExamplePreview name="Combobox" installation={<ComponentSetup name="combobox" />} examples={[
+  { id: 'default', title: 'Default', description: 'Teammate assignee picker with live xs to lg sizing, clear and trigger buttons, icons, autoHighlight, and disabled state.', preview: <ComboboxDemo />, code: <ExampleSource file="src/components/library/combobox/examples/demo.tsx" /> },
+  { id: 'creatable', title: 'Creatable Tags & Chips', description: 'Multi-select issue labels with Select All, collapsing chips overflow, and async ComboboxCreate validation.', preview: <ComboboxCreatableTagsDemo />, code: <ExampleSource file="src/components/library/combobox/examples/creatable-tags.tsx" /> },
+  { id: 'grouped-form', title: 'Grouped Object Values & Form', description: 'Grouped owners with object values (itemToValue / isItemEqualToValue), email keywords, and native FormData submit/reset.', preview: <ComboboxGroupedFormDemo />, code: <ExampleSource file="src/components/library/combobox/examples/grouped-form.tsx" /> },
+  { id: 'async', title: 'Async Search', description: 'Server-filtered cloud region directory using useAsyncOptions, pagination via onLoadMore, and animated ComboboxStatus with ValueTransition.', preview: <ComboboxAsyncSearchDemo />, code: <ExampleSource file="src/components/library/combobox/examples/async-search.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Search a set of options and choose one or several values.
+
+## Parts & Composition
+
+Place `ComboboxInput` and optionally `ComboboxLabel` in the root. Put `ComboboxItem` rows in `ComboboxList` inside `ComboboxContent`. Place empty and status messages outside the list. Use the chip parts when displaying multiple selected values.
+
+## API & Props
+
+| Prop or part | Purpose |
+| --- | --- |
+| `value`, `defaultValue`, `onValueChange` | Control or initialize the selection. With `multiple`, pass an array. |
+| `query`, `defaultQuery`, `onQueryChange` | Control or observe search text independently of selection. |
+| `items`, `filter`, `onLoadMore` | SDK data, filtering, and pagination options. Explicit items let you compose styled rows. |
+| `presentation` | Defaults to `"auto"`. Supports `"popover"` and `"sheet"`. |
+| `Combobox.size` / `ComboboxInput.variant` | `xs`, `sm`, `md` (default), or `lg` scales input, items, create/select-all rows, and group labels together; `variant` selects shared text field surfaces. |
+| `ComboboxList.slidingHighlight` | Glides the shared sliding highlight across item, create, and select-all rows (`true` by default; `false` falls back to `bg-accent`) with `scroll-fade`. |
+| `ComboboxContent.mobileTitle` | Optional heading rendered when the combobox opens as a bottom sheet on small touch screens. |
+
+## Theming, Layout & Responsiveness
+
+The input uses shared text field tokens. The popup matches the anchor width on desktop and can open as a sheet on small touch screens.
+
+## Motion & Accessibility
+
+The shared highlight follows the SDK active option. The SDK owns focus and selection, and popup transitions respect reduced motion.
+
+## Guidance for Coding Agents
+
+Install Combobox using the command in the **Install** tab and read this Info page. Begin with the closest Preview example, then consult the [UI SDK Combobox reference](https://ui-sdk.dev/docs/react/components/combobox) for inherited props, state callbacks, and custom rendering.
+
+</div>
+</ExamplePreview>

@@ -1,0 +1,66 @@
+---
+title: Toggle
+description: A pressable button with persistent state and optional keyboard-navigable groups.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { ToggleDemo } from '@/components/library/toggle/examples/demo';
+import { ToggleGroupsDemo } from '@/components/library/toggle/examples/groups-demo';
+import { ToggleSizesDemo } from '@/components/library/toggle/examples/sizes';
+import { ToggleStatesDemo } from '@/components/library/toggle/examples/states';
+import { ToggleCustomRenderDemo } from '@/components/library/toggle/examples/custom-render-demo';
+
+import { ToggleVariantsDemo } from '@/components/library/toggle/examples/variants';
+
+<ExamplePreview name="Toggle" installation={<ComponentSetup name="toggle" />} examples={[
+  { id: 'default', title: 'Default', description: 'Toggle a bookmark or follow a project.', preview: <ToggleDemo />, code: <ExampleSource file="src/components/library/toggle/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Change the size of a live toggle group.', preview: <ToggleSizesDemo />, code: <ExampleSource file="src/components/library/toggle/examples/sizes.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Outline and ghost surfaces with distinct pressed styles.', preview: <ToggleVariantsDemo />, code: <ExampleSource file="src/components/library/toggle/examples/variants.tsx" /> },
+  { id: 'groups', title: 'Groups', description: 'Multi-select toolbar, single-select switcher, and vertical toggle group.', preview: <ToggleGroupsDemo />, code: <ExampleSource file="src/components/library/toggle/examples/groups-demo.tsx" /> },
+  { id: 'custom-render', title: 'Custom Rendering', description: 'Controlled icon-only toggle with a custom icon wrapper through the UI SDK render prop.', preview: <ToggleCustomRenderDemo />, code: <ExampleSource file="src/components/library/toggle/examples/custom-render-demo.tsx" /> },
+  { id: 'states', title: 'States', description: 'Disabled and focusableWhenDisabled toggle states.', preview: <ToggleStatesDemo />, code: <ExampleSource file="src/components/library/toggle/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A toggle is a button that stays pressed until switched off. Use it for actions such as bookmarking, text formatting, or choosing a workspace view.
+
+## Parts & Composition
+
+| Part | Where it goes |
+| --- | --- |
+| `Toggle` | A standalone toggle or an item inside `ToggleGroup`. |
+| `ToggleGroup` | Wraps related toggles in a segmented container. Give each child a stable `value`. |
+| `ToggleIcon` | Wraps a decorative icon. Use `mirror` for directional icons. |
+
+## API & Props
+
+| Part | Options |
+| --- | --- |
+| `Toggle` state | Use `defaultPressed` for initial state or `pressed` with `onPressedChange(pressed, details)` for controlled state. Inside a group, the group value determines which items are pressed. |
+| `Toggle` appearance | `variant="outline"` (default) starts with a transparent border and uses the secondary bevel surface when pressed. `variant="ghost"` uses the tertiary Button surface when pressed. |
+| `size` | `xs`, `sm`, `md` (default), and `lg` use `controlHeights` (`28 / 32 / 40 / 48px`). Inside `ToggleGroup`, the segmented rail takes the outer control height with inset padding—matching `TabsList`—while items fill the rail height. |
+| `ToggleGroup` selection | Use `defaultValue` for initial selection or `value` with `onValueChange(values, details)` for controlled selection. Both modes use arrays. Set `multiple` for independent toggles. Set `deselectable={false}` in single-selection mode to keep a choice once selected. |
+| `ToggleGroup` navigation | `orientation` controls horizontal or vertical arrow navigation. `loop` controls whether navigation wraps. |
+| Disabled behavior | `disabled` prevents activation. Standalone toggles can opt into focus with `focusableWhenDisabled`. Group items remain reachable with arrow keys. |
+| Rendering and debugging | Pass `render` to customize a part’s element, a state callback to `className`, or `debug` to log SDK changes in development. |
+| Controllers | Pass `createToggleController()` or `createToggleGroupController()` as `controller` when another control needs to set selection or move focus. Change callbacks receive SDK details and can call `details.cancel()`. |
+
+## Theming, Layout & Responsiveness
+
+Toggle uses the shared Button surfaces and semantic theme colors. The group fits its contents and stacks vertically when `orientation="vertical"`. Use `data-size`, `data-variant`, `data-pressed`, and the SDK part slots for overrides. Controls include a larger touch target on coarse pointers.
+
+## Motion & Accessibility
+
+The shared sliding highlight follows hover and focus among enabled, unpressed group items. Press feedback and highlight movement respect reduced motion. UI SDK provides `aria-pressed` and arrow-key navigation in groups. Enter or Space toggles the focused button. Give icon-only toggles and groups accessible names.
+
+For native form submission, use Checkbox or Radio for form choices, or submit the toggle group’s selected values through named hidden inputs.
+
+## Guidance for Coding Agents
+
+Install Toggle with the command on the **Install** tab. Read this Info page for component styling and the [UI SDK Toggle reference](https://ui-sdk.dev/docs/react/components/toggle) for inherited props, events, rendering, and controller behavior before implementing. Start with the closest **Preview → Usage** example. Use `Toggle` for a standalone pressed action and `ToggleGroup` for related choices. Keep group selection in the root, use stable item values and accessible names, and let UI SDK manage presses and keyboard navigation.
+
+</div>
+</ExamplePreview>

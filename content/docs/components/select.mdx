@@ -1,0 +1,110 @@
+---
+title: Select
+description: Compound UI SDK select parts with flexible labels, groups, joined or floating menus, and rich options.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { SelectAsyncSearchDemo } from '@/components/library/select/examples/async-search';
+import { SelectCustomIndicatorDemo } from '@/components/library/select/examples/custom-indicator-demo';
+import { SelectCustomRenderDemo } from '@/components/library/select/examples/custom-render-demo';
+import { SelectMultipleDemo } from '@/components/library/select/examples/multiple-demo';
+import { SelectDemo } from '@/components/library/select/examples/demo';
+import { SelectGroupLabelsDemo } from '@/components/library/select/examples/labels-demo';
+import { SelectScrollingDemo } from '@/components/library/select/examples/scrolling-demo';
+import { SelectStatesDemo } from '@/components/library/select/examples/states-demo';
+import { SelectSizesDemo } from '@/components/library/select/examples/sizes';
+import { SelectTriageFormDemo } from '@/components/library/select/examples/triage-form';
+
+import { SelectClearDemo, SelectSearchDemo } from '@/components/library/select/examples/selection-demo';
+
+<ExamplePreview name="Select" installation={<ComponentSetup name="select" />} examples={[
+  { id: 'default', title: 'Default', description: 'Single value with descriptions, icons, a disabled option, and a trigger-aligned menu.', preview: <SelectDemo />, code: <ExampleSource file="src/components/library/select/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Resize a live select and its popup options.', preview: <SelectSizesDemo />, code: <ExampleSource file="src/components/library/select/examples/sizes.tsx" /> },
+  { id: 'labels', title: 'Labels', description: 'Above, floating, and inset labels plus a joined popup.', preview: <SelectGroupLabelsDemo />, code: <ExampleSource file="src/components/library/select/examples/labels-demo.tsx" /> },
+  { id: 'custom-indicator', title: 'Custom indicator', description: 'Use a star instead of the default checkmark to mark the selected option.', preview: <SelectCustomIndicatorDemo />, code: <ExampleSource file="src/components/library/select/examples/custom-indicator-demo.tsx" /> },
+  { id: 'scroll', title: 'Scroll', description: 'Long lists with typeahead, wheel scrolling, and hover scrolling at the top and bottom edges.', preview: <SelectScrollingDemo />, code: <ExampleSource file="src/components/library/select/examples/scrolling-demo.tsx" /> },
+  { id: 'objects', title: 'Icons and clear', description: 'Show the selected icon and clear the selection.', preview: <SelectClearDemo />, code: <ExampleSource file="src/components/library/select/examples/selection-demo.tsx" region="objects" /> },
+  { id: 'multiple', title: 'Multiple selection', description: 'Toggle several options in one menu and mark each selection with the default checkmark.', preview: <SelectMultipleDemo />, code: <ExampleSource file="src/components/library/select/examples/multiple-demo.tsx" /> },
+  { id: 'search', title: 'Grouped search and multiple selection', description: 'Filter projects, select multiple values, and toggle enabled options in a group.', preview: <SelectSearchDemo />, code: <ExampleSource file="src/components/library/select/examples/selection-demo.tsx" region="search" /> },
+  { id: 'render', title: 'Custom Rendering', description: 'Render the popup as a section and style its trigger directly.', preview: <SelectCustomRenderDemo />, code: <ExampleSource file="src/components/library/select/examples/custom-render-demo.tsx" /> },
+  { id: 'states', title: 'States', description: 'Disabled, read-only, required, and invalid; includes a small trigger.', preview: <SelectStatesDemo />, code: <ExampleSource file="src/components/library/select/examples/states-demo.tsx" /> },
+  { id: 'async-search', title: 'Async Search', description: 'Server-filtered cloud region picker using useAsyncOptions, pagination on scroll, SelectStatus, and highlighted match segments.', preview: <SelectAsyncSearchDemo />, code: <ExampleSource file="src/components/library/select/examples/async-search.tsx" /> },
+  { id: 'triage-form', title: 'Object Values & Form', description: 'Issue triage form combining object-valued assignee selection (itemToValue / isItemEqualToValue), multi-select labels, and native FormData submit/reset.', preview: <SelectTriageFormDemo />, code: <ExampleSource file="src/components/library/select/examples/triage-form.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A select lets people choose one or more options from a list. It can group options or let people search when the list is long.
+
+## Parts & Composition
+
+Place the label, trigger with its value, and popup content inside `Select`. Use `SelectField` for field layout. Compose item parts for rich options or pass item data. Put `SelectInput` alongside `SelectList` inside the popup to keep search outside the scrolling options.
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `Select` | Root provider (`value`, `defaultValue`, `onValueChange`, `multiple`, `items`, `name`, `form`, `disabled`, `readOnly`, `required`, `size`: `xs` \| `sm` \| `md` \| `lg`, `popupStyle`: `floating` \| `joined`, `presentation`: `auto` \| `popover` \| `sheet`, `controller`) |
+| `SelectField` | Optional layout wrapper (`data-slot="select"`, `group/control relative w-full min-w-0 max-w-sm`) |
+| `SelectLabel` | Field label (`placement`: `above` \| `floating` \| `inset`); turns `text-destructive` when invalid |
+| `SelectTrigger` | Button-style trigger (`variant` defaults to `secondary`, `size` inherits from Select, `inset` supports embedded labels) |
+| `SelectValue` | Selected label(s) (`maxLabels` shows a `+N` `Badge`; `render` and `getMoreLabel` take precedence) |
+| `SelectContent` | Top-layer popup/sheet (`slidingHighlight` default `true`, `mobileTitle`, `side`, `align`, `sideOffset`, `alignItemWithTrigger`, `container`, `keepMounted`) |
+| `SelectItem` | Option (`value`, `disabled`, `icon`, `description`) with `SelectItemText`, `SelectItemIcon`, `SelectItemIndicator` (default checkmark) |
+| `SelectList`, `SelectItems`, `SelectGroup`, `SelectGroupLabel`, `SelectSeparator`, `SelectArrow` | Scrollable list (for pairing with `SelectInput`), data renderer, option groups, divider, and popup arrow |
+| `SelectInput`, `SelectEmpty`, `SelectStatus`, `SelectClear`, `SelectSelectAll`, `SelectDescription` | Search input (`Input`), empty/status messages, clear/select-all actions (`SelectClear` accepts Button `variant` and `size`), and helper/error copy (`invalid`) |
+| `createSelectController()` | Programmatic open, close, value, and highlight control |
+
+### Common props in detail
+
+| Prop / part | Purpose |
+| --- | --- |
+| `value / defaultValue` | Use one value in single mode or an array in multiple mode. Choose controlled or initial state. |
+| `onValueChange` | Receives the next selection and SDK details. Keep controlled state in sync with the callback. |
+| `open / defaultOpen / onOpenChange` | Control or initialize menu visibility separately from selection. |
+| `name / form` | Identify and associate the field when including its selected values in a form. |
+
+## Interaction states
+
+| State | Behavior |
+| --- | --- |
+| Rest | `SelectTrigger` uses the shared secondary Button surface; placeholder text uses `text-muted-foreground`. |
+| Hover / Highlight | Inside `SelectContent`, `useSlidingHighlight` glides the shared `slidingHighlight` (`bg-primary/10`) across enabled `[data-highlighted]` options. |
+| Open | `data-open` rotates the trigger chevron `180deg`, applies `border-ring ring-3 ring-ring/10`, and flattens touching corners when `popupStyle="joined"`. |
+| Selected | `data-selected` highlights the option (`bg-accent text-accent-foreground font-medium`) and reveals `SelectItemIndicator`. |
+| Focus | Keyboard focus applies `focusRing` (`focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:border-ring`) on triggers, `SelectClear`, and `SelectSelectAll`. |
+| Invalid | `aria-invalid` / `data-invalid` applies `border-destructive ring-3 ring-destructive/25` on the trigger and `text-destructive` on `SelectLabel` and `SelectDescription invalid`. |
+| Disabled | `data-disabled` sets `opacity-50` and `cursor-not-allowed` on triggers (`opacity-40` and `pointer-events-none` on disabled items). |
+
+## Theming, Layout & Responsiveness
+
+Uses shadcn semantic tokens (`background`, `foreground`, `input`, `ring`, `popover`, `popover-foreground`, `accent`, `accent-foreground`, `muted-foreground`, `destructive`, `border`) across light, dark, and custom themes.
+
+| Attribute | Meaning |
+| --- | --- |
+| `data-slot="select"` | Root `SelectField` wrapper (`select-item`, `select-item-text`, `select-item-icon`, `select-item-indicator`, `select-item-description`, `select-description` on subparts). |
+| `data-size` | Reflects `xs` \| `sm` \| `md` \| `lg`  to scale trigger, items, indicators, and group labels together. |
+| `data-open`, `data-placeholder`, `data-highlighted`, `data-selected`, `data-disabled` | UI SDK state attributes driving chevron rotation, placeholder styling, highlight pill, selected state, and disabled styling. |
+| `data-presentation="popover" \| "sheet"` | Switches between anchored desktop popover (`max-h-[min(18rem,var(--available-height))]`) and mobile bottom sheet (`max-h-[85dvh]`, safe-area bottom padding, `mobileTitle` header). |
+| `data-sliding-highlight` | Present on `SelectContent` when the sliding highlight overlay is active. |
+
+Trigger and item heights follow `controlHeights` (`xs` `28px`, `sm` `32px`, `md` `40px`, `lg` `48px`) at every breakpoint. `SelectTrigger`, `SelectItem`, `SelectClear`, and `SelectSelectAll` set `touch-manipulation`, and `SelectItem` enforces `min-h-11` (`44px`) on `@media(pointer:coarse)` touch devices. Long option text wraps with `[overflow-wrap:anywhere]`. `presentation` defaults to `"auto"`: opens a bottom sheet on small touch screens and an anchored popover on desktop.
+
+## Motion & Accessibility
+
+`SelectLabel` associates with `SelectTrigger` (`pointer-events-none` on `floating` and `inset` placements so clicks pass straight to the trigger). Pair `SelectDescription` `id` with `aria-describedby` on `SelectTrigger`, and pass `aria-invalid` on `SelectTrigger` for error states. Give icon-only triggers or options an explicit `aria-label`. Popup portals stay in their DOM ancestry by default so theme tokens and `dir="rtl"` inherit automatically.
+
+## Guidance for Coding Agents
+
+Install Select with the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
+
+Use matching option values across the root, trigger value, and items. Choose scalar or array state based on multiple mode, and provide labels or item data so the closed trigger can resolve the selection. Keep search and list parts in the documented tree.
+
+Keep `items` in sync with custom `SelectItem` children so `SelectValue` and typeahead work before the popup opens; place `SelectList` inside `SelectContent` when combining a fixed `SelectInput` search bar with a scrollable list. Set presentation on `Select` and associate any external description with the trigger using `aria-describedby`.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Select](https://ui-sdk.dev/docs/react/components/select).
+
+</div>
+</ExamplePreview>

@@ -1,0 +1,66 @@
+---
+title: Accordion
+description: Expand and collapse sections with accessible headings and keyboard navigation.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { AccordionDemo } from '@/components/library/accordion/examples/demo';
+import { AccordionDraftGuardDemo } from '@/components/library/accordion/examples/draft-guard';
+import { AccordionFaqSearchDemo } from '@/components/library/accordion/examples/faq-search';
+import { AccordionHorizontalDemo } from '@/components/library/accordion/examples/horizontal-demo';
+import { AccordionNestedDemo } from '@/components/library/accordion/examples/nested-demo';
+import { AccordionVariantsDemo } from '@/components/library/accordion/examples/variants';
+
+<ExamplePreview name="Accordion" installation={<ComponentSetup name="accordion" />} examples={[
+  { id: 'default', title: 'Default', description: 'Order & shipping FAQ with live xs to lg sizing, leading icon tiles, and animated panels.', preview: <AccordionDemo />, code: <ExampleSource file="src/components/library/accordion/examples/demo.tsx" /> },
+  { id: 'variants', title: 'Variants & Highlight', description: 'Compare flush, outline, pill, and grouped surfaces with a live slidingHighlight toggle.', preview: <AccordionVariantsDemo />, code: <ExampleSource file="src/components/library/accordion/examples/variants.tsx" /> },
+  { id: 'faq-search', title: 'FAQ Search & Find in Page', description: 'Searchable help center that auto-expands matching items, highlights matches, and supports hiddenUntilFound.', preview: <AccordionFaqSearchDemo />, code: <ExampleSource file="src/components/library/accordion/examples/faq-search.tsx" /> },
+  { id: 'draft-guard', title: 'Keep Mounted, Controller & Guard', description: 'Preserves a Textarea draft via keepMounted, drives openAll/closeAll/focus with createAccordionController, and cancels collapse via onOpenChange.', preview: <AccordionDraftGuardDemo />, code: <ExampleSource file="src/components/library/accordion/examples/draft-guard.tsx" /> },
+  { id: 'nested', title: 'Nested', description: 'Nested sections with collapsible={false}, custom h4 heading levels via render, and browser find support.', preview: <AccordionNestedDemo />, code: <ExampleSource file="src/components/library/accordion/examples/nested-demo.tsx" /> },
+  { id: 'horizontal', title: 'Horizontal Phases', description: 'Interactive 4-step release pipeline with vertical-text rails, live pre-flight checklist progress, canary guardrails, and controller navigation.', preview: <AccordionHorizontalDemo />, code: <ExampleSource file="src/components/library/accordion/examples/horizontal-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+An accordion groups related content into sections people can open and close. Use it for things like shipping FAQs, searchable help centers, optional settings, or multi-step details people only need occasionally.
+
+## Parts & Composition
+
+| Part | Where it goes |
+| --- | --- |
+| `Accordion` | Wraps the set of sections. |
+| `AccordionItem` | Wraps one heading and its panel. Give each item a stable value. |
+| `AccordionHeader` | Holds the trigger. Defaults to an `h3`. Use `render` to choose the heading level. |
+| `AccordionTrigger` | Goes inside the heading. Accepts text or non-interactive JSX. |
+| `AccordionPanel` | Goes next to the heading inside the item. Accepts text, nested accordions, or other components. |
+
+## API & Props
+
+| Part | Options |
+| --- | --- |
+| Root appearance | `size` accepts `xs`, `sm`, `md` (default), and `lg`. `variant` accepts `flush`, `outline`, `pill`, and `grouped`. `orientation` accepts `vertical` (default) and `horizontal`. `slidingHighlight` defaults to `true` (`false` falls back to `hover:bg-accent/60`). |
+| Root expansion | Use `defaultValue` for the initial open items or `value` with `onValueChange(values, details)` for controlled state. Both values are arrays, including in single-item mode. Set `multiple` for independent sections or `collapsible={false}` to keep a single section open. |
+| Root lifecycle | `disabled`, `keepMounted`, `hiddenUntilFound`, `controller`, and `debug` are forwarded to UI SDK. |
+| Item | `value` identifies the section. `disabled` prevents toggling. `onOpenChange(open, details)` runs before the root callback and supports `details.cancel()`. `onOpenChangeComplete(open)` runs after the transition. |
+| Trigger | `size` overrides the root size. `leadingIcon` adds a size-matched icon tile. `icon` replaces the trailing chevron, and `icon={null}` hides it. `disabled` applies to this trigger. |
+| Panel | `keepMounted` and `hiddenUntilFound` override the corresponding root settings. Horizontal panels include `scroll-fade` and thin scrollbars. |
+| Rendering | UI SDK parts accept `render` and state-based `className`. Set the element and pass content as children of the wrapper part to retain its layout. |
+
+Create a controller with `createAccordionController()` for programmatic opening, closing, toggling, or focus. Callbacks receive UI SDK reasons and support `details.cancel()` where a change can be prevented.
+
+## Theming, Layout & Responsiveness
+
+Accordion uses the library’s semantic theme colors, radius, `Separator`, and shared surface spacing (`--surface-padding` scales with `size` so trigger and panel text align across all four variants and sizes). Use `data-size`, `data-variant`, `data-orientation`, and the SDK’s `data-slot` attributes for styling overrides. The root fills its container and long trigger text wraps. Horizontal mode uses numbered or icon rails with scrollable panels and exposes `--accordion-rail-width` for adjustments.
+
+## Motion & Accessibility
+
+Vertical panels animate UI SDK’s `--accordion-panel-height`. Horizontal items expand sideways. The shared highlight moves between enabled triggers on hover and keyboard focus (scoped per root so nested accordions never collide), and reduced-motion preferences disable transitions. UI SDK provides expanded state, panel relationships, and keyboard behavior. Use Tab to reach triggers and Enter or Space to toggle them. Give an icon-only or numbered trigger an accessible name.
+
+## Guidance for Coding Agents
+
+Install Accordion using the command in this page’s Install tab. Read this Info tab for component props and [UI SDK Accordion](https://ui-sdk.dev/docs/react/components/accordion) for inherited behavior, event details, rendering, and controller methods before implementing. Start with the closest Preview example and compose the root, item, header and trigger, then panel. Give items stable values and choose controlled state only when another part of the app needs to drive expansion. Use `keepMounted` on panels holding form inputs so drafts survive collapse, and `hiddenUntilFound` when content should remain discoverable via browser Find. Set the heading level to fit the page and add accessible names for non-text triggers.
+
+</div>
+</ExamplePreview>

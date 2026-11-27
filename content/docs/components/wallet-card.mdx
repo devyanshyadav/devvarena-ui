@@ -1,0 +1,109 @@
+---
+title: Wallet Card
+description: A layered account-card stack with a stitched pocket and a customizable balance summary.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { WalletCardBalanceDemo } from '@/components/library/wallet-card/examples/balance';
+import { WalletCardDemo } from '@/components/library/wallet-card/examples/demo';
+import { WalletCardEmptyDemo } from '@/components/library/wallet-card/examples/empty-demo';
+import { WalletCardOutlineDemo } from '@/components/library/wallet-card/examples/outline-demo';
+import { WalletCardStillDemo } from '@/components/library/wallet-card/examples/still-demo';
+
+<ExamplePreview name="Wallet Card" installation={<ComponentSetup name="wallet-card" />} examples={[
+  {
+    id: 'default',
+    title: 'Default',
+    description: 'Layered cards, leather pocket, and disclosure to fan accounts open.',
+    preview: <WalletCardDemo />,
+    code: <ExampleSource file="src/components/library/wallet-card/examples/demo.tsx" />,
+  },
+  {
+    id: 'outline',
+    title: 'Outline',
+    description: '`variant="outline"` pocket on a dashboard with extra accounts in disclosure.',
+    preview: <WalletCardOutlineDemo />,
+    code: <ExampleSource file="src/components/library/wallet-card/examples/outline-demo.tsx" />,
+  },
+  {
+    id: 'empty',
+    title: 'Empty',
+    description: 'No linked accounts; dashed stack placeholder keeps layout stable.',
+    preview: <WalletCardEmptyDemo />,
+    code: <ExampleSource file="src/components/library/wallet-card/examples/empty-demo.tsx" />,
+  },
+  {
+    id: 'still',
+    title: 'No Motion',
+    description: '`motion="none"` with no disclosure for a display-only summary.',
+    preview: <WalletCardStillDemo />,
+    code: <ExampleSource file="src/components/library/wallet-card/examples/still-demo.tsx" />,
+  },
+  {
+    id: 'balance',
+    title: 'Hide Balance',
+    description: 'Footer control toggles balance visibility; state stays in the app.',
+    preview: <WalletCardBalanceDemo />,
+    code: <ExampleSource file="src/components/library/wallet-card/examples/balance.tsx" region="visibility" />,
+  },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A wallet card presents cards in a compact wallet-style layout so people can browse and access them from one place.
+
+## Parts & Composition
+
+Order: `WalletCard` → `WalletCardStack` (`ul`, `WalletCardAccount` `li` children only) → `WalletCardPocket` (`figcaption`).
+
+Disclosure (optional): `WalletCardTrigger` (`summary`) then `WalletCardAccounts` / `WalletCardAccountItem`. **Two lists**—stack shows up to two cards visually; accounts list is the full set when open; map the same data to both.
+
+Omit disclosure for a static wallet. Omit stack when no card preview row is needed.
+
+| Part | Role | Notes |
+| --- | --- | --- |
+| `WalletCard` | `figure` root | `variant`, `material`, `motion`; width via `className` |
+| `WalletCardSummary`, `Label`, `Balance` | `dl` / `dt` / `dd` | Label first in DOM; balance first visually |
+| `WalletCardAccountName`, `Reference` | Text | Truncate in stack; wrap in list |
+| `WalletCardAccountIcon` | Wrapper | Decorative |
+| `WalletCardTrigger` | `summary` | `openLabel` / `closeLabel` (Open / Close wallet) |
+| `WalletCardFooter` | Region | Consumer actions—outside summary |
+
+Parts forward native props, refs, `className`, and `style`.
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `variant` | `solid` or `outline` pocket |
+| `material` | `leather` (grain, lip) or `flat` |
+| `motion` | `auto` or `none` for stack fan/hover |
+
+### State & forms
+
+`<details>` owns open state and keyboard. Use `open` for SSR defaults; `onToggle` on the client without a conflicting controlled `open`. Footer toggles (e.g. balance visibility) are consumer state.
+
+## Theming, Layout & Responsiveness
+
+Semantic theme colors on shell and cards. Pocket variables: `--wallet-radius`, `--wallet-shell-background`, `--wallet-shell-border`, `--wallet-pocket-background`, `--wallet-pocket-foreground`, `--wallet-pocket-border`, `--wallet-pocket-highlight`, `--wallet-grain-opacity`. Align body and lip pocket values for clean edges. Per-account `className` / `style` on account items.
+
+Width scales down in narrow parents. Opening disclosure grows height with the account list.
+
+## Motion & Accessibility
+
+`motion="auto"`: stack fan and hover; also respects reduced motion. `motion="none"`: no translation/rotation; disclosure still toggles. Opening fans stack cards.
+
+Set `aria-label` on each account list when it has items. Trigger labels should stay meaningful when localized. Decorative account icons should not replace account names in the list.
+
+## Guidance for Coding Agents
+
+Compose cards within the wallet parts and use the component’s existing layout and motion options. Keep sensitive card details out of previews and provide named controls for any action that reveals, copies, or uses a card.
+
+Set `aria-label` on `WalletCardAccounts` and keep trigger labels descriptive; use `motion="none"` to disable stack fan/hover motion when needed. Keep each account name visible.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options.
+
+</div>
+</ExamplePreview>

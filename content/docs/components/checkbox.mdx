@@ -1,0 +1,92 @@
+---
+title: Checkbox
+description: Select individual options or groups with checked, unchecked, and mixed states.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { CheckboxDemo } from '@/components/library/checkbox/examples/demo';
+import { CheckboxSizesDemo } from '@/components/library/checkbox/examples/sizes';
+import { CheckboxGroupDemo } from '@/components/library/checkbox/examples/group-demo';
+import { CheckboxRenderDemo } from '@/components/library/checkbox/examples/render-demo';
+import { CheckboxStatesDemo } from '@/components/library/checkbox/examples/states';
+
+import { CheckboxTableDemo } from '@/components/library/checkbox/examples/table';
+
+<ExamplePreview name="Checkbox" installation={<ComponentSetup name="checkbox" />} examples={[
+  { id: 'default', title: 'Default', description: 'A checkbox with a clickable field label and an accessible description.', preview: <CheckboxDemo />, code: <ExampleSource file="src/components/library/checkbox/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Compare `xs`, `sm`, `md`, and `lg` indicator sizes.', preview: <CheckboxSizesDemo />, code: <ExampleSource file="src/components/library/checkbox/examples/sizes.tsx" /> },
+  { id: 'group', title: 'Group and Form', description: 'A controlled group with a mixed parent, required selection, and native form reset.', preview: <CheckboxGroupDemo />, code: <ExampleSource file="src/components/library/checkbox/examples/group-demo.tsx" /> },
+  { id: 'table', title: 'Table Selection', description: 'Select individual reports or toggle the entire table.', preview: <CheckboxTableDemo />, code: <ExampleSource file="src/components/library/checkbox/examples/table.tsx" /> },
+  { id: 'render', title: 'Custom Rendering', description: 'Compose the checkbox with Button through the SDK render prop.', preview: <CheckboxRenderDemo />, code: <ExampleSource file="src/components/library/checkbox/examples/render-demo.tsx" /> },
+  { id: 'states', title: 'States', description: 'Mixed, read-only, and disabled examples.', preview: <CheckboxStatesDemo />, code: <ExampleSource file="src/components/library/checkbox/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A checkbox lets people turn an option on or off. In a group, they can choose more than one option, and a parent checkbox can show when only some are selected.
+
+## Parts & Composition
+
+Use `Checkbox` with a visible label for a single choice. For related choices, place labeled `Checkbox` parts inside `CheckboxGroup` and give each option a unique value. Use `CheckboxIndicator` inside a checkbox when you need to configure or replace its mark.
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `Checkbox` | Control (`size`: `xs` \| `sm` \| `md` \| `lg`, `checked`: `boolean` \| `'indeterminate'`, `defaultChecked`, `onCheckedChange`, `disabled`, `readOnly`, `required`, `name`, `value`, `form`, `parent`, `controller`, `debug`, `render`) — renders a default `<CheckboxIndicator />` when `children` is omitted |
+| `CheckboxIndicator` | Inner check/mixed mark (`keepMounted`, `animated` default `true`, or custom children) |
+| `CheckboxGroup` | Multi-choice group (`value`, `defaultValue`, `onValueChange`, `allValues`, `disabled`, `readOnly`, `required`, `name`, `form`, `controller`, `debug`, `render`) |
+| `size` | `xs` (20px), `sm` (24px), `md` (28px), `lg` (32px) — defaults to `md` and sets box size and `--checkbox-icon-size` |
+| `createCheckboxController()`, `createCheckboxGroupController()` | Programmatic `getChecked`/`setChecked`/`toggle`/`focus` and `getValue`/`setValue`/`focus` |
+
+### Common props in detail
+
+| Prop | Purpose |
+| --- | --- |
+| `checked / defaultChecked` | Use a boolean or indeterminate for the mixed state. |
+| `onCheckedChange` | Receives the next checked state and SDK change details. |
+| `CheckboxGroup.value / allValues` | Track selected values separately from the full set of choices used by a parent checkbox. |
+
+Use `checked="indeterminate"` for a controlled mixed checkbox. In `CheckboxGroup`, set `parent` on a select-all checkbox and pass `allValues` so the parent reflects checked, unchecked, or mixed state automatically. Checked children submit as repeated fields under the group's `name` (the `parent` bulk toggle submits no value).
+
+## Interaction states
+
+| State | Behavior |
+| --- | --- |
+| Rest (unchecked) | Uses `buttonSurfaces.secondary` with `border-ring/40`. |
+| Checked / Indeterminate | Switches to `buttonSurfaces.primary` (`bg-primary text-primary-foreground`) and animates `CheckboxIndicator` (`stroke-dashoffset` draw for check, horizontal dash for `indeterminate`). |
+| Active / press | Pressing an interactive checkbox compresses it slightly (`scale-95`, `motion-reduce:transition-none`). |
+| Focus | Keyboard focus applies `focusRing` (`ring-3 ring-ring/30`). |
+| Invalid | `aria-invalid="true"` / `data-invalid` on `Checkbox` or parent `CheckboxGroup` (`group/control`) applies `border-destructive` and `ring-3 ring-destructive/25`. |
+| Disabled / Read-only | `data-disabled` dims the checkbox (`opacity-50`, `cursor-not-allowed`); `data-readonly` keeps it focusable with `cursor-default`. |
+
+## Theming, Layout & Responsiveness
+
+Uses shadcn semantic tokens (`primary`, `primary-foreground`, `background`, `foreground`, `border`, `ring`, `destructive`) via `buttonSurfaces` and `focusRing`, compatible with light, dark, and custom themes.
+
+| Attribute / CSS Var | Meaning |
+| --- | --- |
+| `data-slot="checkbox"` / `checkbox-indicator` / `checkbox-group` | Stable slot selectors on each part. |
+| `data-checked` / `data-unchecked` / `data-indeterminate` | Present on `Checkbox` and `CheckboxIndicator`. |
+| `data-disabled` / `data-readonly` / `data-required` | Propagated state attributes. |
+| `data-size` | Reflects `xs` \| `sm` \| `md` \| `lg`. |
+| `--checkbox-icon-size` | Inner mark size (`0.6875rem` / `0.75rem` / `0.875rem` / `1.0625rem`). |
+
+`Checkbox` uses `touch-manipulation` and an invisible `44×44px` `@media(pointer:coarse)` touch target so standalone checkboxes remain easy to tap on mobile.
+
+## Motion & Accessibility
+
+`Tab` moves between checkboxes and `Space` toggles the focused checkbox. Pair standalone checkboxes with a `<label>` or `Field` + `FieldLabel`, and name `CheckboxGroup` with `FieldLabel`, `aria-labelledby`, or `aria-label`.
+
+## Guidance for Coding Agents
+
+Install Checkbox using the command in the **Install** tab. Read this Info page and the linked UI SDK reference before implementation. Use Checkbox for a boolean or mixed selection and CheckboxGroup for related choices. Pair each box with a label. Keep single state on the checkbox or group state at the root, and preserve the built-in indicator unless the design calls for a custom mark.
+
+Pass `allValues` to `CheckboxGroup` when using a `<Checkbox parent>` select-all toggle.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Checkbox](https://ui-sdk.dev/docs/react/components/checkbox).
+
+</div>
+</ExamplePreview>

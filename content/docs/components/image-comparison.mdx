@@ -1,0 +1,63 @@
+---
+title: Image Comparison
+description: A draggable before/after reveal with keyboard and touch interaction.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { ImageComparisonDemo } from '@/components/library/image-comparison/examples/demo';
+
+<ExamplePreview name="Image Comparison" installation={<ComponentSetup name="image-comparison" />} examples={[
+  { id: 'default', title: 'Default', description: 'Before/after layers, draggable handle, keyboard and touch.', preview: <ImageComparisonDemo />, code: <ExampleSource file="src/components/library/image-comparison/examples/demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+An image comparison shows two images in the same space. Move the divider to reveal more of either image and compare the differences.
+
+## Parts & Composition
+
+`ImageComparison` → `ImageComparisonViewport` → `ImageComparisonAfter`, `ImageComparisonBefore`, `ImageComparisonHandle`. Put After first. Layers are non-interactive—no nested controls.
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `size` | Optional maximum width using `xs`, `sm`, `md`, or `lg`. Omit it to fill the container. |
+| `defaultValue` | Default **50** (% of Before visible) |
+| `value`, `onValueChange` | Controlled 0–100 |
+| `onValueCommit` | Runs when a drag or keyboard adjustment ends |
+| `step`, `largeStep`, `disabled`, `readOnly`, `name`, `form` | UI SDK Slider options |
+| `followPointer` on Viewport | Default `true`; `false` keeps handle vertically centered |
+| `label` on Before/After | Decorative overlay labels |
+| Handle | Accessible name, native thumb props, and custom children |
+
+Set `format` on `ImageComparison` to customize spoken value text. Use `createImageComparisonController<number>()` for imperative focus and value changes.
+
+Viewport default `aspect-video`; override with CSS. Cancel value-change events to block updates.
+
+## Theming, Layout & Responsiveness
+
+`--comparison-feather` controls drag blur trail width (`0px` for crisp). Labels use logical positioning outside the clip.
+
+`object-cover` images with matching crop. Handle may extend past viewport at 0/100 so the divider aligns with image edges.
+
+## Motion & Accessibility
+
+Divider tracks thumb immediately. Optional vertical handle follow via CSS variable during drag. Feather blur while dragging; reduced motion uses instant feedback.
+
+Default name “Image comparison”—override per instance. Value text describes % revealed. Supply meaningful `alt` on images; add prose when differences must be understood without vision. RTL mirrors reveal via `dir`.
+
+## Guidance for Coding Agents
+
+Use the command in the **Install** tab, then read this Info page before composing the component.
+
+Use both images with matching dimensions and framing so the divider reveals a meaningful comparison. Supply alternate text and label the slider. Keep value changes in the SDK callback and let CSS handle the reveal.
+
+Provide meaningful `alt` text on both `ImageComparisonBefore` and `ImageComparisonAfter` images, and use `format` on `ImageComparison` for custom `aria-valuetext`. Set `onValueCommit` and `format` on the root.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Slider](https://ui-sdk.dev/docs/react/components/slider).
+
+</div>
+</ExamplePreview>

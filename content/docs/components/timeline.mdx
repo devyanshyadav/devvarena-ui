@@ -1,0 +1,86 @@
+---
+title: Timeline
+description: A connected activity feed with flexible event content, timestamps, and cards.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { TimelineDemo } from '@/components/library/timeline/examples/demo';
+import { TimelineDeliveryDemo } from '@/components/library/timeline/examples/delivery-demo';
+import { TimelineHistoryDemo } from '@/components/library/timeline/examples/history-demo';
+import { TimelineLoadingDemo } from '@/components/library/timeline/examples/loading-demo';
+import { TimelineEmptyDemo } from '@/components/library/timeline/examples/empty-demo';
+import { TimelineRetryDemo } from '@/components/library/timeline/examples/retry-demo';
+import { TimelineVariantsDemo } from '@/components/library/timeline/examples/variants-demo';
+import { TimelineVersionsDemo } from '@/components/library/timeline/examples/versions-demo';
+import { TimelineCompanyDemo } from '@/components/library/timeline/examples/company-demo';
+
+import { TimelineFeedDemo, TimelineHorizontalDemo } from '@/components/library/timeline/examples/navigation-demo';
+
+<ExamplePreview name="Timeline" installation={<ComponentSetup name="timeline" />} examples={[
+  { id: 'default', title: 'Default', description: 'Inline rows and card events on one rail.', preview: <TimelineDemo />, code: <ExampleSource file="src/components/library/timeline/examples/demo.tsx" /> },
+  { id: 'horizontal', title: 'Horizontal', description: 'Navigate milestones with Left and Right or jump to a milestone using the controller.', preview: <TimelineHorizontalDemo />, code: <ExampleSource file="src/components/library/timeline/examples/navigation-demo.tsx" region="horizontal" /> },
+  { id: 'feed', title: 'Feed', description: 'Navigate articles with Page Up and Page Down and reveal earlier updates.', preview: <TimelineFeedDemo />, code: <ExampleSource file="src/components/library/timeline/examples/navigation-demo.tsx" region="feed" /> },
+  { id: 'delivery', title: 'Delivery', description: 'Milestones with current, complete, and responsive timestamps.', preview: <TimelineDeliveryDemo />, code: <ExampleSource file="src/components/library/timeline/examples/delivery-demo.tsx" /> },
+  { id: 'branch', title: 'Branch', description: '`TimelineBranch` groups child updates under one parent.', preview: <TimelineHistoryDemo />, code: <ExampleSource file="src/components/library/timeline/examples/history-demo.tsx" /> },
+  { id: 'loading', title: 'Loading', description: 'Skeleton rows preserve event structure while data loads.', preview: <TimelineLoadingDemo />, code: <ExampleSource file="src/components/library/timeline/examples/loading-demo.tsx" /> },
+  { id: 'empty', title: 'Empty', description: 'Illustration and copy when there is no activity.', preview: <TimelineEmptyDemo />, code: <ExampleSource file="src/components/library/timeline/examples/empty-demo.tsx" /> },
+  { id: 'retry', title: 'Retry', description: 'Error row with a consumer-owned retry action.', preview: <TimelineRetryDemo />, code: <ExampleSource file="src/components/library/timeline/examples/retry-demo.tsx" /> },
+  { id: 'markers', title: 'Marker Styles', description: 'Marker `variant` soft, outline, plain; solid or dashed rail.', preview: <TimelineVariantsDemo />, code: <ExampleSource file="src/components/library/timeline/examples/variants-demo.tsx" /> },
+  { id: 'versions', title: 'Versions', description: 'Release labels and smaller updates in one history.', preview: <TimelineVersionsDemo />, code: <ExampleSource file="src/components/library/timeline/examples/versions-demo.tsx" /> },
+  { id: 'filter', title: 'Activity Filter', description: 'Mixed event types with a dropdown filter on the timeline.', preview: <TimelineCompanyDemo />, code: <ExampleSource file="src/components/library/timeline/examples/company-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A timeline shows how events unfold in order, with room for dates, status, and related updates.
+
+## Parts & Composition
+
+Use `Timeline` to group events in order, with a marker and content for each item. For a card with its own heading or actions, place the timeline inside `TimelineSurface` and `TimelineBody` alongside the header and footer.
+
+## API & Props
+
+| Part | Purpose |
+| --- | --- |
+| `Timeline` | Root (`orientation`, `loop`, `feed`, `busy`, `controller`, `connectorStyle`: `solid` \| `dashed`). |
+| `TimelineSurface`, `TimelineHeader`, `TimelineBody`, `TimelineFooter` | Card surface (`size`: `xs` \| `sm` \| `md` \| `lg`) and inset regions (`separator` default `false` on header, `true` on footer). |
+| `TimelineItem`, `TimelineConnector`, `TimelineMarker` | Event row (`status`: `complete` \| `current` \| `upcoming`, `variant`: `inline` \| `card`), rail segment, and marker (`variant`: `soft` \| `outline` \| `plain`). |
+| `TimelineContent`, `TimelineTitle`, `TimelineDescription`, `TimelineTime` | Event body, heading, supporting text, and `tabular-nums` timestamp. |
+| `TimelineBranch`, `TimelineBranchTrigger` | Native `<details>` disclosure for nested child events. |
+
+See the [UI SDK Timeline reference](https://ui-sdk.dev/docs/react/components/timeline) for upstream options on SDK parts. Wrapper-specific props are listed above.
+
+### Common props in detail
+
+| Prop | Purpose |
+| --- | --- |
+| `orientation / loop` | Configure navigation direction and whether focus wraps. |
+| `feed / busy` | Enable feed behavior where appropriate and report when more items are loading. |
+| `connectorStyle` | Set the default rail style. Individual connectors can override it through their style prop. |
+
+## Theming, Layout & Responsiveness
+
+The surface uses Card’s padding scale. The shared inset tokens derive region padding from `--surface-padding` at `xs` (1.3rem), `sm` (1.35rem), `md` (1.5rem), and `lg` (1.75rem).
+
+`TimelineSurface` uses `bg-card`, `border-border`, `rounded-lg`, and `shadow-sm`. `TimelineMarker` (`soft`) and `TimelineContent` (`variant="card"`) use `bg-popover`, `border-border`, `shadow-sm`, and `hover:shadow-md` on interactive cards. `TimelineHeader` defaults to `separator={false}` and `TimelineFooter` defaults to `separator={true}`.
+
+`TimelineSurface` `size` (`xs` \| `sm` \| `md` \| `lg`) scales `--surface-padding`, `surfaceRegionInset`, and `surfaceBodyPadding` inside `TimelineBody`. Horizontal timelines scroll smoothly with `overscroll-x-contain`.
+
+## Motion & Accessibility
+
+`TimelineBranch` uses native `<details>` `interpolate-size: allow-keywords` height/opacity/blur transitions (`200ms`), disabled under `prefers-reduced-motion`.
+
+UI SDK manages roving focus and sets `aria-current="step"` on the current event. Use Up/Down in vertical lists, Left/Right in horizontal lists, and Page Up/Page Down in `feed` mode.
+
+## Guidance for Coding Agents
+
+Compose event items with stable values and meaningful titles, times, and status text. Use TimelineBody for the inset surface and the built-in connector parts for rails. Let the app own data order, pagination, and any related event disclosures.
+
+Always wrap `Timeline` content inside `TimelineBody` when using `TimelineSurface`.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Timeline](https://ui-sdk.dev/docs/react/components/timeline).
+
+</div>
+</ExamplePreview>

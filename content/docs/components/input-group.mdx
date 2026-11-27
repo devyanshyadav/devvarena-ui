@@ -1,0 +1,68 @@
+---
+title: Input Group
+description: Join text fields, suggestions, and actions into one control row.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { InputGroupSizesDemo } from '@/components/library/input-group/examples/sizes';
+import { InputGroupBookingDemo } from '@/components/library/input-group/examples/booking';
+import { InputGroupCommandSearchDemo } from '@/components/library/input-group/examples/command-search';
+import { InputGroupCurrencyDemo } from '@/components/library/input-group/examples/currency-amount';
+import { InputGroupDemo } from '@/components/library/input-group/examples/demo';
+import { InputGroupInstallDemo } from '@/components/library/input-group/examples/install';
+import { InputGroupOrientationDemo } from '@/components/library/input-group/examples/orientation';
+import { InputGroupSplitActionDemo } from '@/components/library/input-group/examples/split-action';
+
+<ExamplePreview name="Input Group" installation={<ComponentSetup name="input-group" />} examples={[
+  { id: 'default', title: 'API request bar', description: 'Method select, protocol prefix, URL field, and send button joined into one row.', preview: <InputGroupDemo />, code: <ExampleSource file="src/components/library/input-group/examples/demo.tsx" /> },
+  { id: "sizes", title: "Sizes", preview: <InputGroupSizesDemo />, code: <ExampleSource file="src/components/library/input-group/examples/sizes.tsx" /> },
+  { id: 'split-action', title: 'Split action button', description: 'Primary merge action joined with a dropdown menu trigger to switch strategies.', preview: <InputGroupSplitActionDemo />, code: <ExampleSource file="src/components/library/input-group/examples/split-action.tsx" /> },
+  { id: 'install', title: 'Package install', description: 'Runner selector (bunx, npx, pnpm, yarn), read-only command field, and copy action.', preview: <InputGroupInstallDemo />, code: <ExampleSource file="src/components/library/input-group/examples/install.tsx" /> },
+  { id: 'command-search', title: 'Scoped autocomplete', description: 'Category select, autocomplete suggestions, and submit action.', preview: <InputGroupCommandSearchDemo />, code: <ExampleSource file="src/components/library/input-group/examples/command-search.tsx" /> },
+  { id: 'currency-amount', title: 'Currency amount', description: 'Dynamic currency symbol add-on, numeric input, and currency selector in compact size.', preview: <InputGroupCurrencyDemo />, code: <ExampleSource file="src/components/library/input-group/examples/currency-amount.tsx" /> },
+  { id: 'booking', title: 'Schedule and time', description: 'Static text add-ons paired with a select and segmented time input.', preview: <InputGroupBookingDemo />, code: <ExampleSource file="src/components/library/input-group/examples/booking.tsx" /> },
+  { id: 'orientation', title: 'Vertical orientation', description: 'A stacked issue composer joining an input, textarea, select, and submit button.', preview: <InputGroupOrientationDemo />, code: <ExampleSource file="src/components/library/input-group/examples/orientation.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+An input group keeps related fields and actions together, such as a search field and its submit button.
+
+## Parts & Composition
+
+Use the standalone `input-group` entry. Place one control inside each `InputGroupItem`, in the order people should use them. An item can contain a compound control and its popup.
+
+| Part | Purpose |
+| --- | --- |
+| `InputGroup` | Lays out and joins the items. Give it a name that describes their shared purpose. |
+| `InputGroupItem` | Holds one field or action. Use `grow` for flexible fields. |
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `InputGroup.aria-label / aria-labelledby` | Names the group. |
+| `InputGroup.size` | `xs` (28px), `sm` (32px), `md` (40px), or `lg` (48px). Sets the joined row’s control height and text scale. |
+| `InputGroup.orientation` | `'horizontal'` (default) or `'vertical'`. Stacks items with shared dividers and outer corners. |
+| `InputGroupItem.grow` | Allows the item to fill the remaining width. Defaults to false. |
+| `data-input-group-control` | Marks the visible surface of a custom or compound control. It receives joined corners, text size, and the minimum height. |
+| `className / ref` | Style or reference either wrapper. Both accept native div props. |
+
+## Theming, Layout & Responsiveness
+
+Set the row size on the group and put shared labels and help text outside it. The group sizes Input, Autocomplete, Select, Number Input, and segmented date and time surfaces. Multiline controls can grow beyond the row’s minimum height. Set a compound control’s own size when its internal parts need to scale too. The group joins their inside edges and preserves the outer corners in both reading directions. A flexible item can shrink as the available width changes.
+
+## Motion & Accessibility
+
+Name each field and action. The group preserves the controls’ tab order and their own focus, validation, and popup behavior. For submission, put the group inside a form and use a submit button.
+
+## Guidance for Coding Agents
+
+Install this component using the command in the **Install** tab, then read this Info page before composing it.
+
+Start from the closest **Preview → Usage** example. Use one item per control, set `grow` on fields that should fill space, and set size at the group for consistent outside dimensions. Use the public APIs of the controls inside the group for their state and interactions.
+
+</div>
+</ExamplePreview>

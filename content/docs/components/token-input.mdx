@@ -1,0 +1,75 @@
+---
+title: Token Input
+description: Edit text alongside atomic tokens for mentions, files, and other references.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { TokenInputDemo } from '@/components/library/token-input/examples/demo';
+import { TokenInputSizesDemo } from '@/components/library/token-input/examples/sizes-demo';
+import { TokenInputVariantsDemo } from '@/components/library/token-input/examples/variants-demo';
+import { TokenInputGroupsDemo } from '@/components/library/token-input/examples/groups';
+import { TokenInputDeletionDemo } from '@/components/library/token-input/examples/deletion';
+import { TokenInputFormDemo } from '@/components/library/token-input/examples/form-demo';
+import { TokenInputStatesDemo } from '@/components/library/token-input/examples/states';
+
+<ExamplePreview name="Token Input" installation={<ComponentSetup name="token-input" />} examples={[
+  { id: 'default', title: 'Default', description: 'Write a message and insert a teammate mention from the suggestion menu.', preview: <TokenInputDemo />, code: <ExampleSource file="src/components/library/token-input/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Resize the same project topics field across the shared size scale.', preview: <TokenInputSizesDemo />, code: <ExampleSource file="src/components/library/token-input/examples/sizes-demo.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Compare filled, outline, ghost, and underline editor surfaces.', preview: <TokenInputVariantsDemo />, code: <ExampleSource file="src/components/library/token-input/examples/variants-demo.tsx" /> },
+  { id: 'groups', title: 'Grouped suggestions', description: 'Group matches, announce the result count, and show an empty state with the SDK parts.', preview: <TokenInputGroupsDemo />, code: <ExampleSource file="src/components/library/token-input/examples/groups.tsx" /> },
+  { id: 'deletion', title: 'Token deletion', description: 'Try the three ways Backspace and Delete can handle a token.', preview: <TokenInputDeletionDemo />, code: <ExampleSource file="src/components/library/token-input/examples/deletion.tsx" /> },
+  { id: 'form', title: 'Form and custom tokens', description: 'Submit a serialized draft with a custom file token and reset it.', preview: <TokenInputFormDemo />, code: <ExampleSource file="src/components/library/token-input/examples/form-demo.tsx" /> },
+  { id: 'states', title: 'States', description: 'Compare editable, read-only, disabled, and invalid editor states.', preview: <TokenInputStatesDemo />, code: <ExampleSource file="src/components/library/token-input/examples/states.tsx" /> },
+] }>
+<div className="component-detail">
+
+## Purpose
+
+A token input lets people write text and insert distinct items, such as mentions, files, or commands, into the same editable field.
+
+## Parts & Composition
+
+`TokenInput` owns the ordered text-and-token value. Put `TokenInputEditor` and, when suggestions are needed, `TriggerMenu` inside it. The SDK connects the menu to the editor caret. `TriggerMenuContent`, `TriggerMenuList`, and `TriggerMenuItem` render the suggestion surface. `renderToken` customizes each inserted token; use `TokenInputToken` and `TokenInputTokenRemove` to retain the built-in selection and removal behavior.
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `TokenInput.value / defaultValue / onValueChange` | Controlled, initial, or change-tracked ordered arrays of text and token objects. Change details include the reason and removed tokens; `details.cancel()` can reject an edit. |
+| `onSubmit / submitShortcut` | Optional submit callback and shortcut: `enter` or `mod+enter`. An open menu or active input method keeps Enter available to that interaction. |
+| `tokenDeletion` | `whole` removes a token immediately; `select` selects then removes it; `revert` turns it back into editable text. Defaults to `whole`. |
+| `copy / codec / getTokenDescription` | Set clipboard output, token text serialization, and the extra screen-reader description for each token. |
+| `name / form / required / disabled / readOnly` | Native form submission and standard form/editability behavior. A named field submits the codec's text representation. |
+| `controller / history / debug` | Programmatic read, edit, focus, clear, and undo history. `debug` logs state changes in development. |
+| `renderToken` | Return custom token content. The default renderer uses `TokenInputToken` and `TokenInputTokenRemove`; `getTokenIcon` supplies an optional icon to it. |
+| `TokenInputEditor.variant / size` | `filled`, `outline`, `ghost`, or `underline`; and `xs`, `sm`, `md`, or `lg`. Defaults to `filled` and `md`. Size sets minimum height, padding, and text scale while the editor can grow for wrapped content. |
+| `TokenInputEditor.placeholder / render` | Empty-state hint and SDK rendering override. Show the placeholder with the editor's `data-empty` state. |
+| `TokenInputToken.icon / TokenInputTokenRemove` | Optional decorative icon and built-in token removal control. The remove control is revealed on hover or keyboard focus and stays available on touch devices. |
+| `TriggerMenu / TriggerMenuContent / TriggerMenuList / TriggerMenuItem` | Supply trigger definitions and compose the suggestion surface. `TriggerMenuItem` accepts `value`, `label`, `disabled`, and an optional decorative `icon`. |
+| `createTokenInputController`, `defaultCodec`, `fromText`, `toLabel`, `toText` | Create a controller and encode, decode, or extract display text from token input values. |
+
+`TriggerMenu` also supports filtered or asynchronous item sources, groups, empty/loading states, command arguments, and controlled state. See the upstream reference for its full API. Native attributes, event handlers, refs, and rendering props pass through on their corresponding SDK parts. `className` on `TokenInputEditor` styles the editable region; `className` on `TriggerMenuContent` styles the popup.
+
+## Theming, Layout & Responsiveness
+
+The editor uses the same semantic surfaces and focus treatment as Input. Its four sizes use shared minimum-height and text-scale tokens, with content-driven height for multiple lines. The `underline` variant uses the shared text-field underline treatment. `TriggerMenuContent` uses the popover theme tokens, and its active suggestion moves the shared sliding highlight. Token chips retain their subtle primary-tinted bevel; pending and unresolved states use SDK data attributes and semantic tokens.
+
+The editor exposes `data-size`, `data-variant`, `data-empty`, `data-disabled`, and `data-readonly`. Tokens expose `data-token-type`, `data-pending`, `data-unresolved`, and `data-selected`. The suggestion menu uses the SDK's caret anchor and collision handling.
+
+## Motion & Accessibility
+
+The SDK editor handles caret movement, selection, clipboard operations, undo/redo, token navigation, and trigger-menu keyboard interaction. Backspace and Delete follow `tokenDeletion`; arrow keys move through suggestions and Enter chooses the highlighted item. Token appearance, suggestion popup, and highlight motion respect reduced-motion preferences.
+
+Give the editor an accessible name with `aria-label` or a UI SDK `Field` and `FieldLabel`. The remove part is hidden from assistive technology because keyboard deletion is the accessible path. Keep token labels understandable without icons, and use `getTokenDescription` when a token needs more spoken context. Add `name` when the value should be submitted with a form.
+
+## Guidance for Coding Agents
+
+Install `@ui-sdk/react` and `@ui-sdk/core` if they are not already dependencies. Read this Info page and the upstream [UI SDK Token Input reference](https://ui-sdk.dev/docs/react/components/token-input) and [Trigger Menu reference](https://ui-sdk.dev/docs/react/components/trigger-menu) before implementing advanced behavior. Build on the SDK `TokenInput` → `TokenInputEditor` composition, add `TriggerMenu` only for suggestions, and use the library's wrapped parts for the themed editor, chips, popup, and menu items.
+
+Represent content as ordered strings and token objects with stable `type` and `value` fields. Choose controlled state only when the app must own each update; otherwise use `defaultValue`. Use `renderToken` for custom chip markup, preserving `TokenInputToken` and `TokenInputTokenRemove` when the built-in selection and removal behavior is desired. Use `getTokenIcon` for a simple icon lookup in the default renderer. Keep filtering data, persistence, permissions, and submission effects in the application.
+
+Set `name` for native form submission and select `tokenDeletion` to match the editing experience. Give each editor an accessible name, keep icons decorative, and use the closest Preview example as the starting point. Check both upstream references for inherited props, event details, data sources, keyboard behavior, and rendering options rather than recreating those behaviors in the wrapper.
+
+</div>
+</ExamplePreview>

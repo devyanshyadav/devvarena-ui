@@ -1,0 +1,66 @@
+---
+title: Notification Inbox
+description: A composable notification panel with category tabs, unread states, invitations, and archived items.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { NotificationInboxDemo } from '@/components/library/notification-inbox/examples/demo';
+import { NotificationInboxPopoverDemo } from '@/components/library/notification-inbox/examples/popover-demo';
+import { NotificationInboxSwipeDemo } from '@/components/library/notification-inbox/examples/swipe-demo';
+
+<ExamplePreview name="Notification Inbox" installation={<ComponentSetup name="notification-inbox" />} examples={[
+  { id: 'default', title: 'Default', description: 'Tabs, unread states, invitations, archive and restore; local demo state.', preview: <NotificationInboxDemo />, code: <ExampleSource file="src/components/library/notification-inbox/examples/demo.tsx" /> },
+  { id: 'popover', title: 'Popover', description: 'Same inbox anatomy in a popover from a bell trigger.', preview: <NotificationInboxPopoverDemo />, code: <ExampleSource file="src/components/library/notification-inbox/examples/popover-demo.tsx" /> },
+  { id: 'swipe', title: 'Swipe', description: 'Inline-start swipe (or reveal control) for read and archive rails.', preview: <NotificationInboxSwipeDemo />, code: <ExampleSource file="src/components/library/notification-inbox/examples/swipe-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A notification inbox collects updates in one place so people can review them, mark them read, and take related actions.
+
+## Parts & Composition
+
+`NotificationInbox` owns the surface and size context. Compose `NotificationInboxHeader` and `NotificationInboxTitle`, optional `NotificationInboxTabs` with a list, tabs, viewport, and panels, then a `NotificationInboxList` containing `NotificationInboxItem` rows. Use `NotificationInboxAvatar`, `NotificationInboxContent`, `NotificationInboxMetadata`, and `NotificationInboxActions` for row content. Put `NotificationInboxEmpty` inside an empty panel and `NotificationInboxFooter` after the tabs.
+
+## API & Props
+
+| Part | Purpose |
+| --- | --- |
+| `NotificationInbox` | Section surface. `size` accepts `xs`, `sm`, `md` (default), or `lg`; remaining section props pass through. |
+| `NotificationInboxHeader` / `Footer` | Region containers. Both accept `separator` (header defaults off, footer defaults on) and standard `div` props. |
+| `NotificationInboxTabs` | UI SDK Tabs root props such as `value`, `defaultValue`, `onValueChange`, `orientation`, and activation behavior. |
+| `NotificationInboxTabList` / `Tab` / `Panel` / `Viewport` | Tabs list uses the inbox size and the library connected style. Tabs and panels inherit the the library Tabs APIs; viewport accepts `slide`. |
+| `NotificationInboxList` | Scrollable list. `slidingHighlight` defaults to true; `viewportProps` configures the scroll viewport. |
+| `NotificationInboxItem` | Standard `li` props plus `unread`, `unreadLabel`, `swipeActions`, and `actionsLabel`. |
+| `NotificationInboxSwipe` | Optional swipe row wrapper. `actions` contains accessible action controls; `actionsLabel` names the action group. |
+| `NotificationInboxAvatar`, `Content`, `Metadata`, `Actions`, `Empty`, `Title` | Semantic row and surface parts that accept their corresponding native element props. |
+
+## Theming, Layout & Responsiveness
+
+The surface uses Card’s padding scale. The shared inset tokens derive region padding from `--surface-padding` at `xs` (1.3rem), `sm` (1.35rem), `md` (1.5rem), and `lg` (1.75rem).
+
+Uses the semantic card, muted, border, and foreground tokens with shared surface padding, insets, and header/footer radii. The size prop changes notification row density and avatar scale. The list has a bounded scroll viewport; place the inbox in a wider layout or style its root class when a larger width is needed.
+
+## State & Forms
+
+The component owns tab focus and one-open-row swipe mechanics, while the app owns notification data, unread/archive state, and action outcomes. Use stable notification IDs as React keys and keep each mutation in the app callback.
+
+## Motion & Accessibility
+
+UI SDK Tabs provides tab keyboard behavior. Swipe uses UI SDK Core direct-manipulation behavior with pointer, keyboard, velocity, and RTL handling. It reveals the supplied action controls but does not invoke them. The scroll viewport is a named region; associate the inbox section with its visible title. Respect reduced-motion preferences for transitions.
+
+## Guidance for Coding Agents
+
+Compose the inbox parts around the data shape in the closest **Preview → Usage** example. Choose a size for the density, connect `NotificationInboxTabs` to the app's current view, and render each notification with a stable ID. Keep read, archive, restore, and invitation state in the application and provide named buttons in swipe rails so every action remains available without a gesture.
+
+Use this page's API table for the library props and composition. Before adding inherited tabs behavior, consult the [UI SDK Tabs reference](https://ui-sdk.dev/docs/react/components/tabs). Before changing swipe interactions, read the [UI SDK Core direct-manipulation guide](https://ui-sdk.dev/docs/core/behaviors/direct-manipulation) and the [UI SDK Scroll Area reference](https://ui-sdk.dev/docs/react/components/scroll-area).
+
+## Registry
+
+Install **notification-inbox** with the Install tab, plus the Button, Badge, Dropdown Menu, Tabs, and Scroll Area parts used by your composition. The preview examples import the library's soft icons and illustrations.
+
+</div>
+</ExamplePreview>
+

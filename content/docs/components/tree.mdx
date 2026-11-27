@@ -1,0 +1,86 @@
+---
+title: Tree
+description: Browse folders, pages, and other nested items in an expandable list.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { TreeSizesDemo } from '@/components/library/tree/examples/sizes';
+import { TreeDemo } from '@/components/library/tree/examples/demo';
+import { TreePathsDemo } from '@/components/library/tree/examples/paths';
+import { TreeSelectionDemo } from '@/components/library/tree/examples/selection';
+import { TreeCheckboxesDemo } from '@/components/library/tree/examples/checkboxes';
+import { TreeLinksDemo } from '@/components/library/tree/examples/links';
+
+<ExamplePreview name="Tree" installation={<ComponentSetup name="tree" />} examples={[
+  { id: 'demo', title: 'Project files', description: 'Compose folders, files, and a nested branch.', preview: <TreeDemo />, code: <ExampleSource file="src/components/library/tree/examples/demo.tsx" /> },
+  { id: "sizes", title: "Sizes", preview: <TreeSizesDemo />, code: <ExampleSource file="src/components/library/tree/examples/sizes.tsx" /> },
+  { id: 'paths', title: 'From file paths', description: 'Let UI SDK derive the hierarchy from file paths.', preview: <TreePathsDemo />, code: <ExampleSource file="src/components/library/tree/examples/paths.tsx" /> },
+  { id: 'selection', title: 'Multiple selection', description: 'Use Shift + Arrow to extend a selection across visible rows.', preview: <TreeSelectionDemo />, code: <ExampleSource file="src/components/library/tree/examples/selection.tsx" /> },
+  { id: 'checkboxes', title: 'Cascading checkboxes', description: 'Check a branch or an individual item to see the mixed state.', preview: <TreeCheckboxesDemo />, code: <ExampleSource file="src/components/library/tree/examples/checkboxes.tsx" /> },
+  { id: 'links', title: 'Navigation links', description: 'Use links as labels and mark the current page.', preview: <TreeLinksDemo />, code: <ExampleSource file="src/components/library/tree/examples/links.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A tree shows related items in branches people can expand and collapse, like folders in a file browser or sections in a sidebar.
+
+## Parts & Composition
+
+Put each `TreeItemLabel` inside its `TreeItem`. Add a `TreeGroup` after the label to make a branch, and place optional indicators and checkboxes inside the label. For a data-driven tree, pass `items` or `paths` and let UI SDK render the rows.
+
+| Part | Role |
+| --- | --- |
+| `Tree` | Named root that manages navigation, selection, and expanded branches. |
+| `TreeItem` | Leaf or branch identified by a unique value. |
+| `TreeItemLabel` | Visible row and accessible text. Use `render` to make it a link. |
+| `TreeItemIndicator` | Branch toggle with a default chevron. |
+| `TreeItemCheckbox` | Uses the library Checkbox’s surface and mark while UI SDK Tree owns checking and mixed state. |
+| `TreeGroup` | Nested items under a branch. |
+| `TreeItems` | SDK renderer for a collection of items. |
+
+## API & Props
+
+| Prop / part | Purpose |
+| --- | --- |
+| `items / paths` | Supply the full hierarchy or a list of file paths. Keep the collection available when rendering your own rows. |
+| `mode / value / defaultValue / onValueChange` | Choose `none`, `single`, or `multiple` selection. Single uses a string or null. Multiple uses an array of strings. |
+| `activation / expandOnPress` | Choose when focus selects an item. Clicking a branch row or its chevron toggles expansion. Set `expandOnPress={false}` to make row clicks select without toggling the branch. |
+| `expanded / defaultExpanded / onExpandedChange` | Control or initialize branch expansion independently of selection. |
+| `checkable / checked / defaultChecked / onCheckedChange` | Enable and manage checkbox state separately from selected rows. |
+| `checkStrategy` | Report checked leaves, outermost fully checked branches, every fully checked item, or independent checks. |
+| `current` | Identifies the active page and opens its ancestor branches. |
+| `onAction / pendingAnnouncement` | Handle item activation. A returned Promise gives the item a pending state. |
+| `loadChildren / onHighlight` | Load branches on demand or integrate externally managed scrolling for a virtual list. |
+| `disabled / focusableWhenDisabled` | Disable operations and choose whether disabled rows can receive focus. |
+| `keepMounted / hiddenUntilFound` | Preserve collapsed markup or let browser Find reveal a group. Also configurable per group. |
+| `size` | the library row density: `xs` / `sm` / `md` / `lg`. |
+| `slidingHighlight` | Defaults to true. Set false for a static hover and keyboard focus highlight. |
+| `TreeItem.value / branch / label / disabled` | Unique item ID, explicit branch flag, optional search label, and per-item availability. |
+| `controller` | Use `createTreeController()` for programmatic expansion, selection, checking, and focus. |
+
+Expansion, selection, and checkboxes are independent. Choose controlled or uncontrolled state for each. UI SDK handles cascading checks and mixed state. If selected or checked values belong in a form, serialize them in the app.
+
+## Theming, Layout & Responsiveness
+
+Rows use the library’s muted and accent tokens for selected and focused states. Style visible rows through `tree-label`, so styling a parent does not also highlight its descendants.
+
+Indentation uses the SDK’s depth variable, `--tree-level`, and follows the reading direction. Rows use the the library minimum height scale of 28, 32, 40, or 48px and can grow for wrapped labels.
+
+## Motion & Accessibility
+
+The shared highlight follows hover and keyboard focus. The branch indicator rotates and groups expand or collapse using the SDK’s measured height. Both respect reduced motion.
+
+Give the tree an accessible name and each row a clear label. UI SDK provides the tree roles, a single Tab stop, arrow navigation, typeahead, and the expanded and checked states. Enter activates a row or follows its link. Space checks the focused item in checkable mode.
+
+## Guidance for Coding Agents
+
+Install this component using the command in the **Install** tab, then read this Info page before composing it.
+
+Start from the closest **Preview → Usage** example. Use `items` or `paths` for a known collection, or compose the SDK parts for custom rows. Give each item a stable value unique across the tree. Keep expansion, selected rows, checked values, and the current route separate.
+
+Use the [UI SDK Tree reference](https://ui-sdk.dev/docs/react/components/tree) for controller methods, keyboard details, lazy loading, virtualization, rendering, and change callbacks. Keep fetching, authorization, and persistence in the app.
+
+</div>
+</ExamplePreview>

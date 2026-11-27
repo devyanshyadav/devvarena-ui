@@ -1,0 +1,93 @@
+---
+title: Dropdown Menu
+description: A compound action menu with quiet detailing, sliding feedback, nested actions, and selection controls.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { DropdownMenuActionSheetDemo } from '@/components/library/dropdown-menu/examples/action-sheet';
+import { DropdownMenuContextDemo } from '@/components/library/dropdown-menu/examples/context-menu';
+import { DropdownMenuDemo } from '@/components/library/dropdown-menu/examples/demo';
+import { DropdownMenuDeploymentsDemo } from '@/components/library/dropdown-menu/examples/deployments';
+import { DropdownMenuEditorViewDemo } from '@/components/library/dropdown-menu/examples/editor-view';
+import { DropdownMenuSizesDemo } from '@/components/library/dropdown-menu/examples/sizes';
+
+<ExamplePreview name="Dropdown Menu" installation={<ComponentSetup name="dropdown-menu" />} examples={[
+  { id: 'default', title: 'Default', description: 'Grouped items, nested actions, disabled and destructive rows.', preview: <DropdownMenuDemo />, code: <ExampleSource file="src/components/library/dropdown-menu/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Resize the same menu trigger and rows.', preview: <DropdownMenuSizesDemo />, code: <ExampleSource file="src/components/library/dropdown-menu/examples/sizes.tsx" /> },
+  { id: 'checkboxes', title: 'Checkboxes & Radios', description: 'Editor view toolbar with keepMounted indicators, radio group, stay-open zoom controls, inset alignment, and loop={false}.', preview: <DropdownMenuEditorViewDemo />, code: <ExampleSource file="src/components/library/dropdown-menu/examples/editor-view.tsx" /> },
+  { id: 'context', title: 'Context Menu', description: 'Right-click, long-press, or Shift+F10 on a canvas asset, with a nested submenu, native link, clipboard copy, and a disabled context region.', preview: <DropdownMenuContextDemo />, code: <ExampleSource file="src/components/library/dropdown-menu/examples/context-menu.tsx" /> },
+  { id: 'shared', title: 'Shared Menu', description: 'One shared menu controller gliding across deployment rows with typed payloads, programmatic open, and async redeploy.', preview: <DropdownMenuDeploymentsDemo />, code: <ExampleSource file="src/components/library/dropdown-menu/examples/deployments.tsx" /> },
+  { id: 'sheet', title: 'Action Sheet', description: 'Controlled bottom sheet with nested playlist drill-down, playback speed radio group, lifecycle callbacks, and a focusableWhenDisabled trigger.', preview: <DropdownMenuActionSheetDemo />, code: <ExampleSource file="src/components/library/dropdown-menu/examples/action-sheet.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A dropdown menu gathers related actions or settings behind a single trigger. It can include groups, choices, and submenus.
+
+## Parts & Composition
+
+Use `DropdownMenuTrigger` to open `DropdownMenuContent`. Compose menu items directly, or use groups and separators to organize them. Wrap each nested trigger and panel in `DropdownMenuSub`.
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `DropdownMenu` | Root provider (`open`, `defaultOpen`, `onOpenChange`, `controller`, `modal`, `items`, `onAction`, `size`: `xs` \| `sm` \| `md` \| `lg`, `presentation`: `auto` \| `popover` \| `sheet`) |
+| `DropdownMenuTrigger` / `DropdownMenuContextTrigger` | Button trigger styled via `buttonVariants({ variant, size })` (defaults to `variant="secondary"`, inherits `size` from `DropdownMenu`) or right-click/touch-hold context trigger |
+| `DropdownMenuContent` / `DropdownMenuSubContent` | Top-layer popup/sheet (`slidingHighlight` default `true`, `mobileTitle`, `mobileBackLabel`, `side`, `align`, `sideOffset`, `container`, `keepMounted`, `finalFocus`) |
+| `DropdownMenuItem` | Action row (`value`, `onSelect`, `closeOnSelect`, `inset`, `destructive`, `shortcut`, `disabled`) |
+| `DropdownMenuCheckboxItem` / `DropdownMenuRadioItem` | Selection rows with `DropdownMenuItemIndicator` (animated stroke-drawn SVG check by default) |
+| `DropdownMenuSub` / `DropdownMenuSubTrigger` | Nested submenu container and trigger with trailing directional chevron |
+| `DropdownMenuGroup`, `DropdownMenuLabel`, `DropdownMenuItemIcon`, `DropdownMenuShortcut`, `DropdownMenuSeparator`, `DropdownMenuItems` | Grouping, inset-aware headings, icons, key hints, fading `Separator`, and SDK data renderer |
+| `createMenuController()` | Programmatic shared-menu and multi-trigger control |
+
+### Common props in detail
+
+| Prop | Purpose |
+| --- | --- |
+| `open / defaultOpen / onOpenChange` | Control or initialize visibility. Keep controlled state synchronized from the SDK callback. |
+| `items / onAction` | Use the data-driven renderer for menu data and route actions to your app. |
+| `DropdownMenuItem.onSelect / closeOnSelect` | Handle an individual item selection and choose whether it closes the menu. |
+
+## Interaction states
+
+| State | Behavior |
+| --- | --- |
+| Highlight / Hover | `useSlidingHighlight` glides the shared `slidingHighlight` (`bg-primary/10`) across `[role^="menuitem"]` rows; destructive rows (`data-destructive`) use `bg-destructive/10` and `slidingHighlight={false}` falls back to `bg-accent`. |
+| Open / Submenu | `data-[presentation=popover]` fades and scales in (`150ms`); `data-[presentation=sheet]` drills into nested `DropdownMenuSubContent` with horizontal slide and a sticky back header. |
+| Checked | `DropdownMenuItemIndicator` renders `text-primary` and animates the stroke-drawn check SVG (`stroke-dashoffset` `300ms` under `motion-safe:`). |
+| Pending | Returning a promise from `onSelect` or `onAction` sets `data-pending` (`cursor-progress opacity-60`) and announces `pendingAnnouncement` if slow. |
+| Focus | Keyboard navigation highlights rows (`data-highlighted`); the mobile sheet back button applies `focusRing`. |
+| Disabled | `data-disabled` sets `opacity-50` and `pointer-events-none`. |
+
+## Theming, Layout & Responsiveness
+
+Uses shadcn semantic tokens (`popover`, `popover-foreground`, `foreground`, `accent`, `accent-foreground`, `muted-foreground`, `destructive`, `primary`, `border`, `ring`) across light, dark, and custom themes.
+
+| Attribute | Meaning |
+| --- | --- |
+| `data-size` | Reflects `xs` \| `sm` \| `md` \| `lg` on `DropdownMenuContent` to scale row heights (`min-h-7` to `min-h-12`), padding, icons, and indicator positions. |
+| `data-presentation="popover" \| "sheet"` | Switches between anchored popover and mobile bottom sheet (`max-h-[85dvh]`, safe-area bottom padding, `mobileTitle` header). |
+| `data-sliding-highlight` | Present on `DropdownMenuContent` when the sliding highlight overlay is active. |
+| `data-inset`, `data-destructive`, `data-highlighted`, `data-checked`, `data-unchecked`, `data-pending`, `data-disabled` | Drives inset alignment, destructive tinting, highlight pill, check animation, async busy cursor, and disabled styling. |
+
+Row heights align with `Button` (`xs` `28px`, `sm` `32px`, `default` `40px`, `lg` `48px`) and enforce `min-h-11` (`44px`) on `@media(pointer:coarse)` touch devices with `touch-manipulation`. `presentation` defaults to `"auto"`, switching to a bottom sheet on small touch screens. `DropdownMenuSubTrigger` and the sheet back chevron mirror automatically in `dir="rtl"`.
+
+## Motion & Accessibility
+
+Uses WAI-ARIA `menu` / `menuitem` / `menuitemcheckbox` / `menuitemradio` semantics with roving keyboard navigation, typeahead, and shortcut bindings. Provide `mobileBackLabel` on `DropdownMenuSubContent` to name the sheet back button, and keep `aria-label` on icon-only triggers.
+
+## Guidance for Coding Agents
+
+Install Dropdown Menu using the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
+
+Use the library menu parts for commands and use the checkbox and radio parts for persistent selection. Put submenu triggers inside the parent menu and keep nested menu state in the SDK. Set presentation on the root and use render to preserve link semantics.
+
+Set `size` on `DropdownMenu` to size its rows and trigger together; pass `inset` on labels and plain items when aligned alongside items with `DropdownMenuItemIcon`. Set `presentation` on the root. For an initially open data menu, supply item children.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Menu](https://ui-sdk.dev/docs/react/components/menu).
+
+</div>
+</ExamplePreview>

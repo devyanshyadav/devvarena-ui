@@ -1,0 +1,57 @@
+---
+title: Toast
+description: Show a short message after an action, with optional follow-up actions such as Undo.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { ToastDemo } from '@/components/library/toast/examples/demo';
+import { ToastDeploymentPipelineDemo } from '@/components/library/toast/examples/deployment-pipeline';
+import { ToastPlacementStackingDemo } from '@/components/library/toast/examples/placement-stacking';
+import { ToastSizesDemo } from '@/components/library/toast/examples/sizes';
+import { ToastVariantsDemo } from '@/components/library/toast/examples/variants';
+
+<ExamplePreview name="Toast" installation={<ComponentSetup name="toast" />} examples={[
+  { id: 'default', title: 'Default', description: 'Trigger a toast and scale its width, inset, icon tile, and typography from xs to lg.', preview: <ToastSizesDemo />, code: <ExampleSource file="src/components/library/toast/examples/sizes.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Alert-matched outline, soft, stripe, and accent surfaces across semantic tones with toggleable progress bar.', preview: <ToastVariantsDemo />, code: <ExampleSource file="src/components/library/toast/examples/variants.tsx" /> },
+  { id: 'actions', title: 'Actions & Undo', description: 'Workspace projects list with async Undo action, cancel callback, link action, countdown progress, and Alt+T focus shortcut.', preview: <ToastDemo />, code: <ExampleSource file="src/components/library/toast/examples/demo.tsx" /> },
+  { id: 'pipeline', title: 'Promise & Live Updates', description: 'Release pipeline combining toast.promise() with retry action, stepped toast.update() progress, dismiss, and non-dismissible high-priority alerts.', preview: <ToastDeploymentPipelineDemo />, code: <ExampleSource file="src/components/library/toast/examples/deployment-pipeline.tsx" /> },
+  { id: 'placement', title: 'Placement, Stacking & Custom', description: 'Live side/align placement, expanded stack toggle, 3-toast burst with swipe-to-dismiss, and a custom-rendered invite card.', preview: <ToastPlacementStackingDemo />, code: <ExampleSource file="src/components/library/toast/examples/placement-stacking.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Show a short message after an action, with optional follow-up actions such as Undo.
+
+## Parts & Composition
+
+Mount one `ToastRegion` for the application queue. The region displays styled title, description, action, and close parts by default. Pass a renderer to compose those parts yourself. Use `createToaster()` for independent queues such as documentation previews.
+
+## API & Props
+
+| Prop or part | Purpose |
+| --- | --- |
+| `toast.success`, `toast.error`, `toast.info`, `toast.warning`, `toast.loading` | Enqueue a message with a feedback tone. |
+| `toast.promise`, `toast.update`, `toast.dismiss` | Follow asynchronous work, replace an active message, or dismiss it. |
+| `duration`, `priority`, `dismissible`, `action`, `cancel` | Configure timing, announcements, and available actions. |
+| `ToastRegion.side`, `align`, `maxVisible`, `expanded`, `shortcut` | Configure placement, stack behavior, and keyboard access. |
+| `ToastRegion.variant` | Alert-matched surface style: `accent` (default), `outline`, `soft`, or `stripe`. |
+| `ToastRegion.size` | Alert-matched width, inset, icon tile, and text scale from `xs` to `lg`. Defaults to `md`. |
+| `ToastRegion.progress` | Show a glowing bottom countdown progress bar for timed toasts (`ToastProgress`, default `false`). Pauses automatically on hover, focus, or swipe. |
+| `ToastIcon`, `ToastProgress`, `ToastAction`, `ToastClose` | Tone-aware icon tile, countdown progress bar, and SDK actions with the library button props. |
+
+## Theming, Layout & Responsiveness
+
+The region uses logical alignment and a viewport-aware width with edge clearance and safe-area spacing. Each card uses the shared surface inset and popover colors.
+
+## Motion & Accessibility
+
+The SDK owns announcements, dismissal, timeouts, keyboard navigation, and swipe tracking. Cards slide inward from the placement edge as they fade in, then slide back when dismissed. With reduced motion they fade only. Keep critical information available in the main interface when it needs to persist.
+
+## Guidance for Coding Agents
+
+Install Toast using the command in the **Install** tab and read this Info page. Choose an isolated toaster for previews and use the application queue in production. Keep Undo and other actions in the toast data so the SDK can handle pending and dismissal. Follow the [UI SDK Toast reference](https://ui-sdk.dev/docs/react/components/toast) for inherited options and behavior.
+
+</div>
+</ExamplePreview>

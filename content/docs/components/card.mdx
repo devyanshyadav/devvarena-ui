@@ -1,0 +1,98 @@
+---
+title: Card
+description: A compound display surface with header, content, footer, and composable actions.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { CardDemo } from '@/components/library/card/examples/demo';
+import { CardReleaseDemo } from '@/components/library/card/examples/release-demo';
+
+<ExamplePreview name="Card" installation={<ComponentSetup name="card" />} examples={[
+  {
+    id: 'job-listing',
+    title: 'Job listing',
+    description: 'Identity, tags, compensation, save control, and a primary apply action.',
+    preview: <CardDemo />,
+    code: <ExampleSource file="src/components/library/card/examples/demo.tsx" />,
+  },
+  {
+    id: 'release',
+    title: 'Release note',
+    description: 'Tinted header band, status badge, body-only content, and paired footer actions.',
+    preview: <CardReleaseDemo />,
+    code: <ExampleSource file="src/components/library/card/examples/release-demo.tsx" />,
+  },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A card brings related information and actions together in one surface, with room for a title, content, and optional actions.
+
+## Parts & Composition
+
+Typical flow: **Header** (`CardHeader`) → **Content** (`CardContent`) → **Footer** (`CardFooter`). All regions are optional.
+
+**Header**
+
+| Part | Role | Notes |
+| --- | --- | --- |
+| `CardHeader` | Row | `separator` bottom rule (default `false`) |
+| `CardHeaderText` | Stack | `CardSubtitle` + `CardHeaderCaption` |
+| `CardMedia` | Logo | Place beside `CardHeaderText` or standalone |
+| `CardSubtitle` / `CardHeaderCaption` | Lines | Primary and supporting header copy |
+
+**Body & footer**
+
+| Part | Role | Notes |
+| --- | --- | --- |
+| `Card` | `article` | `--card-accent` for usage accents |
+| `CardTitle` / `CardDescription` | Main copy | Title `as`: `h2`, `h3` (default), `h4` |
+| `CardFooter` | Row | `separator` top rule (default `true`) |
+| `CardActions` | Controls | Flexible action row for buttons or links |
+
+Root `title` is the native tooltip, not the visible title.
+
+## API & Props
+
+Card accepts `size="xs"`, `"sm"`, `"md"` (default), or `"lg"` for its width and region inset. Style the root through `className` or the `data-size` attribute.
+
+| Prop / part | Purpose |
+| --- | --- |
+| `Card` | Native article props, including className, children, and labeling attributes. |
+| `CardHeader.separator` | Adds a divider below the header. Default false. |
+| `CardTitle.as` | Heading level h2 / h3 / h4. Default h3. |
+| `CardFooter.separator` | Adds a divider above the footer. Default true. |
+| `Other Card parts` | Accept props for their native element, including className and children. |
+
+## State & forms
+
+Persistence and save actions belong in your app. The default example shows a static save control—wire up state or routing as needed.
+
+## Theming, Layout & Responsiveness
+
+`--card-accent` tints accent markup you add in usage (for example the top cap in the default demo). Padding and shadow via `className`.
+
+Header, content, and footer share the same horizontal inset column. **Header** and **footer** own their vertical padding inside the band (`py` on those parts); **content** stays `py-0` so title and tags are not double-padded. No extra root `gap` or margins between regions—the header’s bottom padding is intentional inset, not a floating gutter. For equal-height grids, add `className="mt-auto"` on `CardFooter`. **Phones:** save actions icon-first; footer actions full width.
+
+## Motion & Accessibility
+
+Repeatable cards: `aria-label` on the card or on primary actions. Name icon-only save controls with `aria-label`. Put router links or dialogs in `CardFooter` or `CardActions`.
+
+## Guidance for Coding Agents
+
+Install Card using the command on the **Install** tab. Read this Info page before implementing.
+
+Compose the Card regions you need and omit the others. Choose the title heading level for the surrounding document. Keep actions in the header or footer and use the shared surface spacing before adding custom padding or dividers.
+
+Put primary actions or links in `CardActions` or `CardFooter`, and use `CardHeader` / `CardFooter` for consistent `surfaceHeaderRadius` / `surfaceFooterRadius` insets. Keep the card as a content surface when it contains interactive controls.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options.
+
+## Registry
+
+Server-compatible display compound. Depends on **Separator** in the footer.
+
+</div>
+</ExamplePreview>

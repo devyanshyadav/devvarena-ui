@@ -1,0 +1,70 @@
+---
+title: File Upload
+description: Choose, drop, or paste files using UI SDK File Input.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { FileUploadDemo } from '@/components/library/file-upload/examples/demo';
+import { FileUploadDisabledDemo } from '@/components/library/file-upload/examples/disabled-demo';
+import { FileUploadErrorDemo } from '@/components/library/file-upload/examples/error-demo';
+import { FileUploadSingleDemo } from '@/components/library/file-upload/examples/variants';
+
+<ExamplePreview name="File Upload" installation={<ComponentSetup name="file-upload" />} examples={[
+  { id: 'default', title: 'Default', description: 'The original the library upload card with queued, uploading, and completed rows.', preview: <FileUploadDemo />, code: <ExampleSource file="src/components/library/file-upload/examples/demo.tsx" /> },
+  { id: 'single', title: 'Single File', description: 'One PDF slot with a 5 MB limit.', preview: <FileUploadSingleDemo />, code: <ExampleSource file="src/components/library/file-upload/examples/variants.tsx" /> },
+  { id: 'error', title: 'Error', description: 'Show a failed upload and retry it.', preview: <FileUploadErrorDemo />, code: <ExampleSource file="src/components/library/file-upload/examples/error-demo.tsx" /> },
+  { id: 'disabled', title: 'Disabled', description: 'Disable file selection and drops.', preview: <FileUploadDisabledDemo />, code: <ExampleSource file="src/components/library/file-upload/examples/disabled-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A file upload control lets people choose or drop files and see what happens next, including progress, errors, and retry options.
+
+## Parts & Composition
+
+Use `FileUpload` with `FileUploadHeader`, `FileUploadBody`, and `FileUploadFooter` for the upload card. Its rows display app-owned upload statuses and actions. Keep the original selected `File` in each row’s `source` property so the SDK can stay in sync with row removal.
+
+## API & Props
+
+| Part | Purpose |
+| --- | --- |
+| `FileInput` | Root (`variant`: `plain` \| `card`, `value`, `defaultValue`, `onValueChange`, `onReject`, `accept`, `multiple`, `directory`, `minSize`, `maxSize`, `maxFiles`, `validate`, `disabled`, `controller`). |
+| `FileInputTrigger`, `FileInputDropzone` | Picker button or dropzone (`variant`: `button` \| `dropzone`), plus `target` and `pasteTarget` drop/paste handling. |
+| `FileInputList`, `FileInputItem`, `FileInputItemRemove` | File list with `useSlidingHighlight` row feedback and per-item remove actions. |
+| `FileUpload`, `FileUploadHeader`, `FileUploadBody`, `FileUploadFooter`, `FileUploadClose` | Card upload surface (`separator` default `false` on header, `true` on footer; `FileUploadClose` positioned at `end-2.5 top-2.5`). |
+
+See the [UI SDK File Input reference](https://ui-sdk.dev/docs/react/components/file-input) for upstream options on SDK parts. Wrapper-specific props are listed above.
+
+### Common props in detail
+
+| Prop / part | Purpose |
+| --- | --- |
+| `size` on `FileInput` or `FileUpload` | `xs`, `sm`, `md` (default), or `lg`. Adjusts typography, gaps, and the upload card’s region insets. |
+| `value / defaultValue / onValueChange` | Control or initialize the full File array. Update app rows from the next selection. |
+| `accept / multiple / directory` | Configure the browser picker. Validate incoming files again in the app and on the server. |
+| `onReject` | Use the rejection callback to show why a file could not be added. |
+
+Controlled values are `File[]` and `onValueChange` reports the full selection. `createFileInputController()` opens the picker or manages files programmatically.
+
+## Theming, Layout & Responsiveness
+
+`FileInput` (`variant="card"`) and `FileUpload` use `bg-card`, `border-border`, `rounded-lg`, `shadow-sm`, and `surfacePadding`. `FileUploadHeader` (`separator={false}`) and `FileUploadFooter` (`separator={true}`) use `surfaceRegionInset`, `surfaceHeaderRadius`, and `surfaceFooterRadius`. `FileUploadClose` renders a `ghost` `Button` at `end-2.5 top-2.5`.
+
+## Motion & Accessibility
+
+The shared highlight follows pointer and keyboard focus across file rows. Remove and retry buttons appear on hover, focus-within, or coarse touch pointers.
+
+Arrow keys move between files in `FileInputList`, `Delete`/`Backspace` removes the focused file, and live announcements report additions and rejections.
+
+## Guidance for Coding Agents
+
+Use the command in the **Install** tab, then read this Info page before composing the component.
+
+Use FileInput for selection, validation, and file removal. Keep the original File with each upload row and let the app manage network progress, cancellation, and retry. Validate again on the server.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK File Input](https://ui-sdk.dev/docs/react/components/file-input).
+
+</div>
+</ExamplePreview>

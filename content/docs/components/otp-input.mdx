@@ -1,0 +1,91 @@
+---
+title: OTP Input
+description: Enter, paste, or autofill a verification code with native form support.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { OTPInputDemo } from '@/components/library/otp-input/examples/demo';
+import { OTPInputSizesDemo } from '@/components/library/otp-input/examples/sizes';
+import { OTPInputFormDemo } from '@/components/library/otp-input/examples/form-demo';
+import { OTPInputStatesDemo } from '@/components/library/otp-input/examples/states';
+
+<ExamplePreview name="OTP Input" installation={<ComponentSetup name="otp-input" />} examples={[
+  { id: 'default', title: 'Default', description: 'Six numeric slots in two groups.', preview: <OTPInputDemo />, code: <ExampleSource file="src/components/library/otp-input/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Compare `xs`, `sm`, `md`, and `lg` slot sizes.', preview: <OTPInputSizesDemo />, code: <ExampleSource file="src/components/library/otp-input/examples/sizes.tsx" /> },
+  { id: 'form', title: 'Form and Completion', description: 'A controlled alphanumeric code with validation, completion, and reset.', preview: <OTPInputFormDemo />, code: <ExampleSource file="src/components/library/otp-input/examples/form-demo.tsx" /> },
+  { id: 'states', title: 'Sizes and States', description: 'Disabled and read-only states, custom slot rendering, and a hexadecimal pattern.', preview: <OTPInputStatesDemo />, code: <ExampleSource file="src/components/library/otp-input/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A one-time code input gives each character its own slot and lets people type or paste the whole code.
+
+## Parts & Composition
+
+Wrap the visible slots in `OTPInputGroup` inside `OTPInput`. Give each slot its index. Use the separator part between groups when the code has a visual break.
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `OTPInput` | Root container & hidden input (`maxLength`, `pattern`: `'digits'` \| `'alphanumeric'` \| `'letters'` \| `RegExp`, `value`, `defaultValue`, `onValueChange`, `onValueCommit`, `inputMode`, `autoComplete`, `textAlign`, `disabled`, `readOnly`, `required`, `name`, `form`, `controller`, `size`, `success`) |
+| `OTPInputGroup` | Flex run of adjacent slots |
+| `OTPInputSlot` | Indexed character cell (`index` zero-based, `animated` default `true`, or custom `({ char, active, hasFakeCaret }) => ReactNode`) |
+| `OTPInputSeparator` | Decorative divider between groups (defaults to `'–'`, `aria-hidden="true"`) |
+| `size` | `xs` (28px), `sm` (32px), `md` (40px), `lg` (48px) via `controlHeights` (`h-7`–`h-12` + `aspect-square` slots) |
+| `success` | Applies verified emerald border (`border-emerald-500`) and active ring (`ring-emerald-500/25`) |
+| `createOTPInputController()` | Programmatic `getValue()`, `setValue()`, `clear()`, `focus()`, and `select()` |
+
+### Common props in detail
+
+| Prop | Purpose |
+| --- | --- |
+| `value / defaultValue` | Use a string so leading zeroes are preserved. |
+| `onValueCommit` | Runs when a change fills the code, including paste and autofill. Changing an already full code runs it again. |
+| `success` | Set from the app’s verification result. A full input does not imply success. |
+
+## State & forms
+
+The value is always a string (preserving leading zeros). `onValueCommit` fires once all `maxLength` slots are filled. Passing `name` and `required` participates in native form submission and reset.
+
+## Interaction states
+
+| State | Behavior |
+| --- | --- |
+| Rest | Slots render with `border-input bg-card text-foreground shadow-sm`. |
+| Hover / Active slot | `useSlidingHighlight` tracks the hovered or `data-active` slot (`slidingHighlight`); the active slot gets `focusRing` (`border-ring/30 ring-3 ring-ring/15`) and an animated `data-fake-caret` pulse when empty. |
+| Character entry | When `animated` is true, newly entered characters slide/fade/blur in (`duration-180`). |
+| Invalid | `aria-invalid="true"` applies `border-destructive`, `data-active:ring-destructive/25`, and a 280ms horizontal wobble (`otp-wobble`). |
+| Success | `success` (`data-success`) applies `border-emerald-500` and `data-active:ring-emerald-500/25`. |
+| Disabled / Read-only | `data-disabled` sets `opacity-50` and `cursor-not-allowed`; `readOnly` keeps slots readable/copyable with `cursor-default`. |
+
+## Theming, Layout & Responsiveness
+
+Uses shadcn semantic tokens (`input`, `secondary`, `foreground`, `muted-foreground`, `ring`, `destructive`) plus `emerald-500` for `success`, compatible with light, dark, and custom themes.
+
+| Attribute / CSS Var | Meaning |
+| --- | --- |
+| `data-slot="otp-input"` / `otp-input-group` / `otp-input-slot` / `otp-input-separator` / `otp-input-highlight` | Stable slot selectors on each part. |
+| `data-size`, `data-success`, `data-disabled` | Root size (`xs`–`lg`), verified state, and disabled state. |
+| `data-active`, `data-filled`, `data-fake-caret` | Present on the active slot, filled slots, and empty focused slot displaying a synthetic caret. |
+
+`OTPInput` uses `inline-flex max-w-full touch-manipulation items-center gap-2` with `tabular-nums` on every slot so digits never shift width.
+
+## Motion & Accessibility
+
+`id`, `autoFocus`, `aria-label`, `aria-labelledby`, `aria-describedby`, and `aria-invalid` forward directly to the underlying native `<input>`. Pair with `Field` + `FieldLabel` or provide `aria-label`.
+
+## Guidance for Coding Agents
+
+Install using the command in the **Install** tab. Read this Info page before implementing.
+
+Set the code length and pattern, then compose indexed slots in order. Keep the code as a string and verify it in the app. Set success or invalid feedback only after verification, and keep codes out of logs.
+
+Render `OTPInputSlot` with zero-based `index` from `0` to `maxLength - 1`.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Otp Input](https://ui-sdk.dev/docs/react/components/otp-input).
+
+</div>
+</ExamplePreview>

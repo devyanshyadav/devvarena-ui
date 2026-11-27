@@ -1,0 +1,65 @@
+---
+title: Tooltip
+description: Compact, curved hints with keyboard focus, shared delays, and theme-aware surfaces.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { TooltipDemo } from '@/components/library/tooltip/examples/demo';
+import { TooltipSizesDemo } from '@/components/library/tooltip/examples/sizes';
+import { TooltipStatesDemo } from '@/components/library/tooltip/examples/states';
+import { TooltipTruncationAnchorDemo } from '@/components/library/tooltip/examples/truncation-anchor';
+import { TooltipVariantsDemo } from '@/components/library/tooltip/examples/variants';
+
+<ExamplePreview name="Tooltip" installation={<ComponentSetup name="tooltip" />} examples={[
+  { id: 'default', title: 'Default', description: 'Document action bar with a shared, animated tooltip gliding across triggers.', preview: <TooltipDemo />, code: <ExampleSource file="src/components/library/tooltip/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Compact size scale (`xs`, `sm`, `md`, `lg`) for padding, typography, and arrow.', preview: <TooltipSizesDemo />, code: <ExampleSource file="src/components/library/tooltip/examples/sizes.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Surface styles: `bevel` (default), `flat`, and `fancy` gradient accent.', preview: <TooltipVariantsDemo />, code: <ExampleSource file="src/components/library/tooltip/examples/variants.tsx" /> },
+  { id: 'states', title: 'States & behavior', description: 'Disabled action explanation, persistent press feedback (`closeOnPress={false}`), and tap-to-open (`toggleable`).', preview: <TooltipStatesDemo />, code: <ExampleSource file="src/components/library/tooltip/examples/states.tsx" /> },
+  { id: 'truncation-anchor', title: 'Truncation & anchor', description: 'Show full file names only when truncated (`details.cancel()`) and anchor a tip to a separate badge (`anchor`).', preview: <TooltipTruncationAnchorDemo />, code: <ExampleSource file="src/components/library/tooltip/examples/truncation-anchor.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A tooltip shows a short hint when someone focuses or hovers over a control.
+
+## Parts & Composition
+
+Nest a trigger and content under Tooltip. Put the optional arrow and shortcut in the content.
+
+## API & Props
+
+| Part | Purpose |
+| --- | --- |
+| `Tooltip` | Root (`size`: `xs` \| `sm` \| `md` \| `lg` with `md` as the default, `delay`, `closeDelay`, `open`, `defaultOpen`, `onOpenChange`, `disabled`, `toggleable`, `closeOnPress`, `shortcut`, `controller`). |
+| `TooltipTrigger` | Trigger element (`render`, `controller`, `payload`). |
+| `TooltipContent` | Popup (`size` override, `variant`: `bevel` \| `flat` \| `fancy`, `side`, `align`, `sideOffset`, `collisionPadding`, `anchor`, `container`). |
+| `TooltipArrow`, `TooltipShortcut` | Curved pointer arrow and platform-formatted keyboard shortcut hint. |
+
+See the [UI SDK Tooltip reference](https://ui-sdk.dev/docs/react/components/tooltip) for upstream options on SDK parts. Wrapper-specific props are listed above.
+
+## Theming, Layout & Responsiveness
+
+`TooltipContent` uses `bg-[var(--tooltip-surface)]` (`--foreground` / `--background` by default) with a soft shadow on `flat`, inset highlights on `bevel`, and a theme-colored top edge on `fancy`.
+
+`size` (`xs` \| `sm` \| `md` \| `lg`) scales `compactControlMinHeights` (`min-h-5` through `min-h-8`), padding, typography, and `TooltipArrow` dimensions.
+
+## Motion & Accessibility
+
+`TooltipContent` animates opacity, scale, and blur (`150ms`) on open/close, and controller-managed tooltips glide between anchors (`200ms`). All transitions respect `prefers-reduced-motion`.
+
+Keep tooltip copy short and non-interactive (use `Popover` for interactive content). Keyboard focus opens the tooltip and `Escape` dismisses it.
+
+## Guidance for Coding Agents
+
+Install this component using the command in the **Install** tab, then read this Info page before composing it.
+
+Use Tooltip to supplement a named trigger with short explanatory text. Keep essential instructions visible. Use the built-in timing, placement, and focus behavior and choose the visual variant on the content.
+
+Use `createTooltipController<Payload>()` for shared tooltips across multiple triggers.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Tooltip](https://ui-sdk.dev/docs/react/components/tooltip).
+
+</div>
+</ExamplePreview>

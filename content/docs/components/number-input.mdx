@@ -1,0 +1,98 @@
+---
+title: Number Input
+description: Enter, step, scrub, and format numeric values with native form support.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { NumberInputDemo } from '@/components/library/number-input/examples/demo';
+import { NumberInputSizesDemo } from '@/components/library/number-input/examples/sizes';
+import { NumberInputFormatDemo } from '@/components/library/number-input/examples/format-demo';
+import { NumberInputFormDemo } from '@/components/library/number-input/examples/form-demo';
+import { NumberInputStatesDemo } from '@/components/library/number-input/examples/states';
+import { NumberInputPositionsDemo } from '@/components/library/number-input/examples/positions-demo';
+import { NumberInputCustomRenderDemo } from '@/components/library/number-input/examples/custom-render-demo';
+
+<ExamplePreview name="Number Input" installation={<ComponentSetup name="number-input" />} examples={[
+  { id: 'default', title: 'Default', description: 'Quantity with labeled step buttons and a minimum and maximum.', preview: <NumberInputDemo />, code: <ExampleSource file="src/components/library/number-input/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Compare `xs`, `sm`, `md`, and `lg` control heights.', preview: <NumberInputSizesDemo />, code: <ExampleSource file="src/components/library/number-input/examples/sizes.tsx" /> },
+  { id: 'positions', title: 'Button Positions', description: 'Compare split buttons, both buttons at the end, and both buttons at the bottom.', preview: <NumberInputPositionsDemo />, code: <ExampleSource file="src/components/library/number-input/examples/positions-demo.tsx" /> },
+  { id: 'format', title: 'Formatting and Scrubbing', description: 'German currency formatting, fine and large steps, wheel, and a draggable label.', preview: <NumberInputFormatDemo />, code: <ExampleSource file="src/components/library/number-input/examples/format-demo.tsx" /> },
+  { id: 'form', title: 'Form and Validation', description: 'Submit the raw number, validate an empty field, and reset.', preview: <NumberInputFormDemo />, code: <ExampleSource file="src/components/library/number-input/examples/form-demo.tsx" /> },
+  { id: 'render', title: 'Custom Button Rendering', description: 'Use Button components for the step controls through the SDK render prop.', preview: <NumberInputCustomRenderDemo />, code: <ExampleSource file="src/components/library/number-input/examples/custom-render-demo.tsx" /> },
+  { id: 'states', title: 'States', description: 'Disabled and read-only states, controller focus, and a custom input without step buttons.', preview: <NumberInputStatesDemo />, code: <ExampleSource file="src/components/library/number-input/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A number input lets people type a number or adjust it with plus and minus buttons. It’s useful for quantities and other settings with clear limits.
+
+## Parts & Composition
+
+Place `NumberInputControl` and optional step buttons inside `NumberInputGroup`. Wrap those parts in `NumberInput` so they share the same value. Use a label for the control.
+
+## API & Props
+
+The standard step buttons are flat and share the group’s sliding highlight. Use the SDK `render` prop to give a step button the Button appearance.
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `NumberInput` | Root (`size`: `xs` \| `sm` \| `md` \| `lg`, `animated` default `true`, `value`, `defaultValue`, `onValueChange`, `onValueCommit`, `min`, `max`, `step`, `largeStep`, `smallStep`, `format`, `locale`, `wheel`, `disabled`, `readOnly`, `required`, `name`, `form`, `controller`, `debug`) |
+| `NumberInputGroup` | Input & button bar (`buttonPosition`: `'split'` default, `'end'`, or `'bottom'`) |
+| `NumberInputControl` | Text field displaying the formatted number and mirrored rolling digits |
+| `NumberInputDecrement`, `NumberInputIncrement` | Step buttons (repeat while held; `Shift` uses `largeStep`) |
+| `NumberInputScrubArea`, `NumberInputScrubAreaCursor` | Pointer-locked drag scrubber (`orientation`, `pixelsPerStep`, `controller`) |
+| `size` | `xs` (28px), `sm` (32px), `md` (40px), `lg` (48px) via `controlHeights` |
+| `createNumberInputController()` | Programmatic `getValue()`, `setValue()`, `increment()`, `decrement()`, and `focus()` |
+
+### Common props in detail
+
+| Prop | Purpose |
+| --- | --- |
+| `value / defaultValue` | Use a number or null for an empty input. |
+| `onValueChange` | Reports valid numeric changes during editing. |
+| `onValueCommit` | Runs after an edit is committed, a step key or button is released, or scrubbing ends. |
+
+## State & forms
+
+An empty field has value `null`. When `name` is set, the hidden input submits the unformatted number while `NumberInputControl` displays the `Intl.NumberFormat` (`format` / `locale`) string. `Enter` or blur commits typed text, clamps to `min`/`max`, and snaps to `step`.
+
+## Interaction states
+
+| State | Behavior |
+| --- | --- |
+| Rest | `NumberInputGroup` renders with `border-input bg-popover text-foreground shadow-sm dark:bg-popover`. |
+| Step / scrub | When `animated` is true, stepped or scrubbed digits roll vertically (`300ms`). The shared sliding highlight follows enabled step buttons. |
+| Focus | Keyboard or input focus applies `focusRing` (`has-[:focus-visible]:ring-3 has-[:focus-visible]:border-border has-[:focus-visible]:ring-border/50`) on `NumberInputGroup`. |
+| Invalid | `aria-invalid="true"` applies `border-destructive` and `ring-3 ring-destructive/25` via `focusRing`. |
+| Disabled / Read-only | `data-disabled` dims the group (`opacity-50`) and disables step buttons; at `min`/`max` bounds, the corresponding step button disables (`opacity-40`). |
+
+## Theming, Layout & Responsiveness
+
+Uses shadcn semantic tokens (`input`, `secondary`, `foreground`, `muted`, `muted-foreground`, `border`, `ring`, `destructive`) via `focusRing`, compatible with light, dark, and custom themes.
+
+| Attribute | Meaning |
+| --- | --- |
+| `data-slot="number-input"` / `number-input-group` / `number-input-control` / `number-input-decrement` / `number-input-increment` / `number-input-scrub-area` | Stable slot selectors on each part. |
+| `data-size`, `data-button-position` | Reflects `xs`–`lg` and `'split'` \| `'end'`. |
+| `data-disabled`, `data-readonly`, `data-scrubbing` | Propagated state attributes across parts. |
+
+`NumberInputGroup` uses `controlHeights[size]` (`h-7`–`h-12`) and `aspect-square h-full` step buttons with `touch-manipulation`.
+
+## Motion & Accessibility
+
+Follows the WAI-ARIA spinbutton pattern (`ArrowUp`/`ArrowDown` step, `PageUp`/`PageDown` or `Shift`+Arrow use `largeStep`, `Alt`+Arrow uses `smallStep`). Always provide a `FieldLabel` or `aria-label`.
+
+## Guidance for Coding Agents
+
+Install using the command in the **Install** tab. Read this Info page before implementing.
+
+Set bounds, step, locale, and formatting at the root. Compose the control, increment, and decrement parts and use the grouped layout option for button placement. Handle interim edits and committed values through their respective callbacks.
+
+Place `NumberInputControl` and optional step buttons inside `NumberInputGroup`, and use `format` / `locale` for currency, units, or percentages. Keep `value` numeric or `null` and format it with the component props.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Number Input](https://ui-sdk.dev/docs/react/components/number-input).
+
+</div>
+</ExamplePreview>

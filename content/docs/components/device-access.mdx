@@ -1,0 +1,60 @@
+---
+title: Device Access
+description: A device preferences panel composed from Card with real browser permission wiring.
+registry: false
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { DeviceAccessDemo } from '@/components/library/device-access/examples/demo';
+
+<ExamplePreview name="Device Access" installation={<ComponentSetup name="card" />} examples={[
+  { id: 'default', title: 'Default', description: 'Microphone, camera, and screen rows with real permission prompts and stop-all.', preview: <DeviceAccessDemo />, code: <ExampleSource file="src/components/library/device-access/examples/demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A device access panel lets people check and manage camera, microphone, and screen-sharing access before a call.
+
+## Parts & Composition
+
+**Card** header (title + description) → **CardContent** (**List** with `ListItem` media, label, status, and switch) → **CardFooter** (actions + helper copy).
+
+## API & Props
+
+| Prop / part | Purpose |
+| --- | --- |
+| `Card` | Groups the device controls. Associate its title and description using IDs. |
+| `List.variant` | Use plain for device rows inside the card. |
+| `Switch` | Wire each switch to app-owned device state and guard requests while pending. |
+| `useDeviceAccess` | The example hook handles streams and errors. The recipe exposes no root props. |
+
+### State & forms
+
+`useDeviceAccess` in the demo owns streams, pending, and errors for microphone, camera, and screen (HTTPS + user gesture). Labels use `htmlFor` / `aria-describedby` per row.
+
+## Theming, Layout & Responsiveness
+
+Card, pill switch, status badge, and bevel buttons use theme tokens. Icon tiles use muted surfaces that tint when a switch is on.
+
+Rows stack controls on narrow widths; switches stay aligned at the trailing edge. Not a modal—wrap in a dialog when needed.
+
+## Motion & Accessibility
+
+Card is labeled via title/description ids. Error text uses `role="alert"` on the helper line when access fails.
+
+## Guidance for Coding Agents
+
+Copy the recipe and wire streams, permissions, and errors to your app. Request media only when the user explicitly activates a named control. Release streams when they are replaced or no longer needed.
+
+Label the card via `aria-labelledby` and surface permission errors in a `Alert` or `role="alert"` helper line.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Switch](https://ui-sdk.dev/docs/react/components/switch).
+
+## Registry
+
+Install **card**, **list**, **switch**, **badge**, **button**, **alert**, and **soft-icons**. Copy `useDeviceAccess` from the hook used in the demo or wire your own media logic.
+
+</div>
+</ExamplePreview>

@@ -1,0 +1,63 @@
+---
+title: Separator
+description: A quiet theme-derived gradient divider, horizontal or vertical.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { SeparatorDemo } from '@/components/library/separator/examples/demo';
+import { SeparatorColorDemo } from '@/components/library/separator/examples/color-demo';
+import { SeparatorLabeledDemo } from '@/components/library/separator/examples/labeled-demo';
+import { SeparatorCustomRenderDemo } from '@/components/library/separator/examples/custom-render-demo';
+
+import { SeparatorVariantsDemo } from '@/components/library/separator/examples/variants';
+
+<ExamplePreview name="Separator" installation={<ComponentSetup name="separator" />} examples={[
+  { id: 'default', title: 'Default', description: 'Horizontal section rule plus vertical rules in a flex row.', preview: <SeparatorDemo />, code: <ExampleSource file="src/components/library/separator/examples/demo.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Fade the ends or draw a solid rule.', preview: <SeparatorVariantsDemo />, code: <ExampleSource file="src/components/library/separator/examples/variants.tsx" /> },
+  { id: 'accent', title: 'Accent', description: 'Local `--separator-color` override.', preview: <SeparatorColorDemo />, code: <ExampleSource file="src/components/library/separator/examples/color-demo.tsx" /> },
+  { id: 'labeled', title: 'With label', description: 'Two flex-1 rules flanking a centered "or" label between sign-in actions.', preview: <SeparatorLabeledDemo />, code: <ExampleSource file="src/components/library/separator/examples/labeled-demo.tsx" /> },
+  { id: 'render', title: 'Custom Rendering', description: 'Render a semantic `<hr>` element via the UI SDK `render` prop.', preview: <SeparatorCustomRenderDemo />, code: <ExampleSource file="src/components/library/separator/examples/custom-render-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A separator adds a visual divider between related sections or controls.
+
+## Parts & Composition
+
+Use `Separator` between sections or flex items. Set the orientation to match the layout and use `decorative={false}` when the boundary carries meaning.
+
+## API & Props
+
+`variant` accepts `fade` (default) or `solid`. Both support the `--separator-color` theme override.
+
+| Prop | Purpose |
+| --- | --- |
+| `orientation` | `horizontal` (default) or `vertical` |
+| `decorative` | Default `true` (hidden from AT); `false` exposes `role="separator"` |
+| `className`, `style`, `ref` | Native `div` forwarding |
+
+## Theming, Layout & Responsiveness
+
+Override `--separator-color` for a local accent. Thickness and size via Tailwind classes on the root.
+
+Vertical dividers stretch in flex rows; give explicit height when the row does not stretch. In `items-center` rows, `self-center` avoids pinning a short vertical rule to the top. Parent spacing (gaps, margins, 4px surface insets) is consumer-owned.
+
+## Motion & Accessibility
+
+Not a splitter or focus target. Meaningful boundaries need `decorative={false}` and correct `orientation`.
+
+## Guidance for Coding Agents
+
+Install using the command in the **Install** tab. Read this Info page before implementing.
+
+Use the library Separator for visual division and choose the correct orientation. Keep interactive names and keyboard behavior on neighboring controls. Preserve the surrounding list or heading semantics when inserting the divider.
+
+Pass `orientation="vertical"` inside flex rows (with `self-center` when the row doesn't stretch), and set `decorative={false}` when the divider marks a semantic section boundary.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props and semantics, consult [UI SDK Separator](https://ui-sdk.dev/docs/react/components/separator).
+
+</div>
+</ExamplePreview>

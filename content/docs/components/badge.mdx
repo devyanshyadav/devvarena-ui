@@ -1,0 +1,72 @@
+---
+title: Badge
+description: Compact status labels with soft color, precise icons, subtle surface detailing, and custom content.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { BadgeDemo } from '@/components/library/badge/examples/demo';
+import { BadgeIconsDemo } from '@/components/library/badge/examples/variants';
+import { BadgeAppearanceDemo } from '@/components/library/badge/examples/appearance-demo';
+import { BadgeSizesDemo } from '@/components/library/badge/examples/sizes-demo';
+import { BadgeCompositionDemo } from '@/components/library/badge/examples/composition-demo';
+import { BadgeInteractiveDemo } from '@/components/library/badge/examples/interactive';
+
+<ExamplePreview name="Badge" installation={<ComponentSetup name="badge" />} examples={[
+  { id: 'default', title: 'Default', description: 'Semantic presets — neutral, info, progress, warning, success, and error — on the default soft surface.', preview: <BadgeDemo />, code: <ExampleSource file="src/components/library/badge/examples/demo.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Soft, outline, and solid surfaces across the same statuses.', preview: <BadgeAppearanceDemo />, code: <ExampleSource file="src/components/library/badge/examples/appearance-demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Four compact size tiers from `xs` through `lg`, with `md` as the default.', preview: <BadgeSizesDemo />, code: <ExampleSource file="src/components/library/badge/examples/sizes-demo.tsx" /> },
+  { id: 'icons', title: 'Icons', description: 'Custom icons, icon position, no icon, and custom labels.', preview: <BadgeIconsDemo />, code: <ExampleSource file="src/components/library/badge/examples/variants.tsx" /> },
+  { id: 'composition', title: 'Composition', description: 'Link via `render`, class overrides, and custom semantic color tokens.', preview: <BadgeCompositionDemo />, code: <ExampleSource file="src/components/library/badge/examples/composition-demo.tsx" /> },
+  { id: 'live', title: 'Live', description: 'Consumer-owned status steps and `aria-live` updates.', preview: <BadgeInteractiveDemo />, code: <ExampleSource file="src/components/library/badge/examples/interactive.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A compact label helps people scan a status or category such as “In progress” or “Shipped.”
+
+## Parts & Composition
+
+`Badge` renders one root element (a `span` by default) with a label and an optional icon. Use `iconPosition` to place the icon at the start or end. The `render` prop can replace the root with an element such as a link or button; native props, refs, event handlers, and classes are merged onto that element. Preset icons are decorative, so the status text remains the accessible label.
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `status` | `neutral`, `info`, `progress`, `warning`, `success`, or `error`; supplies the default label, icon, and semantic color. Defaults to `neutral`. |
+| `children` | Replaces the preset label. |
+| `icon` | Replaces the preset icon; pass `null` or `false` to omit the icon. |
+| `iconPosition` | Places the icon at `start` or `end`; defaults to `start`. |
+| `variant` | `soft`, `outline`, or `solid`; defaults to `soft`. |
+| `size` | `xs`, `sm`, `md`, or `lg`; defaults to `md`. |
+| `animated` | Spins the preset icon, typically for `progress`. A custom icon is not animated. |
+| `render` | Replaces the root element, for example with `<a href="…" />`. |
+| `className` | Adds or overrides root styling. |
+| Native span props | Standard span attributes and event handlers are forwarded to the root. |
+
+The root exposes `data-slot="badge"`, `data-status`, `data-variant`, and `data-size`. Its inner label and icon expose `data-slot="badge-label"` and `data-slot="badge-icon"`.
+
+## Theming, Layout & Responsiveness
+
+Status colors use the library’s status tokens when provided, with the established status palette as a fallback. `--badge-color`, `--badge-fill`, and `--badge-ink` can be set on a Badge to adjust a custom tone. `soft` applies a low contrast status tint, `outline` uses a tinted border, and `solid` fills with the status color and paired foreground ink.
+
+Badges use compact minimum heights and content-driven width. Labels can wrap when the available space is narrow. Sizes use shared control text and compact-height tokens:
+
+| Size | Min height | Type | Icon |
+| --- | --- | --- | --- |
+| `xs` | 20px | `xs` | 10px |
+| `sm` | 24px | `xs` | 12px |
+| `md` | 28px | `sm` | 14px |
+| `lg` | 32px | `base` | 16px |
+
+## Motion & Accessibility
+
+When the displayed label changes, `ValueTransition` animates text updates and respects reduced motion. `animated` rotates only the preset icon and stops under reduced motion. Interactive roots passed through `render` receive shared focus, hover, and pressed-state styling; static badges remain non-interactive. Use `role="status"` and `aria-live="polite"` only when an asynchronously changing status should be announced. The decorative icon is hidden from assistive technology, so keep status meaning in the label.
+
+## Guidance for Coding Agents
+
+When adding a compact status or category label, read this Info reference and import `Badge` from `@/components/library/badge`. Choose an existing semantic `status`, use `children` for application-specific text, and select `soft`, `outline`, or `solid` only when a different surface treatment is needed. Use the shared `xs`, `sm`, `md`, and `lg` size scale (`md` by default); use `icon` and `iconPosition` for a custom decorative icon. Use `render` for a navigational or actionable root and preserve its native semantics. Avoid one-off status keys or colors when the existing status tokens express the meaning. Reserve `aria-live` for updates people need announced, and keep the label meaningful without its icon. This library provides Badge as a styled wrapper rather than an SDK Badge part; for inherited UI SDK render behavior, consult the upstream [Rendering](https://ui-sdk.dev/docs/react/rendering) and [Parts and Composition](https://ui-sdk.dev/docs/react/parts-and-composition) references before extending it. Start with the closest Preview example on this page, then check those SDK references for advanced rendering behavior.
+
+</div>
+</ExamplePreview>

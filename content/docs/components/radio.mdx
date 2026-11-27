@@ -1,0 +1,91 @@
+---
+title: Radio
+description: Choose one option from a group with keyboard navigation and native form support.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { RadioDemo } from '@/components/library/radio/examples/demo';
+import { RadioSizesDemo } from '@/components/library/radio/examples/sizes';
+import { RadioCardsDemo } from '@/components/library/radio/examples/cards-demo';
+import { RadioFormDemo } from '@/components/library/radio/examples/form-demo';
+import { RadioStatesDemo } from '@/components/library/radio/examples/states';
+
+<ExamplePreview name="Radio" installation={<ComponentSetup name="radio" />} examples={[
+  { id: 'default', title: 'Default', description: 'A named group with a description and a disabled option.', preview: <RadioDemo />, code: <ExampleSource file="src/components/library/radio/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Compare `xs`, `sm`, `md`, and `lg` indicator sizes.', preview: <RadioSizesDemo />, code: <ExampleSource file="src/components/library/radio/examples/sizes.tsx" /> },
+  { id: 'cards', title: 'Choice Cards', description: 'Controlled selection with clickable cards and keyboard wrapping disabled.', preview: <RadioCardsDemo />, code: <ExampleSource file="src/components/library/radio/examples/cards-demo.tsx" /> },
+  { id: 'form', title: 'Form and Validation', description: 'Require a choice, submit the selected value, and reset the group.', preview: <RadioFormDemo />, code: <ExampleSource file="src/components/library/radio/examples/form-demo.tsx" /> },
+  { id: 'states', title: 'States and Rendering', description: 'A read-only group with a custom button and instant indicator.', preview: <RadioStatesDemo />, code: <ExampleSource file="src/components/library/radio/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A radio group lets people select one option from several visible choices.
+
+## Parts & Composition
+
+Use `RadioGroup` to name the choices and hold their selection. Give each `Radio` a stable value and an accessible label. The default `bevel` variant supplies a `RadioIndicator` when children are omitted. Use `variant="plain"` for a custom radio card that keeps the SDK’s native button and focus behavior.
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `RadioGroup` | Root group (`value`, `defaultValue`, `onValueChange`, `disabled`, `readOnly`, `required`, `name`, `form`, `loop`, `controller`, `debug`, `render`) |
+| `Radio` | Option button (`value`, `disabled`, `size`: `xs` \| `sm` \| `md` \| `lg`, `render`) — renders a default `<RadioIndicator />` when `children` is omitted |
+| `RadioIndicator` | Inner selection dot (`keepMounted`, `animated` default `true`, or custom children) |
+| `size` | `xs` (20px), `sm` (24px), `md` (28px, default), `lg` (32px). Radios inherit the group size and can override it. |
+| `createRadioGroupController()` | Programmatic `getValue()`, `setValue(value, details?)`, and `focus(value?)` |
+
+### Common props in detail
+
+| Prop | Purpose |
+| --- | --- |
+| `RadioGroup.value / defaultValue` | Use the value of the selected Radio, or let the group manage its initial selection. |
+| `RadioGroup.onValueChange` | Receives the next selection and SDK details. Update controlled state here. |
+| `RadioGroup.name / form` | Name the submitted selection and optionally associate it with an external form. |
+
+Set `value={null}` for no initial selection. When `name` is set on `RadioGroup`, the checked option submits its `value` in `FormData`, `required` enforces selection before submit, and form reset restores `defaultValue`.
+
+## Interaction states
+
+| State | Behavior |
+| --- | --- |
+| Rest (unchecked) | Uses `buttonSurfaces.secondary` with `border-ring/40`. |
+| Checked | `data-checked` switches to `buttonSurfaces.primary` (`bg-primary text-primary-foreground`) and scales in `RadioIndicator` with spring easing (`230ms`). |
+| Active / press | Pressing an interactive radio compresses it slightly (`scale-95`, `motion-reduce:transition-none`). |
+| Focus | Keyboard focus applies `focusRing` (`ring-3 ring-ring/30`). |
+| Invalid | `aria-invalid="true"` / `data-invalid` on `Radio` or parent `RadioGroup` (`group/control`) applies `border-destructive` and `ring-3 ring-destructive/25` via `focusRing`. |
+| Disabled / Read-only | `data-disabled` dims the radio (`opacity-50`, `cursor-not-allowed`); `data-readonly` keeps the group focusable with `cursor-default`. |
+
+## Theming, Layout & Responsiveness
+
+Uses shadcn semantic tokens (`primary`, `primary-foreground`, `background`, `foreground`, `border`, `ring`, `destructive`) via `buttonSurfaces` and `focusRing`, compatible with light, dark, and custom themes.
+
+| Attribute / CSS Var | Meaning |
+| --- | --- |
+| `data-slot="radio-group"` / `radio` / `radio-indicator` | Stable slot selectors on each part. |
+| `data-checked` / `data-unchecked` | Present on `Radio` and `RadioIndicator`. |
+| `data-disabled` / `data-readonly` / `data-required` | Propagated from `RadioGroup` to each `Radio`. |
+| `data-size` | Reflects `xs` \| `sm` \| `md` \| `lg`. |
+| Indicator size | The dot is half the size of the radio’s inner area. |
+
+`Radio` uses `touch-manipulation` and an invisible `44×44px` `@media(pointer:coarse)` touch target so standalone radios remain easy to tap on mobile.
+
+## Motion & Accessibility
+
+Follows the WAI-ARIA radio group pattern (`Tab` enters the checked or first radio, `Arrow` keys move focus and selection, skipping disabled items). Name `RadioGroup` with `Field` + `FieldLabel`, `aria-labelledby`, or `aria-label`, and associate each `Radio` with a `<label htmlFor={...}>` or `aria-label`.
+
+## Guidance for Coding Agents
+
+Install Radio with the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
+
+Use RadioGroup for a single choice and give the group and each radio a useful label. Keep selection at the group root and use the built-in indicator unless you need a custom one.
+
+Give every `Radio` a unique string `value` within its `RadioGroup`.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Radio](https://ui-sdk.dev/docs/react/components/radio).
+
+</div>
+</ExamplePreview>

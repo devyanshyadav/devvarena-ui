@@ -1,0 +1,70 @@
+---
+title: Textarea
+description: A multiline text field for notes, messages, and longer responses.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { TextareaComposerDemo } from '@/components/library/textarea/examples/composer';
+import { TextareaDemo } from '@/components/library/textarea/examples/demo';
+import { TextareaFormDemo } from '@/components/library/textarea/examples/form';
+import { TextareaStatesDemo } from '@/components/library/textarea/examples/states';
+import { TextareaVariantsDemo } from '@/components/library/textarea/examples/variants';
+
+<ExamplePreview name="Textarea" installation={<ComponentSetup name="textarea" />} examples={[
+  { id: 'demo', title: 'Default', description: 'Release notes field with live xs to lg sizing, leading icon, helper description, and character counter.', preview: <TextareaDemo />, code: <ExampleSource file="src/components/library/textarea/examples/demo.tsx" /> },
+  { id: 'variants', title: 'Variants & Labels', description: 'All four surfaces (filled, outline, ghost, underline) with a live standard, floating, and wave label switcher.', preview: <TextareaVariantsDemo />, code: <ExampleSource file="src/components/library/textarea/examples/variants.tsx" /> },
+  { id: 'composer', title: 'Growing Composer', description: 'Release thread composer with autoResize, mod+enter submission, quick-insert prompts, and createInputController.', preview: <TextareaComposerDemo />, code: <ExampleSource file="src/components/library/textarea/examples/composer.tsx" /> },
+  { id: 'form', title: 'Form & Validation', description: 'Incident report form with native FormData submit/reset, maxLength countdown, and inline error feedback.', preview: <TextareaFormDemo />, code: <ExampleSource file="src/components/library/textarea/examples/form.tsx" /> },
+  { id: 'states', title: 'States', description: 'Invalid, read-only, and disabled multiline fields.', preview: <TextareaStatesDemo />, code: <ExampleSource file="src/components/library/textarea/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A textarea lets people write and edit several lines of text, such as a message, a note, or a longer answer.
+
+## Parts & Composition
+
+`Textarea` renders one native multiline field with optional label, icon, and description. Use its `label` and `description` props for a self-contained control. To compose a form field with a separate label and description, place it with `FieldLabel` and `FieldDescription` inside UI SDK `Field`.
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `variant` | `filled` / `outline` / `ghost` / `underline`. Defaults to `filled`. |
+| `size` | `xs` / `sm` / `md` / `lg`. Defaults to `md`. Sets the text scale, padding, and minimum height. |
+| `label / labelVariant` | Visible label. Choose `standard`, `floating`, or `wave`. |
+| `description` | Associates helper or validation text with the field. |
+| `icon / iconPosition` | Decorative icon at the logical `start` or `end`. |
+| `waveDelay` | Delay per character in milliseconds. Defaults to 24 and caps the total stagger. |
+| `rows / autoResize` | Sets the initial visible rows, default 3. Enable `autoResize` to follow the text height. |
+| `value / defaultValue / onValueChange` | Controlled string, initial string, and SDK change callback. |
+| `submitShortcut / onSubmit` | Use `enter` or `mod+enter` to submit through the callback or the associated form. |
+| `className / ref / containerProps` | Style or reference the field. Use `containerProps` for outer layout (`textarea-container` defaults to `w-full min-w-0`). |
+| `render / controller` | Customize rendering or use `createInputController()` to read, set, clear, or focus the field. |
+
+Native textarea props such as `name`, `form`, `required`, `readOnly`, `disabled`, and `maxLength` pass through.
+
+Add `name` to include the text in form submission. Form reset restores the uncontrolled default. For controlled text, update the string in `onValueChange`. Enter adds a line by default.
+
+## Theming, Layout & Responsiveness
+
+Uses the same semantic surfaces and focus styling as Input, including an animated underline and thin scrollbars. Use `aria-invalid` for an invalid field and `description` for the message. The field and its container expose `data-size` and `data-variant` for theme overrides.
+
+The size sets a minimum height without limiting the number of lines. Vertical resizing is available by default. With `autoResize`, set a maximum height to make longer content scroll.
+
+## Motion & Accessibility
+
+Floating labels, wave labels, and the underline respect reduced motion.
+
+Pass a visible label or give the field an accessible name. The description is added to any existing `aria-describedby` references. Explain a submit shortcut near the field if you enable one.
+
+## Guidance for Coding Agents
+
+Install Textarea using the command in the **Install** tab and read this Info page and the upstream [UI SDK Textarea reference](https://ui-sdk.dev/docs/react/components/textarea) before implementing. Use Textarea for multiline entry and start from the closest Preview example. Name the field for form submission and choose controlled or uncontrolled state according to the app’s needs. For a growing composer, enable `autoResize`, set a maximum height, and use `mod+enter` so Enter still adds a line.
+
+Use `label` and `description` for a self-contained field, or compose Textarea with the UI SDK `Field` parts when the form needs shared validation or layout. Use the API table for component options and consult the upstream reference for inherited native props, callbacks, controller behavior, rendering, and keyboard shortcuts.
+
+</div>
+</ExamplePreview>

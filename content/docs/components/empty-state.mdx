@@ -1,0 +1,64 @@
+---
+title: Empty State
+description: Composable empty states with illustrations, icons, and consumer-owned actions.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { EmptyStateDemo } from '@/components/library/empty-state/examples/demo';
+import { EmptyStateRecoveryDemo } from '@/components/library/empty-state/examples/recovery-demo';
+import { EmptyStateSearchDemo } from '@/components/library/empty-state/examples/search-demo';
+import { EmptyStateVariantsDemo } from '@/components/library/empty-state/examples/variants';
+
+<ExamplePreview name="Empty State" installation={<ComponentSetup name="empty-state" />} examples={[
+  { id: 'default', title: 'Default', description: 'Illustration media, title, description, and primary actions.', preview: <EmptyStateDemo />, code: <ExampleSource file="src/components/library/empty-state/examples/demo.tsx" /> },
+  { id: 'variants', title: 'Variants', description: '`plain` transparent root vs. standalone `card` surface.', preview: <EmptyStateVariantsDemo />, code: <ExampleSource file="src/components/library/empty-state/examples/variants.tsx" /> },
+  { id: 'search', title: 'Search', description: 'Filtered empty results, clear control, and polite live announcement.', preview: <EmptyStateSearchDemo />, code: <ExampleSource file="src/components/library/empty-state/examples/search-demo.tsx" /> },
+  { id: 'recovery', title: 'Recovery', description: 'Simulated fetch: fail then succeed; pending blocks double submit.', preview: <EmptyStateRecoveryDemo />, code: <ExampleSource file="src/components/library/empty-state/examples/recovery-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+An empty state explains why there’s nothing to show and can offer a useful next step, such as creating an item or trying again.
+
+## Parts & Composition
+
+`EmptyState` → `EmptyStateHeader` (`EmptyStateMedia`, `EmptyStateTitle`, `EmptyStateDescription`) → optional `EmptyStateContent`, `EmptyStateActions`.
+
+## API & Props
+
+| Part | Purpose |
+| --- | --- |
+| `EmptyState.size` | `xs`, `sm`, `md` (default), or `lg`. Scales spacing, media width, and title size. |
+| `EmptyState.variant` | `plain` (default transparent root) or `card` (bordered card surface with `shadow-sm`). |
+| `EmptyStateMedia` | `variant` `illustration` (default) / `icon`, or custom children |
+| `EmptyStateTitle` | Native `h2` |
+| Root `hidden` | Toggle exit animation without unmounting |
+
+## Theming, Layout & Responsiveness
+
+Transparent root—add border/background via `className`. Media uses Soft Illustrations or icon tile when `variant="icon"`.
+
+Natural height; nests inside cards or lists.
+
+## Motion & Accessibility
+
+Enter: fade/blur. Exit via `hidden` + intrinsic-size collapse where supported. Media lifts slightly when an action is hovered/focused; `motion-reduce` disables.
+
+Media decorative by default. Title carries state; add a live region outside for dynamic search results (see interactive preview). No autofocus or imposed `role`.
+
+## Guidance for Coding Agents
+
+Use the empty-state parts for a clear title, supporting text, and an optional next action. Supply the app’s real empty or error state and keep retry or navigation in a named control.
+
+Keep `EmptyStateMedia` decorative (`aria-hidden`) and use `EmptyStateTitle` + `EmptyStateDescription` for clear, actionable copy; wrap dynamic search empty states in a polite live region if needed. Leave focus in its current location when the empty state appears.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options.
+
+## Registry
+
+Core item has no registry cross-deps beyond shadcn `cn`; illustrations, icons, and buttons are optional installs.
+
+</div>
+</ExamplePreview>

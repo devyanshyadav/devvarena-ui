@@ -1,0 +1,50 @@
+---
+title: Account Dropdown
+description: A responsive account menu with an identity header and app-owned actions.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { AccountMenuExpandingDemo } from '@/components/library/account-menu/examples/expanding-demo';
+import { AccountMenuDemo } from '@/components/library/account-menu/examples/demo';
+
+
+<ExamplePreview name="Account Dropdown" installation={<ComponentSetup name="account-menu" />} examples={[
+  { id: 'default', title: 'Default', description: 'Profile header, upgrade banner, grouped actions, theme row, and sign out.', preview: <AccountMenuDemo />, code: <ExampleSource file="src/components/library/account-menu/examples/demo.tsx" /> },
+  { id: 'expanding', title: 'Growing Trigger', description: 'Trigger expands into one surface; actions sit below identity.', preview: <AccountMenuExpandingDemo />, code: <ExampleSource file="src/components/library/account-menu/examples/expanding-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+An account menu gives people one place to find their profile, settings, preferences, and sign-out action.
+
+## Parts & Composition
+
+Pass identity to `AccountMenu` and compose its actions as children. Use `DropdownMenuItem` for actions or links, `DropdownMenuCheckboxItem` for preferences, and `Separator` between groups. The menu owns the trigger, popup, and identity header.
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `name`, `email`, `avatar` | Display name, optional secondary identity, and optional custom avatar. |
+| `size` | `xs`, `sm`, `md` (default), or `lg`. Sets trigger and menu row density. |
+| `variant` | `floating` (default) or `expanding`. |
+| `presentation` | Floating defaults to adaptive presentation. Expanding defaults to a popover. |
+| `triggerProps`, `contentProps` | Forward options to the underlying trigger and popup, including the trigger treatment, placement, mobile title, or custom styling. |
+| `open`, `defaultOpen`, `onOpenChange`, `controller` | SDK visibility and controller options. |
+
+## Theming, Layout & Responsiveness
+
+Uses Button, Dropdown Menu, and Separator styling. Account details truncate when space is limited. The floating menu uses a sheet on small touch screens when responsive presentation is enabled.
+
+## Motion & Accessibility
+
+The expanding popover animates from the trigger’s measured dimensions and respects reduced motion. UI SDK handles menu focus, arrow keys, and dismissal. The menu checkbox owns theme selection in the example. Its switch is decorative.
+
+## Guidance for Coding Agents
+
+Install Account Dropdown with the command on the **Install** tab. Read this Info page and the [UI SDK Menu reference](https://ui-sdk.dev/docs/react/components/menu) before choosing inherited props or customizing the menu. Supply real identity from the app and wire the menu actions to its navigation, theme settings, and authentication. Start from the closest **Preview → Usage** example and keep each preference on a single interactive menu item.
+
+</div>
+</ExamplePreview>

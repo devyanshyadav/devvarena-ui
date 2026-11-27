@@ -1,0 +1,82 @@
+---
+title: Introduction
+description: React components for shadcn/ui projects, with interactive previews and optional AI agent controls.
+---
+
+import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from '@/components/library/accordion';
+
+This is a library of React components you can copy into your app and make your own. The components fit into an existing shadcn/ui theme and use Tailwind CSS v4 and `tw-animate-css` for styling and motion.
+
+## What you get
+
+- **A consistent feel.** Controls share a size scale and use small details like sliding highlights and smooth value changes. Where supported, components adapt to right-to-left layouts and reduced motion, and menus can open as bottom sheets on touch devices.
+- **A shared way to interact.** Components built with Vercel’s UI SDK (`@ui-sdk/react` and `@ui-sdk/core`) can expose their state, choices, and actions. People use the controls as usual. Tests and AI agents can use the SDK to read and operate those same controls without simulating clicks.
+- **Live examples and practical docs.** Open **Agent** in a preview toolbar to see what the SDK detects. The Agent Console lets you inspect the snapshot as JSON and try actions on the live example. Component pages also include API tables, interaction states, and implementation notes.
+- **Source you can customize.** The shadcn CLI copies the components into your React or Next.js app. They use your existing theme variables without requiring a separate theme provider.
+
+## Connect an AI agent (optional)
+
+Run this in client code to create the agent connection. The second call makes it available to browsers that support WebMCP.
+
+```ts
+import { createAgent, registerTools } from '@ui-sdk/react/agent';
+
+export const agent = createAgent();
+registerTools(agent, { allow: (step) => !step.confirm });
+```
+
+Use `snapshot()` to see available controls, `query()` to find choices, and `act()` to run an action. The example leaves actions marked for confirmation to the person using the app.
+
+## Explore the docs
+
+<Cards>
+  <Card
+    title="Getting started"
+    href="/docs/getting-started"
+    description="Add your first component and follow the optional AI agent setup."
+  />
+  <Card
+    title="Components"
+    href="/docs/components"
+    description="Try components live and find their usage, props, and implementation notes."
+  />
+  <Card
+    title="Icons"
+    href="/docs/icons"
+    description="Browse the matching icons in the soft-icons collection."
+  />
+  <Card
+    title="Illustrations"
+    href="/docs/illustrations"
+    description="Browse illustrations that match your theme for empty states and onboarding."
+  />
+</Cards>
+
+## Frequently asked questions
+
+<Accordion className="not-prose mt-4">
+  <AccordionItem value="difference">
+    <AccordionTrigger>How is this different from Radix or Base UI component libraries?</AccordionTrigger>
+    <AccordionPanel>
+      Radix and Base UI provide accessible building blocks such as menus and dialogs. UI SDK also lets components describe their current state and available actions to tests and AI agents. Its behaviors can be combined to build custom controls.
+    </AccordionPanel>
+  </AccordionItem>
+  <AccordionItem value="agent">
+    <AccordionTrigger>How do AI agents actually operate these components?</AccordionTrigger>
+    <AccordionPanel>
+      The SDK gives your app one connection to the controls on the page. In-app assistants can use `agentTools`, supported browsers can use WebMCP through `registerTools`, and tests can call the agent directly. Your app decides which actions to allow, so you can set permissions in one place.
+    </AccordionPanel>
+  </AccordionItem>
+  <AccordionItem value="shadcn">
+    <AccordionTrigger>Is it compatible with shadcn/ui?</AccordionTrigger>
+    <AccordionPanel>
+      Yes. The components use standard shadcn/ui theme variables for colors, borders, and focus styles. Install them with the shadcn CLI.
+    </AccordionPanel>
+  </AccordionItem>
+  <AccordionItem value="stack">
+    <AccordionTrigger>What do I need to get started?</AccordionTrigger>
+    <AccordionPanel>
+      Use React 19 or later, including in a Next.js app, with Tailwind CSS v4, `tw-animate-css`, and a shadcn/ui theme. The component source lives in your project, so you can edit it as needed.
+    </AccordionPanel>
+  </AccordionItem>
+</Accordion>

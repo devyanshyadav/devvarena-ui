@@ -1,0 +1,56 @@
+---
+title: Drawer
+description: Open a panel from a screen edge for filters, settings, or details.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { DrawerDemo } from '@/components/library/drawer/examples/demo';
+import { DrawerNestedAccountDemo } from '@/components/library/drawer/examples/nested-account';
+import { DrawerOutletComposeDemo } from '@/components/library/drawer/examples/outlet-compose';
+import { DrawerSharedFilesDemo } from '@/components/library/drawer/examples/shared-files';
+import { DrawerSnapPointsDemo } from '@/components/library/drawer/examples/snap-points';
+
+<ExamplePreview name="Drawer" installation={<ComponentSetup name="drawer" />} examples={[
+  { id: 'default', title: 'Default', description: 'Workspace activity drawer with live xs to lg sizing, header separator, scroll-fade body, and footer close.', preview: <DrawerDemo />, code: <ExampleSource file="src/components/library/drawer/examples/demo.tsx" /> },
+  { id: 'snap-points', title: 'Snap Points', description: 'Delivery tracking sheet resting at 38% and 78% height with drag handle, scroll-fade body, and expandOnScroll.', preview: <DrawerSnapPointsDemo />, code: <ExampleSource file="src/components/library/drawer/examples/snap-points.tsx" /> },
+  { id: 'nested', title: 'Sides & Nested Stack', description: 'Switch between bottom, end, start, and top edges, then open a nested password drawer with async save while the parent scales back.', preview: <DrawerNestedAccountDemo />, code: <ExampleSource file="src/components/library/drawer/examples/nested-account.tsx" /> },
+  { id: 'outlet', title: 'Outlet & Draft Guard', description: 'Team inbox wrapped in DrawerOutlet that scales and rounds as the compose sheet drags, with shortcut and non-dismissible unsaved draft guard.', preview: <DrawerOutletComposeDemo />, code: <ExampleSource file="src/components/library/drawer/examples/outlet-compose.tsx" /> },
+  { id: 'shared', title: 'Shared Controller', description: 'Horizontal file bar sharing one createDrawerController with typed payloads, disabled uploading row, and programmatic open returning close reason and value.', preview: <DrawerSharedFilesDemo />, code: <ExampleSource file="src/components/library/drawer/examples/shared-files.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Open a panel from a screen edge for filters, settings, or details.
+
+## Parts & Composition
+
+Place the trigger, optional backdrop, and content under the root. Use `DrawerHeader` for title and description, `DrawerBody` for scrollable content, and `DrawerFooter` for actions. Add `DrawerHandle` when the panel uses snap points.
+
+## API & Props
+
+| Prop or part | Purpose |
+| --- | --- |
+| `side` | Choose a physical edge or logical `start` and `end`. |
+| `open`, `defaultOpen`, `onOpenChange` | Control or initialize visibility. |
+| `snapPoints`, `defaultSnapPoint`, `expandOnScroll` | Configure resting heights and how scrolling expands a sheet. |
+| `modal`, `dismissible` | Control outside interaction and dismissal through SDK options. |
+| `Drawer.size` / `DrawerContent.size` | `xs`, `sm`, `md` (default), or `lg`. Scales trigger size, panel width limit, and region insets together. |
+| `DrawerHeader`, `DrawerBody`, `DrawerFooter` | Structured regions (`separator` defaults to `false` on header, `true` on footer) with thin-scrollbar body. |
+| `DrawerTrigger`, `DrawerClose`, `DrawerShortcut` | SDK buttons with size and variant props (empty `DrawerClose` renders a corner close icon) and keycap shortcut hints. |
+
+## Theming, Layout & Responsiveness
+
+Drawer uses shared surface insets. The body scrolls independently from the heading and actions. Size the content to accommodate the largest snap point.
+
+## Motion & Accessibility
+
+UI SDK owns the drag, snap, focus, dismissal, and reduced-motion behavior. Use a title to name the drawer and an accessible label on the handle.
+
+## Guidance for Coding Agents
+
+Install Drawer using the command in the **Install** tab and read this Info page. Begin with the closest Preview example, then consult the [UI SDK Drawer reference](https://ui-sdk.dev/docs/react/components/drawer) for inherited props, state callbacks, and custom rendering.
+
+</div>
+</ExamplePreview>

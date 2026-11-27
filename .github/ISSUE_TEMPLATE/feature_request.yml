@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest a new component, variant, or improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe the UI problem or workflow this would solve.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Share API ideas, references, or screenshots if helpful.
+    validations:
+      required: true

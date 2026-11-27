@@ -1,0 +1,83 @@
+---
+title: Date Picker
+description: Thoughtful date and range selection with a responsive calendar popup.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { DatePickerTimeDemo } from '@/components/library/date-picker/examples/time-demo';
+import { DatePickerFormDemo } from '@/components/library/date-picker/examples/form-demo';
+import { DatePickerDemo } from '@/components/library/date-picker/examples/demo';
+import { DatePickerRangeDemo } from '@/components/library/date-picker/examples/range-demo';
+import { DatePickerLocalizedDemo } from '@/components/library/date-picker/examples/localized-demo';
+import { DatePickerStatesDemo } from '@/components/library/date-picker/examples/states-demo';
+import { DatePickerSizesDemo } from '@/components/library/date-picker/examples/sizes';
+
+<ExamplePreview name="Date Picker" installation={<ComponentSetup name="date-picker" />} examples={[
+  { id: 'default', title: 'Default', description: 'Edit date segments or choose a date using the adjacent calendar button.', preview: <DatePickerDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: '`size` on `DatePicker` scales trigger, popover padding, and calendar cells (`xs`–`lg`).', preview: <DatePickerSizesDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/sizes.tsx" /> },
+  { id: 'time', title: 'Date and Time', description: 'Join a segmented time field to the date and calendar controls. Submit date and time as separate values.', preview: <DatePickerTimeDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/time-demo.tsx" /> },
+  { id: 'range', title: 'Range', description: 'Two months with range presets, editable endpoints, and an Apply footer.', preview: <DatePickerRangeDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/range-demo.tsx" /> },
+  { id: 'locale', title: 'Locale', description: 'French input and calendar text with month and year selectors.', preview: <DatePickerLocalizedDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/localized-demo.tsx" /> },
+  { id: 'states', title: 'Disabled and Read-only', description: 'Compare an unavailable picker with a date that can be inspected without editing.', preview: <DatePickerStatesDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/states-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A date picker lets people type a date or choose it from a calendar. It can also collect a date range, include a time field, and offer shortcuts for common dates.
+
+## Parts & Composition
+
+Place the date field and picker content inside `DatePicker`. Use `DatePickerField` for the combined segmented input and calendar trigger. Compose the header, sidebar, calendar, and footer inside `DatePickerContent` when you need a structured date or range panel.
+
+## API & Props
+
+| Part | Purpose |
+| --- | --- |
+| `DatePicker` | Root (`size`: `xs` \| `sm` \| `md` \| `lg`, `mode`, `value`, `defaultValue`, `onValueChange`, `locale`, `timeZone`, `min`, `max`, `unavailable`, `closeOnSelect`, `presentation`, `controller`). |
+| `DatePickerField` | Joined segmented `DateInput` and `DatePickerTrigger` (`startLabel`, `endLabel`, `triggerLabel`, `timeInput`). |
+| `DatePickerContent` | Popover or sheet container (`size` override, `align`, `sideOffset`, `anchor`, `container`). |
+| `DatePickerHeader`, `DatePickerLayout`, `DatePickerSidebar`, `DatePickerFooter` | Surface layout regions (`separator` default `false` on header, `true` on footer; `showClose` default `true` on header). |
+| `DatePickerCalendar`, `DatePickerPreset`, `DatePickerClear`, `TimeInput` | Calendar grid, preset buttons, clear action (`variant` / `size` via `buttonVariants`, defaults to `ghost` / `icon-xs`), and standalone/paired time input. |
+
+See the [UI SDK Date Picker reference](https://ui-sdk.dev/docs/react/components/date-picker) for upstream options on SDK parts. Wrapper-specific props are listed above.
+
+### Common props in detail
+
+| Prop | Purpose |
+| --- | --- |
+| `mode / value / defaultValue` | Use an ISO date string in single mode, a pair of ISO dates in range mode, or null to clear. |
+| `min / max / unavailable` | Constrain which dates the calendar can select. Keep business validation in the app. |
+| `onValueChange` | Receives the next value and change details after a date is picked or typed and committed. A range updates after both ends are set. |
+| `name / startName / endName / form` | Submit ISO date values with one field name or separate names for range ends. Use form to associate an external form. |
+| `locale / timeZone` | Set the calendar language and the time zone used to determine today. |
+
+Use ISO date strings (`2026-11-16`) for single dates, `[start, end]` for ranges, and `null` when empty. Submits ISO values under `name` (or `startName` and `endName`). `presentation` defaults to `"auto"` and switches to a bottom sheet on small touch screens; `size` scales `controlHeights`, calendar cells, and popup padding.
+
+## Theming, Layout & Responsiveness
+
+The surface uses Card’s padding scale. The shared inset tokens derive region padding from `--surface-padding` at `xs` (1.3rem), `sm` (1.35rem), `md` (1.5rem), and `lg` (1.75rem).
+
+`DatePickerInput`, `DateInput`, `TimeInput`, and `DatePickerField` range wrappers use `bg-card`, `border-input`, `shadow-sm`, and shared `focusRing`. `DatePickerContent` uses `bg-popover`, `border-border`, `shadow-sm`, and `surfaceHeaderRadius` / `surfaceFooterRadius`. `DatePickerHeader` defaults to `separator={false}` and `DatePickerFooter` defaults to `separator={true}`.
+
+`DatePickerField` joins segmented inputs and `DatePickerTrigger` in a `ButtonGroup`. `size` (`xs` \| `sm` \| `md` \| `lg`) scales `controlHeights`, calendar cells, and popup padding. `presentation` defaults to `"auto"` and switches to a bottom sheet on small touch screens, moving `DatePickerSidebar` above the calendar. Set `presentation="popover"` to keep the picker anchored.
+
+Month transitions slide in the direction of navigation; popover open/close scales from `95%` to `100%`. All transitions disable under `prefers-reduced-motion`.
+
+## Motion & Accessibility
+
+Segmented date/time fields support arrow-key stepping and numeric entry; `DatePickerTrigger` and `DatePickerClose` (`end-2.5 top-2.5`) expose accessible labels and keyboard focus rings (`focusRing`).
+
+## Guidance for Coding Agents
+
+Install Date Picker using the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
+
+Choose single or range mode first and match the value shape. Use DatePickerField for the joined date entry and calendar trigger, then compose content regions as needed. Set locale and constraints at the root and keep timezone conversion or business validation in the app.
+
+Pass ISO date strings (`YYYY-MM-DD`) or `[start, end]` tuples for range mode.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Date Picker](https://ui-sdk.dev/docs/react/components/date-picker).
+
+</div>
+</ExamplePreview>

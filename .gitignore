@@ -1,0 +1,35 @@
+# deps
+/node_modules
+
+# generated content
+.source
+
+# test & build
+/coverage
+/.next/
+/out/
+/build
+*.tsbuildinfo
+
+# misc
+.DS_Store
+*.pem
+/.pnp
+.pnp.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# others
+.env*.local
+.env
+.vercel
+next-env.d.ts
+
+# Local agent instructions and skills
+/AGENTS.md
+/.agents/
+/skills-lock.json
+/CLAUDE.md
+/.claude/
+/.cursor/

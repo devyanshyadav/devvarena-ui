@@ -1,0 +1,90 @@
+---
+title: Tabs
+description: Tactile compound tabs with five theme-aware surface treatments.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { TabsCustomRenderingDemo } from '@/components/library/tabs/examples/custom-rendering-demo';
+import { TabsDemo } from '@/components/library/tabs/examples/demo';
+import { TabsVariantsDemo } from '@/components/library/tabs/examples/variants';
+import { TabsControlledDemo } from '@/components/library/tabs/examples/controlled-demo';
+import { TabsSizesDemo } from '@/components/library/tabs/examples/sizes';
+
+import { TabsStatesDemo } from '@/components/library/tabs/examples/states';
+
+<ExamplePreview name="Tabs" installation={<ComponentSetup name="tabs" />} examples={[
+  { id: 'pill', title: 'Default', description: 'Raised selection, sliding hover, icons, separator, and a disabled item.', preview: <TabsDemo />, code: <ExampleSource file="src/components/library/tabs/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Resize the same live tab list.', preview: <TabsSizesDemo />, code: <ExampleSource file="src/components/library/tabs/examples/sizes.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Compact icon reveal, connected shoulder fillets, underline, and outline surface treatments.', preview: <TabsVariantsDemo />, code: <ExampleSource file="src/components/library/tabs/examples/variants.tsx" /> },
+  { id: 'vertical', title: 'Vertical', description: 'Vertical rails use Up and Down arrows to move between tabs.', preview: <TabsControlledDemo />, code: <ExampleSource file="src/components/library/tabs/examples/controlled-demo.tsx" /> },
+  { id: 'custom-rendering', title: 'Custom Rendering', description: 'Render tabs with message counts, style the selected count from SDK state, and render each panel as a section.', preview: <TabsCustomRenderingDemo />, code: <ExampleSource file="src/components/library/tabs/examples/custom-rendering-demo.tsx" /> },
+  { id: 'states', title: 'States', description: 'Controlled selection, preserved draft content, and a disabled tab.', preview: <TabsStatesDemo />, code: <ExampleSource file="src/components/library/tabs/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Tabs organize related views in the same space. People choose a tab to see its matching content.
+
+## Parts & Composition
+
+Put `TabsList` and its `TabsTab` children inside `Tabs`. Place the matching `TabsPanel` parts alongside the list and use the same value on each tab and panel. Use `TabsTabIcon` for icons and add `TabsTabLabel` when using the compact variant.
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `Tabs` | Root (`value`, `defaultValue`, `onValueChange`, `orientation`, `activation` default `'manual'`, `loop`, `hiddenUntilFound`, `controller`) |
+| `TabsList` | Rail (`variant`: `pill` \| `connected` \| `underline` \| `outline` \| `compact`, `size`: `xs` \| `sm` \| `md` \| `lg`, `slidingHighlight` default `true`, `indicator` default `true`) |
+| `TabsTab` | Tab trigger (`value`, `disabled`, `render`) |
+| `TabsTabIcon`, `TabsTabLabel` | Decorative icon (`mirror` flips in RTL) and collapsible label (`compact` variant) |
+| `TabsIndicator` | Animated selection indicator (`indicator={false}` on `TabsList` to supply a custom one) |
+| `TabsViewport` | Grid overlap container (`slide` enables directional panel transitions) |
+| `TabsPanel` | Content panel (`value`, `keepMounted`, `hiddenUntilFound`) |
+| `createTabsController()` | Programmatic `getValue()`, `setValue()`, `select()`, and `focus()` |
+
+### Common props in detail
+
+| Prop | Purpose |
+| --- | --- |
+| `value / defaultValue / onValueChange` | Choose a tab by the same value used on its tab and panel. Update controlled state from the callback. |
+| `activation / orientation` | Choose manual or automatic activation independently of horizontal or vertical keyboard navigation. |
+| `TabsPanel.keepMounted` | Preserve mounted panel content when switching away. |
+
+## Interaction states
+
+| State | Behavior |
+| --- | --- |
+| Rest / Hover | `TabsList` slides an `bg-accent` highlight across unselected enabled tabs when `slidingHighlight` is enabled (`hover:text-accent-foreground`). |
+| Selected | `TabsIndicator` animates (`--active-tab-*`) using `buttonSurfaces.secondary` (`pill`), `buttonSurfaces.tertiary` (`compact`), or `buttonSurfaces.outline` (`outline`), a card surface for `connected`, and a primary line for `underline`. |
+| Focus | Keyboard focus applies `focusRing` (`ring-3 ring-inset ring-ring/30`) on `TabsTab`. |
+| Disabled | `data-disabled` dims the tab (`opacity-50`) and sets `cursor-not-allowed`. |
+
+## Theming, Layout & Responsiveness
+
+Uses shadcn semantic tokens (`muted`, `muted-foreground`, `card`, `card-foreground`, `accent`, `accent-foreground`, `primary`, `border`, `ring`) across all five variants in light, dark, and custom themes.
+
+| Attribute / CSS Var | Meaning |
+| --- | --- |
+| `data-slot="tabs"` / `tabs-list` / `tabs-tab` / `tabs-panel` / `tabs-indicator` / `tabs-viewport` | Stable slot selectors on each part. |
+| `data-variant`, `data-size`, `data-orientation` | Reflects list variant, `xs`–`lg`, and `horizontal` \| `vertical`. |
+| `data-selected`, `data-disabled`, `data-mirror` | Active tab, disabled tab, and RTL icon flip state. |
+| `--active-tab-left`, `--active-tab-top`, `--active-tab-width`, `--active-tab-height` | Measured active tab coordinates from UI SDK. |
+
+List `size` sets the rail height via `controlHeights` (`h-7` / `h-8` / `h-10` / `h-12`); horizontal rails scroll cleanly (`overflow-x-auto overscroll-x-contain`), and vertical rails stack using the shared minimum control heights. Triggers use `cursor-pointer touch-manipulation`.
+
+## Motion & Accessibility
+
+Give each `TabsList` an `aria-label` or `aria-labelledby`. Arrow keys move focus; `Enter` or `Space` activates under `activation="manual"` (set `activation="automatic"` on `Tabs` to activate on focus). Supports RTL direction and browser find-in-page via `hiddenUntilFound`.
+
+## Guidance for Coding Agents
+
+Install Tabs with the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing. Use matching values on each tab and panel. Set orientation and activation at the root, and choose the visual variant on TabsList. Let the SDK handle keyboard focus and selection, including when you replace an element through render.
+
+Use `TabsTabIcon` + `TabsTabLabel` in `compact` lists so inactive labels remain accessible to screen readers. Give the tab list an accessible name.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Tabs](https://ui-sdk.dev/docs/react/components/tabs).
+
+</div>
+</ExamplePreview>

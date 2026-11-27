@@ -1,0 +1,71 @@
+---
+title: Energy Slider
+description: A stepped slider with tactile thumb motion, a chromatic fill, and a color-matched pixel flow.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { EnergySliderControlledDemo } from '@/components/library/energy-slider/examples/controlled-demo';
+import { EnergySliderDemo } from '@/components/library/energy-slider/examples/demo';
+import { EnergySliderFormDemo } from '@/components/library/energy-slider/examples/form-demo';
+import { EnergySliderSizesDemo } from '@/components/library/energy-slider/examples/sizes';
+import { EnergySliderStatesDemo } from '@/components/library/energy-slider/examples/states';
+
+<ExamplePreview name="Energy Slider" installation={<ComponentSetup name="energy-slider" />} examples={[
+  { id: 'default', title: 'Default', description: 'Five `steps` with per-stop colors, scale labels, and `defaultValue`.', preview: <EnergySliderDemo />, code: <ExampleSource file="src/components/library/energy-slider/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Control-height `size` on `EnergySlider` (`xs`, `sm`, `md`, `lg`).', preview: <EnergySliderSizesDemo />, code: <ExampleSource file="src/components/library/energy-slider/examples/sizes.tsx" /> },
+  { id: 'custom-steps', title: 'Custom Steps', description: 'Three stops, mint palette, thumb icon, app-owned value, and Reset.', preview: <EnergySliderControlledDemo />, code: <ExampleSource file="src/components/library/energy-slider/examples/controlled-demo.tsx" /> },
+  { id: 'form', title: 'Form', description: 'Submit the selected step index and reset to the default.', preview: <EnergySliderFormDemo />, code: <ExampleSource file="src/components/library/energy-slider/examples/form-demo.tsx" /> },
+  { id: 'states', title: 'States', description: 'Disabled and read-only slider states with helper descriptions.', preview: <EnergySliderStatesDemo />, code: <ExampleSource file="src/components/library/energy-slider/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+An energy slider lets people adjust a value along a range and see visual feedback as it changes.
+
+## Parts & Composition
+
+`EnergySlider` → header (label, value) → control → track (indicator and single thumb). Optional `EnergySliderScale` and `EnergySliderDescription`; wire description `id` to thumb `aria-describedby`.
+
+## API & Props
+
+| Prop / part | Purpose |
+| --- | --- |
+| `steps` | ≥2 `{ label, color? }`; values are zero-based indices |
+| `size` | `xs`, `sm`, `md` (default), `lg` — scales control row, track, thumb, header, and scale (**28 / 32 / 40 / 48px** control scale) |
+| `value`, `defaultValue`, `onValueChange`, `onValueCommit` | Controlled / uncontrolled index |
+| `name`, `form`, `disabled`, `readOnly` | Native form integration |
+| Thumb children | Decorative icon in thumb |
+| Missing step `color` | Falls back to `primary` |
+
+### State & forms
+
+Submitted value is the step index. Use `format` for custom spoken values and `largeStep` to set the Page Up and Page Down increment. A controller created with `createEnergySliderController<number>()` can focus the thumb or move it programmatically. Keep indices valid when `steps` changes.
+
+## Theming, Layout & Responsiveness
+
+Per-step `color` accepts CSS values or variables. Fill and thumb positions follow the primitive (no lag on fast drags).
+
+Control row follows **`size`** (**`h-7` … `h-12`**); thumb hit slop scales with the thumb. Avoid crowded step counts; long labels wrap in narrow parents.
+
+## Motion & Accessibility
+
+Decorative particles while dragging (effort-scaled); fades ~1s after release. Uses `tw-animate-css` utilities—import in global CSS like this project. Reduced motion hides particles and label/thumb transitions.
+
+Label supplies the name; thumb announces the selected step label. Scale text is decorative. Set `dir="rtl"` or inherit the document direction.
+
+## Guidance for Coding Agents
+
+Use the Energy Slider when the value benefits from its visual feedback. Supply meaningful bounds, units, and an accessible name. Use live changes for immediate feedback and commits for expensive work that only needs the settled value.
+
+Pair `EnergySliderLabel` with `EnergySlider` so the thumb inherits an accessible name, and use `onValueCommit` for final-value side effects. Include `tw-animate-css` when using the particle motion.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Slider](https://ui-sdk.dev/docs/react/components/slider).
+
+## Registry
+
+UI SDK React and Core. Add `EnergySliderIndicator` inside the track for the colored fill. Existing consumers should rename `onValueCommitted` to `onValueCommit` and read `{ value }` in custom `EnergySliderValue` callbacks. Import `tw-animate-css` in global CSS for particle motion (as in this project).
+
+</div>
+</ExamplePreview>

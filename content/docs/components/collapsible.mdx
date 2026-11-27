@@ -1,0 +1,77 @@
+---
+title: Collapsible
+description: Show or hide a single section of content.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { CollapsibleDemo } from '@/components/library/collapsible/examples/demo';
+import { CollapsibleChevronDemo } from '@/components/library/collapsible/examples/chevron';
+import { CollapsibleControlledDemo } from '@/components/library/collapsible/examples/controlled';
+import { CollapsibleSizesDemo } from '@/components/library/collapsible/examples/sizes';
+import { CollapsibleStatesDemo } from '@/components/library/collapsible/examples/states';
+
+<ExamplePreview name="Collapsible" installation={<ComponentSetup name="collapsible" />} examples={[
+  { id: 'demo', title: 'Order details', description: 'Open and close a single section with the full trigger.', preview: <CollapsibleDemo />, code: <ExampleSource file="src/components/library/collapsible/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Four control densities from xs to lg.', preview: <CollapsibleSizesDemo />, code: <ExampleSource file="src/components/library/collapsible/examples/sizes.tsx" /> },
+  { id: 'chevron', title: 'Chevron only', description: 'Keep the heading static and open the panel from its chevron.', preview: <CollapsibleChevronDemo />, code: <ExampleSource file="src/components/library/collapsible/examples/chevron.tsx" /> },
+  { id: 'controlled', title: 'Controlled and persistent', description: 'Control visibility and keep a draft mounted while the panel is closed.', preview: <CollapsibleControlledDemo />, code: <ExampleSource file="src/components/library/collapsible/examples/controlled.tsx" /> },
+  { id: 'states', title: 'Find in page and disabled', description: 'Reveal an answer with browser Find, or show an unavailable disclosure.', preview: <CollapsibleStatesDemo />, code: <ExampleSource file="src/components/library/collapsible/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A collapsible lets people show or hide one section, such as order details, an address, or a set of optional settings.
+
+## Parts & Composition
+
+Place the trigger and panel inside the same root. The trigger can fill the row or sit beside a heading as a chevron button.
+
+| Part | Role |
+| --- | --- |
+| `Collapsible` | Root that owns panel visibility. |
+| `CollapsibleTrigger` | Button that opens or closes the panel. |
+| `CollapsiblePanel` | Content shown by the trigger. |
+
+## API & Props
+
+| Prop / part | Purpose |
+| --- | --- |
+| `open / defaultOpen` | Control or initialize visibility. |
+| `onOpenChange` | Receives the requested open state and SDK details. Use `details.cancel()` to decline the change. |
+| `onOpenChangeComplete` | Runs after the opening or closing transition completes. |
+| `disabled` | Prevents user activation. The trigger remains focusable and announces its disabled state. |
+| `controller` | Use `createCollapsibleController()` to open, close, toggle, or focus from app code. |
+| `Collapsible.variant / size` | Root surface `plain` or `card`. Sizes are `xs`, `sm`, `md` (default), and `lg`. |
+| `CollapsibleTrigger.size` | Overrides the size inherited from the root. |
+| `CollapsibleTrigger.icon / iconOnly` | Replace or hide the default chevron, or use a compact icon-only trigger. |
+| `CollapsiblePanel.keepMounted` | Preserve the content and its local state while closed. |
+| `CollapsiblePanel.hiddenUntilFound` | Allow supported browsers to find and reveal closed content. |
+| `CollapsiblePanel.separator` | Add the shared Separator divider above the panel content. Defaults to false. |
+| `render / className / ref` | SDK render override, caller styles, and access to the rendered element. |
+
+Use `defaultOpen` for local disclosure state, or pass `open` and update it from `onOpenChange`. Choose `keepMounted` when a panel contains a draft or form field that should retain its value while hidden. Form submission and validation remain owned by the form.
+
+## Theming, Layout & Responsiveness
+
+Plain disclosures inherit the surrounding surface. The card variant uses card, border, and foreground theme tokens. Parts expose SDK open, closed, and disabled state attributes.
+
+The full trigger fills the available width and can wrap. The icon-only trigger uses the same shared size scale in a square.
+
+## Motion & Accessibility
+
+The panel animates from its measured height using `--collapsible-panel-height`. The chevron follows the trigger’s open state. Reduced motion disables the transitions.
+
+Use visible text or supply an accessible name for icon-only triggers. UI SDK associates the trigger with the panel and exposes its expanded state. Enter and Space toggle the focused trigger.
+
+## Guidance for Coding Agents
+
+Install this component using the command in the **Install** tab, then read this Info page before composing it.
+
+Start with the closest **Preview → Usage** example. Use Collapsible for one independent section. Compose the trigger and panel under the same root, keep the heading outside an icon-only trigger, and give that trigger a descriptive name. Choose controlled state when other parts of the app need to open or close the panel. Use `keepMounted` when closing should preserve a draft.
+
+Use the API table above for component styling and the [UI SDK Collapsible reference](https://ui-sdk.dev/docs/react/components/collapsible) for inherited callbacks, render overrides, browser Find behavior, and controller methods.
+
+</div>
+</ExamplePreview>

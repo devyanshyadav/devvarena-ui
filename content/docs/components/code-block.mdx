@@ -1,0 +1,94 @@
+---
+title: Code Block
+description: Readable code with lazy Shiki highlighting, composed controls and quiet interaction details.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { CodeBlockAnimationDemo } from '@/components/library/code-block/examples/animation-demo';
+import { CodeBlockAnnotationsDemo } from '@/components/library/code-block/examples/annotations-demo';
+import { CodeBlockDecorationsDemo } from '@/components/library/code-block/examples/decorations-demo';
+import { CodeBlockDemo } from '@/components/library/code-block/examples/demo';
+import { CodeBlockDiagnosticsDemo } from '@/components/library/code-block/examples/diagnostics-demo';
+import { CodeBlockDiffDemo } from '@/components/library/code-block/examples/diff-demo';
+import { CodeBlockDisclosureDemo } from '@/components/library/code-block/examples/disclosure-demo';
+import { CodeBlockFocusDemo } from '@/components/library/code-block/examples/focus-demo';
+import { CodeBlockPreviewDemo } from '@/components/library/code-block/examples/preview-demo';
+import { CodeBlockReadingDemo } from '@/components/library/code-block/examples/reading-demo';
+import { CodeBlockThemesDemo } from '@/components/library/code-block/examples/themes-demo';
+import { CodeBlockWrapDemo } from '@/components/library/code-block/examples/wrap-demo';
+
+<ExamplePreview name="Code Block" installation={<ComponentSetup name="code-block" />} examples={[
+  { id: 'default', title: 'Default', description: 'Highlighting, line marks, copy, and footer.', preview: <CodeBlockDemo />, code: <ExampleSource file="src/components/library/code-block/examples/demo.tsx" /> },
+  { id: 'diff', title: 'Diff', description: 'Shiki diff notation; copy returns updated source only.', preview: <CodeBlockDiffDemo />, code: <ExampleSource file="src/components/library/code-block/examples/diff-demo.tsx" /> },
+  { id: 'diagnostics', title: 'Diagnostics', description: 'Warning, error, and info line markers.', preview: <CodeBlockDiagnosticsDemo />, code: <ExampleSource file="src/components/library/code-block/examples/diagnostics-demo.tsx" /> },
+  { id: 'focus', title: 'Line Focus', description: 'Dim non-focused lines; hover or focus reveals full source.', preview: <CodeBlockFocusDemo />, code: <ExampleSource file="src/components/library/code-block/examples/focus-demo.tsx" /> },
+  { id: 'annotations', title: 'Annotations', description: 'Shiki word and range highlights.', preview: <CodeBlockAnnotationsDemo />, code: <ExampleSource file="src/components/library/code-block/examples/annotations-demo.tsx" /> },
+  { id: 'decorations', title: 'Decorations', description: 'Character ranges without inline comment markers.', preview: <CodeBlockDecorationsDemo />, code: <ExampleSource file="src/components/library/code-block/examples/decorations-demo.tsx" /> },
+  { id: 'reading', title: 'Reading', description: 'Indent guides and visible whitespace.', preview: <CodeBlockReadingDemo />, code: <ExampleSource file="src/components/library/code-block/examples/reading-demo.tsx" /> },
+  { id: 'wrap', title: 'Wrap', description: 'Soft wrap and a custom line-number offset.', preview: <CodeBlockWrapDemo />, code: <ExampleSource file="src/components/library/code-block/examples/wrap-demo.tsx" /> },
+  { id: 'disclosure', title: 'Disclosure', description: 'Collapsible expand for optional response output.', preview: <CodeBlockDisclosureDemo />, code: <ExampleSource file="src/components/library/code-block/examples/disclosure-demo.tsx" /> },
+  { id: 'preview', title: 'Preview', description: 'Collapsed body with fade and expand in place.', preview: <CodeBlockPreviewDemo />, code: <ExampleSource file="src/components/library/code-block/examples/preview-demo.tsx" /> },
+  { id: 'animation', title: 'Animation', description: 'Magic Move between code steps.', preview: <CodeBlockAnimationDemo />, code: <ExampleSource file="src/components/library/code-block/examples/animation-demo.tsx" /> },
+  { id: 'themes', title: 'Themes', description: 'Light/dark syntax pair that follows app mode.', preview: <CodeBlockThemesDemo />, code: <ExampleSource file="src/components/library/code-block/examples/themes-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A code block displays source code in a readable format. It can show a filename, line numbers, and a copy button.
+
+## Parts & Composition
+
+`CodeBlock` → header (title) → `CodeBlockContent` → optional footer, `CodeBlockCopyButton`, `CodeBlockDisclosure`.
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `CodeBlock.size` | `xs`, `sm`, `md` (default), or `lg`. Scales header, disclosure, and code typography. |
+| `CodeBlockContent.code / language` | Source string and Shiki language (`text` skips highlighter). |
+| `CodeBlockContent.themes` | `{ light, dark }` Shiki theme names. |
+| `CodeBlockContent.lineNumbers / startLine / highlightedLines` | Line gutter display and highlighted line numbers. |
+| `CodeBlockContent.indentGuides / showWhitespace / decorations` | Reading aids and character-range highlights. |
+| `CodeBlockContent.collapsedLines / wrap / animate` | Collapsible preview height, soft wrap, and lazy Magic Move animation. |
+| `CodeBlockCopyButton.code` | Raw source string copied to clipboard with live tooltip feedback. |
+| `CodeBlockDisclosure.summary` | Collapsible toggle label for optional code output. Use `defaultOpen` to start expanded or `open` with `onOpenChange` for controlled disclosure. |
+
+Copy button uses same `code` string. Diff via `// [!code ++]` / `--` comments in source (no auto-diff between files).
+
+Notation comments (`[!code focus]`, `highlight`, `warning`, etc.) documented in Preview walkthrough—stripped from display.
+
+## State & forms
+
+Copy is gesture + HTTPS/localhost. Disclosure uses native `details` `open` / `onToggle`.
+
+## Theming, Layout & Responsiveness
+
+Syntax colors from Shiki pair; chrome uses app tokens.
+
+`wrap` or horizontal scroll. Collapsed preview keeps full source in DOM for copy/AT.
+
+## Motion & Accessibility
+
+Magic Move when `animate` and code updates; reduced motion disables. Hover line highlight (static mode only).
+
+Focusable code viewport; copy polite live region. Line highlights need caption when meaning is essential.
+
+## Guidance for Coding Agents
+
+Install this component using the command in the **Install** tab. Read this Info page before implementing.
+
+Use CodeBlockContent for displayed source and the header parts for file labels or copy actions. Pass the same source to the renderer and copy button. Keep editing, language selection, or execution in separate controls.
+
+Pass `language` and `code` to `CodeBlockContent` (and the same `code` string to `CodeBlockCopyButton`), set `size` (`xs` | `sm` | `md` | `lg`) on `CodeBlock`, and only enable `animate` when morphing between code steps so `@shikijs/magic-move` stays lazy-loaded. Use `CodeBlockDisclosure` (backed by `Collapsible`) for optional code output.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options.
+
+## Registry
+
+Client module; Shiki + optional Magic Move CSS via registry deps.
+
+</div>
+</ExamplePreview>
+

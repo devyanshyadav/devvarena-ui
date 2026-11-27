@@ -1,0 +1,97 @@
+---
+title: Button
+description: A tactile button with a soft gradient, an inset edge highlight, and a restrained raised shadow.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { ButtonDemo } from '@/components/library/button/examples/demo';
+import { ButtonVariantsDemo } from '@/components/library/button/examples/variants';
+import { ButtonSizesDemo } from '@/components/library/button/examples/sizes';
+import { ButtonStatesDemo } from '@/components/library/button/examples/states';
+
+<ExamplePreview name="Button" installation={<ComponentSetup name="button" />} examples={[
+  { id: 'default', title: 'Default', description: 'Primary and secondary raised surfaces with light and dark theme tweaks.', preview: <ButtonDemo />, code: <ExampleSource file="src/components/library/button/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Text and icon-only tokens at one height per size on every breakpoint.', preview: <ButtonSizesDemo />, code: <ExampleSource file="src/components/library/button/examples/sizes.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Outline, ghost, destructive, tertiary, destructive-soft, and link.', preview: <ButtonVariantsDemo />, code: <ExampleSource file="src/components/library/button/examples/variants.tsx" /> },
+  { id: 'states', title: 'States', description: 'Async pending, focusable disabled actions, links, and externally controlled loading.', preview: <ButtonStatesDemo />, code: <ExampleSource file="src/components/library/button/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A button lets someone take an action, such as saving a change or continuing to the next step. It can show when work is in progress.
+
+## Parts & Composition
+
+Use `Button` for a single action. Put its label and any decorative icon inside it. Use `render` to make navigation render as a link.
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `variant` | `primary`, `secondary`, `outline`, `ghost`, `destructive`, `tertiary`, `destructive-soft`, `link` |
+| `size` | `md`, `xs`, `sm`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg` |
+| `loading` | Spinner, `aria-busy`, blocks activation until cleared |
+| `disabled` | Blocks activation and removes a native button from the Tab order by default |
+| `focusableWhenDisabled` | Keeps a disabled control reachable by Tab, for example to explain why it is unavailable |
+| `pendingAnnouncement` | Screen reader message for an async action that stays pending for a second |
+| `type` | Defaults to `button`; use `submit` in forms |
+| `className` | Class string merged last on the root. |
+| `render` | Renders a different element, such as an anchor for navigation |
+
+`ref`, `name`, `value`, handlers, and other native button props pass through.
+
+### Common props in detail
+
+| Prop / part | Purpose |
+| --- | --- |
+| `onClick` | Receives the activation event and SDK details. Return a Promise for SDK-managed pending feedback. |
+| `ref` | Points to the rendered control. Match the element to the render override when composing a link. |
+
+## State & forms
+
+`loading` and `disabled` block activation. Submit with `type="submit"`; pair `name` and `value` when the form needs them. Return a Promise from `onClick` for async actions. UI SDK keeps focus, blocks repeated presses, and announces longer waits. Use `loading` for work managed outside the click handler. Pressed or selected UI is consumer-owned.
+
+## Interaction states
+
+| State | Visual & UX behavior |
+| --- | --- |
+| **Rest (relax)** | Top `1px` edge highlight + soft `2px` contact shadow across raised variants; `ghost` and `link` stay flat until hovered. |
+| **Hover** | `primary`, `destructive`, and dark `secondary`/`tertiary` brighten (`brightness-105`); light `secondary`/`tertiary` dim 1% (`brightness-[0.99]`); `outline`, `ghost`, and `destructive-soft` step up surface tint (`bg-accent` / `bg-destructive/20`). |
+| **Active (press)** | Moves down `1px` (`translate-y-px`), switches to an inset pressed shadow, and dims 2% (`brightness-[0.98]`) or deepens surface tint (`link` stays level). |
+| **Focus** | Uses `focusRing` (`ring-3 ring-ring/30`) on keyboard focus. |
+| **Pending / Disabled** | `data-pending` or `loading` displays the scaled spinner (`aria-busy`, `cursor-wait`); `disabled` dims to 50% opacity with `cursor-not-allowed` (or stays Tab-reachable via `focusableWhenDisabled`). |
+
+## Theming, Layout & Responsiveness
+
+The root uses UI SDK’s `data-slot="button"`. Primary and secondary surfaces use `--primary`, `--secondary`, and `--radius`. Export **`buttonVariants`** for anchors or framework links that should match button styling.
+
+| Attribute | Meaning |
+| --- | --- |
+| `data-pending`, `aria-busy="true"` | Active while an async `onClick` Promise is settling (or `aria-busy` via `loading`); keeps focus and blocks repeat presses. |
+| `data-disabled`, `disabled`, `aria-disabled="true"` | Applied when disabled; `focusableWhenDisabled` swaps native `disabled` for `aria-disabled` so Tab still reaches the button. |
+| `data-show="idle" \| "pending"` | Controls child icon/label visibility alongside Tailwind’s `in-data-pending` variant. |
+| `aria-invalid="true"` | Applies `border-destructive` and `ring-destructive/25` validation feedback. |
+| `aria-label`, `aria-describedby` | Use `aria-label` on `icon*` buttons and `aria-describedby` to explain `focusableWhenDisabled` states. |
+
+Sizes use `controlHeights` at one height per token across all breakpoints: **xs 28px**, **sm 32px**, **md 40px**, **lg 48px**, with matching icon and spinner glyphs (`--icon-size`). Coarse-pointer touch targets expand to at least **44×44px** (`touch-manipulation`) without altering visual dimensions.
+
+Hover and press transitions honor `prefers-reduced-motion`. The UI SDK primitive tracks a Promise returned by the click handler. The spinner follows the SDK’s `data-pending` state or the library’s `data-loading` state. The label stays visible.
+
+## Motion & Accessibility
+
+Icon-only sizes need visible text nearby or `aria-label`. Prefer **`icon-xs`** with `variant="ghost"` for dismiss and header close controls in dense panels and alerts. Keep the label visible while `loading`; busy state uses `aria-busy`. Use `render` with an anchor or a router link to preserve normal link behavior. For an unavailable action with an explanation, use `disabled` and `focusableWhenDisabled` together. The States example uses the library Tooltip to explain why the action is unavailable. Trigger parts can compose Button through their `render` prop.
+
+## Guidance for Coding Agents
+
+Install Button using the command on the **Install** tab. Read this Info page before implementing.
+
+Use Button as the action primitive and pick a semantic variant and size. Return a Promise from asynchronous handlers to use the SDK’s pending behavior. For navigation, render an anchor or router link with its normal link semantics.
+
+Use `primary` for primary CTA, `secondary` or `outline` for secondary actions, `ghost` for toolbar/inline icon actions (`icon-xs` / `icon-sm`), `destructive` for irreversible confirms, `destructive-soft` for inline danger triggers, and `link` for inline text navigation. Return a Promise from `onClick` for async actions so UI SDK handles `data-pending`, `aria-busy`, focus retention, and double-press prevention automatically. Use `render={<Link href="..." />}` or `render={<a href="..." />}` for links, and `data-show="idle"` / `data-show="pending"` when swapping icons inside pending buttons. Use the shared size and focus styles. Keep the action label stable while the request is pending.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Button](https://ui-sdk.dev/docs/react/components/button).
+
+</div>
+</ExamplePreview>

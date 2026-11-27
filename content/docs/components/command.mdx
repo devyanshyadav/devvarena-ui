@@ -1,0 +1,55 @@
+---
+title: Command
+description: Find and run actions from a searchable list.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { CommandAsyncPendingDemo } from '@/components/library/command/examples/async-pending';
+import { CommandDemo } from '@/components/library/command/examples/demo';
+import { CommandDialogPaletteDemo } from '@/components/library/command/examples/dialog-palette';
+import { CommandNestedPagesDemo } from '@/components/library/command/examples/nested-pages';
+import { CommandVariantsDemo } from '@/components/library/command/examples/variants';
+
+<ExamplePreview name="Command" installation={<ComponentSetup name="command" />} examples={[
+  { id: 'default', title: 'Default', description: 'Inline workspace switcher with live xs to lg sizing, grouped commands, keywords, shortcuts, sliding highlight, and disabled state.', preview: <CommandDemo />, code: <ExampleSource file="src/components/library/command/examples/demo.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Compare filled, outline, ghost, and underline CommandInput surfaces from text-field-styles.', preview: <CommandVariantsDemo />, code: <ExampleSource file="src/components/library/command/examples/variants.tsx" /> },
+  { id: 'dialog', title: 'Dialog Palette (⌘K)', description: 'Command palette mounted inside the library Dialog with global ⌘K trigger shortcut and keycap hints.', preview: <CommandDialogPaletteDemo />, code: <ExampleSource file="src/components/library/command/examples/dialog-palette.tsx" /> },
+  { id: 'pages', title: 'Nested Pages', description: 'Multi-level CommandPage navigation with breadcrumb badges, Backspace pop, and createCommandController().', preview: <CommandNestedPagesDemo />, code: <ExampleSource file="src/components/library/command/examples/nested-pages.tsx" /> },
+  { id: 'async', title: 'Async Search & Pending', description: 'Server-filtered tasks using useAsyncOptions, animated CommandStatus via ValueTransition, and async Promise pending state.', preview: <CommandAsyncPendingDemo />, code: <ExampleSource file="src/components/library/command/examples/async-pending.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Find and run actions from a searchable list.
+
+## Parts & Composition
+
+Use `CommandInput` and `CommandList` inside `Command`. Put `CommandItem` rows in the list and empty or status messages beside it. To build a palette, put Command inside the library Dialog and attach the opening shortcut to the dialog trigger.
+
+## API & Props
+
+| Prop or part | Purpose |
+| --- | --- |
+| `onAction`, `pendingAnnouncement` | Run an action. A returned Promise drives SDK pending state. |
+| `query`, `onQueryChange`, `filter` | Control the search text or change how rows match. |
+| `pages`, `CommandPage`, `CommandItem.page` | Compose nested choice lists. |
+| `Command.size` / `CommandInput.variant` | `xs`, `sm`, `md` (default), or `lg` scales input, items, and group labels together; `variant` selects shared text field surfaces. |
+| `CommandList.slidingHighlight` | Glides the shared sliding highlight across highlighted items (`true` by default; `false` falls back to `bg-accent`) with `scroll-fade`. |
+| `CommandItem.shortcut`, `CommandShortcut` | Bind the action on the item and display its the library keycap hint. |
+
+## Theming, Layout & Responsiveness
+
+Command uses the same field tokens and list spacing as styled controls. Constrain the list or its surrounding surface for long result sets.
+
+## Motion & Accessibility
+
+Arrow keys move the SDK highlight while focus remains in the input. The SDK manages filtering, activation, and pending state.
+
+## Guidance for Coding Agents
+
+Install Command using the command in the **Install** tab and read this Info page. Begin with the closest Preview example, then consult the [UI SDK Command reference](https://ui-sdk.dev/docs/react/components/command) for inherited props, state callbacks, and custom rendering.
+
+</div>
+</ExamplePreview>

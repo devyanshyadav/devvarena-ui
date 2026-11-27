@@ -1,0 +1,87 @@
+---
+title: Autocomplete
+description: A text field that suggests completions while you type.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { AutocompleteDemo } from '@/components/library/autocomplete/examples/demo';
+import { AutocompleteGroupsDemo } from '@/components/library/autocomplete/examples/groups';
+import { AutocompleteInlineDemo } from '@/components/library/autocomplete/examples/inline';
+import { AutocompleteSearchDemo } from '@/components/library/autocomplete/examples/search';
+import { AutocompleteSizesDemo } from '@/components/library/autocomplete/examples/sizes';
+import { AutocompleteVariantsDemo } from '@/components/library/autocomplete/examples/variants';
+import { AutocompleteStatesDemo } from '@/components/library/autocomplete/examples/states';
+
+<ExamplePreview name="Autocomplete" installation={<ComponentSetup name="autocomplete" />} examples={[
+  { id: 'demo', title: 'Default', description: 'Choose a suggestion or keep your own text.', preview: <AutocompleteDemo />, code: <ExampleSource file="src/components/library/autocomplete/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', preview: <AutocompleteSizesDemo />, code: <ExampleSource file="src/components/library/autocomplete/examples/sizes.tsx" /> },
+  { id: 'variants', title: 'Variants', preview: <AutocompleteVariantsDemo />, code: <ExampleSource file="src/components/library/autocomplete/examples/variants.tsx" /> },
+  { id: 'groups', title: 'Groups, icons, and floating label', description: 'Grouped options, highlighted matches, and a clear button.', preview: <AutocompleteGroupsDemo />, code: <ExampleSource file="src/components/library/autocomplete/examples/groups.tsx" /> },
+  { id: 'inline', title: 'Inline completion and wave label', description: 'Accept the suggested suffix with Arrow Right or keep typing.', preview: <AutocompleteInlineDemo />, code: <ExampleSource file="src/components/library/autocomplete/examples/inline.tsx" /> },
+  { id: 'search', title: 'Form search', description: 'Submit typed text or a selected suggestion, with recent searches on focus.', preview: <AutocompleteSearchDemo />, code: <ExampleSource file="src/components/library/autocomplete/examples/search.tsx" /> },
+  { id: 'states', title: 'States', preview: <AutocompleteStatesDemo />, code: <ExampleSource file="src/components/library/autocomplete/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Autocomplete suggests possible answers as people type. They can pick a suggestion or keep the text they entered.
+
+## Parts & Composition
+
+Place the label and input inside `Autocomplete`. Put suggestions in `AutocompleteList` inside `AutocompleteContent`. Use `AutocompleteInputGroup` around the input and any clear or trigger controls when they should share one field. Use `items` with an empty list part for data-driven suggestions, or compose item parts for custom content.
+
+| Part | Role |
+| --- | --- |
+| `AutocompleteLabel`, `AutocompleteInput` | Associated label and text field. |
+| `AutocompleteInputGroup` | Optional layout that places the clear and trigger controls inside the input edge. |
+| `AutocompleteTrigger`, `AutocompleteClear` | Optional controls to toggle suggestions and clear text. |
+| `AutocompleteContent`, `AutocompleteArrow` | Suggestions popup or bottom sheet and its optional arrow. |
+| `AutocompleteList`, `AutocompleteItems` | Scrollable listbox and SDK data renderer. |
+| `AutocompleteItem`, `AutocompleteItemText`, `AutocompleteItemIcon` | Composed suggestions with optional match highlighting and decorative icons. |
+| `AutocompleteGroup`, `AutocompleteGroupLabel`, `AutocompleteSeparator` | Group and label related suggestions and divide sections. |
+| `AutocompleteEmpty`, `AutocompleteStatus` | Empty-state copy and optional live result or loading message. |
+
+## API & Props
+
+| Prop / part | Purpose |
+| --- | --- |
+| `value / defaultValue / onValueChange` | Controlled text, initial text, and SDK change callback. Every value is a string. |
+| `items / emptyItems / filter` | Suggestions, optional suggestions before typing, and filtering strategy. Set `filter={false}` for results already filtered by the app. |
+| `open / defaultOpen / onOpenChange` | Control or initialize the popup separately from the text. |
+| `openOnFocus / autoHighlight / inlineComplete` | Open when focused, highlight the first match, or offer an inline suffix. |
+| `onSubmit / submitOnSelect` | Handle Enter on unhighlighted text and optionally submit after selection. |
+| `name / form / required / readOnly / disabled` | Form association and field behavior. Set these on the root. |
+| `status / onLoadMore / onHighlight` | Integrate loading, paging, or custom suggestion rendering. |
+| `presentation` | Defaults to `"auto"`. Set `"popover"` for an anchored popup or `"sheet"` for a bottom sheet. |
+| `AutocompleteLabel.labelVariant / waveDelay` | Choose standard, floating, or wave. Place animated labels inside `AutocompleteInputGroup`. The wave delay defaults to 24 ms per character. |
+| `AutocompleteInput.variant / size / htmlSize` | Input surfaces (`filled`, `outline`, `ghost`, `underline`), control size (`xs`, `sm`, `md`, `lg`), and optional native input size in characters. |
+| `AutocompleteItem.value / label / keywords / disabled` | Stable identifier, text filled into the field, extra search terms, and availability. |
+| `AutocompleteContent` | Accepts SDK placement and mounting options, including `side`, `align`, `anchor`, `container`, and `keepMounted`. |
+| `createAutocompleteController()` | Read or set text, open or close suggestions, and focus the field from app code. |
+| `loop / modal / dismissible` | Configure wrapping keyboard navigation, popup modality, and dismissal. |
+| `announcement / onOpenChangeComplete / onDismissAttempt` | Customize the spoken result message, observe the end of popup motion, or respond to a blocked dismissal. |
+
+Autocomplete submits the text typed or chosen under the root’s `name`. An uncontrolled field returns to its default on form reset. In a controlled field, update the next string from `onValueChange`. Use `details.cancel()` when a change should be refused.
+
+## Theming, Layout & Responsiveness
+
+The input shares Input’s four surfaces and size scale. The popup uses the theme’s popover and accent colors. Style the SDK’s `data-slot` and `data-highlighted` attributes for custom option treatments.
+
+The anchored popup follows the input width and scrolls within available space. On small touch devices, the default responsive presentation uses the SDK sheet. The SDK moves the input into the sheet header.
+
+## Motion & Accessibility
+
+The anchored popup uses a short fade and scale transition and respects reduced motion. Sheet gestures and their transitions are SDK-owned.
+
+Use `AutocompleteLabel` or supply an accessible input name. Keep each suggestion value unique. Arrow keys move through suggestions while focus stays in the field, Enter chooses the highlighted item, and Escape closes the popup. Give custom trigger and clear affordances clear names.
+
+## Guidance for Coding Agents
+
+Install Autocomplete using the command in the **Install** tab. Read this Info page and the linked UI SDK reference before implementing. Start from the closest **Preview → Usage** example. Use Autocomplete when free text is valid. Put the text and open state at the root when the app needs to control them, and leave filtering, navigation, and input focus to the SDK. Use `items` for simple data, or compose the item parts when suggestions need icons or custom markup. Keep remote fetching and validation in the app.
+
+Use the API table above for component styling and the [UI SDK Autocomplete reference](https://ui-sdk.dev/docs/react/components/autocomplete) for inherited props, callbacks, filtering, controllers, and keyboard behavior.
+
+</div>
+</ExamplePreview>

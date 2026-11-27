@@ -1,0 +1,52 @@
+---
+title: Alert Dialog
+description: Ask for confirmation before an important or irreversible action.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { AlertDialogConfirmationDemo } from '@/components/library/alert-dialog/examples/confirmation';
+import { AlertDialogDemo } from '@/components/library/alert-dialog/examples/demo';
+import { AlertDialogSizesDemo } from '@/components/library/alert-dialog/examples/sizes';
+
+<ExamplePreview name="Alert Dialog" installation={<ComponentSetup name="alert-dialog" />} examples={[
+  { id: 'default', title: 'Default', description: 'Confirm or cancel a destructive action and show pending feedback.', preview: <AlertDialogDemo />, code: <ExampleSource file="src/components/library/alert-dialog/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Resize the same confirmation dialog.', preview: <AlertDialogSizesDemo />, code: <ExampleSource file="src/components/library/alert-dialog/examples/sizes.tsx" /> },
+  { id: 'confirmation', title: 'Programmatic Confirmation', description: 'Await a decision with a shared controller and payload.', preview: <AlertDialogConfirmationDemo />, code: <ExampleSource file="src/components/library/alert-dialog/examples/confirmation.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+An alert dialog asks people to make a decision before continuing. Use it for important confirmations, such as deleting a project.
+
+## Parts & Composition
+
+Put `AlertDialogTrigger`, `AlertDialogBackdrop`, and `AlertDialogContent` inside `AlertDialog`. Put a title and description inside the content and use `AlertDialogClose` for each answer. Use the optional header, body, and footer parts for consistent spacing.
+
+## API & Props
+
+| Part | Options |
+| --- | --- |
+| `AlertDialog` | Use `defaultOpen` for initial visibility or `open` with `onOpenChange` for controlled visibility. Supports `controller`, dismissal callbacks, and `pendingAnnouncement`. |
+| `AlertDialogTrigger` | Accepts Button `variant` and `size` alongside SDK props such as `payload`, `shortcut`, and `controller`. |
+| `AlertDialogContent` | Supports `xs`, `sm`, `md` (default), and `lg`, plus SDK focus, mount, and container options. |
+| `AlertDialogClose` | Accepts Button `variant` and `size`. Set `value` to identify the answer. Return a Promise from `action` to keep the dialog open until it resolves. |
+| Controllers | Use `createAlertDialogController()` for programmatic opening, or `createConfirm()` and `confirm` for confirmation flows. Calls to the same `createConfirm()` function queue in order. The shared `confirm` helper requires UI SDK’s `OverlayHost`. |
+
+## Theming, Layout & Responsiveness
+
+The surface uses Card’s padding scale. The shared inset tokens derive region padding from `--surface-padding` at `xs` (1.3rem), `sm` (1.35rem), `md` (1.5rem), and `lg` (1.75rem).
+
+The panel uses shared surface insets, semantic colors, and a viewport-bounded width. The header and footer retain their spacing while the body can scroll.
+
+## Motion & Accessibility
+
+The panel and backdrop respect reduced motion. UI SDK provides modal focus management, the alert dialog role, and title and description associations. Outside clicks leave it open. Provide a clear cancel action and localize the pending announcement for slow actions.
+
+## Guidance for Coding Agents
+
+Install Alert Dialog using the command in the **Install** tab. Read this Info page and the [UI SDK Alert Dialog reference](https://ui-sdk.dev/docs/react/components/alert-dialog) before implementing. Start from the closest preview and keep the decision labels explicit. Use `value="confirm"` for the affirmative choice when using `createConfirm()`. Let the SDK handle dismissal, pending state, and focus.
+
+</div>
+</ExamplePreview>

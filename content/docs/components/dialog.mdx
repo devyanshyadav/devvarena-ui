@@ -1,0 +1,78 @@
+---
+title: Dialog
+description: A compound UI SDK dialog with responsive sheets, accessible focus trapping, size tiers, and semantic surface detailing.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { DialogFromMenuDemo, DialogNestedDemo, DialogNonModalDemo, DialogSharedDemo } from '@/components/library/dialog/examples/interaction-demo';
+import { DialogDemo } from '@/components/library/dialog/examples/demo';
+import { DialogAnimationsDemo } from '@/components/library/dialog/examples/animations-demo';
+import { DialogFormDemo } from '@/components/library/dialog/examples/form-demo';
+import { DialogDestructiveDemo } from '@/components/library/dialog/examples/destructive-demo';
+import { DialogSizesDemo } from '@/components/library/dialog/examples/sizes';
+
+<ExamplePreview name="Dialog" installation={<ComponentSetup name="dialog" />} examples={[
+  { id: 'default', title: 'Default', description: 'Standard confirmation dialog with header, body summary, and footer actions.', preview: <DialogDemo />, code: <ExampleSource file="src/components/library/dialog/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Size Tiers', description: 'xs through lg max-width steps plus fullscreen takeover.', preview: <DialogSizesDemo />, code: <ExampleSource file="src/components/library/dialog/examples/sizes.tsx" /> },
+  { id: 'animations', title: 'Animations', description: 'Motion options including scale, slide-up, slide-down, zoom, fade, and instant.', preview: <DialogAnimationsDemo />, code: <ExampleSource file="src/components/library/dialog/examples/animations-demo.tsx" /> },
+  { id: 'form', title: 'Form in Dialog', description: 'Controlled form with autofocus, validation, and protection against accidental dismissal.', preview: <DialogFormDemo />, code: <ExampleSource file="src/components/library/dialog/examples/form-demo.tsx" /> },
+  { id: 'destructive', title: 'Destructive Alert', description: 'High-impact confirmation modal with text verification and destructive styling.', preview: <DialogDestructiveDemo />, code: <ExampleSource file="src/components/library/dialog/examples/destructive-demo.tsx" /> },
+  { id: 'nested', title: 'Nested Dialog and Async Action', description: 'Open a preview inside a protected review dialog, or publish with an SDK-managed pending action.', preview: <DialogNestedDemo />, code: <ExampleSource file="src/components/library/dialog/examples/interaction-demo.tsx" region="nested" /> },
+  { id: 'sheet', title: 'Shared Sheet', description: 'External triggers and an imperative open call share a sheet with typed project data.', preview: <DialogSharedDemo />, code: <ExampleSource file="src/components/library/dialog/examples/interaction-demo.tsx" region="shared" /> },
+  { id: 'menu', title: 'Open from a Menu', description: 'Open a dialog from a Dropdown Menu item and return focus to the menu trigger on close.', preview: <DialogFromMenuDemo />, code: <ExampleSource file="src/components/library/dialog/examples/interaction-demo.tsx" region="menu" /> },
+  { id: 'nonmodal', title: 'Non-modal', description: 'Keep a scrollable notes panel open while interacting with the page.', preview: <DialogNonModalDemo />, code: <ExampleSource file="src/components/library/dialog/examples/interaction-demo.tsx" region="nonmodal" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A dialog opens a focused space for a task or decision, such as editing details or confirming an action.
+
+## Parts & Composition
+
+Use `DialogTrigger` to open `DialogContent`. Compose the title, description, and close control inside the content. Add `DialogHeader`, `DialogBody`, and `DialogFooter` for structured content.
+
+## API & Props
+
+| Part | Purpose |
+| --- | --- |
+| `Dialog` | Root (`open`, `defaultOpen`, `onOpenChange`, `modal`, `presentation`, `size`: `xs` \| `sm` \| `md` \| `lg` \| `fullscreen`, `animation`, `controller`). |
+| `DialogTrigger` | Opens the dialog (`variant`, `size`, `render`, `shortcut`, `controller`, `payload`), styled via `buttonVariants` (defaults to `secondary` / `md`). |
+| `DialogContent` | Panel (`showClose` default `true`, `closeLabel`, `size`, `animation`, `container`, `initialFocus`, `finalFocus`, `keepMounted`). |
+| `DialogHeader`, `DialogBody`, `DialogFooter` | Layout regions (`separator` default `false` on header, `true` on footer). |
+| `DialogClose`, `DialogAction`, `DialogShortcut` | Close button (`variant`, `size` via `buttonVariants`, defaults to `ghost` / `icon-xs`), primary action button, and trigger shortcut badge. |
+
+See the [UI SDK Dialog reference](https://ui-sdk.dev/docs/react/components/dialog) for upstream options on SDK parts. Wrapper-specific props are listed above.
+
+### Common props in detail
+
+| Prop / part | Purpose |
+| --- | --- |
+| `open / defaultOpen / onOpenChange` | Control or initialize visibility. Keep controlled open state in sync with the SDK callback. |
+| `modal` | Controls modal interaction. Give the surface a useful title in either mode. |
+
+## Theming, Layout & Responsiveness
+
+`DialogContent` uses `bg-background`, `border-border`, `rounded-lg`, `shadow-sm`, and `surfacePadding`. `DialogHeader` (`separator={false}`) and `DialogFooter` (`separator={true}`) use `surfaceRegionInset`, `surfaceHeaderRadius`, and `surfaceFooterRadius`. `DialogTrigger` and `DialogClose` apply `buttonVariants({ variant, size })` directly on the `@ui-sdk/react/dialog` button without nesting a separate `<Button>` primitive.
+
+`size` accepts `xs` \| `sm` \| `md` \| `lg` \| `fullscreen` (`StandardControlSize | 'fullscreen'`). `presentation` defaults to `"dialog"`. `presentation="auto"` switches from a centered dialog to a swipe-dismissible bottom sheet on small touch screens.
+
+Centered dialogs support built-in animation presets and respect `prefers-reduced-motion`. Bottom sheets follow native swipe-to-dismiss physics.
+
+## Motion & Accessibility
+
+`@ui-sdk/react/dialog` manages top-layer stacking, `aria-labelledby` / `aria-describedby` wiring, Escape dismissal, and focus return to the trigger.
+
+## Guidance for Coding Agents
+
+Install Dialog using the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
+
+Compose a named title and optional description with the trigger and content. Choose a modal dialog, a non-modal dialog, or an alert dialog according to the interaction. Keep submit and dismissal separate and rely on SDK focus behavior.
+
+Use `showClose={false}` on `DialogContent` when providing custom close actions in `DialogFooter`.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Dialog](https://ui-sdk.dev/docs/react/components/dialog), [UI SDK Alert Dialog](https://ui-sdk.dev/docs/react/components/alert-dialog).
+
+</div>
+</ExamplePreview>

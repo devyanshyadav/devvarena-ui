@@ -1,0 +1,140 @@
+---
+title: Slider
+description: A themed slider for adjusting a value or range with pointer, touch, and keyboard input.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { SliderDemo } from '@/components/library/slider/examples/demo';
+import { SliderSizesDemo } from '@/components/library/slider/examples/sizes';
+import { SliderVariantsDemo } from '@/components/library/slider/examples/variants';
+import { SliderRangeDemo } from '@/components/library/slider/examples/range-demo';
+import { SliderFormDemo } from '@/components/library/slider/examples/form-demo';
+import { SliderTooltipDemo } from '@/components/library/slider/examples/tooltip-demo';
+import { SliderOrientationDemo } from '@/components/library/slider/examples/orientation-demo';
+import { SliderStatesDemo } from '@/components/library/slider/examples/states-demo';
+
+<ExamplePreview name="Slider" installation={<ComponentSetup name="slider" />} examples={[
+  {
+    id: 'default',
+    title: 'Default',
+    description: 'Label, value, filled track, optional marks, and a stepped theme control.',
+    preview: <SliderDemo />,
+    code: <ExampleSource file="src/components/library/slider/examples/demo.tsx" />,
+  },
+  {
+    id: 'sizes',
+    title: 'Sizes',
+    description: 'xs, sm, md, and lg sizes for the pill and cell presentations.',
+    preview: <SliderSizesDemo />,
+    code: <ExampleSource file="src/components/library/slider/examples/sizes.tsx" />,
+  },
+  {
+    id: 'variants',
+    title: 'Variants',
+    description: 'Choose the pill track or the inline cell presentation for controls in the same settings panel.',
+    preview: <SliderVariantsDemo />,
+    code: <ExampleSource file="src/components/library/slider/examples/variants.tsx" />,
+  },
+  {
+    id: 'ranges',
+    title: 'Ranges and Multiple Thumbs',
+    description: 'Compare the pill style and sliders with multiple stops.',
+    preview: <SliderRangeDemo />,
+    code: <ExampleSource file="src/components/library/slider/examples/range-demo.tsx" />,
+  },
+  {
+    id: 'forms',
+    title: 'Forms and Commit',
+    description: 'Associate a controlled range with an external form, format currency, and save on commit.',
+    preview: <SliderFormDemo />,
+    code: <ExampleSource file="src/components/library/slider/examples/form-demo.tsx" />,
+  },
+  {
+    id: 'tooltip',
+    title: 'Custom Thumb Output',
+    description: 'Render each thumb’s live value near it on hover, focus, or drag.',
+    preview: <SliderTooltipDemo />,
+    code: <ExampleSource file="src/components/library/slider/examples/tooltip-demo.tsx" />,
+  },
+  {
+    id: 'orientation',
+    title: 'Vertical Orientation',
+    description: 'Set orientation="vertical" for channel faders and vertical controls.',
+    preview: <SliderOrientationDemo />,
+    code: <ExampleSource file="src/components/library/slider/examples/orientation-demo.tsx" />,
+  },
+  {
+    id: 'states',
+    title: 'States',
+    description: 'Disabled, read-only, invalid, and programmatically focused sliders.',
+    preview: <SliderStatesDemo />,
+    code: <ExampleSource file="src/components/library/slider/examples/states-demo.tsx" />,
+  },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Slider lets people adjust a numeric value or range by moving one or more thumbs along a track.
+
+## Parts & Composition
+
+`Slider` uses UI SDK’s Slider primitive and composes this default tree when `children` are omitted:
+
+`Slider` → optional label and `SliderValue`; `SliderControl` → `SliderTrack` → `SliderIndicator` and one `SliderThumb` per value.
+
+The the library wrapper exports the root, each part, `SliderOptions`, and `createSliderController`. Use `children` to compose the parts yourself when the default label/value layout does not fit. The wrapper retains the SDK’s own parts, render props, state callbacks, value handling, and accessibility behavior.
+
+## API & Props
+
+`Slider` forwards the UI SDK Slider options and root element props. `value` and `defaultValue` accept a number for one thumb or a number array for multiple thumbs.
+
+| Prop / slot | Purpose |
+| --- | --- |
+| `value`, `defaultValue` | Controlled value or initial uncontrolled value. The default is `min`. |
+| `onValueChange` | Called for each value change. Its details include the interaction reason and changed thumb; `details.cancel()` can reject a change. |
+| `onValueCommit` | Called once when a changed drag, key interaction, or assistive-technology adjustment ends. |
+| `min`, `max`, `step`, `largeStep` | Numeric bounds and key increments; defaults are 0, 100, 1, and 10 steps. |
+| `minStepsBetweenThumbs` | Minimum step distance between adjacent thumbs. |
+| `format`, `locale` | Format the visible value and each thumb’s spoken value with `Intl.NumberFormat` options or a formatter function. |
+| `orientation` | `horizontal` (default) or `vertical`. Vertical sliders grow upward. |
+| `disabled`, `readOnly`, `required` | Disable interaction, allow focus/submission without edits, or expose the required state. |
+| `name`, `form` | Associate the slider with a form. A range submits as `start/end`. |
+| `controller` | Imperatively read, set, or focus the slider using `createSliderController`. |
+| `label` | the library shorthand for a visible label that names the default thumb composition. |
+| `marks` | Optional decorative track marks; finite values inside `min` and `max` are shown. |
+| `thumbLabels` | Accessible names for thumbs in the default composition; otherwise names them “Thumb 1”, etc. |
+| `size` | `xs`, `sm`, `md`, or `lg`; defaults to `md`. |
+| `variant` | `pill` (default) or `cell`. |
+| `children` | Replaces the default composition with UI SDK Slider parts. |
+
+`SliderControl`, `SliderTrack`, `SliderIndicator`, `SliderThumb`, and `SliderValue` accept the corresponding UI SDK part props, including `render`, `className`, and state-based `children`. `SliderThumb` accepts `index` to identify its value in a multi-thumb slider. `SliderValue` displays UI SDK’s formatted `text` by default; custom children can use its state. `SliderOptions` is the upstream option type.
+
+Use `thumbLabels` for accessible names and `minStepsBetweenThumbs` for minimum spacing. UI SDK keeps thumbs in order and fills between the first and last values.
+
+| Attribute | Meaning |
+| --- | --- |
+| `data-slot="slider"` and part slots | Stable identifiers for the root and each composed part. |
+| `data-size`, `data-variant` | the library size and presentation on the root. |
+| `data-orientation`, `data-disabled`, `data-dragging`, `data-required` | UI SDK state on the root and corresponding parts. |
+| `aria-invalid="true"` | The shared focus styling applies destructive feedback to the control. |
+
+## Theming, Layout & Responsiveness
+
+The `pill` presentation uses a compact track and a primary-colored fill with a bordered thumb. `cell` uses the muted track and a foreground-tinted fill with a narrow handle. Both use semantic theme tokens and the shared rounded container treatment.
+
+The component fills its parent width horizontally. `cell` uses the standard control height scale (`xs` 28px, `sm` 32px, `md` 40px, `lg` 48px). `pill` derives its track height from the compact size scale (12px, 16px, 20px, 24px). Vertical orientation fills the available height and has a minimum track length.
+
+## Motion & Accessibility
+
+UI SDK owns pointer and touch dragging, keyboard interaction, value snapping, thumb ordering, and change/commit callbacks. Arrow keys adjust by `step`; Home and End move to the bounds; Page Up/Down and Shift+Arrow use `largeStep`. The thumb contains the focusable range input, and the shared focus styling is applied to its control. The `cell` handle subtly responds to hover and drag; displayed values transition without delaying thumb movement and respect reduced motion.
+
+Give each thumb an accessible name. Use `label` when using the default composition, or name thumbs directly when composing parts. The visible `SliderValue` is not a live region; the thumb’s range input announces its own formatted value. `disabled` removes the control from interaction, while `readOnly` keeps it focusable and submitted. Set `dir="rtl"` on the slider or an ancestor for right-to-left layouts.
+
+## Guidance for Coding Agents
+
+Before implementing a slider, read this Info reference and the upstream [UI SDK Slider documentation](https://ui-sdk.dev/docs/react/components/slider). If UI SDK is missing from the project, install `@ui-sdk/react` and `@ui-sdk/core` with the project package manager. Import the the library wrapper and parts from `@/components/library/slider`; use its `pill` or `cell` variant and `xs`, `sm`, `md`, or `lg` size rather than recreating the track or thumb. Keep values numeric, use `format` for display and spoken values, and pass an array for multiple thumbs with an accessible name for each. Use `onValueChange` for immediate UI updates and `onValueCommit` for work that should happen after interaction settles. Prefer the default composition unless the layout needs the exported parts; when composing parts, preserve UI SDK’s `Slider` → `SliderControl` → `SliderTrack` hierarchy, render an indicator and a thumb for every value, and use the thumb’s `index` for ranges. Use `marks` for decorative steps and the SDK controller only when an external control needs to inspect or change the slider. Keep additional behavior and styling in the the library wrapper or an example instead of spreading low-level setup through consuming screens. Read the upstream Slider docs for inherited options, callbacks, keyboard behavior, form behavior, and part render state before adding wrapper props.
+
+</div>
+</ExamplePreview>

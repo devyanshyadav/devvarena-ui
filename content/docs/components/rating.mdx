@@ -1,0 +1,91 @@
+---
+title: Rating
+description: Select or display a score with whole stars, half stars, or custom icons.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { RatingDemo } from '@/components/library/rating/examples/demo';
+import { RatingReviewFormDemo } from '@/components/library/rating/examples/review-form';
+import { RatingStatesDemo } from '@/components/library/rating/examples/states';
+
+<ExamplePreview name="Rating" installation={<ComponentSetup name="rating" />} examples={[
+  { id: 'default', title: 'Default', description: 'Half-star deselectable rating with live xs to lg sizing and an animated sentiment badge.', preview: <RatingDemo />, code: <ExampleSource file="src/components/library/rating/examples/demo.tsx" /> },
+  { id: 'review-form', title: 'Review Form', description: 'Delivery review form combining Rating, Textarea, createRatingController focus, and native FormData submit/reset.', preview: <RatingReviewFormDemo />, code: <ExampleSource file="src/components/library/rating/examples/review-form.tsx" /> },
+  { id: 'states', title: 'Display, Custom Icons & States', description: 'Read-only product average, custom SparkleIcon rating, invalid state, and disabled rating.', preview: <RatingStatesDemo />, code: <ExampleSource file="src/components/library/rating/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A rating control lets people choose a score, such as a star rating, or see a score that’s already been given.
+
+## Parts & Composition
+
+Place `RatingItem` inside `Rating` to provide the item template. UI SDK repeats it to match the configured maximum. Give the root an accessible name.
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `Rating` | Root group (`value`, `defaultValue`, `onValueChange`, `max`, `step`, `deselectable`, `disabled`, `readOnly`, `required`, `name`, `form`, `loop`, `getValueLabel`, `controller`, `debug`, `size`) |
+| `RatingItem` | Repeated item (`icon` default `<StarIcon />`, JSX or state-based `({ fill, checked, highlighted, disabled, readOnly }) => ReactNode` children, and SDK render props) |
+| `size` | `xs` (26px), `sm` (32px), `md` (36px), `lg` (40px) — sets `--rating-size` |
+| `createRatingController()` | Programmatic `getValue()`, `setValue(value, details?)`, and `focus()` |
+
+Use `step={0.5}` for half-star selection. For display-only averages, pass `readOnly` and `value`.
+
+### Common props in detail
+
+| Prop | Purpose |
+| --- | --- |
+| `max / step` | Set the scale and allowed increments. For example, a step of 0.5 enables half stars. |
+| `getValueLabel` | Provide a spoken label when the bare number is ambiguous. |
+| `readOnly / disabled` | Use readOnly to display a rating without editing, or disabled to mark the control unavailable. |
+
+## State & forms
+
+`name` and `form` submit the numeric score through hidden native radios. `required` blocks form submission until a score is chosen; form reset restores `defaultValue` for uncontrolled ratings (for controlled ratings, reset in `onReset`). Set `deselectable` so clicking or pressing `Space` on the checked star clears the score to `null`.
+
+## Interaction states
+
+| State | Behavior |
+| --- | --- |
+| Rest | Unfilled icons render in `text-muted-foreground/50`; filled overlay clips to `--rating-fill` in `text-amber-500 dark:text-amber-400` with a bevel top highlight and drop shadow. |
+| Hover / preview | On `@media(hover:hover)` devices (when not disabled or read-only), pointer movement previews `--rating-fill`, dims trailing unchecked/unhighlighted icons to `opacity-70`, scales highlighted items (`scale-105`), and lifts the hovered item (`scale-110`, `brightness-105`) with a 300ms spring transition. |
+| Active / press | Pressing an interactive item compresses and depresses the icon (`scale-90`, `translate-y-px`, `brightness-95`), and selecting (`data-checked`) triggers a 420ms `rating-spring` scale-in/scale-out pop animation across the checked item and preceding active items (`motion-reduce:transition-none` respects reduced motion). |
+| Focus | Keyboard focus on the inner radio applies `focusRing` (`ring-3 ring-border/50`) on `RatingItem`. |
+| Disabled | `data-disabled` dims the group (`opacity-50`), blocks focus/input/submission, and sets `cursor-not-allowed`. |
+| Read-only | `data-readonly` renders as `role="img"`, hides inner radios from AT, and keeps `cursor-default`. |
+| Invalid | `aria-invalid="true"` tints unfilled icons with `text-destructive/50` via `group-aria-invalid/rating`. |
+
+## Theming, Layout & Responsiveness
+
+Uses shadcn semantic tokens (`muted-foreground`, `destructive`, `border`, `ring`) plus `amber-500` / `amber-400` for filled stars, compatible with light, dark, and custom themes.
+
+| Attribute / CSS Var | Meaning |
+| --- | --- |
+| `data-slot="rating"` / `data-slot="rating-item"` | Stable slot selectors on root and each item. |
+| `data-size` | Reflects `xs` \| `sm` \| `md` \| `lg`. |
+| `data-filled` / `data-partial` / `data-checked` / `data-highlighted` | Set by UI SDK on `RatingItem` for whole, partial, selected, and previewed stars. |
+| `data-disabled` / `data-readonly` / `data-required` | Propagated on `Rating` and `RatingItem`. |
+| `--rating-fill` | Fraction from `0` to `1` driving LTR and RTL `clip-path` fill. |
+
+`Rating` uses `inline-flex max-w-full flex-wrap items-center gap-0.5` so large `max` counts wrap cleanly on narrow viewports. Interactive items set `touch-manipulation` and expand hit targets to at least `44×44px` (`min-h-11 min-w-11`) on `@media(pointer:coarse)` touch screens, while `readOnly` ratings stay compact.
+
+## Motion & Accessibility
+
+Follows the WAI-ARIA radio group pattern (`Tab` enters the checked star or first star, `Arrow` keys step through scores, `Space` selects or clears when `deselectable`, `Enter` submits forms). Name interactive ratings with `aria-label` or a `Field` label; name `readOnly` ratings with `getValueLabel={(value, max) => ...}` so screen readers announce the score.
+
+## Guidance for Coding Agents
+
+Install using the command in the **Install** tab. Read this Info page before implementing.
+
+Set the scale and permitted step at the root. Give the group a label and provide meaningful value text when a bare number is unclear. Use readOnly to display an average and keep review submission separate.
+
+Put exactly one `<RatingItem />` inside `<Rating>`; use `step={0.5}` for half stars and `readOnly` for static averages. Choose controlled `value` or an initial `defaultValue` and supply an accessible name.
+
+Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Rating](https://ui-sdk.dev/docs/react/components/rating).
+
+</div>
+</ExamplePreview>

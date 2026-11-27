@@ -1,0 +1,47 @@
+---
+title: Field
+description: Give form controls a consistent label, description, and error message.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { FieldDemo } from '@/components/library/field/examples/demo';
+import { FieldStatesDemo } from '@/components/library/field/examples/states';
+
+<ExamplePreview name="Field" installation={<ComponentSetup name="field" />} examples={[
+  { id: 'demo', title: 'Invite a teammate', preview: <FieldDemo />, code: <ExampleSource file="src/components/library/field/examples/demo.tsx" /> },
+  { id: 'states', title: 'Field set and errors', preview: <FieldStatesDemo />, code: <ExampleSource file="src/components/library/field/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Give form controls a consistent label, description, and error message.
+
+## Parts & Composition
+
+Nest a library form control with `FieldLabel`, optional `FieldDescription`, and one or more `FieldError` parts inside `Field`. Use `FieldSet` and `FieldLegend` for a related group, and `FieldGroup` for layout within it.
+
+## API & Props
+
+| Prop or part | Purpose |
+| --- | --- |
+| `Field.name`, `disabled`, `invalid` | Supply the form name and override field state when the application owns it. |
+| `FieldError.match` | Use a validity key such as `valueMissing` for browser validation, or `true` with an invalid field for an application error. |
+| `FieldControl` | Native control adapter for custom markup. Prefer the matching library control for standard inputs. |
+| `FieldSet.disabled` | Disable all controls in the field set. |
+
+## Theming, Layout & Responsiveness
+
+Field provides spacing and theme-aware text. Choose size and visual variant on the control itself.
+
+## Motion & Accessibility
+
+UI SDK wires the label and descriptions to the control and exposes validation state. Keep the label visible and report application errors as text.
+
+## Guidance for Coding Agents
+
+Install Field using the command in the **Install** tab and read this Info page. Begin with the closest Preview example, then consult the [UI SDK Field reference](https://ui-sdk.dev/docs/react/components/field) for inherited props, state callbacks, and custom rendering.
+
+</div>
+</ExamplePreview>

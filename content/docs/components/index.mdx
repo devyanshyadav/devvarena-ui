@@ -1,0 +1,26 @@
+---
+title: Overview
+description: Browse the component library, try live examples, and find installation instructions.
+---
+
+Browse the catalog to find a component and try it before adding it to your project.
+
+<ComponentCatalog />
+
+## What’s on each component page
+
+- **Preview** shows what the component does. Try the live examples and open **Usage** to see their code.
+- **Info** explains the component’s parts, props, and accessibility behavior.
+- **Install** shows how to add the component to your project.
+
+## Using the Agent Console
+
+Open **Agent** in a component preview. Read the snapshot to see the controls on the page and the actions each one supports. Use the control’s accessible name or reference to identify it, and query its choices before changing a selection. Open a menu, dialog, or tab first if its controls only appear when shown.
+
+When connecting an agent to your own app, handle changes in the same app callbacks you use for people. Where the SDK supplies change details, use `details.source` to identify agent changes and `details.cancel()` to refuse a change. Protect sensitive values with `data-agent-secret`, exclude private regions with `data-agent-hidden`, and use `data-agent-confirm` with a permission check for sensitive actions. Keep server-side validation and authorization in place.
+
+For Claude, Codex, and other agents writing code, each component’s **Guidance for coding agents** explains how to integrate it and where to look up inherited SDK behavior.
+
+## Add a component to the library
+
+Run `bun run component:add <name>` to create the component, an example, a docs page, an install registry entry, and a sidebar link. Import examples directly in the component’s MDX page. New components appear in this catalog automatically.

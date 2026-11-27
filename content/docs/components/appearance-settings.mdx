@@ -1,0 +1,59 @@
+---
+title: Appearance Settings
+description: Theme, accent, and preference toggles composed from Card—docs example only.
+registry: false
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { AppearanceSettingsDemo } from '@/components/library/appearance-settings/examples/demo';
+
+<ExamplePreview name="Appearance Settings" installation={<ComponentSetup name="card" />} examples={[
+  { id: 'default', title: 'Default', description: 'Theme previews, accent radios, language select, motion and media toggles, save and reset.', preview: <AppearanceSettingsDemo />, code: <ExampleSource file="src/components/library/appearance-settings/examples/demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+An appearance settings panel lets people choose a theme, language, accent, and display preferences in one place.
+
+## Parts & Composition
+
+**Card** (title + description) → **CardContent** (**List** with `ListItems` / `ListItem` rows for language, theme fieldset, accent swatches, and switches) → **CardFooter** for reset/save and status. Demos import `examples/helper.tsx` for theme preview radios and accent swatches—not a registry install.
+
+## API & Props
+
+| Prop / part | Purpose |
+| --- | --- |
+| `Card` | Provides the panel and receives the accessible heading association. |
+| `List.variant` | Use plain for preference rows inside the card. |
+| `RadioGroup` | Holds the theme and accent selections. Keep both controlled by the same draft as the rest of the form. |
+| `Select` / `Switch` | Use controlled values and connect each control to its visible label. |
+| `Footer actions` | Provide reset and save callbacks. The recipe exposes no root props. |
+
+## State & Forms
+
+The example keeps draft preferences separate from saved preferences. Theme, accent, language, and switches commit together on Save; Cancel restores the saved draft, and Reset restores example defaults. The example's i18next instance and theme provider are preview wiring only. Persist preferences through the application that owns the settings.
+
+## Theming, Layout & Responsiveness
+
+Theme thumbnails use semantic theme tokens inside light and dark preview scopes. Accent swatches illustrate a selectable palette; selecting one updates the draft but does not change the docs site's theme tokens. Rows stack on narrow screens, and the theme choices remain in a three-column group. The nested **List** shares the Card surface-padding token so its dividers align with the card regions.
+
+## Motion & Accessibility
+
+Use radio groups with visible labels. Associate the card with its title via `aria-labelledby`. The reduced-motion control reflects the operating system preference and is disabled when the system already requests reduced motion.
+
+## Guidance for Coding Agents
+
+Use the Card and List recipe as the layout, then connect the controls to the application's settings state. Keep draft and saved values separate and make save, reset, and error states clear. Keep theme and accent selections controlled so Cancel and Reset restore them with the other fields.
+
+Associate the settings card with its heading via `aria-labelledby`, and pair every `Switch` or `Select` row with a visible label. Place interaction handlers on the controls inside each row.
+
+Install the component parts listed below and start from the closest **Preview → Usage** example. Use this Info page for the composition and controlled draft pattern. For inherited selection, keyboard, and value behavior, consult the [UI SDK Radio](https://ui-sdk.dev/docs/react/components/radio), [UI SDK Select](https://ui-sdk.dev/docs/react/components/select), and [UI SDK Switch](https://ui-sdk.dev/docs/react/components/switch) references before extending their behavior.
+
+## Registry
+
+Install **card**, **list**, **select**, **radio**, **switch**, **button**, and other parts your composition uses. Copy `helper.tsx` if you want the theme-preview radio options and accent swatches.
+
+</div>
+</ExamplePreview>
