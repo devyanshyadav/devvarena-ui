@@ -82,7 +82,10 @@ function HomeThemePreview({ children }: { children: ReactNode }) {
   const lastUserActionRef = useRef(0);
   const themeByNameRef = useRef<Map<string, SiteTheme>>(new Map());
 
-  pausedRef.current = agentPaused;
+  const handlePausedChange = useCallback((paused: boolean) => {
+    pausedRef.current = paused;
+    setAgentPaused(paused);
+  }, []);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -194,6 +197,7 @@ function HomeThemePreview({ children }: { children: ReactNode }) {
           ? data.themes.map(parseSiteTheme).filter((theme) => theme !== null)
           : [];
         if (!presets.length) throw new Error('Empty theme catalog');
+        themeByNameRef.current = new Map(presets.map((item) => [item.name, item]));
         if (!controller.signal.aborted) setThemes(presets);
       })
       .catch(() => {
@@ -326,7 +330,6 @@ function HomeThemePreview({ children }: { children: ReactNode }) {
   const next = items[index + 1];
   const isDark = resolvedTheme === 'dark';
   const themeByName = useMemo(() => new Map(themes.map((item) => [item.name, item])), [themes]);
-  themeByNameRef.current = themeByName;
   const theme = themeByName.get(selection) ?? null;
   const resolveThemeTitle = useCallback(
     (name: string) =>
@@ -353,7 +356,7 @@ function HomeThemePreview({ children }: { children: ReactNode }) {
             pendingIntent={pendingIntent}
             lastStep={lastAgentStep}
             paused={agentPaused}
-            onPausedChange={setAgentPaused}
+            onPausedChange={handlePausedChange}
             onRunSteps={runAgentSteps}
             onUserSignal={emitUserSignal}
             getRandomTheme={() => {

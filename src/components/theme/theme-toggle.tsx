@@ -1,11 +1,13 @@
 'use client';
 
 import { useTheme } from 'fumadocs-ui/provider/base';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import { Button } from '@/components/library/button';
 import { DvMoon, DvSun } from '@/components/library/dv-icons';
 import { cn } from '@/lib/utils';
+
+const subscribeNoop = () => () => {};
 
 function runThemeWipe(doc: Document | null | undefined, update: () => void) {
   if (
@@ -26,11 +28,11 @@ function runThemeWipe(doc: Document | null | undefined, update: () => void) {
 
 function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
 
   const isDark = mounted && resolvedTheme === 'dark';
 

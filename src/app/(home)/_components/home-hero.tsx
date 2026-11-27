@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Badge } from '@/components/library/badge';
 import { buttonVariants } from '@/components/library/button';
 import { DvArrowUpRight } from '@/components/library/dv-icons';
+import { CopyAgentPrompt } from './copy-agent-prompt';
 
 function HomeHero() {
   return (
@@ -30,23 +31,14 @@ function HomeHero() {
         Open-source components built on <b>Vercel’s UI SDK</b> with pure CSS motion, adaptive mobile
         sheets, and live Agent inspection. Copy the source and make it yours.
       </p>
-      <div className="mt-8 flex flex-col gap-3 md:flex-row">
+      <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
         <Link
           href="/docs/components"
           className={buttonVariants({ size: 'lg', className: 'w-full md:w-auto' })}
         >
           Explore components <DvArrowUpRight aria-hidden="true" data-icon="inline-end" />
         </Link>
-        <Link
-          href="/docs/getting-started"
-          className={buttonVariants({
-            size: 'lg',
-            variant: 'secondary',
-            className: 'w-full md:w-auto',
-          })}
-        >
-          Get started
-        </Link>
+        <CopyAgentPrompt />
       </div>
       <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
         <span>Open source</span>

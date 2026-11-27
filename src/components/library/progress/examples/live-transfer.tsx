@@ -25,40 +25,39 @@ function ProgressLiveTransferDemo({ startComplete = false }: { startComplete?: b
   const [percent, setPercent] = useState<number | null>(startComplete ? 100 : null);
   const [variant, setVariant] = useState<ProgressVariant>('linear');
 
+  const effectivePhase: TransferPhase =
+    phase === 'uploading' && percent !== null && percent >= 100 ? 'complete' : phase;
+
   useEffect(() => {
-    if (phase === 'connecting') {
+    if (effectivePhase === 'connecting') {
       const timer = window.setTimeout(() => {
         setPercent(8);
         setPhase('uploading');
       }, 1500);
       return () => window.clearTimeout(timer);
     }
-    if (phase !== 'uploading') return;
+    if (effectivePhase !== 'uploading') return;
     const interval = window.setInterval(() => {
-      setPercent((current) => {
-        const next = Math.min(100, (current ?? 0) + 12);
-        if (next >= 100) setPhase('complete');
-        return next;
-      });
+      setPercent((current) => Math.min(100, (current ?? 0) + 12));
     }, 550);
     return () => window.clearInterval(interval);
-  }, [phase]);
+  }, [effectivePhase]);
 
   const badgeStatus =
-    phase === 'complete'
+    effectivePhase === 'complete'
       ? 'success'
-      : phase === 'paused'
+      : effectivePhase === 'paused'
         ? 'warning'
-        : phase === 'connecting'
+        : effectivePhase === 'connecting'
           ? 'neutral'
           : 'progress';
 
   const badgeLabel =
-    phase === 'complete'
+    effectivePhase === 'complete'
       ? 'Complete'
-      : phase === 'paused'
+      : effectivePhase === 'paused'
         ? 'Paused'
-        : phase === 'connecting'
+        : effectivePhase === 'connecting'
           ? 'Connecting…'
           : 'Uploading';
 
