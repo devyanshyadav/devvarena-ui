@@ -2,7 +2,7 @@ import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { BrandLogo } from '@/components/docs/brand-logo';
 import { HeaderSearchTrigger } from '@/components/docs/header-search-trigger';
 
-export const githubUrl = 'https://github.com/devyanshyadav/component-lib';
+export const githubUrl = 'https://github.com/devyanshyadav/devvarena-ui';
 
 export function baseOptions(): BaseLayoutProps {
   return {

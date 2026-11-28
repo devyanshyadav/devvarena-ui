@@ -15,7 +15,7 @@
   <a href="https://ui.devvarena.com/docs/getting-started"><strong>Get Started</strong></a> ·
   <a href="https://ui.devvarena.com/docs/components"><strong>Components</strong></a> ·
   <a href="https://ui.devvarena.com/docs"><strong>Docs</strong></a> ·
-  <a href="https://github.com/devyanshyadav/component-lib/issues"><strong>Issues</strong></a>
+  <a href="https://github.com/devyanshyadav/devvarena-ui/issues"><strong>Issues</strong></a>
 </p>
 
 <p align="center">
@@ -48,8 +48,8 @@ Explore 50+ components and live interactive previews at [ui.devvarena.com](https
 Requires **Node.js 22** and **Bun**.
 
 ```bash
-git clone https://github.com/devyanshyadav/component-lib.git
-cd component-lib
+git clone https://github.com/devyanshyadav/devvarena-ui.git
+cd devvarena-ui
 bun install
 bun run dev
 ```
