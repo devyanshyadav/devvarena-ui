@@ -62,7 +62,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
         />
       )}
       <body className="flex flex-col min-h-screen">
-        <RootProvider theme={{ defaultTheme: 'light' }}>
+        <RootProvider theme={{ defaultTheme: 'dark', enableSystem: false }}>
           <SiteThemeProvider>{children}</SiteThemeProvider>
         </RootProvider>
       </body>
