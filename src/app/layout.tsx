@@ -1,3 +1,4 @@
+import { GoogleAnalytics } from '@next/third-parties/google';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { GeistMono } from 'geist/font/mono';
 import { GeistPixelSquare } from 'geist/font/pixel/square';
@@ -42,6 +43,8 @@ export const metadata: Metadata = {
   icons: { icon: '/logo.png', apple: '/logo.png' },
 };
 
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html
@@ -63,6 +66,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
           <SiteThemeProvider>{children}</SiteThemeProvider>
         </RootProvider>
       </body>
+      {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
   );
 }
