@@ -143,7 +143,7 @@ export function NotificationInboxSwipeDemo() {
         </Button>
       </NotificationInboxHeader>
       <NotificationInboxTabs value={tab} onValueChange={(value) => setTab(String(value))}>
-        <div className="flex items-center bg-muted/70">
+        <div className="flex items-center bg-muted">
           <NotificationInboxTabList aria-label="Notification views" className="min-w-0 flex-1">
             {['inbox', 'general', 'archived'].map((view) => (
               <NotificationInboxTab key={view} value={view}>

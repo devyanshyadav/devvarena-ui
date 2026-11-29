@@ -1,0 +1,69 @@
+---
+title: Meter
+description: Display a measurement within a known range, such as storage, budget, or quota usage.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+
+import { MeterBreakdownCompositionDemo } from '@/components/library/meter/examples/breakdown-composition';
+import { MeterSegmentedDemo } from '@/components/library/meter/examples/segmented';
+import { MeterDemo } from '@/components/library/meter/examples/demo';
+import { MeterSizesDemo } from '@/components/library/meter/examples/sizes';
+
+<ExamplePreview name="Meter" installation={<ComponentSetup name="meter" />} examples={[
+  { id: 'default', title: 'Storage quota', description: 'Update a workspace reading by archiving files.', preview: <MeterDemo />, code: <ExampleSource file="src/components/library/meter/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Choose a density for the same live meter.', preview: <MeterSizesDemo />, code: <ExampleSource file="src/components/library/meter/examples/sizes.tsx" /> },
+  { id: 'segmented', title: 'Segmented', description: 'A single storage reading with a segmented track.', preview: <MeterSegmentedDemo />, code: <ExampleSource file="src/components/library/meter/examples/segmented.tsx" /> },
+  { id: 'breakdown-composition', title: 'Breakdown composition', description: 'Compose colored segments, tooltips, and a legend inside Card.', preview: <MeterBreakdownCompositionDemo />, code: <ExampleSource file="src/components/library/meter/examples/breakdown-composition.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Show a measurement within a known range. Use Progress for work advancing toward completion. Meter always requires a numeric value and has no indeterminate state.
+
+## Parts & Composition
+
+| Part | Responsibility |
+| --- | --- |
+| `Meter` | Owns the reading, range, formatting, and accessible meter role. |
+| `MeterLabel` | Names the meter. Use `aria-label` on the root when omitted. |
+| `MeterValue` | Shows formatted text, hidden from screen readers by the SDK to avoid repetition. |
+| `MeterTrack` | Owns track geometry. Contains the indicator. |
+| `MeterIndicator` | Displays the measured proportion. |
+| `MeterBreakdown` | Filled container for segment children. |
+| `MeterSegment` | Individual proportional segment with value, native props, and consumer styling. |
+
+## API & Props
+
+| Prop | Description |
+| --- | --- |
+| `value` | Required numeric reading. |
+| `min`, `max` | Range bounds; default 0 and 100. |
+| `size` | `xs`, `sm`, `md` (default), or `lg`. |
+| `format` | Intl.NumberFormat options or a function returning text. Percent formatting uses the reading's position within the range; other formats use the supplied value. |
+| `locale` | Explicit number locale; otherwise the SDK resolves it after mounting. |
+| `getValueLabel` | Accessible value text receiving the value and details with formatted text, percentage, and bounds. |
+| `children`, `className`, `render`, `ref` | Native SDK composition, state classes, custom elements, and refs. |
+
+Values outside the bounds clamp the fill and `aria-valuenow`. Non-percent formatting retains the original value. Consumers own updates; there is no onValueChange callback, disabled state, or form submission value. Supply finite readings and a valid increasing range.
+
+### Breakdown segments
+
+Place `MeterBreakdown` inside `MeterTrack` instead of `MeterIndicator`, then compose individual `MeterSegment` children. Each segment accepts `value`, native span props, refs, and `className` for semantic colors. The root value should equal the sum of segment values; max sets total capacity. Non-finite and non-positive values render nothing. Consumers map their own data and compose tooltips directly: TooltipTrigger can render a MeterSegment, with tabIndex={0} and an accessible name. Meter imports no tooltip components. Keep tooltip content non-interactive. Use overflow-visible on the track when segments need focus rings or expanded hit areas. Legends and formatting remain consumer-owned.
+
+## Theming, Layout & Responsiveness
+
+The root fills its parent and permits shrinking. Labels wrap; use a constrained parent for compact dashboards. Shared text sizes and track heights follow the size tier. The track uses muted theme tokens and the indicator uses primary. Consumers may override indicator classes. The SDK owns `--meter-value` and indicator width, including RTL placement. Set `dir="rtl"` on a containing element.
+
+## Motion & Accessibility
+
+Default formatted text uses ValueTransition, including reduced-motion support. The fill follows the SDK directly without layout animations. Custom value children own their motion. Name every meter through MeterLabel or aria-label. Supply aria-label (as the examples do), or an explicit aria-labelledby targeting a stable label ID, when the accessible name must be present in initial server HTML; wrapper child detection does not create that association during server rendering. getValueLabel can provide additional context. Meter is a reading, not an interactive control, and adds no keyboard stop. The SDK exposes its value, bounds, and formatted description to assistive technology.
+
+## Guidance for Coding Agents
+
+Install the meter registry item with the configured registry installer. Import Meter, MeterLabel, MeterValue, MeterTrack, and MeterIndicator from the installed meter module. Read this Info reference, the live examples, and the installed upstream @ui-sdk/react Meter documentation before implementing inherited or advanced behavior. Compose label and value under the root, with indicator inside track. Keep application state and thresholds in usage code. Use size for density and semantic theme classes for customization. Pass a stable accessible name, valid numeric bounds, and format or getValueLabel instead of manually duplicating accessible value text. Use Progress for pending tasks. Do not add an indeterminate, disabled, or editable state to Meter.
+
+</div>
+</ExamplePreview>

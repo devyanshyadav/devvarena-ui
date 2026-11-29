@@ -2995,3 +2995,87 @@ describe('toast and progress composition', () => {
     expect(html).toContain('data-slot="progress-indicator"');
   });
 });
+
+describe('Meter contracts', () => {
+  test('exposes named range and formatted reading without duplicate announcements', async () => {
+    const { Meter, MeterLabel, MeterValue, MeterTrack, MeterIndicator } = await import(
+      '../src/components/library/meter'
+    );
+    const html = render(
+      <Meter
+        aria-label="Credit score"
+        value={720}
+        min={300}
+        max={850}
+        format={{ style: 'decimal' }}
+      >
+        <MeterLabel>Credit score</MeterLabel>
+        <MeterValue />
+        <MeterTrack>
+          <MeterIndicator />
+        </MeterTrack>
+      </Meter>,
+    );
+    expect(html).toContain('role="meter"');
+    expect(html).toContain('aria-valuenow="720"');
+    expect(html).toContain('aria-valuemin="300"');
+    expect(html).toContain('aria-valuemax="850"');
+    expect(html).toContain('aria-label="Credit score"');
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain('720');
+  });
+  test('clamps bounds and preserves custom accessible value text and native props', async () => {
+    const { Meter, MeterValue, MeterTrack, MeterIndicator } = await import(
+      '../src/components/library/meter'
+    );
+    for (const [value, expected] of [
+      [-20, 0],
+      [120, 100],
+    ]) {
+      const html = render(
+        <Meter
+          value={value}
+          aria-label="Quota"
+          size="xs"
+          dir="rtl"
+          getValueLabel={() => 'Workspace quota'}
+        >
+          <MeterValue>Custom reading</MeterValue>
+          <MeterTrack>
+            <MeterIndicator />
+          </MeterTrack>
+        </Meter>,
+      );
+      expect(html).toContain(`aria-valuenow="${expected}"`);
+      expect(html).toContain('aria-valuetext="Workspace quota"');
+      expect(html).toContain('Custom reading');
+      expect(html).toContain('data-size="xs"');
+      expect(html).toContain('dir="rtl"');
+    }
+  });
+});
+
+describe('Meter breakdown', () => {
+  test('composes independently styled segments and omits invalid values', async () => {
+    const { Meter, MeterTrack, MeterBreakdown, MeterSegment } = await import(
+      '../src/components/library/meter'
+    );
+    const html = render(
+      <Meter value={30} aria-label="Storage">
+        <MeterTrack>
+          <MeterBreakdown>
+            <MeterSegment value={20} aria-label="Files" className="bg-chart-1" />
+            <MeterSegment value={10} aria-label="Chat" />
+            <MeterSegment value={0} aria-label="Empty" />
+            <MeterSegment value={NaN} aria-label="Invalid" />
+          </MeterBreakdown>
+        </MeterTrack>
+      </Meter>,
+    );
+    expect(html).toContain('aria-label="Files"');
+    expect(html).toContain('aria-label="Chat"');
+    expect(html).toContain('flex-grow:20');
+    expect(html).not.toContain('aria-label="Empty"');
+    expect(html).not.toContain('aria-label="Invalid"');
+  });
+});
