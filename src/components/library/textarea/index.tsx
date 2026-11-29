@@ -2,17 +2,14 @@
 
 import { Textarea as SDKTextarea } from '@ui-sdk/react/textarea';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { type ComponentProps, type ReactNode, useId, useMemo } from 'react';
-import { Label } from '@/components/library/label';
+import { type ComponentProps, type ReactNode, useId } from 'react';
 import {
-  clampWaveDelay,
   controlMinHeights,
   controlTextSizes,
   focusRing,
   getTextFieldIconPadding,
   partClass,
   type StandardControlSize,
-  textFieldLabelSegmenter,
   textFieldLayout,
   textFieldSurfaces,
   textFieldUnderlineMotion,
@@ -43,27 +40,14 @@ type TextareaSize = StandardControlSize;
 type NativeTextareaProps = ComponentProps<typeof SDKTextarea>;
 type TextareaProps = NativeTextareaProps &
   VariantProps<typeof textareaVariants> & {
-    label?: string;
-    labelVariant?: 'standard' | 'floating' | 'wave';
     icon?: ReactNode;
     iconPosition?: 'start' | 'end';
     /** Per-grapheme delay in milliseconds; total staggering is capped at 300ms. */
-    waveDelay?: number;
+
     description?: ReactNode;
     /** Native props/ref for the outer layout; className/ref target the textarea itself. */
     containerProps?: Omit<ComponentProps<'div'>, 'children'>;
   };
-
-const labelActive =
-  'has-[textarea:focus]:[--field-label-scale:0.85] has-[textarea:not(:placeholder-shown)]:[--field-label-scale:0.85]';
-const labelMotion =
-  'inline-block origin-left scale-[var(--field-label-scale,1)] backdrop-blur-xs transition-[scale,color] duration-200 ease-out group-has-[textarea:focus]/field:text-primary group-data-invalid/field:text-destructive motion-reduce:transition-none rtl:origin-right';
-const waveMotion =
-  'inline-block origin-left scale-[var(--field-label-scale,1)] backdrop-blur-xs transition-[translate,scale,color] duration-200 ease-out group-has-[textarea:focus]/field:-translate-y-4 group-has-[textarea:focus]/field:text-primary group-has-[textarea:not(:placeholder-shown)]/field:-translate-y-4 group-data-invalid/field:text-destructive motion-reduce:transition-none rtl:origin-right';
-
-function TextareaLabel({ className, ...props }: ComponentProps<'label'>) {
-  return <Label {...props} data-field-label="textarea-label" className={className} />;
-}
 
 function TextareaDescription({ className, ...props }: ComponentProps<'p'>) {
   return <p {...props} data-slot="textarea-description" className={cn('m-0 mt-1', className)} />;
@@ -76,15 +60,12 @@ function TextareaControlShell({ className, ...props }: ComponentProps<'div'>) {
 
 /** One native textarea contract; label position comes from CSS, including autofilled values. */
 function Textarea({
-  label,
-  labelVariant = 'standard',
   variant = 'filled',
   size = 'md',
   rows = 3,
   autoResize,
   icon,
   iconPosition = 'start',
-  waveDelay = 24,
   description,
   containerProps,
   id,
@@ -96,15 +77,8 @@ function Textarea({
   const generatedId = useId();
   const textareaId = id ?? generatedId;
   const descriptionId = `${textareaId}-description`;
-  const animated = Boolean(label) && labelVariant !== 'standard';
   const hasDescription = description !== undefined && description !== null && description !== false;
   const invalid = Boolean(props['aria-invalid']) && props['aria-invalid'] !== 'false';
-  const graphemes = useMemo(
-    () =>
-      labelVariant === 'wave' && label ? Array.from(textFieldLabelSegmenter.segment(label)) : [],
-    [label, labelVariant],
-  );
-  const delay = clampWaveDelay(waveDelay, graphemes.length);
   const underline = variant === 'underline';
   const resolvedSize: TextareaSize = size ?? 'md';
   const paddingForIcon = icon ? getTextFieldIconPadding(iconPosition, underline) : undefined;
@@ -116,35 +90,23 @@ function Textarea({
       data-variant={variant}
       data-disabled={props.disabled ? '' : undefined}
       data-invalid={invalid || undefined}
-      className={cn('w-full min-w-0', animated && 'pt-2', containerProps?.className)}
+      className={cn('w-full min-w-0', containerProps?.className)}
     >
-      {label && !animated && (
-        <TextareaLabel
-          htmlFor={textareaId}
-          className={cn(
-            'mb-2 block font-medium leading-5',
-            controlTextSizes[resolvedSize],
-            invalid && 'text-destructive',
-            props.disabled && 'opacity-50',
-          )}
-        >
-          {label}
-        </TextareaLabel>
-      )}
       <TextareaControlShell
         data-variant={variant}
         data-size={resolvedSize}
         data-invalid={invalid || undefined}
-        className={cn('group/field relative', animated && labelActive)}
+        className={'group/field relative'}
       >
         <SDKTextarea
           {...props}
-          id={id ?? (label ? textareaId : undefined)}
+          data-icon-position={icon ? iconPosition : undefined}
+          id={id}
           data-size={resolvedSize}
           data-variant={variant}
           rows={rows}
           autoResize={autoResize}
-          placeholder={animated ? ' ' : placeholder}
+          placeholder={placeholder ?? ' '}
           aria-describedby={
             [describedBy, hasDescription ? descriptionId : undefined].filter(Boolean).join(' ') ||
             undefined
@@ -156,47 +118,6 @@ function Textarea({
             className,
           )}
         />
-        {animated && label && (
-          <TextareaLabel
-            htmlFor={textareaId}
-            className={cn(
-              'pointer-events-none absolute top-2 leading-5 text-muted-foreground motion-reduce:transition-none',
-              labelVariant === 'floating' &&
-                'transition-[top] duration-200 ease-out group-has-[textarea:focus]/field:top-0 group-has-[textarea:focus]/field:-translate-y-1/2 group-has-[textarea:not(:placeholder-shown)]/field:top-0 group-has-[textarea:not(:placeholder-shown)]/field:-translate-y-1/2',
-              'max-w-[calc(100%-1.5rem)]',
-              controlTextSizes[resolvedSize],
-              icon && iconPosition === 'start'
-                ? underline
-                  ? textFieldLayout.floatingUnderlineIcon
-                  : textFieldLayout.floatingWithIcon
-                : underline
-                  ? '-start-1'
-                  : textFieldLayout.floatingStart,
-              icon && 'max-w-[calc(100%-3.25rem)]',
-              props.disabled && 'opacity-50',
-            )}
-          >
-            <span className="sr-only">{label}</span>
-            <span
-              aria-hidden="true"
-              className="-my-6 block overflow-hidden text-ellipsis whitespace-pre px-1 py-6"
-            >
-              {labelVariant === 'wave' ? (
-                graphemes.map(({ segment, index: offset }, index) => (
-                  <span
-                    key={`${label}-${offset}`}
-                    className={waveMotion}
-                    style={{ transitionDelay: `${index * delay}ms` }}
-                  >
-                    {segment === ' ' ? '\u00A0' : segment}
-                  </span>
-                ))
-              ) : (
-                <span className={labelMotion}>{label}</span>
-              )}
-            </span>
-          </TextareaLabel>
-        )}
         {icon && (
           <span
             aria-hidden="true"

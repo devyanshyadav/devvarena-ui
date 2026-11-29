@@ -8,8 +8,11 @@ import { ExampleSource } from '@/components/preview/example-source';
 import { LabelDemo } from '@/components/library/label/examples/demo';
 import { LabelCompositeDemo } from '@/components/library/label/examples/composite';
 
+import { LabelVariantsDemo } from '@/components/library/label/examples/variants';
+
 <ExamplePreview name="Label" installation={<ComponentSetup name="label" />} examples={[
   { id: 'default', title: 'Default', description: 'Associate visible text with an email field and wrap a checkbox directly.', preview: <LabelDemo />, code: <ExampleSource file="src/components/library/label/examples/demo.tsx" /> },
+  { id: 'variants', title: 'Label styles', description: 'Compare standard, floating, and wave labels and reset the fields to see how they settle.', preview: <LabelVariantsDemo />, code: <ExampleSource file="src/components/library/label/examples/variants.tsx" /> },
   { id: 'composite', title: 'Composite control', description: 'Name a delivery radio group and focus its selected option by pressing its label.', preview: <LabelCompositeDemo />, code: <ExampleSource file="src/components/library/label/examples/composite.tsx" /> },
 ]}>
 <div className="component-detail">
@@ -20,11 +23,11 @@ Give controls a visible name and let users click or tap the name to focus or act
 
 ## Parts & Composition
 
-Use one `Label` with `htmlFor` pointing to the control's `id`, or wrap one labelable control and its text. Use `FieldLabel` inside `Field` when the field manages descriptions or validation.
+Use one `Label` with `htmlFor` pointing to the control's `id`, or wrap one labelable control and its text. For floating and wave labels, compose `Label` and its control inside an existing relatively positioned field container. Match `htmlFor` to the control’s `id`. Use `FieldLabel` inside `Field` when the field manages descriptions or validation.
 
 ## API & Props
 
-`Label` accepts native label props including `htmlFor`, `children`, `className`, and `ref`. UI SDK also exposes `render` for element composition and `debug` for development logging.
+`Label` accepts native label props including `htmlFor`, `children`, `className`, and `ref`. `variant` accepts `standard`, `floating`, and `wave`. `size` accepts `xs`, `sm`, `md` (default), and `lg`. `waveDelay` controls the letter stagger. UI SDK also exposes `render` for element composition and `debug` for development logging.
 
 ## Theming, Layout & Responsiveness
 
@@ -32,7 +35,7 @@ The label inherits surrounding typography and color. Use the host layout and sha
 
 ## Motion & Accessibility
 
-The label adds no tab stop. Pressing it focuses an input or composite control, or toggles a checkbox or switch. A control's explicit accessible name takes precedence. The SDK leaves disabled controls inactive.
+The label uses its associated control’s ID to track focus and content in CSS. Native inputs and textareas need a placeholder attribute for CSS to detect empty content, and the library text inputs supply one. A reset restores the resting position when the control becomes empty and is unfocused. The label adds no tab stop. Pressing it focuses an input or composite control, or toggles a checkbox or switch. A control's explicit accessible name takes precedence. The SDK leaves disabled controls inactive.
 
 ## Guidance for Coding Agents
 

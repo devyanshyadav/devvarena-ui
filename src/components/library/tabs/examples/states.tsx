@@ -1,10 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Input } from '@/components/library/input';
+import { Label } from '@/components/library/label';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/library/tabs';
 
 function TabsStatesDemo() {
+  const fieldId = useId();
   const [value, setValue] = useState<string | null>('draft');
 
   return (
@@ -24,7 +26,10 @@ function TabsStatesDemo() {
         </TabsTab>
       </TabsList>
       <TabsPanel value="draft" keepMounted>
-        <Input label="Release title" placeholder="Enter a title…" />
+        <div className="relative grid w-full min-w-0 gap-2">
+          <Label htmlFor={`${fieldId}-1`}>{'Release title'}</Label>
+          <Input id={`${fieldId}-1`} placeholder="Enter a title…" />
+        </div>
       </TabsPanel>
       <TabsPanel value="review">
         Review the release notes and changelog before publishing.

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useId } from 'react';
 import { ComponentDocsTabs } from '@/components/docs/component-docs-page';
 import { CodeBlockCopyButton } from '@/components/library/code-block';
 import {
@@ -12,6 +12,7 @@ import {
 } from '@/components/library/dialog';
 import { DvCode } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
+import { Label } from '@/components/library/label';
 import { TabsPanel } from '@/components/library/tabs';
 import { PreviewFrame } from '@/components/preview/preview-frame';
 import { siteUrl } from '@/lib/registry/registry';
@@ -32,6 +33,7 @@ export type PreviewProps = {
 };
 
 export function ExamplePreview({ name, examples, installation, children }: PreviewProps) {
+  const installId = useId();
   if (!examples.length) throw new Error(`${name} needs at least one preview example.`);
   if (new Set(examples.map((example) => example.id)).size !== examples.length) {
     throw new Error(`${name} preview example IDs must be unique.`);
@@ -73,15 +75,19 @@ export function ExamplePreview({ name, examples, installation, children }: Previ
                     <DialogBody className="p-0 [&_figure]:m-0">{example.code}</DialogBody>
                     <DialogFooter>
                       <div className="flex w-full items-end gap-2">
-                        <Input
-                          label="Install"
-                          labelVariant="floating"
-                          size="sm"
-                          readOnly
-                          value={installCommand}
-                          className="font-mono text-xs"
-                          containerProps={{ className: 'm-0 min-w-0 flex-1' }}
-                        />
+                        <div className="relative grid w-full min-w-0 gap-2">
+                          <Label htmlFor={`${installId}-${example.id}`} variant="floating">
+                            Install
+                          </Label>
+                          <Input
+                            id={`${installId}-${example.id}`}
+                            size="sm"
+                            readOnly
+                            value={installCommand}
+                            className="font-mono text-xs"
+                            containerProps={{ className: 'm-0 min-w-0 flex-1' }}
+                          />
+                        </div>
                         <CodeBlockCopyButton code={installCommand} />
                       </div>
                     </DialogFooter>

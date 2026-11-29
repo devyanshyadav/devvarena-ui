@@ -1,13 +1,15 @@
 'use client';
 
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useId, useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
+import { Label } from '@/components/library/label';
 import { Textarea } from '@/components/library/textarea';
 
 const MAX_LENGTH = 200;
 
 function TextareaFormDemo() {
+  const fieldId = useId();
   const [draft, setDraft] = useState('');
   const [submitted, setSubmitted] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -35,19 +37,22 @@ function TextareaFormDemo() {
       }}
       className="grid w-full max-w-md gap-3"
     >
-      <Textarea
-        name="summary"
-        label="Incident summary"
-        value={draft}
-        onValueChange={(next) => {
-          setDraft(next);
-          if (error && next.trim().length >= 12) setError(null);
-        }}
-        maxLength={MAX_LENGTH}
-        aria-invalid={Boolean(error)}
-        placeholder="Describe what happened and how to reproduce it…"
-        description={error ?? 'Submitted via native FormData. Reset clears the field.'}
-      />
+      <div className="relative grid w-full min-w-0 gap-2">
+        <Label htmlFor={`${fieldId}-1`}>{'Incident summary'}</Label>
+        <Textarea
+          id={`${fieldId}-1`}
+          name="summary"
+          value={draft}
+          onValueChange={(next) => {
+            setDraft(next);
+            if (error && next.trim().length >= 12) setError(null);
+          }}
+          maxLength={MAX_LENGTH}
+          aria-invalid={Boolean(error)}
+          placeholder="Describe what happened and how to reproduce it…"
+          description={error ?? 'Submitted via native FormData. Reset clears the field.'}
+        />
+      </div>
       <div className="flex items-center justify-between gap-2">
         <Badge variant="soft" size="xs" status={draft.length >= MAX_LENGTH ? 'warning' : 'neutral'}>
           {MAX_LENGTH - draft.length} left

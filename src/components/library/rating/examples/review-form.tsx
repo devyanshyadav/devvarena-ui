@@ -1,12 +1,14 @@
 'use client';
 
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useId, useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
+import { Label } from '@/components/library/label';
 import { createRatingController, Rating } from '@/components/library/rating';
 import { Textarea } from '@/components/library/textarea';
 
 function RatingReviewFormDemo() {
+  const fieldId = useId();
   const [controller] = useState(() => createRatingController());
   const [score, setScore] = useState<number | null>(null);
   const [note, setNote] = useState('');
@@ -64,15 +66,18 @@ function RatingReviewFormDemo() {
         {error && <p className="text-xs text-destructive">{error}</p>}
       </div>
 
-      <Textarea
-        name="note"
-        size="sm"
-        label="Optional feedback"
-        rows={2}
-        value={note}
-        onValueChange={setNote}
-        placeholder="What went well or could be improved?"
-      />
+      <div className="relative grid w-full min-w-0 gap-2">
+        <Label htmlFor={`${fieldId}-1`}>{'Optional feedback'}</Label>
+        <Textarea
+          id={`${fieldId}-1`}
+          name="note"
+          size="sm"
+          rows={2}
+          value={note}
+          onValueChange={setNote}
+          placeholder="What went well or could be improved?"
+        />
+      </div>
 
       <div className="flex items-center justify-end gap-2">
         <Button type="reset" size="sm" variant="outline">

@@ -33,6 +33,7 @@ import {
 } from '@/components/library/dv-icons';
 import { DvCanvasGrid, DvTray } from '@/components/library/dv-illustrations';
 import { Input } from '@/components/library/input';
+import { Label } from '@/components/library/label';
 import {
   List,
   ListEmpty,
@@ -129,18 +130,21 @@ export function TeamAccessDemo() {
             form.reset();
           }}
         >
-          <Input
-            id={`${id}-email`}
-            label="Email address"
-            labelVariant="floating"
-            variant="outline"
-            icon={<DvMail />}
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            maxLength={254}
-          />
+          <div className="relative grid w-full min-w-0 gap-2">
+            <Label htmlFor={`${id}-email`} variant="floating">
+              {'Email address'}
+            </Label>
+            <Input
+              id={`${id}-email`}
+              variant="outline"
+              icon={<DvMail />}
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              maxLength={254}
+            />
+          </div>
           <Select items={roles} value={role} onValueChange={(value) => setRole(String(value))}>
             <SelectTrigger aria-label="Invitation role" className="w-full md:w-40">
               <SelectValue />

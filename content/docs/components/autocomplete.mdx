@@ -34,7 +34,7 @@ Place the label and input inside `Autocomplete`. Put suggestions in `Autocomplet
 
 | Part | Role |
 | --- | --- |
-| `AutocompleteLabel`, `AutocompleteInput` | Associated label and text field. |
+| `Label`, `AutocompleteInput` | Associated label and text field. |
 | `AutocompleteInputGroup` | Optional layout that places the clear and trigger controls inside the input edge. |
 | `AutocompleteTrigger`, `AutocompleteClear` | Optional controls to toggle suggestions and clear text. |
 | `AutocompleteContent`, `AutocompleteArrow` | Suggestions popup or bottom sheet and its optional arrow. |
@@ -55,7 +55,6 @@ Place the label and input inside `Autocomplete`. Put suggestions in `Autocomplet
 | `name / form / required / readOnly / disabled` | Form association and field behavior. Set these on the root. |
 | `status / onLoadMore / onHighlight` | Integrate loading, paging, or custom suggestion rendering. |
 | `presentation` | Defaults to `"auto"`. Set `"popover"` for an anchored popup or `"sheet"` for a bottom sheet. |
-| `AutocompleteLabel.labelVariant / waveDelay` | Choose standard, floating, or wave. Place animated labels inside `AutocompleteInputGroup`. The wave delay defaults to 24 ms per character. |
 | `AutocompleteInput.variant / size / htmlSize` | Input surfaces (`filled`, `outline`, `ghost`, `underline`), control size (`xs`, `sm`, `md`, `lg`), and optional native input size in characters. |
 | `AutocompleteItem.value / label / keywords / disabled` | Stable identifier, text filled into the field, extra search terms, and availability. |
 | `AutocompleteContent` | Accepts SDK placement and mounting options, including `side`, `align`, `anchor`, `container`, and `keepMounted`. |
@@ -75,7 +74,7 @@ The anchored popup follows the input width and scrolls within available space. O
 
 The anchored popup uses a short fade and scale transition and respects reduced motion. Sheet gestures and their transitions are SDK-owned.
 
-Use `AutocompleteLabel` or supply an accessible input name. Keep each suggestion value unique. Arrow keys move through suggestions while focus stays in the field, Enter chooses the highlighted item, and Escape closes the popup. Give custom trigger and clear affordances clear names.
+Compose the input with `Label`, or supply an accessible input name. Keep each suggestion value unique. Arrow keys move through suggestions while focus stays in the field, Enter chooses the highlighted item, and Escape closes the popup. Give custom trigger and clear affordances clear names.
 
 ## Guidance for Coding Agents
 

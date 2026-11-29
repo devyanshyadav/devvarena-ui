@@ -361,7 +361,6 @@
       "files": [
         "src/components/library/token-input/index.tsx",
         "src/components/library/badge/index.tsx",
-        "src/components/library/label/editor-label.tsx",
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
@@ -409,7 +408,6 @@
       "files": [
         "src/components/library/input/index.tsx",
         "src/components/library/button/index.tsx",
-        "src/components/library/label/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
@@ -424,7 +422,6 @@
       "description": "Multiline UI SDK text field with Input variants, labels, and automatic resizing.",
       "files": [
         "src/components/library/textarea/index.tsx",
-        "src/components/library/label/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
@@ -751,7 +748,6 @@
       "files": [
         "src/components/library/command/index.tsx",
         "src/components/library/input/index.tsx",
-        "src/components/library/label/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
@@ -852,7 +848,6 @@
       "description": "Name and activate native fields and composite controls with a shared label.",
       "files": [
         "src/components/library/label/index.tsx",
-        "src/components/library/label/editor-label.tsx",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
@@ -864,7 +859,6 @@
       "description": "Caret-anchored suggestions for mentions, commands, and custom text triggers.",
       "files": [
         "src/components/library/trigger-menu/index.tsx",
-        "src/components/library/label/editor-label.tsx",
         "src/components/library/separator/index.tsx",
         "src/components/library/textarea/index.tsx",
         "src/hooks/use-sliding-highlight.ts",

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Button } from '@/components/library/button';
 import { DvScanSearch } from '@/components/library/dv-icons';
 import { DvMagnifier } from '@/components/library/dv-illustrations';
@@ -14,23 +14,28 @@ import {
   EmptyStateTitle,
 } from '@/components/library/empty-state';
 import { Input } from '@/components/library/input';
+import { Label } from '@/components/library/label';
 
 const files = ['Design guidelines', 'Project brief', 'Release notes'];
 
 export function EmptyStateSearchDemo() {
+  const fieldId = useId();
   const search = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('Budget');
   const matches = files.filter((file) => file.toLowerCase().includes(query.trim().toLowerCase()));
   return (
     <div className="w-full max-w-xl space-y-6">
-      <Input
-        ref={search}
-        type="search"
-        label="Search files"
-        icon={<DvScanSearch aria-hidden="true" />}
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-      />
+      <div className="relative grid w-full min-w-0 gap-2">
+        <Label htmlFor={`${fieldId}-1`}>{'Search files'}</Label>
+        <Input
+          id={`${fieldId}-1`}
+          ref={search}
+          type="search"
+          icon={<DvScanSearch aria-hidden="true" />}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </div>
       <p role="status" className="sr-only">
         {matches.length} files found.
       </p>

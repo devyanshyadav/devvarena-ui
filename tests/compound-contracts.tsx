@@ -255,30 +255,34 @@ export function TabsContract() {
 }
 
 import { Input } from '../src/components/library/input';
+import { Label } from '../src/components/library/label';
 
 const inputRef = createRef<HTMLInputElement>();
 const inputContainerRef = createRef<HTMLDivElement>();
 export function InputContract() {
   return (
-    <Input
-      ref={inputRef}
-      id="input-contract"
-      name="email"
-      type="email"
-      form="contract-form"
-      size="lg"
-      htmlSize={24}
-      label="Work email"
-      labelVariant="wave"
-      variant="underline"
-      autoComplete="email"
-      required
-      defaultValue="alex@example.com"
-      onChange={(event) => {
-        const value: string = event.currentTarget.value;
-        void value;
-      }}
-      containerProps={{ ref: inputContainerRef, className: 'w-full' }}
-    />
+    <div className="relative grid w-full min-w-0 gap-2">
+      <Label htmlFor="input-contract" variant="wave">
+        Work email
+      </Label>
+      <Input
+        ref={inputRef}
+        id="input-contract"
+        name="email"
+        type="email"
+        form="contract-form"
+        size="lg"
+        htmlSize={24}
+        variant="underline"
+        autoComplete="email"
+        required
+        defaultValue="alex@example.com"
+        onChange={(event) => {
+          const value: string = event.currentTarget.value;
+          void value;
+        }}
+        containerProps={{ ref: inputContainerRef, className: 'w-full' }}
+      />
+    </div>
   );
 }

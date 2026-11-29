@@ -1130,7 +1130,7 @@ describe('field input native and label contracts', () => {
       <Input
         id="wave-field"
         label="Team 👩‍💻"
-        labelVariant="wave"
+        variant="wave"
         value="Studio"
         readOnly
         waveDelay={999}
@@ -1143,9 +1143,7 @@ describe('field input native and label contracts', () => {
     expect(wave).toContain('aria-hidden="true"');
     expect(wave).toContain('readOnly');
     expect(wave).not.toContain('waveDelay=');
-    const date = render(
-      <Input id="date-field" label="Start date" labelVariant="wave" type="date" />,
-    );
+    const date = render(<Input id="date-field" label="Start date" variant="wave" type="date" />);
     const dateControlId = date.match(/<input[^>]*\sid="([^"]+)"/)?.[1];
     expect(date).toContain(`for="${dateControlId}"`);
     expect(date).not.toContain('placeholder=" "');
@@ -1170,7 +1168,7 @@ describe('field input native and label contracts', () => {
       expect(html).toContain('disabled');
       expect(html).toContain('name="query"');
       expect(html).not.toContain('containerProps=');
-      expect(html).not.toContain('labelVariant=');
+      expect(html).not.toContain('variant=');
     }
   });
 });
@@ -2656,11 +2654,11 @@ describe('InputGroup', () => {
 });
 
 describe('Input', () => {
-  test('renders standard, floating, underline, and invalid states with controlHeights and focusRing', () => {
+  test('renders standard, underline, and invalid states with controlHeights and focusRing', () => {
     const html = render(
       <div>
-        <Input label="Email" type="email" size="sm" description="Work email" />
-        <Input label="Name" labelVariant="floating" variant="underline" aria-invalid />
+        <Input aria-label="Email" type="email" size="sm" description="Work email" />
+        <Input aria-label="Name" variant="underline" aria-invalid />
       </div>,
     );
     expect(html).toContain('data-slot="input"');

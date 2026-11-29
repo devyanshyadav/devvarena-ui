@@ -16,13 +16,11 @@ import {
   CommandStatus as SDKCommandStatus,
 } from '@ui-sdk/react/command';
 import { cva } from 'class-variance-authority';
-import { type ComponentProps, createContext, type ReactNode, useContext, useId } from 'react';
+import { type ComponentProps, createContext, type ReactNode, useContext } from 'react';
 import { inputVariants } from '@/components/library/input';
-import { Label } from '@/components/library/label';
 import { Separator } from '@/components/library/separator';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
-  clampWaveDelay,
   compactControlMinHeights,
   concentricRadius,
   controlMinHeights,
@@ -31,11 +29,8 @@ import {
   partClass,
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
-  textFieldLabelMotion,
-  textFieldLabelSegmenter,
   textFieldLayout,
   type textFieldSurfaces,
-  textFieldWaveMotion,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
@@ -85,17 +80,15 @@ function Command({ size = 'md', className, ...props }: CommandProps) {
 }
 
 type CommandInputVariant = keyof typeof textFieldSurfaces;
-type CommandInputLabelVariant = 'standard' | 'floating' | 'wave';
 
 type CommandInputProps = Omit<ComponentProps<typeof SDKCommandInput>, 'size'> & {
   size?: StandardControlSize;
   variant?: CommandInputVariant;
   htmlSize?: number;
-  label?: string;
-  labelVariant?: CommandInputLabelVariant;
+
   icon?: ReactNode;
   iconPosition?: 'start' | 'end';
-  waveDelay?: number;
+
   containerProps?: Omit<ComponentProps<'div'>, 'children'>;
 };
 
@@ -103,46 +96,33 @@ function CommandInput({
   size,
   variant = 'filled',
   htmlSize,
-  label,
-  labelVariant = 'standard',
   icon,
   iconPosition = 'start',
-  waveDelay = 24,
   containerProps,
   id,
   placeholder,
   className,
   ...props
 }: CommandInputProps) {
-  const generatedId = useId();
-  const inputId = id ?? generatedId;
   const contextSize = useContext(CommandSizeContext);
   const inputSize = size ?? contextSize;
-  const animated = Boolean(label) && labelVariant !== 'standard';
   const underline = variant === 'underline';
-  const graphemes =
-    animated && labelVariant === 'wave' && label
-      ? Array.from(textFieldLabelSegmenter.segment(label), (part) => ({
-          text: part.segment,
-          offset: part.index,
-        }))
-      : [];
-  const delay = clampWaveDelay(waveDelay, graphemes.length);
   const paddingForIcon = icon ? getTextFieldIconPadding(iconPosition, underline) : undefined;
 
   const inputElement = (
     <SDKCommandInput
       {...props}
-      id={id ?? (label ? inputId : undefined)}
+      data-icon-position={icon ? iconPosition : undefined}
+      id={id}
       size={htmlSize}
-      placeholder={animated ? ' ' : placeholder}
+      placeholder={placeholder ?? ' '}
       data-size={inputSize}
       data-variant={variant}
       className={partClass(inputVariants({ size: inputSize, variant }), paddingForIcon, className)}
     />
   );
 
-  if (!label && !icon && !containerProps) {
+  if (!icon && !containerProps) {
     return inputElement;
   }
 
@@ -153,68 +133,13 @@ function CommandInput({
       data-disabled={props.disabled ? '' : undefined}
       className={cn('w-full min-w-0', containerProps?.className)}
     >
-      {label && !animated && (
-        <Label
-          htmlFor={inputId}
-          data-field-label="command-input-label"
-          className={cn(
-            'mb-2 block font-medium leading-5 text-foreground',
-            controlTextSizes[inputSize],
-            props.disabled && 'opacity-50',
-          )}
-        >
-          {label}
-        </Label>
-      )}
       <div
         data-slot="command-input-control"
         data-variant={variant}
         data-size={inputSize}
-        className="group/field relative"
+        className={'group/field relative'}
       >
         {inputElement}
-        {animated && label && (
-          <Label
-            htmlFor={inputId}
-            data-field-label="command-input-label"
-            className={cn(
-              'pointer-events-none absolute top-1/2 -translate-y-1/2 leading-5 text-muted-foreground motion-reduce:transition-none',
-              labelVariant === 'floating' &&
-                'transition-[top,color] duration-200 ease-out group-has-[input:focus]/field:top-0 group-has-[input:focus]/field:text-primary group-has-[input:not(:placeholder-shown)]/field:top-0',
-              'max-w-[calc(100%-1.5rem)]',
-              controlTextSizes[inputSize],
-              icon && iconPosition === 'start'
-                ? underline
-                  ? textFieldLayout.floatingUnderlineIcon
-                  : textFieldLayout.floatingWithIcon
-                : underline
-                  ? '-start-1'
-                  : textFieldLayout.floatingStart,
-              icon && 'max-w-[calc(100%-3.25rem)]',
-              props.disabled && 'opacity-50',
-            )}
-          >
-            <span className="sr-only">{label}</span>
-            <span
-              aria-hidden="true"
-              className="-my-6 block overflow-hidden text-ellipsis whitespace-pre px-1 py-6"
-            >
-              {labelVariant === 'wave' ? (
-                graphemes.map(({ text, offset }, index) => (
-                  <span
-                    key={`${label}-${offset}`}
-                    className={textFieldWaveMotion}
-                    style={{ transitionDelay: `${index * delay}ms` }}
-                  >
-                    {text === ' ' ? '\u00A0' : text}
-                  </span>
-                ))
-              ) : (
-                <span className={textFieldLabelMotion}>{label}</span>
-              )}
-            </span>
-          </Label>
-        )}
         {icon && (
           <span
             aria-hidden="true"
@@ -376,7 +301,6 @@ export {
   CommandGroup,
   CommandGroupLabel,
   CommandInput,
-  type CommandInputLabelVariant,
   type CommandInputProps,
   type CommandInputVariant,
   CommandItem,

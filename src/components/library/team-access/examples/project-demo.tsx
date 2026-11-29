@@ -34,6 +34,7 @@ import {
   DvUsers,
 } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
+import { Label } from '@/components/library/label';
 import {
   List,
   ListHeader,
@@ -72,6 +73,7 @@ type Collaborator = {
 };
 
 export function TeamAccessProjectDemo() {
+  const fieldId = useId();
   const id = useId();
   const [permission, setPermission] = useState('view');
   const [scope, setScope] = useState('restricted');
@@ -163,16 +165,20 @@ export function TeamAccessProjectDemo() {
             </Select>
           </div>
           <div className="flex flex-col items-stretch gap-2 md:flex-row md:items-end">
-            <Input
-              label="Project link"
-              labelVariant="floating"
-              variant="outline"
-              icon={<DvLink />}
-              containerProps={{ className: 'min-w-0 flex-1' }}
-              value={shareUrl}
-              readOnly
-              onFocus={(event) => event.currentTarget.select()}
-            />
+            <div className="relative grid w-full min-w-0 gap-2">
+              <Label htmlFor={`${fieldId}-1`} variant="floating">
+                {'Project link'}
+              </Label>
+              <Input
+                id={`${fieldId}-1`}
+                variant="outline"
+                icon={<DvLink />}
+                containerProps={{ className: 'min-w-0 flex-1' }}
+                value={shareUrl}
+                readOnly
+                onFocus={(event) => event.currentTarget.select()}
+              />
+            </div>
             <Button variant="outline" onClick={copyLink}>
               <DvCopy aria-hidden="true" />
               Copy link
@@ -205,19 +211,22 @@ export function TeamAccessProjectDemo() {
           }}
         >
           <div className="relative min-w-0">
-            <Input
-              id={`${id}-email`}
-              label="Email address"
-              labelVariant="floating"
-              variant="outline"
-              icon={<DvMail />}
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              maxLength={254}
-              className="pe-32"
-            />
+            <div className="relative grid w-full min-w-0 gap-2">
+              <Label htmlFor={`${id}-email`} variant="floating">
+                {'Email address'}
+              </Label>
+              <Input
+                id={`${id}-email`}
+                variant="outline"
+                icon={<DvMail />}
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                maxLength={254}
+                className="pe-32"
+              />
+            </div>
             <div className="absolute inset-y-0 end-1 flex items-center pt-2">
               <Select
                 items={permissions}

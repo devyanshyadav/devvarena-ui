@@ -53,7 +53,7 @@ A token input lets people write text and insert distinct items, such as mentions
 
 `TriggerMenu` also supports filtered or asynchronous item sources, groups, empty/loading states, command arguments, and controlled state. See the upstream reference for its full API. Native attributes, event handlers, refs, and rendering props pass through on their corresponding SDK parts. `className` on `TokenInputEditor` styles the editable region; `className` on `TriggerMenuContent` styles the popup.
 
-Set `label` on the editor to show an associated label. `labelVariant` accepts `standard` (the default), `floating`, or `wave`. Set `waveDelay` to adjust the stagger between letters in the wave style.
+Compose the editor with `Label`. Set `variant` and optional `waveDelay` on `Label`.
 
 ## Theming, Layout & Responsiveness
 

@@ -1,16 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import {
   Autocomplete,
   AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteInput,
-  AutocompleteLabel,
   AutocompleteList,
   AutocompleteStatus,
 } from '@/components/library/autocomplete';
 import { Button } from '@/components/library/button';
+import { Label } from '@/components/library/label';
 
 const topics = [
   'Accessibility',
@@ -22,6 +22,7 @@ const topics = [
 ];
 
 function AutocompleteSearchDemo() {
+  const labelId = useId();
   const [query, setQuery] = useState('');
   const [submitted, setSubmitted] = useState('');
 
@@ -43,10 +44,12 @@ function AutocompleteSearchDemo() {
         submitOnSelect
         required
       >
-        <AutocompleteLabel>Search the docs</AutocompleteLabel>
-        <div className="flex items-center gap-2">
-          <AutocompleteInput placeholder="Search…" />
-          <Button type="submit">Search</Button>
+        <div className="grid w-full gap-2">
+          <Label htmlFor={`${labelId}-1`}>Search the docs</Label>
+          <div className="flex items-center gap-2">
+            <AutocompleteInput id={`${labelId}-1`} placeholder="Search…" />
+            <Button type="submit">Search</Button>
+          </div>
         </div>
         <AutocompleteContent>
           <AutocompleteStatus>

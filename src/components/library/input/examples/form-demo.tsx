@@ -1,12 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Alert, AlertContent, AlertIcon, AlertTitle } from '@/components/library/alert';
 import { Button } from '@/components/library/button';
 import { DvMail, DvUser } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
+import { Label } from '@/components/library/label';
 
 export function InputFormDemo() {
+  const fieldId = useId();
   const [confirmation, setConfirmation] = useState<string | null>(null);
 
   return (
@@ -29,24 +31,30 @@ export function InputFormDemo() {
         </Alert>
       ) : null}
 
-      <Input
-        label="Full name"
-        name="fullName"
-        autoComplete="name"
-        required
-        pattern=".*\\S.*"
-        icon={<DvUser />}
-      />
+      <div className="relative grid w-full min-w-0 gap-2">
+        <Label htmlFor={`${fieldId}-1`}>{'Full name'}</Label>
+        <Input
+          id={`${fieldId}-1`}
+          name="fullName"
+          autoComplete="name"
+          required
+          pattern=".*\\S.*"
+          icon={<DvUser />}
+        />
+      </div>
 
-      <Input
-        label="Work email"
-        name="email"
-        type="email"
-        autoComplete="email"
-        required
-        icon={<DvMail />}
-        description="We only use this to send the invite."
-      />
+      <div className="relative grid w-full min-w-0 gap-2">
+        <Label htmlFor={`${fieldId}-2`}>{'Work email'}</Label>
+        <Input
+          id={`${fieldId}-2`}
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          icon={<DvMail />}
+          description="We only use this to send the invite."
+        />
+      </div>
 
       <Button type="submit" className="w-full sm:w-auto">
         Send invite

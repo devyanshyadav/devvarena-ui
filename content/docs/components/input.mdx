@@ -28,16 +28,16 @@ An input lets people enter or edit one line of text, such as a name, email addre
 
 ## Parts & Composition
 
-Use `Input` on its own for a labeled field. Use `InputGroup` when the field shares a row with `InputClear` or an action button. The input manages its label and description through its own props.
+Use `Input` on its own for a labeled field. Use `InputGroup` when the field shares a row with `InputClear` or an action button. Compose a visible label with `Label`. Use `description` for helper text.
 
 ## API & Props
 
 | Part / Prop | Purpose |
 | --- | --- |
-| `Input` | Control (`variant`: `filled` \| `outline` \| `ghost` \| `underline`, `size`: `xs` \| `sm` \| `md` \| `lg`, `label`, `labelVariant`: `standard` \| `floating` \| `wave`, `icon`, `iconPosition`: `start` \| `end`, `waveDelay`, `description`, `htmlSize`, `containerProps`, `value`, `defaultValue`, `onValueChange`, `controller`) |
+| `Input` | Control (`variant`: `filled` \| `outline` \| `ghost` \| `underline`, `size`: `xs` \| `sm` \| `md` \| `lg`, `icon`, `iconPosition`: `start` \| `end`, `description`, `htmlSize`, `containerProps`, `value`, `defaultValue`, `onValueChange`, `controller`) |
 | `InputGroup` | Wrapper (`data-slot="input-group"`, `group/control`) that flexes child `Input` alongside `InputClear` or action buttons |
 | `InputClear` | Clears the grouped input and returns focus (`variant` / `size` via `buttonVariants`, defaults to `ghost` / `icon-sm` with `<DvClose />`) |
-| `InputLabel`, `InputDescription`, `InputControlShell` | Semantic label, helper/error copy (`aria-describedby`), and control chrome wrapper |
+| `InputDescription`, `InputControlShell` | Helper/error copy (`aria-describedby`), and control chrome wrapper |
 | `createInputController()` | Programmatic `getValue()`, `setValue()`, `clear()`, and `focus()` |
 
 ### Common props in detail
@@ -54,7 +54,6 @@ Use `Input` on its own for a labeled field. Use `InputGroup` when the field shar
 | --- | --- |
 | Rest | `filled` renders `border-input bg-card text-card-foreground shadow-sm`; `outline` uses `bg-transparent`; `ghost` uses `border-transparent bg-muted`; `underline` uses `border-b-2 border-input`. |
 | Focus | Applies `focusRing` (`border-ring/30 ring-3 ring-ring/15` + light/dark brightness shift); `underline` suppresses the box ring (`ring-0`) and animates its 2px `bg-primary` bottom bar (`scale-x-100`). |
-| Floating / Wave | `:focus` or `:not(:placeholder-shown)` lifts the label from `top-1/2` to `top-0` (`scale(0.85)`) with a `var(--background)` border notch; `wave` staggers each grapheme up to `300ms` total. |
 | Invalid | `aria-invalid` / `data-invalid` applies `border-destructive ring-3 ring-destructive/25` (`underline` suppresses the box ring with `ring-0` and turns the bottom bar `bg-destructive`), and turns labels, icons, and descriptions `text-destructive`. |
 | Disabled / Read-only | `disabled` / `data-disabled` sets `opacity-50` and `cursor-not-allowed`; `readOnly` sets `cursor-default`. |
 
@@ -64,7 +63,7 @@ Uses shadcn semantic tokens (`secondary`, `secondary-foreground`, `foreground`, 
 
 | Attribute | Meaning |
 | --- | --- |
-| `data-slot="input-container"` | Outer container (`input-control`, `input-label`, `input-description`, `input-group` on subparts). |
+| `data-slot="input-container"` | Outer container (`input-control`, `input-description`, `input-group` on subparts). |
 | `data-variant`, `data-size` | Reflects `filled` \| `outline` \| `ghost` \| `underline` and `xs` \| `sm` \| `md` \| `lg` (`controlHeights`). |
 | `data-invalid`, `data-disabled` | Propagated to container and shell for styling labels, icons, and underline bars. |
 
@@ -72,7 +71,7 @@ Uses shadcn semantic tokens (`secondary`, `secondary-foreground`, `foreground`, 
 
 ## Motion & Accessibility
 
-`InputLabel` links to the native `<input>` via `htmlFor`/`id`, and `description` merges into `aria-describedby` alongside any caller-supplied IDs. Non-text input types (`date`, `file`, etc.) automatically fall back to `standard` labels. Give icon-less inputs without a visible `label` an explicit `aria-label`, and compose with `@ui-sdk/react/field` when form-level validation messages are needed.
+`Label` links to the native `<input>` via `htmlFor`/`id`, and `description` merges into `aria-describedby` alongside any caller-supplied IDs. Use standard labels for non-text controls such as date and file inputs. Give icon-less inputs without a visible `label` an explicit `aria-label`, and compose with `@ui-sdk/react/field` when form-level validation messages are needed.
 
 ## Guidance for Coding Agents
 

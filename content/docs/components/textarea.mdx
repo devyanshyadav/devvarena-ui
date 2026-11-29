@@ -26,7 +26,7 @@ A textarea lets people write and edit several lines of text, such as a message, 
 
 ## Parts & Composition
 
-`Textarea` renders one native multiline field with optional label, icon, and description. Use its `label` and `description` props for a self-contained control. To compose a form field with a separate label and description, place it with `FieldLabel` and `FieldDescription` inside UI SDK `Field`.
+`Textarea` renders one native multiline field with optional icon and description. Compose it with `Label` for a visible label. To compose a form field with a separate label and description, place it with `FieldLabel` and `FieldDescription` inside UI SDK `Field`.
 
 ## API & Props
 
@@ -34,10 +34,8 @@ A textarea lets people write and edit several lines of text, such as a message, 
 | --- | --- |
 | `variant` | `filled` / `outline` / `ghost` / `underline`. Defaults to `filled`. |
 | `size` | `xs` / `sm` / `md` / `lg`. Defaults to `md`. Sets the text scale, padding, and minimum height. |
-| `label / labelVariant` | Visible label. Choose `standard`, `floating`, or `wave`. |
 | `description` | Associates helper or validation text with the field. |
 | `icon / iconPosition` | Decorative icon at the logical `start` or `end`. |
-| `waveDelay` | Delay per character in milliseconds. Defaults to 24 and caps the total stagger. |
 | `rows / autoResize` | Sets the initial visible rows, default 3. Enable `autoResize` to follow the text height. |
 | `value / defaultValue / onValueChange` | Controlled string, initial string, and SDK change callback. |
 | `submitShortcut / onSubmit` | Use `enter` or `mod+enter` to submit through the callback or the associated form. |
@@ -64,7 +62,7 @@ Pass a visible label or give the field an accessible name. The description is ad
 
 Install Textarea using the command in the **Install** tab and read this Info page and the upstream [UI SDK Textarea reference](https://ui-sdk.dev/docs/react/components/textarea) before implementing. Use Textarea for multiline entry and start from the closest Preview example. Name the field for form submission and choose controlled or uncontrolled state according to the app’s needs. For a growing composer, enable `autoResize`, set a maximum height, and use `mod+enter` so Enter still adds a line.
 
-Use `label` and `description` for a self-contained field, or compose Textarea with the UI SDK `Field` parts when the form needs shared validation or layout. Use the API table for component options and consult the upstream reference for inherited native props, callbacks, controller behavior, rendering, and keyboard shortcuts.
+Use `Label` for visible text or compose Textarea with the UI SDK `Field` parts when the form needs shared validation. Use the API table for component options and consult the upstream reference for inherited native props, callbacks, controller behavior, rendering, and keyboard shortcuts.
 
 </div>
 </ExamplePreview>

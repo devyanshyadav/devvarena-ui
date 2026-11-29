@@ -16,7 +16,6 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import { type ComponentProps, createContext, type ReactNode, useContext } from 'react';
 import { type BadgeProps, badgeVariants } from '@/components/library/badge';
-import { EditorLabelLayout, type EditorLabelProps } from '@/components/library/label/editor-label';
 import {
   controlMinHeights,
   controlTextSizes,
@@ -77,8 +76,7 @@ function TokenInput({
 }
 
 type TokenInputEditorProps = ComponentProps<typeof SDKTokenInputEditor> &
-  VariantProps<typeof tokenInputEditorVariants> &
-  EditorLabelProps & {
+  VariantProps<typeof tokenInputEditorVariants> & {
     variant?: keyof typeof textFieldSurfaces;
     size?: StandardControlSize;
   };
@@ -87,20 +85,15 @@ function TokenInputEditor({
   variant = 'filled',
   size,
   className,
-  id,
-  label,
-  labelVariant,
-  waveDelay,
   placeholder,
   ...props
 }: TokenInputEditorProps) {
   const contextSize = useContext(TokenInputSizeContext);
   const resolvedSize = size ?? contextSize;
 
-  const editor = (controlId?: string, animated = false) => (
+  return (
     <SDKTokenInputEditor
       {...props}
-      id={controlId}
       placeholder={placeholder}
       data-variant={variant}
       data-size={resolvedSize}
@@ -108,23 +101,9 @@ function TokenInputEditor({
         tokenInputEditorVariants({ size: resolvedSize }),
         textFieldSurfaces[variant],
         variant === 'underline' && textFieldUnderlineMotion,
-        animated && 'not-focus:data-empty:before:opacity-0',
         className,
       )}
     />
-  );
-  return label ? (
-    <EditorLabelLayout
-      id={id}
-      label={label}
-      labelVariant={labelVariant}
-      waveDelay={waveDelay}
-      underline={variant === 'underline'}
-    >
-      {editor}
-    </EditorLabelLayout>
-  ) : (
-    editor(id)
   );
 }
 

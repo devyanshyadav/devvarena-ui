@@ -7,7 +7,6 @@ import {
   AutocompleteClear as SDKAutocompleteClear,
   AutocompleteContent as SDKAutocompleteContent,
   AutocompleteInput as SDKAutocompleteInput,
-  AutocompleteLabel as SDKAutocompleteLabel,
   AutocompleteSeparator as SDKAutocompleteSeparator,
   AutocompleteTrigger as SDKAutocompleteTrigger,
 } from '@ui-sdk/react/autocomplete';
@@ -19,14 +18,10 @@ import { inputVariants } from '@/components/library/input';
 import { Separator } from '@/components/library/separator';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
-  clampWaveDelay,
   partClass,
   type StandardControlSize,
   slidingHighlight,
-  textFieldLabelMotion,
-  textFieldLabelSegmenter,
   type textFieldSurfaces,
-  textFieldWaveMotion,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
@@ -70,68 +65,6 @@ function AutocompleteInput({
   );
 }
 
-type AutocompleteLabelProps = ComponentProps<typeof SDKAutocompleteLabel> & {
-  labelVariant?: 'standard' | 'floating' | 'wave';
-  waveDelay?: number;
-};
-
-function AutocompleteLabel({
-  labelVariant = 'standard',
-  waveDelay = 24,
-  children,
-  className,
-  ...props
-}: AutocompleteLabelProps) {
-  const floating = labelVariant === 'floating';
-  const wave = labelVariant === 'wave';
-  const animated = floating || wave;
-  const segments =
-    wave && typeof children === 'string' ? [...textFieldLabelSegmenter.segment(children)] : [];
-  const delay = clampWaveDelay(waveDelay, segments.length);
-
-  return (
-    <SDKAutocompleteLabel
-      {...props}
-      data-label-variant={labelVariant}
-      className={partClass(
-        'text-sm font-medium data-disabled:opacity-50',
-        animated
-          ? cn(
-              'pointer-events-none absolute start-2 top-[calc(50%+0.25rem)] z-10 max-w-[calc(100%-4rem)] -translate-y-1/2 px-1 leading-5 text-muted-foreground motion-reduce:transition-none',
-              floating &&
-                'truncate transition-[top,color] duration-200 ease-out group-has-[input:focus]/field:top-2 group-has-[input:focus]/field:text-primary group-has-[input:not(:placeholder-shown)]/field:top-2 group-has-[input[aria-invalid=true]]/field:text-destructive',
-            )
-          : 'mb-2 block',
-        className,
-      )}
-    >
-      {(state) => {
-        const label = typeof children === 'function' ? children(state) : children;
-        if (!animated) return label;
-        if (!segments.length) {
-          return <span className={textFieldLabelMotion}>{label}</span>;
-        }
-        return (
-          <>
-            <span className="sr-only">{label}</span>
-            <span aria-hidden="true" className="inline-flex whitespace-pre">
-              {segments.map(({ index, segment }, position) => (
-                <span
-                  key={index}
-                  className={textFieldWaveMotion}
-                  style={{ transitionDelay: `${position * delay}ms` }}
-                >
-                  {segment === ' ' ? '\u00A0' : segment}
-                </span>
-              ))}
-            </span>
-          </>
-        );
-      }}
-    </SDKAutocompleteLabel>
-  );
-}
-
 function AutocompleteInputGroup({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
@@ -146,10 +79,6 @@ function AutocompleteInputGroup({ className, ...props }: ComponentProps<'div'>) 
         '[&:has(>:is([data-slot=autocomplete-clear],[data-slot=autocomplete-trigger]):not([hidden]))>[data-slot=autocomplete-input]]:pe-10',
         '[&:has(>[data-slot=autocomplete-clear]:not([hidden])):has(>[data-slot=autocomplete-trigger]:not([hidden]))>[data-slot=autocomplete-input]]:pe-18',
         '[&:not(:has(>[data-slot=autocomplete-input]))]:hidden',
-        'has-[>[data-label-variant=floating]]:pt-2 has-[>[data-label-variant=wave]]:pt-2',
-        '[&:has(>[data-label-variant]:not([data-label-variant=standard]))>input]:placeholder:text-transparent',
-        '[&:has(>[data-label-variant=standard])>[data-label-variant=standard]]:col-span-full [&:has(>[data-label-variant=standard])>[data-label-variant=standard]]:row-start-1',
-        '[&:has(>[data-label-variant=standard])>:is([data-slot=autocomplete-input],[data-slot=autocomplete-clear],[data-slot=autocomplete-trigger])]:row-start-2',
         className,
       )}
     />
@@ -310,8 +239,6 @@ export {
   AutocompleteInput,
   AutocompleteInputGroup,
   type AutocompleteInputProps,
-  AutocompleteLabel,
-  type AutocompleteLabelProps,
   AutocompleteList,
   type AutocompleteProps,
   AutocompleteSeparator,

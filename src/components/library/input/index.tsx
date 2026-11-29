@@ -13,16 +13,12 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import { type ComponentProps, type ReactNode, useId } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
-import { Label } from '@/components/library/label';
 import {
-  clampWaveDelay,
   controlHeights,
-  controlTextSizes,
   focusRing,
   getTextFieldIconPadding,
   partClass,
   type StandardControlSize,
-  textFieldLabelSegmenter,
   textFieldLayout,
   textFieldSurfaces,
   textFieldUnderlineMotion,
@@ -55,28 +51,15 @@ type InputProps = NativeInputProps &
   VariantProps<typeof inputVariants> & {
     /** Native input size attribute, in characters. */
     htmlSize?: number;
-    label?: string;
-    labelVariant?: 'standard' | 'floating' | 'wave';
+
     icon?: ReactNode;
     iconPosition?: 'start' | 'end';
     /** Per-grapheme delay in milliseconds; total staggering is capped at 300ms. */
-    waveDelay?: number;
+
     description?: ReactNode;
     /** Native props/ref for the outer layout; className/ref target the input itself. */
     containerProps?: Omit<ComponentProps<'div'>, 'children'>;
   };
-
-const animatedLabelTypes = new Set(['text', 'email', 'password', 'search', 'tel', 'url', 'number']);
-const labelActive =
-  'has-[input:focus]:[--field-label-scale:0.85] has-[input:not(:placeholder-shown)]:[--field-label-scale:0.85]';
-const labelPatch =
-  'group-has-[input:focus]/input:bg-[linear-gradient(to_bottom,transparent_20%,var(--background)_40%,var(--background)_65%,transparent_85%)] group-has-[input:not(:placeholder-shown)]/input:bg-[linear-gradient(to_bottom,transparent_20%,var(--background)_40%,var(--background)_65%,transparent_85%)]';
-const labelMotion =
-  'inline-block origin-left scale-[var(--field-label-scale,1)] transition-[scale,color] duration-200 ease-out group-has-[input:focus]/input:text-primary group-data-invalid/input:text-destructive motion-reduce:transition-none rtl:origin-right';
-
-function InputLabel({ className, ...props }: ComponentProps<'label'>) {
-  return <Label {...props} data-field-label="input-label" className={className} />;
-}
 
 function InputDescription({ className, ...props }: ComponentProps<'p'>) {
   return <p {...props} data-slot="input-description" className={cn('m-0 mt-1', className)} />;
@@ -89,14 +72,11 @@ function InputControlShell({ className, ...props }: ComponentProps<'div'>) {
 
 /** One native input contract; label position comes from CSS, including autofilled values. */
 function Input({
-  label,
-  labelVariant = 'standard',
   variant = 'filled',
   size = 'md',
   htmlSize,
   icon,
   iconPosition = 'start',
-  waveDelay = 24,
   description,
   containerProps,
   id,
@@ -109,17 +89,8 @@ function Input({
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const descriptionId = `${inputId}-description`;
-  const animated = Boolean(label) && labelVariant !== 'standard' && animatedLabelTypes.has(type);
   const hasDescription = description !== undefined && description !== null && description !== false;
   const invalid = Boolean(props['aria-invalid']) && props['aria-invalid'] !== 'false';
-  const graphemes =
-    animated && labelVariant === 'wave' && label
-      ? Array.from(textFieldLabelSegmenter.segment(label), (part) => ({
-          text: part.segment,
-          offset: part.index,
-        }))
-      : [];
-  const delay = clampWaveDelay(waveDelay, graphemes.length);
   const underline = variant === 'underline';
   const resolvedSize: InputSize = size ?? 'md';
   const paddingForIcon = icon ? getTextFieldIconPadding(iconPosition, underline) : undefined;
@@ -129,33 +100,22 @@ function Input({
       data-slot="input-container"
       data-disabled={props.disabled ? '' : undefined}
       data-invalid={invalid || undefined}
-      className={cn('w-full min-w-0', animated && 'pt-2', containerProps?.className)}
+      className={cn('w-full min-w-0', containerProps?.className)}
     >
-      {label && !animated && (
-        <InputLabel
-          htmlFor={inputId}
-          className={cn(
-            'mb-2 block font-medium leading-5',
-            controlTextSizes[resolvedSize],
-            invalid && 'text-destructive',
-            props.disabled && 'opacity-50',
-          )}
-        >
-          {label}
-        </InputLabel>
-      )}
       <InputControlShell
         data-variant={variant}
         data-size={resolvedSize}
         data-invalid={invalid || undefined}
-        className={cn('group/input relative', animated && labelActive)}
+        className={'group/input relative'}
       >
         <SDKInput
           {...props}
-          id={id ?? (label ? inputId : undefined)}
+          data-icon-position={icon ? iconPosition : undefined}
+          data-variant={variant}
+          id={id}
           type={type}
           size={htmlSize}
-          placeholder={animated ? ' ' : placeholder}
+          placeholder={placeholder ?? ' '}
           aria-describedby={
             [describedBy, hasDescription ? descriptionId : undefined].filter(Boolean).join(' ') ||
             undefined
@@ -168,45 +128,6 @@ function Input({
             )
           }
         />
-        {animated && label && (
-          <InputLabel
-            htmlFor={inputId}
-            className={cn(
-              'pointer-events-none absolute top-1/2 -translate-y-1/2 leading-5 text-muted-foreground transition-[top] duration-200 ease-out group-has-[input:focus]/input:top-0 group-has-[input:not(:placeholder-shown)]/input:top-0 motion-reduce:transition-none',
-              'max-w-[calc(100%-1.5rem)]',
-              controlTextSizes[resolvedSize],
-              icon && iconPosition === 'start'
-                ? underline
-                  ? textFieldLayout.floatingUnderlineIcon
-                  : textFieldLayout.floatingWithIcon
-                : underline
-                  ? '-start-1'
-                  : textFieldLayout.floatingStart,
-              icon && 'max-w-[calc(100%-3.25rem)]',
-              props.disabled && 'opacity-50',
-            )}
-          >
-            <span className="sr-only">{label}</span>
-            <span
-              aria-hidden="true"
-              className="-my-6 block overflow-hidden text-ellipsis whitespace-pre px-1 py-6"
-            >
-              {labelVariant === 'wave' ? (
-                graphemes.map(({ text, offset }, index) => (
-                  <span
-                    key={`${label}-${offset}`}
-                    className={cn(labelMotion, labelPatch)}
-                    style={{ transitionDelay: `${index * delay}ms` }}
-                  >
-                    {text}
-                  </span>
-                ))
-              ) : (
-                <span className={cn(labelMotion, labelPatch)}>{label}</span>
-              )}
-            </span>
-          </InputLabel>
-        )}
         {icon && (
           <span
             aria-hidden="true"
@@ -288,7 +209,6 @@ export {
   InputControlShell,
   InputDescription,
   InputGroup,
-  InputLabel,
   type InputProps,
   type InputSize,
   type InputState,

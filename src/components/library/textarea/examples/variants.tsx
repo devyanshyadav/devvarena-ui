@@ -1,14 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Button } from '@/components/library/button';
 import { DvMessage } from '@/components/library/dv-icons';
+import { Label } from '@/components/library/label';
 import { Textarea } from '@/components/library/textarea';
 
 const surfaces = ['filled', 'outline', 'ghost', 'underline'] as const;
 const labelVariants = ['standard', 'floating', 'wave'] as const;
 
 function TextareaVariantsDemo() {
+  const fieldId = useId();
   const [labelVariant, setLabelVariant] = useState<(typeof labelVariants)[number]>('floating');
 
   return (
@@ -30,15 +32,19 @@ function TextareaVariantsDemo() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         {surfaces.map((variant) => (
-          <Textarea
-            key={`${variant}-${labelVariant}`}
-            variant={variant}
-            label={`${variant[0].toUpperCase()}${variant.slice(1)} note`}
-            labelVariant={labelVariant}
-            icon={<DvMessage />}
-            rows={2}
-            placeholder="Write a quick update…"
-          />
+          <div className="relative grid w-full min-w-0 gap-2" key={`${variant}-${labelVariant}`}>
+            <Label
+              htmlFor={`${fieldId}-${variant}`}
+              variant={labelVariant}
+            >{`${variant[0].toUpperCase()}${variant.slice(1)} note`}</Label>
+            <Textarea
+              id={`${fieldId}-${variant}`}
+              variant={variant}
+              icon={<DvMessage />}
+              rows={2}
+              placeholder="Write a quick update…"
+            />
+          </div>
         ))}
       </div>
     </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
 import {
@@ -18,6 +18,7 @@ import {
 } from '@/components/library/drawer';
 import { DvKey, DvShieldCheck } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
+import { Label } from '@/components/library/label';
 import { Separator } from '@/components/library/separator';
 
 type DrawerSide = 'bottom' | 'end' | 'start' | 'top';
@@ -30,6 +31,7 @@ const sides: { value: DrawerSide; label: string }[] = [
 ];
 
 function DrawerNestedAccountDemo() {
+  const fieldId = useId();
   const [side, setSide] = useState<DrawerSide>('bottom');
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState('Open Account, then open Change password to see stacking.');
@@ -103,13 +105,16 @@ function DrawerNestedAccountDemo() {
                   </DrawerDescription>
                 </DrawerHeader>
                 <DrawerBody>
-                  <Input
-                    type="password"
-                    label="New password"
-                    value={password}
-                    onChange={(event) => setPassword(event.currentTarget.value)}
-                    placeholder="At least 12 characters"
-                  />
+                  <div className="relative grid w-full min-w-0 gap-2">
+                    <Label htmlFor={`${fieldId}-1`}>{'New password'}</Label>
+                    <Input
+                      id={`${fieldId}-1`}
+                      type="password"
+                      value={password}
+                      onChange={(event) => setPassword(event.currentTarget.value)}
+                      placeholder="At least 12 characters"
+                    />
+                  </div>
                 </DrawerBody>
                 <DrawerFooter>
                   <DrawerClose variant="outline" size="sm">

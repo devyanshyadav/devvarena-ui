@@ -1,12 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Button } from '@/components/library/button';
 import {
   Command,
   CommandEmpty,
   CommandInput,
-  type CommandInputLabelVariant,
   type CommandInputVariant,
   CommandItem,
   CommandItemIcon,
@@ -14,6 +13,7 @@ import {
   CommandList,
 } from '@/components/library/command';
 import { DvFolder, DvRocket, DvSearch, DvSettings } from '@/components/library/dv-icons';
+import { Label, type LabelVariant } from '@/components/library/label';
 
 const variants: { value: CommandInputVariant; label: string }[] = [
   { value: 'filled', label: 'Filled' },
@@ -22,15 +22,16 @@ const variants: { value: CommandInputVariant; label: string }[] = [
   { value: 'underline', label: 'Underline' },
 ];
 
-const labelVariants: { value: CommandInputLabelVariant; label: string }[] = [
+const labelVariants: { value: LabelVariant; label: string }[] = [
   { value: 'standard', label: 'Standard' },
   { value: 'floating', label: 'Floating' },
   { value: 'wave', label: 'Wave' },
 ];
 
 function CommandVariantsDemo() {
+  const fieldId = useId();
   const [variant, setVariant] = useState<CommandInputVariant>('outline');
-  const [labelVariant, setLabelVariant] = useState<CommandInputLabelVariant>('floating');
+  const [labelVariant, setLabelVariant] = useState<LabelVariant>('floating');
 
   return (
     <div className="flex w-full max-w-md flex-col items-center gap-3">
@@ -62,13 +63,21 @@ function CommandVariantsDemo() {
 
       <div className="w-full rounded-lg border border-border bg-card p-3 shadow-sm">
         <Command>
-          <CommandInput
-            variant={variant}
-            label="Search commands"
-            labelVariant={labelVariant}
-            icon={<DvSearch />}
-            placeholder="Type a command…"
-          />
+          <div className="relative grid w-full min-w-0 gap-2">
+            <Label
+              htmlFor={`${fieldId}-1`}
+              variant={labelVariant}
+              className={variant === 'underline' ? 'start-6' : 'start-8'}
+            >
+              {'Search commands'}
+            </Label>
+            <CommandInput
+              id={`${fieldId}-1`}
+              variant={variant}
+              icon={<DvSearch />}
+              placeholder="Type a command…"
+            />
+          </div>
           <CommandEmpty>No matching commands.</CommandEmpty>
           <CommandList>
             <CommandItem value="Projects">

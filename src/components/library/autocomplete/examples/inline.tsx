@@ -1,13 +1,15 @@
 'use client';
 
+import { useId } from 'react';
+
 import {
   Autocomplete,
   AutocompleteContent,
   AutocompleteInput,
   AutocompleteInputGroup,
-  AutocompleteLabel,
   AutocompleteList,
 } from '@/components/library/autocomplete';
+import { Label } from '@/components/library/label';
 
 const cities = [
   'Amsterdam',
@@ -22,13 +24,18 @@ const cities = [
 ];
 
 function AutocompleteInlineDemo() {
+  const labelId = useId();
   return (
     <div className="w-full max-w-sm">
       <Autocomplete items={cities} filter="startsWith" autoHighlight inlineComplete>
-        <AutocompleteInputGroup>
-          <AutocompleteLabel labelVariant="wave">Destination</AutocompleteLabel>
-          <AutocompleteInput placeholder="Try Lon…" />
-        </AutocompleteInputGroup>
+        <div className="relative grid w-full min-w-0 gap-2">
+          <Label htmlFor={labelId} variant="wave">
+            Destination
+          </Label>
+          <AutocompleteInputGroup>
+            <AutocompleteInput id={labelId} placeholder="Try Lon…" />
+          </AutocompleteInputGroup>
+        </div>
         <AutocompleteContent>
           <AutocompleteList />
         </AutocompleteContent>

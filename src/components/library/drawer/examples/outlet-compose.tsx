@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useState } from 'react';
+import { Fragment, useId, useState } from 'react';
 import { Button } from '@/components/library/button';
 import {
   Drawer,
@@ -19,6 +19,7 @@ import {
 } from '@/components/library/drawer';
 import { DvPencil } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
+import { Label } from '@/components/library/label';
 import { Separator } from '@/components/library/separator';
 import { Textarea } from '@/components/library/textarea';
 
@@ -29,6 +30,7 @@ const messages = [
 ];
 
 function DrawerOutletComposeDemo() {
+  const fieldId = useId();
   const [open, setOpen] = useState(false);
   const [recipient, setRecipient] = useState('Design team');
   const [body, setBody] = useState('');
@@ -103,21 +105,27 @@ function DrawerOutletComposeDemo() {
             </DrawerDescription>
           </DrawerHeader>
           <DrawerBody className="space-y-3">
-            <Input
-              label="To"
-              value={recipient}
-              onChange={(event) => setRecipient(event.currentTarget.value)}
-            />
-            <Textarea
-              label="Message"
-              rows={3}
-              value={body}
-              onChange={(event) => {
-                setBody(event.currentTarget.value);
-                if (asking && !event.currentTarget.value.trim()) setAsking(false);
-              }}
-              placeholder="Write a quick update…"
-            />
+            <div className="relative grid w-full min-w-0 gap-2">
+              <Label htmlFor={`${fieldId}-1`}>{'To'}</Label>
+              <Input
+                id={`${fieldId}-1`}
+                value={recipient}
+                onChange={(event) => setRecipient(event.currentTarget.value)}
+              />
+            </div>
+            <div className="relative grid w-full min-w-0 gap-2">
+              <Label htmlFor={`${fieldId}-2`}>{'Message'}</Label>
+              <Textarea
+                id={`${fieldId}-2`}
+                rows={3}
+                value={body}
+                onChange={(event) => {
+                  setBody(event.currentTarget.value);
+                  if (asking && !event.currentTarget.value.trim()) setAsking(false);
+                }}
+                placeholder="Write a quick update…"
+              />
+            </div>
             {asking && (
               <div
                 role="alert"

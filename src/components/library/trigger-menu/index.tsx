@@ -15,7 +15,6 @@ import {
   TriggerMenuItemIcon,
 } from '@ui-sdk/react/trigger-menu';
 import { type ComponentProps, type ReactNode, useMemo } from 'react';
-import { EditorLabelLayout, type EditorLabelProps } from '@/components/library/label/editor-label';
 import { Separator } from '@/components/library/separator';
 import { textareaVariants } from '@/components/library/textarea';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
@@ -28,49 +27,26 @@ import {
   type textFieldSurfaces,
 } from '@/lib/devvarena-ui';
 
-type TriggerMenuInputProps = Omit<ComponentProps<typeof SDKTriggerMenuInput>, 'size'> &
-  EditorLabelProps & {
-    size?: StandardControlSize;
-    variant?: keyof typeof textFieldSurfaces;
-  };
+type TriggerMenuInputProps = Omit<ComponentProps<typeof SDKTriggerMenuInput>, 'size'> & {
+  size?: StandardControlSize;
+  variant?: keyof typeof textFieldSurfaces;
+};
 
 function TriggerMenuInput({
   size = 'md',
   variant = 'filled',
   placeholder,
   className,
-  id,
-  label,
-  labelVariant,
-  waveDelay,
   ...props
 }: TriggerMenuInputProps) {
-  const editor = (controlId?: string, animated = false) => (
+  return (
     <SDKTriggerMenuInput
       {...props}
-      id={controlId}
       placeholder={placeholder ?? ' '}
       data-size={size}
       data-variant={variant}
-      className={partClass(
-        textareaVariants({ size, variant }),
-        animated && 'not-focus:placeholder:text-transparent',
-        className,
-      )}
+      className={partClass(textareaVariants({ size, variant }), className)}
     />
-  );
-  return label ? (
-    <EditorLabelLayout
-      id={id}
-      label={label}
-      labelVariant={labelVariant}
-      waveDelay={waveDelay}
-      underline={variant === 'underline'}
-    >
-      {editor}
-    </EditorLabelLayout>
-  ) : (
-    editor(id)
   );
 }
 
