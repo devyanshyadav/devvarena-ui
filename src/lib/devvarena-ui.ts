@@ -56,16 +56,16 @@ export const controlTextSizes = {
 /** Compact control heights (`1.25rem / 1.3rem / 1.625rem / 1.75rem`), one step smaller than standard, for switches and compact controls. */
 export const compactControlHeights = {
   xs: 'h-[1.3rem]',
-  sm: 'h-[1.4rem]',
-  md: 'h-[1.5rem]',
+  sm: 'h-[1.35rem]',
+  md: 'h-[1.4rem]',
   lg: 'h-[1.6rem]',
 } as const satisfies Record<StandardControlSize, string>;
 
 /** Compact minimum control heights (`1rem / 1.25rem / 1.5rem / 1.75rem`) for badges and tooltips. */
 export const compactControlMinHeights = {
   xs: 'min-h-[1.3rem]',
-  sm: 'min-h-[1.4rem]',
-  md: 'min-h-[1.5rem]',
+  sm: 'min-h-[1.35rem]',
+  md: 'min-h-[1.4rem]',
   lg: 'min-h-[1.6rem]',
 } as const satisfies Record<StandardControlSize, string>;
 
