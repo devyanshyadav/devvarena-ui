@@ -1,0 +1,58 @@
+---
+title: Trigger Menu
+description: Open caret-anchored suggestions when someone types a mention, command, or other text trigger.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { TriggerMenuDemo } from '@/components/library/trigger-menu/examples/demo';
+import { TriggerMenuSizesDemo } from '@/components/library/trigger-menu/examples/sizes';
+import { TriggerMenuVariantsDemo } from '@/components/library/trigger-menu/examples/variants';
+import { TriggerMenuAsyncDemo } from '@/components/library/trigger-menu/examples/async';
+import { TriggerMenuCommandsDemo } from '@/components/library/trigger-menu/examples/commands';
+import { TriggerMenuLabelStylesDemo } from '@/components/library/trigger-menu/examples/label-styles';
+
+<ExamplePreview name="Trigger Menu" installation={<ComponentSetup name="trigger-menu" />} examples={[
+  { id: 'default', title: 'Default', description: 'Mention people with @ or reference a channel with # in a project update.', preview: <TriggerMenuDemo />, code: <ExampleSource file="src/components/library/trigger-menu/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Try four input sizes in a single-line assignment field.', preview: <TriggerMenuSizesDemo />, code: <ExampleSource file="src/components/library/trigger-menu/examples/sizes.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Compare filled, outline, ghost, and underline editor surfaces.', preview: <TriggerMenuVariantsDemo />, code: <ExampleSource file="src/components/library/trigger-menu/examples/variants.tsx" /> },
+  { id: 'label-styles', title: 'Label styles', description: 'Compare standard, floating, and wave editor labels.', preview: <TriggerMenuLabelStylesDemo />, code: <ExampleSource file="src/components/library/trigger-menu/examples/label-styles.tsx" /> },
+  { id: 'commands', title: 'Commands with arguments', description: 'Type /, select a command, then fill its required argument from the suggestions.', preview: <TriggerMenuCommandsDemo />, code: <ExampleSource file="src/components/library/trigger-menu/examples/commands.tsx" /> },
+  { id: 'async', title: 'Async suggestions', description: 'Look up channels and see loading and empty states as the query changes.', preview: <TriggerMenuAsyncDemo />, code: <ExampleSource file="src/components/library/trigger-menu/examples/async.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Suggest an insertion at the caret for mentions, channels, commands, and other text triggers. Use Token Input as the editor when selections should become removable tokens.
+
+## Parts & Composition
+
+Place `TriggerMenuInput`, `TriggerMenuStatus`, and `TriggerMenuContent` inside `TriggerMenu`. Put `TriggerMenuList` in the content and optionally add `TriggerMenuEmpty`. The list renders trigger data when it has no children. Compose items, icons, groups, and separators for richer rendering. Use `TriggerMenuHint` for command arguments. Within Token Input, the existing editor supplies the text adapter.
+
+## API & Props
+
+| Part | Props |
+| --- | --- |
+| `TriggerMenu` | `triggers`, `editor`, `open`, `onOpenChange`, `onQueryChange`, `onSelect`, `autoHighlight`, `loop`, `status`, and `controller`. |
+| `TriggerDefinition` | `char`, `boundary`, `items`, `filter`, and `insert`. Items may be data or cancellable loaders and may declare typed arguments. |
+| `TriggerMenuInput` | Renders a textarea by default. Supports SDK `render`, `variant` of `filled`, `outline`, `ghost`, or `underline`, and `size` from `xs` through `lg`. |
+| `TriggerMenuContent` | Accepts native SDK placement, collision, anchor, and container options. |
+| `TriggerMenuItem` | `value`, `label`, `keywords`, `disabled`, `onSelect`, and optional decorative `icon`. |
+
+Set `label` on the editor to show an associated label. `labelVariant` accepts `standard` (the default), `floating`, or `wave`. Set `waveDelay` to adjust the stagger between letters in the wave style.
+
+## Theming, Layout & Responsiveness
+
+The input uses shared text-field surfaces. The popup uses semantic popover tokens, follows the caret by default, and adapts to available space. Its list scrolls independently.
+
+## Motion & Accessibility
+
+Give the editor an accessible name and place `TriggerMenuStatus` outside the popup so it can announce results. Focus stays in the editor while arrows move through suggestions. Enter or Tab selects a highlighted item, and Escape dismisses the menu. Popup motion respects reduced motion.
+
+## Guidance for Coding Agents
+
+Install the `trigger-menu` registry item and review the examples before choosing a composition. Use typed trigger data for simple suggestions and explicit content with a list for the themed popup. Use the SDK callbacks for application effects and its loader abort signal when fetching remote matches. Read this Info tab and the upstream UI SDK Trigger Menu docs before configuring custom editors, async inserts, or controller methods.
+
+</div>
+</ExamplePreview>

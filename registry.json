@@ -116,6 +116,7 @@
         "src/components/library/button/index.tsx",
         "src/components/library/dropdown-menu/index.tsx",
         "src/components/library/input/index.tsx",
+        "src/components/library/label/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-value-transition.tsx",
         "src/lib/devvarena-ui.ts"
@@ -360,7 +361,7 @@
       "files": [
         "src/components/library/token-input/index.tsx",
         "src/components/library/badge/index.tsx",
-        "src/components/library/separator/index.tsx",
+        "src/components/library/label/editor-label.tsx",
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
@@ -408,6 +409,7 @@
       "files": [
         "src/components/library/input/index.tsx",
         "src/components/library/button/index.tsx",
+        "src/components/library/label/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
@@ -422,6 +424,7 @@
       "description": "Multiline UI SDK text field with Input variants, labels, and automatic resizing.",
       "files": [
         "src/components/library/textarea/index.tsx",
+        "src/components/library/label/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
@@ -748,6 +751,7 @@
       "files": [
         "src/components/library/command/index.tsx",
         "src/components/library/input/index.tsx",
+        "src/components/library/label/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
@@ -795,6 +799,75 @@
       "files": [
         "src/components/library/progress/index.tsx",
         "src/hooks/use-value-transition.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "description": "Preview a link on hover or keyboard focus while keeping its normal navigation.",
+      "files": [
+        "src/components/library/hover-card/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
+    },
+    {
+      "name": "menubar",
+      "description": "Keyboard-navigable application menu bar with shared menu surfaces, submenus, and command shortcuts.",
+      "files": [
+        "src/components/library/menubar/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/dropdown-menu/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "resizable",
+      "description": "Resize, collapse, and save split panel layouts with pointer and keyboard controls.",
+      "files": [
+        "src/components/library/resizable/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "label",
+      "description": "Name and activate native fields and composite controls with a shared label.",
+      "files": [
+        "src/components/library/label/index.tsx",
+        "src/components/library/label/editor-label.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3"
+      ]
+    },
+    {
+      "name": "trigger-menu",
+      "description": "Caret-anchored suggestions for mentions, commands, and custom text triggers.",
+      "files": [
+        "src/components/library/trigger-menu/index.tsx",
+        "src/components/library/label/editor-label.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/components/library/textarea/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [

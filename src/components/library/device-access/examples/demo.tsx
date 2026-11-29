@@ -20,6 +20,7 @@ import {
   DvStop,
   DvVideo,
 } from '@/components/library/dv-icons';
+import { Label } from '@/components/library/label';
 import {
   List,
   ListItem,
@@ -85,9 +86,9 @@ export function DeviceAccessDemo() {
                 </ListItemMedia>
                 <ListItemContent>
                   <div className="flex flex-wrap items-center gap-2">
-                    <label htmlFor={`${id}-${key}`} className="cursor-pointer text-sm font-medium">
+                    <Label htmlFor={`${id}-${key}`} className="cursor-pointer text-sm font-medium">
                       {label}
-                    </label>
+                    </Label>
                     <Badge
                       size="sm"
                       status={

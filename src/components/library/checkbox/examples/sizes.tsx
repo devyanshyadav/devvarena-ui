@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react';
 import { Checkbox } from '@/components/library/checkbox';
+import { Label } from '@/components/library/label';
 import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
 import type { StandardControlSize } from '@/lib/devvarena-ui';
 
@@ -11,10 +12,10 @@ function CheckboxSizesDemo() {
 
   return (
     <ExampleSizeLayout label="Checkbox size" size={size} onSizeChange={setSize}>
-      <label htmlFor={id} className="inline-flex items-center gap-3 text-sm">
+      <Label htmlFor={id} className="inline-flex items-center gap-3 text-sm">
         <Checkbox id={id} size={size} defaultChecked />
         Email me when a report is ready
-      </label>
+      </Label>
     </ExampleSizeLayout>
   );
 }

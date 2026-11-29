@@ -3,6 +3,7 @@
 import { Textarea as SDKTextarea } from '@ui-sdk/react/textarea';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { type ComponentProps, type ReactNode, useId, useMemo } from 'react';
+import { Label } from '@/components/library/label';
 import {
   clampWaveDelay,
   controlMinHeights,
@@ -61,8 +62,7 @@ const waveMotion =
   'inline-block origin-left scale-[var(--field-label-scale,1)] backdrop-blur-xs transition-[translate,scale,color] duration-200 ease-out group-has-[textarea:focus]/field:-translate-y-4 group-has-[textarea:focus]/field:text-primary group-has-[textarea:not(:placeholder-shown)]/field:-translate-y-4 group-data-invalid/field:text-destructive motion-reduce:transition-none rtl:origin-right';
 
 function TextareaLabel({ className, ...props }: ComponentProps<'label'>) {
-  // biome-ignore lint/a11y/noLabelWithoutControl: htmlFor and label children are supplied by callers via props.
-  return <label {...props} data-slot="textarea-label" className={className} />;
+  return <Label {...props} data-field-label="textarea-label" className={className} />;
 }
 
 function TextareaDescription({ className, ...props }: ComponentProps<'p'>) {

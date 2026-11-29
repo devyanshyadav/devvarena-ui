@@ -53,6 +53,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/library/dropdown-menu';
 import { Input } from '@/components/library/input';
+import { Label } from '@/components/library/label';
 import { Separator } from '@/components/library/separator';
 import { ValueTransition } from '@/hooks/use-value-transition';
 import {
@@ -910,7 +911,7 @@ function AudioPlayerSpeed({
               if (Number.isFinite(value) && value >= 0.25 && value <= 4) audio.changeRate(value);
             }}
           >
-            <label
+            <Label
               htmlFor={customId}
               className="flex min-w-0 flex-1 flex-col gap-1 text-xs text-muted-foreground"
             >
@@ -929,7 +930,7 @@ function AudioPlayerSpeed({
                 onKeyDown={(event) => event.stopPropagation()}
                 className="w-full"
               />
-            </label>
+            </Label>
             <Button type="submit" size="sm">
               Set
             </Button>

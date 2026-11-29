@@ -13,6 +13,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import { type ComponentProps, type ReactNode, useId } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
+import { Label } from '@/components/library/label';
 import {
   clampWaveDelay,
   controlHeights,
@@ -74,8 +75,7 @@ const labelMotion =
   'inline-block origin-left scale-[var(--field-label-scale,1)] transition-[scale,color] duration-200 ease-out group-has-[input:focus]/input:text-primary group-data-invalid/input:text-destructive motion-reduce:transition-none rtl:origin-right';
 
 function InputLabel({ className, ...props }: ComponentProps<'label'>) {
-  // biome-ignore lint/a11y/noLabelWithoutControl: htmlFor and label children are supplied by callers via props.
-  return <label {...props} data-slot="input-label" className={className} />;
+  return <Label {...props} data-field-label="input-label" className={className} />;
 }
 
 function InputDescription({ className, ...props }: ComponentProps<'p'>) {

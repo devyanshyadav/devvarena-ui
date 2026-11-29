@@ -43,7 +43,7 @@ import {
 import { cn } from '@/lib/utils';
 
 const itemSurface =
-  '[&>[data-slot=accordion-item]]:overflow-hidden [&>[data-slot=accordion-item]]:rounded-lg [&>[data-slot=accordion-item]]:border [&>[data-slot=accordion-item]]:border-border [&>[data-slot=accordion-item]]:bg-card [&>[data-slot=accordion-item]]:p-1 [&>[data-slot=accordion-item]]:text-card-foreground';
+  '[&>[data-slot=accordion-item]]:overflow-hidden [&>[data-slot=accordion-item]]:rounded-lg [&>[data-slot=accordion-item]]:border [&>[data-slot=accordion-item]]:border-border [&>[data-slot=accordion-item]]:bg-card [&>[data-slot=accordion-item]]:p-1 [&>[data-slot=accordion-item]]:text-card-foreground [&>[data-slot=accordion-item]]:shadow-sm';
 
 const itemSeparators =
   '[&>[data-slot=accordion-item]+[data-slot=accordion-item]>[data-accordion-item-separator]]:block';

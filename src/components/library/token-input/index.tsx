@@ -1,7 +1,6 @@
 'use client';
 
 import type { Token as SDKToken, TokenCodec, TokenInputOptions } from '@ui-sdk/core/token-input';
-import { mergeProps } from '@ui-sdk/react/primitive';
 import {
   createTokenInputController,
   defaultCodec,
@@ -13,38 +12,20 @@ import {
   toLabel,
   toText,
 } from '@ui-sdk/react/token-input';
-import {
-  TriggerMenuContent as SDKTriggerMenuContent,
-  TriggerMenuEmpty as SDKTriggerMenuEmpty,
-  TriggerMenuGroup as SDKTriggerMenuGroup,
-  TriggerMenuGroupLabel as SDKTriggerMenuGroupLabel,
-  TriggerMenuHint as SDKTriggerMenuHint,
-  TriggerMenuItem as SDKTriggerMenuItem,
-  TriggerMenuList as SDKTriggerMenuList,
-  TriggerMenuSeparator as SDKTriggerMenuSeparator,
-  TriggerMenuStatus as SDKTriggerMenuStatus,
-  TriggerMenu,
-  type TriggerMenuDataItem,
-  TriggerMenuItemIcon,
-} from '@ui-sdk/react/trigger-menu';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import { type ComponentProps, createContext, type ReactNode, useContext } from 'react';
 import { type BadgeProps, badgeVariants } from '@/components/library/badge';
-import { Separator } from '@/components/library/separator';
-import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
+import { EditorLabelLayout, type EditorLabelProps } from '@/components/library/label/editor-label';
 import {
-  concentricRadius,
   controlMinHeights,
   controlTextSizes,
   focusRing,
   partClass,
   type StandardControlSize,
-  slidingHighlight,
   textFieldSurfaces,
   textFieldUnderlineMotion,
 } from '@/lib/devvarena-ui';
-import { cn } from '@/lib/utils';
 
 type Token = SDKToken & { icon?: ReactNode };
 type TokenInputValue = (string | Token)[];
@@ -96,7 +77,8 @@ function TokenInput({
 }
 
 type TokenInputEditorProps = ComponentProps<typeof SDKTokenInputEditor> &
-  VariantProps<typeof tokenInputEditorVariants> & {
+  VariantProps<typeof tokenInputEditorVariants> &
+  EditorLabelProps & {
     variant?: keyof typeof textFieldSurfaces;
     size?: StandardControlSize;
   };
@@ -105,23 +87,44 @@ function TokenInputEditor({
   variant = 'filled',
   size,
   className,
+  id,
+  label,
+  labelVariant,
+  waveDelay,
+  placeholder,
   ...props
 }: TokenInputEditorProps) {
   const contextSize = useContext(TokenInputSizeContext);
   const resolvedSize = size ?? contextSize;
 
-  return (
+  const editor = (controlId?: string, animated = false) => (
     <SDKTokenInputEditor
       {...props}
+      id={controlId}
+      placeholder={placeholder}
       data-variant={variant}
       data-size={resolvedSize}
       className={partClass(
         tokenInputEditorVariants({ size: resolvedSize }),
         textFieldSurfaces[variant],
         variant === 'underline' && textFieldUnderlineMotion,
+        animated && 'not-focus:data-empty:before:opacity-0',
         className,
       )}
     />
+  );
+  return label ? (
+    <EditorLabelLayout
+      id={id}
+      label={label}
+      labelVariant={labelVariant}
+      waveDelay={waveDelay}
+      underline={variant === 'underline'}
+    >
+      {editor}
+    </EditorLabelLayout>
+  ) : (
+    editor(id)
   );
 }
 
@@ -189,133 +192,6 @@ function TokenInputTokenRemove({
   );
 }
 
-function TriggerMenuContent({
-  children,
-  className,
-  ref,
-  ...props
-}: ComponentProps<typeof SDKTriggerMenuContent>) {
-  const { containerRef, highlightStyle } = useSlidingHighlight({
-    itemSelector: '[data-slot="trigger-menu-item"]:not([data-disabled])',
-    activeAttribute: 'data-highlighted',
-  });
-  const contentRef = mergeProps({ ref: containerRef }, { ref }).ref;
-
-  return (
-    <SDKTriggerMenuContent
-      {...props}
-      ref={contentRef}
-      className={partClass(
-        'relative isolate z-50 min-w-44 origin-(--transform-origin) overflow-y-auto overscroll-contain rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-sm [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] transition-[opacity,scale,filter] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-starting-style:blur-[3px] motion-safe:data-ending-style:scale-[0.98] motion-safe:data-ending-style:blur-[3px] motion-reduce:transition-none [&_[data-slot=trigger-menu-item]]:relative [&_[data-slot=trigger-menu-item]]:z-10',
-        className,
-      )}
-    >
-      {(state) => (
-        <>
-          <span
-            aria-hidden="true"
-            data-slot="token-input-suggestion-highlight"
-            className={slidingHighlight}
-            style={highlightStyle}
-          />
-          {typeof children === 'function' ? children(state) : children}
-        </>
-      )}
-    </SDKTriggerMenuContent>
-  );
-}
-
-function TriggerMenuList({ className, ...props }: ComponentProps<typeof SDKTriggerMenuList>) {
-  return (
-    <SDKTriggerMenuList
-      {...props}
-      className={partClass(
-        'scroll-fade grid max-h-60 min-w-0 gap-1 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]',
-        className,
-      )}
-    />
-  );
-}
-
-function TriggerMenuEmpty({ className, ...props }: ComponentProps<typeof SDKTriggerMenuEmpty>) {
-  return (
-    <SDKTriggerMenuEmpty
-      {...props}
-      className={partClass('px-3 py-2 text-center text-sm text-muted-foreground', className)}
-    />
-  );
-}
-
-function TriggerMenuGroup({ className, ...props }: ComponentProps<typeof SDKTriggerMenuGroup>) {
-  return <SDKTriggerMenuGroup {...props} className={partClass('grid gap-1', className)} />;
-}
-
-function TriggerMenuGroupLabel({
-  className,
-  ...props
-}: ComponentProps<typeof SDKTriggerMenuGroupLabel>) {
-  return (
-    <SDKTriggerMenuGroupLabel
-      {...props}
-      className={partClass('px-2 py-1 text-sm font-medium text-muted-foreground', className)}
-    />
-  );
-}
-
-function TriggerMenuHint({ className, ...props }: ComponentProps<typeof SDKTriggerMenuHint>) {
-  return (
-    <SDKTriggerMenuHint
-      {...props}
-      className={partClass('pointer-events-none text-muted-foreground', className)}
-    />
-  );
-}
-
-function TriggerMenuSeparator({
-  className,
-  ...props
-}: ComponentProps<typeof SDKTriggerMenuSeparator>) {
-  return (
-    <SDKTriggerMenuSeparator {...props} render={<Separator className={cn('my-1', className)} />} />
-  );
-}
-
-function TriggerMenuStatus({ className, ...props }: ComponentProps<typeof SDKTriggerMenuStatus>) {
-  return <SDKTriggerMenuStatus {...props} className={cn('sr-only', className)} />;
-}
-
-type TriggerMenuItemProps<T = string> = ComponentProps<typeof SDKTriggerMenuItem<T>> & {
-  icon?: ReactNode;
-};
-
-function TriggerMenuItem<T = string>({
-  children,
-  icon,
-  className,
-  ...props
-}: TriggerMenuItemProps<T>) {
-  return (
-    <SDKTriggerMenuItem<T>
-      {...props}
-      className={partClass(
-        `flex cursor-pointer touch-manipulation items-center gap-2 ${concentricRadius} px-2 py-1.5 ${controlTextSizes.md} [@media(pointer:coarse)]:min-h-11 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:cursor-default data-disabled:opacity-50`,
-        className,
-      )}
-    >
-      {(state) => (
-        <>
-          {icon != null && (
-            <TriggerMenuItemIcon className="size-4 shrink-0 [&>svg]:size-full">
-              {icon}
-            </TriggerMenuItemIcon>
-          )}
-          {typeof children === 'function' ? children(state) : (children ?? props.label)}
-        </>
-      )}
-    </SDKTriggerMenuItem>
-  );
-}
-
 export {
   createTokenInputController,
   defaultCodec,
@@ -330,18 +206,6 @@ export {
   TokenInputToken,
   TokenInputTokenRemove,
   type TokenInputValue,
-  TriggerMenu,
-  TriggerMenuContent,
-  type TriggerMenuDataItem,
-  TriggerMenuEmpty,
-  TriggerMenuGroup,
-  TriggerMenuGroupLabel,
-  TriggerMenuHint,
-  TriggerMenuItem,
-  TriggerMenuItemIcon,
-  TriggerMenuList,
-  TriggerMenuSeparator,
-  TriggerMenuStatus,
   toLabel,
   toText,
 };

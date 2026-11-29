@@ -1,0 +1,42 @@
+---
+title: Label
+description: Name a field or composite control and make its visible label interactive.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { LabelDemo } from '@/components/library/label/examples/demo';
+import { LabelCompositeDemo } from '@/components/library/label/examples/composite';
+
+<ExamplePreview name="Label" installation={<ComponentSetup name="label" />} examples={[
+  { id: 'default', title: 'Default', description: 'Associate visible text with an email field and wrap a checkbox directly.', preview: <LabelDemo />, code: <ExampleSource file="src/components/library/label/examples/demo.tsx" /> },
+  { id: 'composite', title: 'Composite control', description: 'Name a delivery radio group and focus its selected option by pressing its label.', preview: <LabelCompositeDemo />, code: <ExampleSource file="src/components/library/label/examples/composite.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Give controls a visible name and let users click or tap the name to focus or activate the associated control.
+
+## Parts & Composition
+
+Use one `Label` with `htmlFor` pointing to the control's `id`, or wrap one labelable control and its text. Use `FieldLabel` inside `Field` when the field manages descriptions or validation.
+
+## API & Props
+
+`Label` accepts native label props including `htmlFor`, `children`, `className`, and `ref`. UI SDK also exposes `render` for element composition and `debug` for development logging.
+
+## Theming, Layout & Responsiveness
+
+The label inherits surrounding typography and color. Use the host layout and shared text tokens to match field density or apply a semantic muted color. A preceding disabled peer can supply the disabled cursor through the shared style.
+
+## Motion & Accessibility
+
+The label adds no tab stop. Pressing it focuses an input or composite control, or toggles a checkbox or switch. A control's explicit accessible name takes precedence. The SDK leaves disabled controls inactive.
+
+## Guidance for Coding Agents
+
+Install the `label` registry item and read both examples before choosing an association. Prefer `htmlFor` with a stable ID for separate controls and composite groups. Wrap a single native labelable control when the layout benefits from one clickable row. Retain `FieldLabel` for controls composed inside `Field`. Read this Info tab and the upstream UI SDK Label docs before using custom rendering or labeling a composite control.
+
+</div>
+</ExamplePreview>

@@ -6,6 +6,7 @@ import { type RefObject, useCallback, useEffect, useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
 import { DvAgent, DvPlay } from '@/components/library/dv-icons';
+import { Label } from '@/components/library/label';
 import {
   Popover,
   PopoverBody,
@@ -225,9 +226,9 @@ export function HomeAgentActivity({
             Live UI SDK Agent Bridge
           </PopoverTitle>
           <div className="flex items-center gap-2">
-            <label htmlFor="hero-agent-autoplay" className="text-xs text-muted-foreground">
+            <Label htmlFor="hero-agent-autoplay" className="text-xs text-muted-foreground">
               Auto-run
-            </label>
+            </Label>
             <Switch
               id="hero-agent-autoplay"
               size="xs"

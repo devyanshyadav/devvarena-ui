@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
+import { Label } from '@/components/library/label';
 import { Switch } from '@/components/library/switch';
 import { createToaster, ToastRegion, type ToastVariant } from '@/components/library/toast';
 
@@ -19,7 +20,7 @@ function ToastVariantsDemo() {
 
   return (
     <div className="flex flex-col items-center gap-3.5">
-      <label
+      <Label
         htmlFor="toast-variants-progress"
         className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground"
       >
@@ -30,7 +31,7 @@ function ToastVariantsDemo() {
           onCheckedChange={setProgress}
         />
         Progress bar
-      </label>
+      </Label>
       <br />
       <div className="flex flex-wrap items-center justify-center gap-1.5">
         {variants.map((item) => (

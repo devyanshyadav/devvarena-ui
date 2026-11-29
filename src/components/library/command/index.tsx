@@ -18,6 +18,7 @@ import {
 import { cva } from 'class-variance-authority';
 import { type ComponentProps, createContext, type ReactNode, useContext, useId } from 'react';
 import { inputVariants } from '@/components/library/input';
+import { Label } from '@/components/library/label';
 import { Separator } from '@/components/library/separator';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
@@ -153,9 +154,9 @@ function CommandInput({
       className={cn('w-full min-w-0', containerProps?.className)}
     >
       {label && !animated && (
-        <label
+        <Label
           htmlFor={inputId}
-          data-slot="command-input-label"
+          data-field-label="command-input-label"
           className={cn(
             'mb-2 block font-medium leading-5 text-foreground',
             controlTextSizes[inputSize],
@@ -163,7 +164,7 @@ function CommandInput({
           )}
         >
           {label}
-        </label>
+        </Label>
       )}
       <div
         data-slot="command-input-control"
@@ -173,9 +174,9 @@ function CommandInput({
       >
         {inputElement}
         {animated && label && (
-          <label
+          <Label
             htmlFor={inputId}
-            data-slot="command-input-label"
+            data-field-label="command-input-label"
             className={cn(
               'pointer-events-none absolute top-1/2 -translate-y-1/2 leading-5 text-muted-foreground motion-reduce:transition-none',
               labelVariant === 'floating' &&
@@ -212,7 +213,7 @@ function CommandInput({
                 <span className={textFieldLabelMotion}>{label}</span>
               )}
             </span>
-          </label>
+          </Label>
         )}
         {icon && (
           <span

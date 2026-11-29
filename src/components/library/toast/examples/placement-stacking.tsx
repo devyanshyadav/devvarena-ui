@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
 import { DvBell, DvUserPlus } from '@/components/library/dv-icons';
+import { Label } from '@/components/library/label';
 import {
   Select,
   SelectContent,
@@ -120,7 +121,7 @@ function ToastPlacementStackingDemo() {
           </SelectContent>
         </Select>
 
-        <label
+        <Label
           htmlFor="toast-stack-expanded"
           className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground"
         >
@@ -133,7 +134,7 @@ function ToastPlacementStackingDemo() {
             <SwitchThumb />
           </Switch>
           Expanded
-        </label>
+        </Label>
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-2">

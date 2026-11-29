@@ -27,10 +27,13 @@
     "energy-slider",
     "field",
     "file-upload",
+    "hover-card",
     "image-comparison",
     "input",
     "input-group",
+    "label",
     "list",
+    "menubar",
     "notification-inbox",
     "number-input",
     "otp-input",
@@ -39,6 +42,7 @@
     "progress",
     "radio",
     "rating",
+    "resizable",
     "select",
     "separator",
     "slider",
@@ -54,6 +58,7 @@
     "token-input",
     "tooltip",
     "tree",
+    "trigger-menu",
     "wallet-card"
   ]
 }

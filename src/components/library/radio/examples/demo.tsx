@@ -2,6 +2,7 @@
 
 import { Field, FieldDescription, FieldLabel } from '@ui-sdk/react/field';
 import { useId } from 'react';
+import { Label } from '@/components/library/label';
 import { Radio, RadioGroup, RadioIndicator } from '@/components/library/radio';
 
 const speeds = [
@@ -21,7 +22,7 @@ function RadioDemo() {
       </FieldDescription>
       <RadioGroup className="grid gap-2" defaultValue="standard">
         {speeds.map(({ value, label, disabled }) => (
-          <label
+          <Label
             className="flex cursor-pointer items-center gap-2 text-sm has-data-disabled:cursor-not-allowed has-data-disabled:opacity-60"
             htmlFor={`${id}-${value}`}
             key={value}
@@ -30,7 +31,7 @@ function RadioDemo() {
               <RadioIndicator />
             </Radio>
             {label}
-          </label>
+          </Label>
         ))}
       </RadioGroup>
     </Field>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
+import { Label } from '@/components/library/label';
 
 import { Switch, SwitchThumb } from '@/components/library/switch';
 
@@ -10,7 +11,7 @@ function SwitchControlledDemo() {
   const id = useId();
   return (
     <div className="w-full max-w-xs space-y-2">
-      <label
+      <Label
         htmlFor={id}
         className="flex min-h-10 cursor-pointer items-center justify-between gap-4 text-sm font-medium"
       >
@@ -24,7 +25,7 @@ function SwitchControlledDemo() {
         >
           <SwitchThumb />
         </Switch>
-      </label>
+      </Label>
       <p id={descriptionId} className="text-sm text-muted-foreground">
         {checked ? 'Your changes are backed up automatically.' : 'Backups are currently paused.'}
       </p>

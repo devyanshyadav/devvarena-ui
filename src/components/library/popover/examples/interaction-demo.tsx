@@ -1,11 +1,12 @@
 'use client';
 
-// #region imports
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
 import { Checkbox } from '@/components/library/checkbox';
 import { DvSliders } from '@/components/library/dv-icons';
 import { Input } from '@/components/library/input';
+// #region imports
+import { Label } from '@/components/library/label';
 import {
   createPopoverController,
   Popover,
@@ -179,10 +180,10 @@ function PopoverAnchorDemo() {
           </PopoverHeader>
           <PopoverBody className="flex flex-col gap-2.5">
             {filterKinds.map((kind) => (
-              <label key={kind.id} htmlFor={kind.id} className="flex items-center gap-2.5 text-sm">
+              <Label key={kind.id} htmlFor={kind.id} className="flex items-center gap-2.5 text-sm">
                 <Checkbox id={kind.id} defaultChecked={kind.defaultChecked} />
                 <span>{kind.label}</span>
-              </label>
+              </Label>
             ))}
           </PopoverBody>
         </PopoverContent>

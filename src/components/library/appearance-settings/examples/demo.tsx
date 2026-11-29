@@ -20,6 +20,7 @@ import {
   CardTitle,
 } from '@/components/library/card';
 import { DvImage, DvSparkle, DvSwatch, DvVideo } from '@/components/library/dv-icons';
+import { Label } from '@/components/library/label';
 import {
   List,
   ListItem,
@@ -331,12 +332,12 @@ export function AppearanceSettingsDemo() {
                       <Icon aria-hidden="true" className="size-4" />
                     </ListItemMedia>
                     <ListItemContent>
-                      <label
+                      <Label
                         htmlFor={`${id}-${key}`}
                         className="cursor-pointer text-sm font-medium text-foreground"
                       >
                         {t(key)}
-                      </label>
+                      </Label>
                     </ListItemContent>
                     <ListItemAction>
                       <Switch

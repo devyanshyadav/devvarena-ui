@@ -9,6 +9,7 @@ import {
   AccordionTrigger,
 } from '@/components/library/accordion';
 import { DvFolder, DvSliders, DvUsers } from '@/components/library/dv-icons';
+import { Label } from '@/components/library/label';
 import { Switch } from '@/components/library/switch';
 
 const topics = [
@@ -38,9 +39,9 @@ function AccordionVariantsDemo() {
   return (
     <div className="grid w-full max-w-2xl gap-5">
       <div className="flex items-center justify-end gap-2">
-        <label htmlFor="accordion-sliding-highlight" className="text-xs text-muted-foreground">
+        <Label htmlFor="accordion-sliding-highlight" className="text-xs text-muted-foreground">
           Sliding highlight
-        </label>
+        </Label>
         <Switch
           id="accordion-sliding-highlight"
           size="xs"

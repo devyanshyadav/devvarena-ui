@@ -20,6 +20,7 @@ import {
   DvShieldCheck,
   DvSparkle,
 } from '@/components/library/dv-icons';
+import { Label } from '@/components/library/label';
 import { Progress, ProgressIndicator, ProgressTrack } from '@/components/library/progress';
 import { Separator } from '@/components/library/separator';
 import { Switch } from '@/components/library/switch';
@@ -175,12 +176,12 @@ function AccordionHorizontalDemo({
                           checked={item.done}
                           onCheckedChange={(checked) => toggleCheck(item.id, Boolean(checked))}
                         />
-                        <label
+                        <Label
                           htmlFor={`check-${item.id}`}
                           className={`cursor-pointer ${item.done ? 'text-muted-foreground line-through' : ''}`}
                         >
                           {item.label}
-                        </label>
+                        </Label>
                       </div>
                     ))}
                   </div>
@@ -208,12 +209,12 @@ function AccordionHorizontalDemo({
                   </div>
                   <div className="grid gap-2.5 rounded-lg border border-border bg-muted/40 p-3">
                     <div className="flex items-center justify-between gap-3">
-                      <label
+                      <Label
                         htmlFor="canary-rollback"
                         className="text-xs font-medium text-foreground"
                       >
                         Auto-rollback on 5xx spike
-                      </label>
+                      </Label>
                       <Switch
                         id="canary-rollback"
                         size="xs"
@@ -223,9 +224,9 @@ function AccordionHorizontalDemo({
                     </div>
                     <Separator />
                     <div className="flex items-center justify-between gap-3">
-                      <label htmlFor="canary-slack" className="text-xs font-medium text-foreground">
+                      <Label htmlFor="canary-slack" className="text-xs font-medium text-foreground">
                         Post rollout metrics to #releases
-                      </label>
+                      </Label>
                       <Switch
                         id="canary-slack"
                         size="xs"

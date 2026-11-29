@@ -3,6 +3,7 @@
 import { Field, FieldError, FieldLabel } from '@ui-sdk/react/field';
 import { useId, useState } from 'react';
 import { Button } from '@/components/library/button';
+import { Label } from '@/components/library/label';
 import { Radio, RadioGroup, RadioIndicator } from '@/components/library/radio';
 
 function RadioFormDemo() {
@@ -23,7 +24,7 @@ function RadioFormDemo() {
         <FieldLabel className="font-medium">Delivery updates</FieldLabel>
         <RadioGroup name="channel" required className="flex gap-4">
           {['Email', 'SMS'].map((channel) => (
-            <label
+            <Label
               key={channel}
               htmlFor={`${id}-${channel}`}
               className="flex items-center gap-2 text-sm"
@@ -32,7 +33,7 @@ function RadioFormDemo() {
                 <RadioIndicator />
               </Radio>
               {channel}
-            </label>
+            </Label>
           ))}
         </RadioGroup>
         <FieldError match="valueMissing" className="text-sm text-destructive">

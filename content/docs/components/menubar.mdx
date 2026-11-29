@@ -1,0 +1,50 @@
+---
+title: Menu Bar
+description: Group application commands into one keyboard-navigable menu bar.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { MenubarDemo } from '@/components/library/menubar/examples/demo';
+import { MenubarSizesDemo } from '@/components/library/menubar/examples/sizes';
+import { MenubarVerticalDemo } from '@/components/library/menubar/examples/vertical';
+
+<ExamplePreview name="Menu Bar" installation={<ComponentSetup name="menubar" />} examples={[
+  { id: 'default', title: 'Default', description: 'Use File, Edit, and View menus for document commands, export options, and layout preferences.', preview: <MenubarDemo />, code: <ExampleSource file="src/components/library/menubar/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Adjust trigger and item density together.', preview: <MenubarSizesDemo />, code: <ExampleSource file="src/components/library/menubar/examples/sizes.tsx" /> },
+  { id: 'vertical', title: 'Vertical mail menus', description: 'Use data-driven menus, a disabled trigger, and a controller that moves focus into the bar.', preview: <MenubarVerticalDemo />, code: <ExampleSource file="src/components/library/menubar/examples/vertical.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Group related application commands, such as file operations and editor preferences, behind a single tab stop.
+
+## Parts & Composition
+
+Place one `MenubarMenu` per trigger inside `Menubar`. Pair each `MenubarTrigger` with `MenubarContent`. Compose actions, separators, checkbox items, radio groups, and submenus using the corresponding `Menubar` parts. Add `MenubarItemIndicator` inside checkbox and radio items to show selection.
+
+## API & Props
+
+| Part | Props |
+| --- | --- |
+| `Menubar` | `orientation`, `loop`, `disabled`, `modal`, and `controller`. |
+| `MenubarMenu` | Shared Dropdown Menu API, including `items`, `onAction`, `onCheckedChange`, and `onValueChange`. |
+| `MenubarTrigger` | Native Menu trigger props plus shared Button `size` and `variant`. Defaults to `md` and `ghost`. |
+| `MenubarContent` | Shared Dropdown Menu surface with native placement props and optional sliding item highlight. |
+| `createMenubarController` | Returns `focus()`, `isOpen()`, and `close()`. |
+
+## Theming, Layout & Responsiveness
+
+The bar and its menus use semantic theme tokens. Match trigger and menu sizes with `xs`, `sm`, `md`, or `lg`. Choose horizontal or vertical orientation to suit the available space. UI SDK presents both as anchored menus.
+
+## Motion & Accessibility
+
+Give the bar an accessible name when several bars appear on a page. Tab enters the bar once, arrow keys move between triggers, and Escape closes the active menu. UI SDK handles direction, focus restoration, and submenu navigation. Disabled triggers remain discoverable with the keyboard. The shared highlight and popup transitions respect reduced motion.
+
+## Guidance for Coding Agents
+
+Install the `menubar` registry item and read the live examples and their source before composing a menu. Keep each trigger and its content in the same `MenubarMenu`. Use stable values and the menu callbacks to connect application actions. Markup shortcuts display key hints. Use a data-driven menu when the SDK should register shortcuts while the menu is closed. Read this Info tab and the upstream UI SDK Menubar and Menu docs before using advanced or inherited props.
+
+</div>
+</ExamplePreview>

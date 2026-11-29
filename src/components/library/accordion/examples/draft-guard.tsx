@@ -12,6 +12,7 @@ import {
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
 import { DvCreditCard, DvLock, DvMessage, DvShieldCheck } from '@/components/library/dv-icons';
+import { Label } from '@/components/library/label';
 import { Switch } from '@/components/library/switch';
 import { Textarea } from '@/components/library/textarea';
 
@@ -38,9 +39,9 @@ function AccordionDraftGuardDemo() {
           </Button>
         </div>
         <div className="flex items-center gap-2">
-          <label htmlFor="accordion-lock-reply" className="text-xs text-muted-foreground">
+          <Label htmlFor="accordion-lock-reply" className="text-xs text-muted-foreground">
             Lock draft open
-          </label>
+          </Label>
           <Switch
             id="accordion-lock-reply"
             size="xs"

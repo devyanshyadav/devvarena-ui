@@ -1,0 +1,49 @@
+---
+title: Resizable
+description: Resize, collapse, and save split panel layouts with pointer and keyboard controls.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { ResizableDemo } from '@/components/library/resizable/examples/demo';
+import { ResizableSavedLayoutDemo } from '@/components/library/resizable/examples/saved-layout';
+import { ResizableControlledDemo } from '@/components/library/resizable/examples/controlled';
+
+<ExamplePreview name="Resizable" installation={<ComponentSetup name="resizable" />} examples={[
+  { id: 'default', title: 'Default', description: 'Resize the file pane, editor, and terminal in a nested workspace.', preview: <ResizableDemo />, code: <ExampleSource file="src/components/library/resizable/examples/demo.tsx" /> },
+  { id: 'saved-layout', title: 'Saved layout', description: 'Collapse or restore the reading outline and keep the split after reloading.', preview: <ResizableSavedLayoutDemo />, code: <ExampleSource file="src/components/library/resizable/examples/saved-layout.tsx" /> },
+  { id: 'controlled', title: 'Controlled layout', description: 'Compare two panes, see the committed width, and lock the divider when needed.', preview: <ResizableControlledDemo />, code: <ExampleSource file="src/components/library/resizable/examples/controlled.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Let users adjust the space between adjacent panels, such as a file tree and editor or an article and its outline.
+
+## Parts & Composition
+
+Place a `ResizableHandle` between adjacent `ResizablePanel` elements inside `Resizable`. Nest an independent group inside a panel for a split along the other axis. Use `withHandle` for a visible grip or pass decorative children for a custom grip.
+
+## API & Props
+
+| Part | Props |
+| --- | --- |
+| `Resizable` | `orientation`, `layout`, `defaultLayout`, `onLayoutChange`, `onLayoutCommit`, `step`, `largeStep`, `disabled`, `autoSaveId`, `storage`, and `controller`. |
+| `ResizablePanel` | `id`, `defaultSize`, `minSize`, `maxSize`, `collapsible`, and `collapsedSize`. Panel sizes accept percentages or values with units, such as `240px`. |
+| `ResizableHandle` | `disabled`, `withHandle`, and native separator attributes. Set an `aria-label` describing the panel being resized. |
+| `createResizableController` | Creates a controller with `getLayout()`, `setLayout()`, `resize()`, `collapse()`, `expand()`, and `isCollapsed()`. |
+
+## Theming, Layout & Responsiveness
+
+Give the group space along the resize axis. Use panel constraints to protect readable content at narrow widths, and put scrolling inside panels that need it. The divider and optional grip use semantic theme tokens. Panel proportions come from the layout, so the component has no control-size tiers.
+
+## Motion & Accessibility
+
+UI SDK updates the panel sizes directly during a drag. The divider has hover, drag, and keyboard focus states and respects reduced motion. Arrow keys move the handle along the group's axis. Shift increases the step, Home and End move to the bounds, and Enter toggles an adjacent collapsible panel. Disabled handles leave the tab order.
+
+## Guidance for Coding Agents
+
+Install the `resizable` registry item and read the examples and their source before composing a group. Use `defaultSize` for the initial server-rendered panel proportions. Give persisted panels stable IDs and give each saved group its own `autoSaveId`. Use `onLayoutCommit` for persistence or other work that should run once after an interaction. Read this Info tab and the upstream UI SDK Resizable docs before using inherited props, custom storage, or controller methods.
+
+</div>
+</ExamplePreview>

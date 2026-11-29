@@ -2,15 +2,14 @@
 
 import { Field, FieldDescription, FieldLabel } from '@ui-sdk/react/field';
 import { DvUser } from '@/components/library/dv-icons';
+import { TokenInput, TokenInputEditor } from '@/components/library/token-input';
 import {
-  TokenInput,
-  TokenInputEditor,
   TriggerMenu,
   TriggerMenuContent,
   type TriggerMenuDataItem,
   TriggerMenuItem,
   TriggerMenuList,
-} from '@/components/library/token-input';
+} from '@/components/library/trigger-menu';
 
 const people = [
   { value: 'alex', label: 'Alex Morgan' },

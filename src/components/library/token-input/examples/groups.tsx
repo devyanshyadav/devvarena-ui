@@ -1,8 +1,7 @@
 'use client';
 
+import { TokenInput, TokenInputEditor } from '@/components/library/token-input';
 import {
-  TokenInput,
-  TokenInputEditor,
   TriggerMenu,
   TriggerMenuContent,
   type TriggerMenuDataItem,
@@ -13,7 +12,7 @@ import {
   TriggerMenuList,
   TriggerMenuSeparator,
   TriggerMenuStatus,
-} from '@/components/library/token-input';
+} from '@/components/library/trigger-menu';
 
 const suggestions = [
   { value: 'alex', label: 'Alex Morgan', group: 'Design' },

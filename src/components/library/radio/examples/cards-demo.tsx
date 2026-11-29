@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
+import { Label } from '@/components/library/label';
 import { Radio, RadioGroup, RadioIndicator } from '@/components/library/radio';
 
 const plans = [
@@ -26,7 +27,7 @@ function RadioCardsDemo() {
         className="grid gap-2"
       >
         {plans.map(({ value, label, detail }) => (
-          <label
+          <Label
             key={value}
             htmlFor={`${id}-${value}`}
             className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-border bg-card p-3 has-[[data-checked]]:border-primary/50 has-[[data-checked]]:bg-primary/5"
@@ -38,7 +39,7 @@ function RadioCardsDemo() {
             <Radio id={`${id}-${value}`} value={value}>
               <RadioIndicator />
             </Radio>
-          </label>
+          </Label>
         ))}
       </RadioGroup>
     </fieldset>

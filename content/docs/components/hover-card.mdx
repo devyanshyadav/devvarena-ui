@@ -1,0 +1,51 @@
+---
+title: Hover Card
+description: Preview a link on hover or keyboard focus while keeping its normal navigation.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { HoverCardControlledDemo } from '@/components/library/hover-card/examples/controlled';
+import { HoverCardDemo } from '@/components/library/hover-card/examples/demo';
+import { HoverCardSizesDemo } from '@/components/library/hover-card/examples/sizes';
+import { HoverCardSharedDemo } from '@/components/library/hover-card/examples/shared';
+
+<ExamplePreview name="Hover Card" installation={<ComponentSetup name="hover-card" />} examples={[
+  { id: 'default', title: 'Default', description: 'Preview a guide from an inline link.', preview: <HoverCardDemo />, code: <ExampleSource file="src/components/library/hover-card/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Try four surface sizes with the same preview.', preview: <HoverCardSizesDemo />, code: <ExampleSource file="src/components/library/hover-card/examples/sizes.tsx" /> },
+  { id: 'shared', title: 'Shared resource preview', description: 'Use one card for several links with a typed controller and position it above the active link.', preview: <HoverCardSharedDemo />, code: <ExampleSource file="src/components/library/hover-card/examples/shared.tsx" /> },
+  { id: 'controlled', title: 'Controlled link', description: 'Compose a Next.js link with controlled state, custom delays, and mounted content.', preview: <HoverCardControlledDemo />, code: <ExampleSource file="src/components/library/hover-card/examples/controlled.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Show a short preview of where a link goes, such as a guide or resource.
+
+## Parts & Composition
+
+Place `HoverCardTrigger` and `HoverCardContent` under `HoverCard`. Add an optional `HoverCardArrow` inside content. With a shared controller, triggers can live outside the root and supply their own payload.
+
+## API & Props
+
+| Part | Props |
+| --- | --- |
+| `HoverCard` | SDK root props including `open`, `defaultOpen`, `onOpenChange`, `onOpenChangeComplete`, `delay`, `closeDelay`, `disabled`, `controller`, and `container`. |
+| `HoverCardTrigger` | Native anchor props including `href`, plus SDK `controller`, `payload`, and `render`. |
+| `HoverCardContent` | `size` accepts `xs`, `sm`, `md`, or `lg` and defaults to `md`. SDK props include `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding`, `arrowPadding`, `anchor`, `keepMounted`, `container`, and `render`. Function children receive the content state and payload. |
+| `HoverCardArrow` | Optional decorative pointer. Supports custom children and `render`. |
+
+## Theming, Layout & Responsiveness
+
+The card uses semantic popover colors and constrains its width to available space. The SDK can flip and shift it near viewport edges. The arrow follows the resolved side.
+
+## Motion & Accessibility
+
+The card opens on hover or keyboard focus and closes with Escape. Motion respects reduced-motion preferences. The trigger remains a working link. Keep essential information on the destination page so it is available on touch devices and to screen readers.
+
+## Guidance for Coding Agents
+
+Read all Preview examples and their usage source before choosing a composition. Install the Hover Card registry item and import its named parts from the installed component. Use a short, supplementary preview with a meaningful link destination. Review this Info reference and the [UI SDK Hover Card docs](https://ui-sdk.dev/docs/react/components/hover-card) for inherited behavior and advanced APIs. Use Popover when users should open the content by pressing a control.
+
+</div>
+</ExamplePreview>

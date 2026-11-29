@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import { Button } from '@/components/library/button';
 import { Checkbox, CheckboxGroup, CheckboxIndicator } from '@/components/library/checkbox';
+import { Label } from '@/components/library/label';
 
 const channels = [
   { value: 'email', label: 'Email' },
@@ -41,7 +42,7 @@ function CheckboxGroupDemo() {
         allValues={channels.map(({ value }) => value)}
         className="grid gap-3"
       >
-        <label
+        <Label
           htmlFor={`${heading}-all`}
           className="flex cursor-pointer items-center gap-2 border-b border-border pb-3"
         >
@@ -49,9 +50,9 @@ function CheckboxGroupDemo() {
             <CheckboxIndicator />
           </Checkbox>
           Select all channels
-        </label>
+        </Label>
         {channels.map(({ value, label }) => (
-          <label
+          <Label
             htmlFor={`${heading}-${value}`}
             key={value}
             className="flex cursor-pointer items-center gap-2"
@@ -60,7 +61,7 @@ function CheckboxGroupDemo() {
               <CheckboxIndicator />
             </Checkbox>
             {label}
-          </label>
+          </Label>
         ))}
       </CheckboxGroup>
       <div className="flex flex-wrap items-center gap-2">
