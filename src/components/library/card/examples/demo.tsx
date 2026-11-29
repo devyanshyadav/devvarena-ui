@@ -1,6 +1,6 @@
+// biome-ignore-all lint/performance/noImgElement: Framework-independent examples use local static brand SVGs.
 'use client';
 
-import { SiLinear } from 'react-icons/si';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
 import {
@@ -32,7 +32,14 @@ function CardDemo() {
       <CardHeader>
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <CardMedia>
-            <SiLinear />
+            <img
+              width={24}
+              height={24}
+              src="/brand-icons/linear.svg"
+              alt=""
+              aria-hidden="true"
+              className="size-6 object-contain dark:invert"
+            />
           </CardMedia>
           <CardHeaderText>
             <CardSubtitle>Linear</CardSubtitle>

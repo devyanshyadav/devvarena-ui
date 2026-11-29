@@ -12,7 +12,7 @@ and save the skill and project guidance so future UI work follows it.
 Preserve my existing theme and customized components. For future component
 work, review all relevant examples before looking up additional UI SDK APIs.`;
 
-const agents = ['claude', 'cursor', 'antigravity', 'opencode'] as const;
+const agents = ['claude', 'cursor', 'antigravity', 'codex'] as const;
 
 function CopyAgentPrompt() {
   const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle');

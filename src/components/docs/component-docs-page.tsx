@@ -81,7 +81,7 @@ export function ComponentDocsTabs({
       onValueChange={(next) => {
         if (next === null) return;
         setView(next);
-        window.history.replaceState(window.history.state, '', `#component-${next}`);
+        window.history.replaceState(window.history.state, '', `#${next}`);
       }}
     >
       <TabsList variant="underline" aria-label="Component documentation" className="w-fit">

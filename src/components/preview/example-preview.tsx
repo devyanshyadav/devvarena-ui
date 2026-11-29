@@ -50,7 +50,7 @@ export function ExamplePreview({ name, examples, installation, children }: Previ
 
   return (
     <ComponentDocsTabs previewToc={previewToc}>
-      <TabsPanel id="component-preview" value="preview" data-doc-view="preview" keepMounted>
+      <TabsPanel id="preview" value="preview" data-doc-view="preview" keepMounted>
         {examples.map((example) => (
           <section key={example.id} aria-labelledby={`example-${example.id}`} className="mb-6">
             <h2 id={`example-${example.id}`} className="mb-3">
@@ -100,10 +100,10 @@ export function ExamplePreview({ name, examples, installation, children }: Previ
           </section>
         ))}
       </TabsPanel>
-      <TabsPanel id="component-info" value="info" data-doc-view="info" keepMounted>
+      <TabsPanel id="info" value="info" data-doc-view="info" keepMounted>
         {children}
       </TabsPanel>
-      <TabsPanel id="component-install" value="install" data-doc-view="install" keepMounted>
+      <TabsPanel id="install" value="install" data-doc-view="install" keepMounted>
         <div id="component-setup">{installation}</div>
       </TabsPanel>
     </ComponentDocsTabs>

@@ -1,5 +1,5 @@
+// biome-ignore-all lint/performance/noImgElement: Framework-independent examples use local static brand SVGs.
 import type { CSSProperties } from 'react';
-import { SiMastercard, SiVisa } from 'react-icons/si';
 import {
   WalletCard,
   WalletCardAccount,
@@ -23,14 +23,32 @@ export function WalletCardDemo() {
       id: 'studio',
       name: 'Studio',
       reference: '•• 0842',
-      icon: <SiVisa />,
+      icon: (
+        <img
+          width={24}
+          height={24}
+          src="/brand-icons/visa.svg"
+          alt=""
+          aria-hidden="true"
+          className="size-6 object-contain dark:invert"
+        />
+      ),
       style: { backgroundColor: '#ba936d', color: '#281d14' },
     },
     {
       id: 'reserve',
       name: 'Reserve',
       reference: '•• 6109',
-      icon: <SiMastercard />,
+      icon: (
+        <img
+          width={24}
+          height={24}
+          src="/brand-icons/mastercard.svg"
+          alt=""
+          aria-hidden="true"
+          className="size-6 object-contain dark:invert"
+        />
+      ),
       style: { backgroundColor: '#285e5c', color: '#f2fbf7' },
     },
   ];

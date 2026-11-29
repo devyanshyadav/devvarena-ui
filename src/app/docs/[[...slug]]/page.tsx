@@ -1,31 +1,20 @@
 import { findNeighbour } from 'fumadocs-core/page-tree';
-import {
-  DocsBody,
-  DocsDescription,
-  DocsPage,
-  DocsTitle,
-  MarkdownCopyButton,
-  ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/spacious/page';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/spacious/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ComponentDocsPage } from '@/components/docs/component-docs-page';
+import { CopyAgentGuidance } from '@/components/docs/copy-agent-guidance';
 import { getMDXComponents } from '@/components/docs/mdx';
 import { Button, buttonVariants } from '@/components/library/button';
 import { DvArrowLeft, DvArrowRight } from '@/components/library/dv-icons';
 import { InputGroup, InputGroupItem } from '@/components/library/input-group';
 import { docsShowcaseRoots } from '@/lib/docs/docs-path';
-import { appName, getPageImageUrl, getPageMarkdownUrl } from '@/lib/docs/shared';
+import { getPageActions } from '@/lib/docs/page-actions';
+import { appName, getPageImageUrl } from '@/lib/docs/shared';
 import { source } from '@/lib/docs/source';
 import { siteUrl } from '@/lib/registry/registry';
-
-function docsGithubUrl(path: string | undefined) {
-  const base = process.env.NEXT_PUBLIC_DOCS_GITHUB_URL;
-  if (!base || !path) return undefined;
-  return `${base.replace(/\/$/, '')}/${path}`;
-}
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -34,8 +23,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
   const { body: MDX, toc } = await page.data.load();
   const isComponent = docsShowcaseRoots.has(page.slugs[0] ?? '') && page.slugs.length > 1;
-  const contentPath = 'path' in page.data ? String(page.data.path) : undefined;
-  const markdownUrl = getPageMarkdownUrl(page).url;
+  const { pageMarkdown, agentPrompt } = await getPageActions(page);
   const { previous, next } = findNeighbour(source.getPageTree(), page.url);
 
   const PageLayout = isComponent ? ComponentDocsPage : DocsPage;
@@ -90,52 +78,49 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
         // biome-ignore lint/security/noDangerouslySetInnerHtml: Static JSON-LD structured data with `<` escaped.
         dangerouslySetInnerHTML={{ __html: docsJsonLd }}
       />
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <DocsTitle className="min-w-0">{page.data.title}</DocsTitle>
-        {(previous || next) && (
-          <InputGroup aria-label="Page navigation" className="shrink-0">
-            <InputGroupItem>
-              {previous ? (
-                <Link
-                  href={previous.url}
-                  aria-label={`Previous page: ${previous.name}`}
-                  title={typeof previous.name === 'string' ? previous.name : undefined}
-                  className={buttonVariants({ variant: 'outline', size: 'icon-sm' })}
-                >
-                  <DvArrowLeft aria-hidden="true" />
-                </Link>
-              ) : (
-                <Button variant="outline" size="icon-sm" disabled aria-label="No previous page">
-                  <DvArrowLeft aria-hidden="true" />
-                </Button>
-              )}
-            </InputGroupItem>
-            <InputGroupItem>
-              {next ? (
-                <Link
-                  href={next.url}
-                  aria-label={`Next page: ${next.name}`}
-                  title={typeof next.name === 'string' ? next.name : undefined}
-                  className={buttonVariants({ variant: 'outline', size: 'icon-sm' })}
-                >
-                  <DvArrowRight aria-hidden="true" />
-                </Link>
-              ) : (
-                <Button variant="outline" size="icon-sm" disabled aria-label="No next page">
-                  <DvArrowRight aria-hidden="true" />
-                </Button>
-              )}
-            </InputGroupItem>
-          </InputGroup>
-        )}
+        <div className="ms-auto flex flex-wrap items-center justify-end gap-2">
+          <CopyAgentGuidance key={page.url} markdown={pageMarkdown} agentPrompt={agentPrompt} />
+          {(previous || next) && (
+            <InputGroup aria-label="Page navigation" className="shrink-0">
+              <InputGroupItem>
+                {previous ? (
+                  <Link
+                    href={previous.url}
+                    aria-label={`Previous page: ${previous.name}`}
+                    title={typeof previous.name === 'string' ? previous.name : undefined}
+                    className={buttonVariants({ variant: 'outline', size: 'icon-sm' })}
+                  >
+                    <DvArrowLeft aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <Button variant="outline" size="icon-sm" disabled aria-label="No previous page">
+                    <DvArrowLeft aria-hidden="true" />
+                  </Button>
+                )}
+              </InputGroupItem>
+              <InputGroupItem>
+                {next ? (
+                  <Link
+                    href={next.url}
+                    aria-label={`Next page: ${next.name}`}
+                    title={typeof next.name === 'string' ? next.name : undefined}
+                    className={buttonVariants({ variant: 'outline', size: 'icon-sm' })}
+                  >
+                    <DvArrowRight aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <Button variant="outline" size="icon-sm" disabled aria-label="No next page">
+                    <DvArrowRight aria-hidden="true" />
+                  </Button>
+                )}
+              </InputGroupItem>
+            </InputGroup>
+          )}
+        </div>
       </div>
       <DocsDescription>{page.data.description}</DocsDescription>
-      {!isComponent && (
-        <div className="flex flex-row flex-wrap items-center gap-2 border-b border-fd-border pb-4 pt-2">
-          <MarkdownCopyButton markdownUrl={markdownUrl} />
-          <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={docsGithubUrl(contentPath)} />
-        </div>
-      )}
       <DocsBody>
         <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
       </DocsBody>

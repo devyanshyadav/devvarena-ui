@@ -1,5 +1,5 @@
+// biome-ignore-all lint/performance/noImgElement: Framework-independent examples use local static brand SVGs.
 import { useId } from 'react';
-import { SiMastercard } from 'react-icons/si';
 import {
   TicketBarcode,
   TicketCard,
@@ -48,7 +48,14 @@ export function TicketCardDemo() {
           </TicketCardDetail>
         </TicketCardDetails>
         <TicketCardPayment>
-          <SiMastercard aria-hidden="true" className="text-foreground" />
+          <img
+            width={24}
+            height={24}
+            src="/brand-icons/mastercard.svg"
+            alt=""
+            aria-hidden="true"
+            className="size-6 object-contain dark:invert"
+          />
           <div className="min-w-0">
             <p className="m-0 break-words font-medium">Alex Morgan</p>
             <p className="m-0 mt-0.5 text-xs text-muted-foreground">Mastercard · ending in 8237</p>
