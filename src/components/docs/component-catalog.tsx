@@ -1,4 +1,3 @@
-import { Cards } from 'fumadocs-ui/components/card';
 import Link from 'next/link';
 import { getComponentIcon } from '@/lib/docs/component-icons';
 import { getRegistryDocsSlugs, registryDocsHref } from '@/lib/docs/docs-path';
@@ -11,21 +10,21 @@ type CatalogItem = ReturnType<typeof getRegistryCatalog>['items'][number];
 
 function CatalogGrid({ items }: { items: CatalogItem[] }) {
   return (
-    <Cards>
+    <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-3">
       {items.map((item) => {
         const Icon = getComponentIcon(item.name);
         return (
           <Link
             key={item.name}
             href={registryDocsHref(item.name)}
-            className="not-prose flex items-start gap-3.5 rounded-xl border bg-fd-card p-4 text-fd-card-foreground shadow-sm transition-colors hover:bg-fd-accent/80"
+            className="not-prose flex min-w-0 items-start gap-3.5 rounded-xl border bg-fd-card p-4 text-fd-card-foreground shadow-sm transition-colors hover:bg-fd-accent/80"
           >
             {Icon && (
               <span className={bevelIconBox}>
                 <Icon aria-hidden="true" />
               </span>
             )}
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 wrap-anywhere">
               <h3 className="mb-1 text-sm font-medium">{item.title}</h3>
               {item.description && (
                 <p className="m-0 text-sm text-fd-muted-foreground">{item.description}</p>
@@ -34,7 +33,7 @@ function CatalogGrid({ items }: { items: CatalogItem[] }) {
           </Link>
         );
       })}
-    </Cards>
+    </div>
   );
 }
 

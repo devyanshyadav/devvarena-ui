@@ -124,7 +124,6 @@ export function PreviewFrame({
           onPointerDownCapture={syncStageWidth}
           onTouchStartCapture={syncStageWidth}
           onFocusCapture={syncStageWidth}
-          onClickCapture={syncStageWidth}
           className="example-stage overflow-hidden rounded-lg bg-background text-foreground ring-1 ring-border group-data-dragging/preview:pointer-events-none group-data-dragging/preview:select-none"
         >
           {children}

@@ -1,0 +1,10 @@
+{
+  "ignore": {
+    "overrides": [
+      {
+        "files": ["src/components/library/**"],
+        "rules": ["react-doctor/nextjs-no-a-element"]
+      }
+    ]
+  }
+}

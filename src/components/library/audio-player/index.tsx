@@ -1040,7 +1040,7 @@ function AudioPlayerDownload({
       aria-label="Download audio"
       {...props}
       disabled={!src}
-      render={<a href={src || undefined} download={download} />}
+      render={<a href={src || undefined} download={download} aria-label="Download audio" />}
       data-slot="audio-player-download"
       className={className}
     >
@@ -1686,8 +1686,8 @@ function AudioPlayerMediaSession({ enabled = true, ...props }: AudioPlayerMediaS
     props.artist,
     props.album,
     artworkKey,
-    !!props.onPrevious,
-    !!props.onNext,
+    props.onPrevious,
+    props.onNext,
   ]);
   return null;
 }

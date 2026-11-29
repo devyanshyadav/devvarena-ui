@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/library/button';
 import { ValueTransition } from '@/hooks/use-value-transition';
@@ -79,9 +80,9 @@ function CopyAgentPrompt() {
       >
         {status === 'copied' && 'Agent setup prompt copied to the clipboard.'}
         {status === 'error' && (
-          <a href="/docs/getting-started" className="underline">
+          <Link href="/docs/getting-started" className="underline">
             Couldn’t copy. Open the setup prompt in the docs.
-          </a>
+          </Link>
         )}
       </span>
     </div>

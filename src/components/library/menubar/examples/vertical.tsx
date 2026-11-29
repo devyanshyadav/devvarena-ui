@@ -8,7 +8,6 @@ import {
   MenubarTrigger,
 } from '@/components/library/menubar';
 
-
 const folders = ['Inbox', 'Drafts', 'Archive'] as const;
 const folderActions = [
   { value: 'open', label: 'Open folder' },
@@ -16,20 +15,11 @@ const folderActions = [
 ];
 
 function MenubarVerticalDemo() {
-
   return (
     <div className="flex flex-wrap items-start gap-4">
-      <Menubar
-        aria-label="Mail folders"
-        orientation="vertical"
-        loop={false}
-      >
+      <Menubar aria-label="Mail folders" orientation="vertical" loop={false}>
         {folders.map((name) => (
-          <MenubarMenu
-            presentation='auto'
-            key={name}
-            items={folderActions}
-          >
+          <MenubarMenu presentation="auto" key={name} items={folderActions}>
             <MenubarTrigger disabled={name === 'Archive'}>{name}</MenubarTrigger>
             <MenubarContent>
               {folderActions.map(({ value, label }) => (
@@ -41,7 +31,6 @@ function MenubarVerticalDemo() {
           </MenubarMenu>
         ))}
       </Menubar>
-
     </div>
   );
 }

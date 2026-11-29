@@ -8,7 +8,7 @@ function FieldDemo() {
   return (
     <form className="grid w-full max-w-sm gap-4" onSubmit={(event) => event.preventDefault()}>
       <Field name="email">
-        <FieldLabel >Work email</FieldLabel>
+        <FieldLabel>Work email</FieldLabel>
         <Input type="email" autoComplete="email" placeholder="name@example.com" required />
         <FieldDescription>Use the address your teammate signs in with.</FieldDescription>
         <FieldError match="valueMissing">Enter a work email address.</FieldError>

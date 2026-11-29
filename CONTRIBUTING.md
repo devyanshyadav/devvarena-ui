@@ -5,15 +5,18 @@ Thank you for your interest in contributing to **Devvarena UI**! Every bug repor
 ## Getting Started
 
 1. Fork the repository and clone your fork:
+
    ```bash
    git clone https://github.com/<your-username>/devvarena-ui.git
    cd devvarena-ui
    ```
 2. Install dependencies with Bun (`1.3.3` on Node.js `22.x`):
+
    ```bash
    bun install
    ```
 3. Start the local dev server:
+
    ```bash
    bun run dev
    ```

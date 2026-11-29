@@ -6,7 +6,17 @@ import registryManifest from '../../../registry.json';
 import { resolveRegistryDependencies } from './registry-dependencies.mjs';
 import { expandRegistryItemForInstall, titleFromSlug } from './registry-format.mjs';
 
-export const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://ui.devvarena.com');
+const DEFAULT_SITE_URL = 'https://ui.devvarena.com';
+
+function resolveSiteUrl(value: string | undefined): URL {
+  try {
+    return new URL(value || DEFAULT_SITE_URL);
+  } catch {
+    return new URL(DEFAULT_SITE_URL);
+  }
+}
+
+export const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 type RegistryManifest = typeof registryManifest;
 

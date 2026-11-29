@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useState } from 'react';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/library/hover-card';
 
@@ -9,7 +8,7 @@ function HoverCardControlledDemo() {
 
   return (
     <HoverCard open={open} onOpenChange={setOpen} delay={300} closeDelay={150}>
-      <HoverCardTrigger render={<Link href="/docs/components/button" />}>
+      <HoverCardTrigger render={<a href="/docs/components/button" />}>
         Button API reference
       </HoverCardTrigger>
       <HoverCardContent align="start" keepMounted>

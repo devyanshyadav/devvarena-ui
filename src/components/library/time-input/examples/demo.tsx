@@ -1,3 +1,5 @@
+'use client';
+
 import { Field, FieldLabel } from '@ui-sdk/react/field';
 import { TimeInput } from '@/components/library/time-input';
 

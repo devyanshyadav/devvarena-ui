@@ -1,4 +1,5 @@
 ---
+
 name: devvarena-ui
 description: Set up Devvarena UI in React and Next.js projects and use its registry components consistently in future interface work.
 ---

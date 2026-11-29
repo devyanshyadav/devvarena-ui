@@ -123,7 +123,8 @@ function LabelText({
   if (variant !== 'floating' && variant !== 'wave') return <>{children}</>;
 
   const nodes = Children.toArray(children);
-  const isText = nodes.length > 0 && nodes.every((n) => typeof n === 'string' || typeof n === 'number');
+  const isText =
+    nodes.length > 0 && nodes.every((n) => typeof n === 'string' || typeof n === 'number');
   if (variant === 'floating' || !isText) return <span className={labelMotion}>{children}</span>;
 
   const text = nodes.join('');
@@ -171,8 +172,8 @@ function Label({
   const setRef = useCallback(
     (node: HTMLLabelElement) => {
       const stop = animated ? track(node, htmlFor) : undefined;
-      let undo: void | (() => void);
-      if (typeof ref === 'function') undo = ref(node);
+      let undo: undefined | (() => void);
+      if (typeof ref === 'function') undo = ref(node) ?? undefined;
       else if (ref) ref.current = node;
       return () => {
         stop?.();

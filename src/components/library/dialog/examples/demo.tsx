@@ -43,7 +43,7 @@ function DialogDemo() {
             </div>
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Artifact hash</span>
-              <span className="font-mono text-[11px] text-foreground">sha256:9c41..b2e8</span>
+              <span className="font-mono text-xs text-foreground">sha256:9c41..b2e8</span>
             </div>
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Regions affected</span>

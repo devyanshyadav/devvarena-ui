@@ -25,7 +25,6 @@ function TriggerMenuSizesDemo() {
         <TriggerMenu triggers={triggers} autoHighlight={false} loop={false}>
           <TriggerMenuInput
             aria-label="Assignee"
-            render={<input />}
             placeholder="Type @ to assign someone…"
             size={size}
           />

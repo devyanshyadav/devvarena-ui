@@ -158,7 +158,7 @@ export function TimelineCompanyDemo() {
                       {['AM', 'SR', 'CC', 'JL'].map((initials) => (
                         <span
                           key={initials}
-                          className="inline-flex size-6 items-center justify-center rounded-md border-2 border-background bg-muted text-[9px] font-medium text-foreground"
+                          className="inline-flex size-6 items-center justify-center rounded-md border-2 border-background bg-muted text-xs font-medium text-foreground"
                         >
                           {initials}
                         </span>
@@ -231,7 +231,7 @@ export function TimelineCompanyDemo() {
                     <div className="flex min-w-0 items-start gap-2">
                       <span
                         aria-hidden="true"
-                        className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-muted text-[9px] font-medium"
+                        className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-medium"
                       >
                         {initials}
                       </span>

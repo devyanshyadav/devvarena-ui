@@ -132,10 +132,7 @@ function TreeItems({ items }: { items: TreeItemData[] }) {
       branch={item.children !== undefined}
       disabled={item.disabled}
     >
-      <TreeItemLabel
-        // biome-ignore lint/a11y/useAnchorContent: children are injected by TreeItemLabel's render prop
-        render={item.href ? <a href={item.href} /> : undefined}
-      >
+      <TreeItemLabel>
         {item.children !== undefined && <TreeItemIndicator />}
         {checkable && <TreeItemCheckbox />}
         {item.label}
