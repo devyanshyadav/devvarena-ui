@@ -24,8 +24,8 @@ function Separator({
         variant === 'solid'
           ? 'bg-[var(--separator-color,var(--border))]'
           : orientation === 'horizontal'
-            ? 'bg-[linear-gradient(to_right,transparent,var(--separator-color,var(--border))_18%,var(--separator-color,var(--border))_82%,transparent)]'
-            : 'bg-[linear-gradient(to_bottom,transparent,var(--separator-color,var(--border))_18%,var(--separator-color,var(--border))_82%,transparent)]',
+            ? 'bg-[linear-gradient(to_right,transparent,var(--separator-color,var(--border))_10%,var(--separator-color,var(--border))_90%,transparent)]'
+            : 'bg-[linear-gradient(to_bottom,transparent,var(--separator-color,var(--border))_10%,var(--separator-color,var(--border))_90%,transparent)]',
         className,
       )}
     />

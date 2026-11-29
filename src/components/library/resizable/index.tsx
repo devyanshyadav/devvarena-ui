@@ -7,6 +7,7 @@ import {
 } from '@ui-sdk/react/resizable';
 import { GripVertical } from 'lucide-react';
 import type { ComponentProps } from 'react';
+import { Separator } from '@/components/library/separator';
 import { focusRing, partClass } from '@/lib/devvarena-ui';
 
 type ResizableProps = ComponentProps<typeof SDKResizable>;
@@ -29,7 +30,7 @@ function Resizable({ className, ...props }: ResizableProps) {
     <SDKResizable
       {...props}
       className={partClass(
-        'relative isolate size-full min-h-0 min-w-0 overflow-hidden rounded-lg border border-border bg-background text-foreground',
+        'relative isolate size-full min-h-0 min-w-0 overflow-hidden rounded-lg border border-border bg-background text-foreground shadow-sm',
         className,
       )}
     />
@@ -56,12 +57,22 @@ function ResizableHandle({
       {...props}
       className={partClass(
         focusRing,
-        'group/resize-handle relative z-10 w-px shrink-0 self-stretch bg-border data-[orientation=vertical]:h-px data-[orientation=vertical]:w-auto data-dragging:bg-ring data-hovering:bg-ring/70',
+        'group/resize-handle relative z-10 w-px shrink-0 self-stretch data-[orientation=vertical]:h-px data-[orientation=vertical]:w-auto data-hovering:[--separator-color:color-mix(in_oklab,var(--ring)_70%,transparent)] data-dragging:[--separator-color:var(--ring)]',
         'transition-colors duration-200 motion-reduce:transition-none',
         className,
       )}
     >
-      {children ?? (withHandle ? handleGrip : undefined)}
+      {(state) => (
+        <>
+          <Separator
+            orientation={state.orientation === 'horizontal' ? 'vertical' : 'horizontal'}
+            className="absolute inset-0"
+          />
+          {typeof children === 'function'
+            ? children(state)
+            : (children ?? (withHandle ? handleGrip : undefined))}
+        </>
+      )}
     </SDKResizableHandle>
   );
 }

@@ -3,18 +3,64 @@
 import { MenuTrigger } from '@ui-sdk/react/menu';
 import { Menubar as SDKMenubar } from '@ui-sdk/react/menubar';
 import { mergeProps } from '@ui-sdk/react/primitive';
-import { type ComponentProps, useMemo } from 'react';
+import { cva } from 'class-variance-authority';
+import { type ComponentProps, createContext, useContext, useMemo } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
-import { concentricRadius, partClass, slidingHighlight } from '@/lib/devvarena-ui';
+import {
+  concentricRadius,
+  controlHeights,
+  controlMinHeights,
+  partClass,
+  type StandardControlSize,
+  slidingHighlight,
+} from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
-type MenubarProps = ComponentProps<typeof SDKMenubar>;
+type MenubarOrientation = NonNullable<ComponentProps<typeof SDKMenubar>['orientation']>;
+
+const MenubarContext = createContext<{
+  size: StandardControlSize;
+  orientation: MenubarOrientation;
+}>({ size: 'md', orientation: 'horizontal' });
+
+const menubarVariants = cva(
+  [
+    'not-prose relative isolate inline-flex w-fit max-w-full shrink-0 items-stretch gap-0.5',
+    'rounded-lg border border-border bg-background p-0.5 text-foreground shadow-sm [--concentric-inset:0.125rem]',
+    'data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
+  ],
+  {
+    variants: {
+      size: {
+        xs: controlHeights.xs,
+        sm: controlHeights.sm,
+        md: controlHeights.md,
+        lg: controlHeights.lg,
+      } satisfies Record<StandardControlSize, string>,
+    },
+    defaultVariants: { size: 'md' },
+  },
+);
+
+type MenubarProps = ComponentProps<typeof SDKMenubar> & {
+  size?: StandardControlSize;
+};
+
 type MenubarTriggerProps = ComponentProps<typeof MenuTrigger> & {
-  size?: ButtonProps['size'];
+  size?: StandardControlSize;
   variant?: ButtonProps['variant'];
 };
 
-function Menubar({ className, children, ref, disabled, ...props }: MenubarProps) {
+function Menubar({
+  size = 'md',
+  orientation = 'horizontal',
+  className,
+  children,
+  ref,
+  disabled,
+  ...props
+}: MenubarProps) {
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector: '[data-slot=menu-trigger]:not([aria-disabled=true]):not([data-open])',
     disabled,
@@ -23,33 +69,37 @@ function Menubar({ className, children, ref, disabled, ...props }: MenubarProps)
     () => (ref ? mergeProps({ ref: containerRef }, { ref }).ref : containerRef),
     [containerRef, ref],
   );
+  const contextValue = useMemo(() => ({ size, orientation }), [size, orientation]);
 
   return (
-    <SDKMenubar
-      {...props}
-      ref={barRef}
-      disabled={disabled}
-      className={partClass(
-        'not-prose relative isolate inline-flex max-w-full flex-wrap gap-1 rounded-lg border border-border bg-background p-1 text-foreground shadow-sm [--concentric-inset:0.25rem] data-[orientation=vertical]:flex-col',
-        className,
-      )}
-    >
-      {(state) => (
-        <>
-          <span aria-hidden="true" className={slidingHighlight} style={highlightStyle} />
-          {typeof children === 'function' ? children(state) : children}
-        </>
-      )}
-    </SDKMenubar>
+    <MenubarContext value={contextValue}>
+      <SDKMenubar
+        {...props}
+        ref={barRef}
+        orientation={orientation}
+        disabled={disabled}
+        data-size={size}
+        className={partClass(menubarVariants({ size }), className)}
+      >
+        {(state) => (
+          <>
+            <span aria-hidden="true" className={slidingHighlight} style={highlightStyle} />
+            {typeof children === 'function' ? children(state) : children}
+          </>
+        )}
+      </SDKMenubar>
+    </MenubarContext>
   );
 }
 
 function MenubarTrigger({
-  size = 'md',
+  size: sizeProp,
   variant = 'ghost',
   className,
   ...props
 }: MenubarTriggerProps) {
+  const { size: barSize, orientation } = useContext(MenubarContext);
+  const size = sizeProp ?? barSize;
   return (
     <MenuTrigger
       {...props}
@@ -58,7 +108,8 @@ function MenubarTrigger({
       className={partClass(
         buttonVariants({ size, variant }),
         concentricRadius,
-        'relative z-10 justify-start',
+        'relative z-10 h-full min-h-0 justify-start',
+        orientation === 'vertical' && cn('h-auto w-full', controlMinHeights[size]),
         variant === 'ghost' && 'hover:bg-transparent data-open:bg-muted',
         className,
       )}

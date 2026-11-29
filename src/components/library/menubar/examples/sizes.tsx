@@ -20,10 +20,10 @@ function MenubarSizesDemo() {
 
   return (
     <ExampleSizeLayout label="Menu Bar size" size={size} onSizeChange={setSize}>
-      <Menubar aria-label="Workspace menus">
+      <Menubar size={size} aria-label="Workspace menus">
         {menus.map(({ name, actions }) => (
           <MenubarMenu key={name} size={size}>
-            <MenubarTrigger size={size}>{name}</MenubarTrigger>
+            <MenubarTrigger>{name}</MenubarTrigger>
             <MenubarContent>
               {actions.map((action) => (
                 <MenubarItem key={action} value={action}>

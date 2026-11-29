@@ -6,11 +6,13 @@ description: Resize, collapse, and save split panel layouts with pointer and key
 import { ExamplePreview } from '@/components/preview/example-preview';
 import { ExampleSource } from '@/components/preview/example-source';
 import { ResizableDemo } from '@/components/library/resizable/examples/demo';
+import { ResizableCollapsibleSidebarDemo } from '@/components/library/resizable/examples/collapsible-sidebar';
 import { ResizableSavedLayoutDemo } from '@/components/library/resizable/examples/saved-layout';
 import { ResizableControlledDemo } from '@/components/library/resizable/examples/controlled';
 
 <ExamplePreview name="Resizable" installation={<ComponentSetup name="resizable" />} examples={[
   { id: 'default', title: 'Default', description: 'Resize the file pane, editor, and terminal in a nested workspace.', preview: <ResizableDemo />, code: <ExampleSource file="src/components/library/resizable/examples/demo.tsx" /> },
+  { id: 'collapsible-sidebar', title: 'Collapsible icon rail', description: 'Drag the sidebar past its minimum width—or press Enter on the divider—to collapse it into an icon-only rail.', preview: <ResizableCollapsibleSidebarDemo />, code: <ExampleSource file="src/components/library/resizable/examples/collapsible-sidebar.tsx" /> },
   { id: 'saved-layout', title: 'Saved layout', description: 'Collapse or restore the reading outline and keep the split after reloading.', preview: <ResizableSavedLayoutDemo />, code: <ExampleSource file="src/components/library/resizable/examples/saved-layout.tsx" /> },
   { id: 'controlled', title: 'Controlled layout', description: 'Compare two panes, see the committed width, and lock the divider when needed.', preview: <ResizableControlledDemo />, code: <ExampleSource file="src/components/library/resizable/examples/controlled.tsx" /> },
 ]}>

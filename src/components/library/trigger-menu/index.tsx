@@ -72,7 +72,7 @@ function TriggerMenuContent({
       ref={contentRef}
       sideOffset={sideOffset}
       className={partClass(
-        'relative isolate z-50 min-w-[min(11rem,var(--available-width,100vw))] max-w-[min(22rem,var(--available-width,100vw))] [--trigger-menu-list-height:var(--available-height)] origin-(--transform-origin) rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-sm transition-[opacity,scale,filter] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-starting-style:blur-[3px] motion-safe:data-ending-style:scale-[0.98] motion-safe:data-ending-style:blur-[3px] motion-reduce:transition-none [&_[data-slot=trigger-menu-item]]:relative [&_[data-slot=trigger-menu-item]]:z-10',
+        'not-prose relative isolate z-50 min-w-[min(11rem,var(--available-width,100vw))] max-w-[min(22rem,var(--available-width,100vw))] [--trigger-menu-list-height:var(--available-height)] origin-(--transform-origin) rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-sm transition-[opacity,scale,filter] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-starting-style:blur-[3px] motion-safe:data-ending-style:scale-[0.98] motion-safe:data-ending-style:blur-[3px] motion-reduce:transition-none [&_[data-slot=trigger-menu-item]]:relative [&_[data-slot=trigger-menu-item]]:z-10',
         className,
       )}
     >
@@ -133,9 +133,11 @@ function TriggerMenuHint({ className, ...props }: ComponentProps<typeof SDKTrigg
   );
 }
 
+const defaultSeparator = <Separator />;
+
 function TriggerMenuSeparator({
   className,
-  render = <Separator />,
+  render = defaultSeparator,
   ...props
 }: ComponentProps<typeof SDKTriggerMenuSeparator>) {
   return (

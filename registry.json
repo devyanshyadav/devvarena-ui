@@ -836,6 +836,7 @@
       "description": "Resize, collapse, and save split panel layouts with pointer and keyboard controls.",
       "files": [
         "src/components/library/resizable/index.tsx",
+        "src/components/library/separator/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [

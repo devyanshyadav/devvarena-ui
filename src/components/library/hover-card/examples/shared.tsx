@@ -34,7 +34,7 @@ function HoverCardSharedDemo() {
 
   return (
     <HoverCard controller={controller} delay={200} closeDelay={120}>
-      <div className="flex flex-wrap justify-center gap-4 text-sm">
+      <div className="flex flex-wrap flex-col justify-center gap-4 text-sm">
         {resources.map((resource) => (
           <HoverCardTrigger
             key={resource.href}
@@ -46,7 +46,7 @@ function HoverCardSharedDemo() {
           </HoverCardTrigger>
         ))}
       </div>
-      <HoverCardContent<Resource> side="top" align="center">
+      <HoverCardContent<Resource> side="left" align="center">
         {({ payload }) =>
           payload && (
             <>
