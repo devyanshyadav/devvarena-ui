@@ -8,32 +8,41 @@ import {
   MeterValue as SDKMeterValue,
 } from '@ui-sdk/react/meter';
 import { cva } from 'class-variance-authority';
-import type { ComponentProps } from 'react';
+import { type ComponentProps, createContext, useContext } from 'react';
 import { ValueTransition } from '@/hooks/use-value-transition';
-import { controlTextSizes, partClass, type StandardControlSize } from '@/lib/devvarena-ui';
+import {
+  controlTextSizes,
+  partClass,
+  type StandardControlSize,
+  trackHeights,
+} from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const meterVariants = cva('grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2', {
   variants: {
     size: {
-      xs: `${controlTextSizes.xs} [--meter-track-height:0.25rem]`,
-      sm: `${controlTextSizes.sm} [--meter-track-height:0.375rem]`,
-      md: `${controlTextSizes.md} [--meter-track-height:0.5rem]`,
-      lg: `${controlTextSizes.lg} [--meter-track-height:0.75rem]`,
+      xs: controlTextSizes.xs,
+      sm: controlTextSizes.sm,
+      md: controlTextSizes.md,
+      lg: controlTextSizes.lg,
     } satisfies Record<StandardControlSize, string>,
   },
   defaultVariants: { size: 'md' },
 });
 
+const MeterSizeContext = createContext<StandardControlSize>('md');
+
 type MeterProps = ComponentProps<typeof SDKMeter> & { size?: StandardControlSize };
 
 function Meter({ size = 'md', className, ...props }: MeterProps) {
   return (
-    <SDKMeter
-      {...props}
-      data-size={size}
-      className={partClass(meterVariants({ size }), className)}
-    />
+    <MeterSizeContext value={size}>
+      <SDKMeter
+        {...props}
+        data-size={size}
+        className={partClass(meterVariants({ size }), className)}
+      />
+    </MeterSizeContext>
   );
 }
 
@@ -62,11 +71,13 @@ function MeterValue({ className, children, ...props }: ComponentProps<typeof SDK
 }
 
 function MeterTrack({ className, ...props }: ComponentProps<typeof SDKMeterTrack>) {
+  const size = useContext(MeterSizeContext);
   return (
     <SDKMeterTrack
       {...props}
       className={partClass(
-        'col-span-full h-(--meter-track-height) w-full overflow-hidden rounded-lg bg-muted shadow-inner',
+        'col-span-full w-full overflow-hidden rounded-lg bg-muted shadow-inner',
+        trackHeights[size],
         className,
       )}
     />

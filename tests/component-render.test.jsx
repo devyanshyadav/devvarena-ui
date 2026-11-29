@@ -1104,53 +1104,51 @@ describe('field input native and label contracts', () => {
     expect(html).toContain('value="alex@example.com"');
     expect(html).toContain('required');
     expect(html).toContain('size="30"');
-    const optional = render(<Input label="Optional" />);
+    const optional = render(<Input aria-label="Optional" />);
     expect(optional).not.toContain('required');
     expect(optional).not.toContain('autoComplete="off"');
   });
-  test('identical labels have unique associations and descriptions retain caller ids', async () => {
+  test('composed labels retain distinct associations and descriptions retain caller ids', async () => {
     const { Input } = await import('../src/components/library/input');
+    const { Label } = await import('../src/components/library/label');
     const html = render(
       <>
-        <Input label="Name" description="First helper" aria-describedby="external-help" />
-        <Input label="Name" description="Second helper" />
+        <Label htmlFor="first-name">Name</Label>
+        <Input id="first-name" description="First helper" aria-describedby="external-help" />
+        <Label htmlFor="second-name">Name</Label>
+        <Input id="second-name" description="Second helper" />
       </>,
     );
-    const labels = [...html.matchAll(/for="([^"]+)"/g)].map((match) => match[1]);
-    expect(labels).toHaveLength(2);
-    expect(labels[0]).not.toBe(labels[1]);
-    for (const label of labels) expect(html).toContain(`id="${label}"`);
-    expect(html).toContain('aria-describedby="external-help ');
+    for (const id of ['first-name', 'second-name']) {
+      expect(html).toContain(`for="${id}"`);
+      expect(html).toContain(`id="${id}"`);
+      expect(html).toContain(`id="${id}-description"`);
+    }
+    expect(html).toContain('aria-describedby="external-help first-name-description"');
     expect(html).toContain('First helper');
     expect(html).toContain('Second helper');
   });
-  test('animated labels keep one complete accessible string and native non-text types use a standard label', async () => {
+  test('composed wave labels preserve accessible text and native input props', async () => {
     const { Input } = await import('../src/components/library/input');
-    const wave = render(
-      <Input
-        id="wave-field"
-        label="Team 👩‍💻"
-        variant="wave"
-        value="Studio"
-        readOnly
-        waveDelay={999}
-      />,
+    const { Label } = await import('../src/components/library/label');
+    const html = render(
+      <>
+        <Label htmlFor="team" variant="wave" waveDelay={999}>
+          Team 👩‍💻
+        </Label>
+        <Input id="team" value="Studio" readOnly />
+      </>,
     );
-    const controlId = wave.match(/<input[^>]*\sid="([^"]+)"/)?.[1];
-    expect(controlId).toBeDefined();
-    expect(wave).toContain(`for="${controlId}"`);
-    expect(wave).toContain('class="sr-only">Team 👩‍💻</span>');
-    expect(wave).toContain('aria-hidden="true"');
-    expect(wave).toContain('readOnly');
-    expect(wave).not.toContain('waveDelay=');
-    const date = render(<Input id="date-field" label="Start date" variant="wave" type="date" />);
-    const dateControlId = date.match(/<input[^>]*\sid="([^"]+)"/)?.[1];
-    expect(date).toContain(`for="${dateControlId}"`);
-    expect(date).not.toContain('placeholder=" "');
+    expect(html).toContain('for="team"');
+    expect(html).toContain('id="team"');
+    expect(html).toContain('class="sr-only">Team 👩‍💻</span>');
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain('readOnly');
+    expect(html).not.toContain('waveDelay=');
   });
   test('all surfaces preserve disabled, invalid, custom names and input versus container props', async () => {
     const { Input } = await import('../src/components/library/input');
-    for (const variant of ['default', 'outline', 'ghost', 'underline']) {
+    for (const variant of ['filled', 'outline', 'ghost', 'underline']) {
       const html = render(
         <Input
           variant={variant}
@@ -1168,7 +1166,7 @@ describe('field input native and label contracts', () => {
       expect(html).toContain('disabled');
       expect(html).toContain('name="query"');
       expect(html).not.toContain('containerProps=');
-      expect(html).not.toContain('variant=');
+      expect(html).not.toMatch(/\svariant=/);
     }
   });
 });

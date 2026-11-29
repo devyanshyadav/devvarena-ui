@@ -10,7 +10,12 @@ import {
 import { cva } from 'class-variance-authority';
 import { type ComponentProps, createContext, useContext, useMemo } from 'react';
 import { ValueTransition } from '@/hooks/use-value-transition';
-import { controlTextSizes, partClass, type StandardControlSize } from '@/lib/devvarena-ui';
+import {
+  controlTextSizes,
+  partClass,
+  type StandardControlSize,
+  trackHeights,
+} from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const progressIndeterminateKeyframes =
@@ -21,24 +26,23 @@ const progressStyles = cva(
   {
     variants: {
       size: {
-        xs: [
-          controlTextSizes.xs,
-          '[--progress-track-height:0.25rem] [--progress-ring-size:3.5rem]',
-        ],
-        sm: [
-          controlTextSizes.sm,
-          '[--progress-track-height:0.375rem] [--progress-ring-size:4.25rem]',
-        ],
-        md: [controlTextSizes.md, '[--progress-track-height:0.5rem] [--progress-ring-size:5rem]'],
-        lg: [controlTextSizes.lg, '[--progress-track-height:0.75rem] [--progress-ring-size:6rem]'],
-      } satisfies Record<StandardControlSize, string[]>,
+        xs: controlTextSizes.xs,
+        sm: controlTextSizes.sm,
+        md: controlTextSizes.md,
+        lg: controlTextSizes.lg,
+      } satisfies Record<StandardControlSize, string>,
     },
     defaultVariants: { size: 'md' },
   },
 );
 
 type ProgressVariant = 'linear' | 'segmented' | 'circular';
-const ProgressContext = createContext<{ variant: ProgressVariant; showValueMarker: boolean }>({
+const ProgressContext = createContext<{
+  variant: ProgressVariant;
+  showValueMarker: boolean;
+  size: StandardControlSize;
+}>({
+  size: 'md',
   variant: 'linear',
   showValueMarker: false,
 });
@@ -56,7 +60,10 @@ function Progress({
   className,
   ...props
 }: ProgressProps) {
-  const context = useMemo(() => ({ variant, showValueMarker }), [variant, showValueMarker]);
+  const context = useMemo(
+    () => ({ variant, showValueMarker, size }),
+    [variant, showValueMarker, size],
+  );
   return (
     <ProgressContext value={context}>
       <SDKProgress
@@ -93,7 +100,7 @@ function ProgressValue({ className, children, ...props }: ComponentProps<typeof 
 type ProgressTrackProps = ComponentProps<typeof SDKProgressTrack> & { segments?: number };
 
 function ProgressTrack({ className, children, segments = 6, ...props }: ProgressTrackProps) {
-  const { variant, showValueMarker } = useContext(ProgressContext);
+  const { variant, showValueMarker, size } = useContext(ProgressContext);
   const circular = variant === 'circular';
   const segmented = variant === 'segmented';
   const count = Number.isFinite(segments) ? Math.min(100, Math.max(1, Math.round(segments))) : 6;
@@ -103,9 +110,10 @@ function ProgressTrack({ className, children, segments = 6, ...props }: Progress
       {...props}
       className={partClass(
         'relative col-span-full min-w-0',
-        circular ? 'size-(--progress-ring-size)' : 'w-full',
+        circular ? 'size-[5.5em]' : 'w-full',
         showValueMarker && markerSpacing,
-        !segmented && !circular && 'h-(--progress-track-height) rounded-lg bg-muted shadow-inner',
+        !segmented && !circular && trackHeights[size],
+        !segmented && !circular && 'rounded-lg bg-muted shadow-inner',
         className,
       )}
     >
@@ -156,6 +164,7 @@ function ProgressValueMarker({ inlinePosition }: { inlinePosition?: number }) {
 }
 
 function CircularProgress({ percent }: { percent: number | null }) {
+  const { size } = useContext(ProgressContext);
   const arcPercent = percent ?? 28;
 
   return (
@@ -168,18 +177,26 @@ function CircularProgress({ percent }: { percent: number | null }) {
         )}
       >
         <svg aria-hidden="true" viewBox="0 0 40 40" className="block size-full -rotate-90">
-          <circle cx="20" cy="20" r="17" fill="none" strokeWidth="4" className="stroke-muted" />
           <circle
             cx="20"
             cy="20"
             r="17"
             fill="none"
-            strokeWidth="4"
+            vectorEffect="non-scaling-stroke"
+            className={cn('stroke-muted', trackHeights[size])}
+          />
+          <circle
+            cx="20"
+            cy="20"
+            r="17"
+            fill="none"
+            vectorEffect="non-scaling-stroke"
             strokeLinecap="round"
             pathLength="100"
             strokeDasharray="100"
             strokeDashoffset={100 - arcPercent}
             className={cn(
+              trackHeights[size],
               'stroke-primary transition-[stroke-dashoffset,opacity] duration-300 ease-out motion-reduce:transition-none',
               percent === 0 && 'opacity-0',
             )}
@@ -195,6 +212,7 @@ function CircularProgress({ percent }: { percent: number | null }) {
 }
 
 function SegmentedProgress({ count, percent }: { count: number; percent: number | null }) {
+  const { size } = useContext(ProgressContext);
   return (
     <span
       aria-hidden="true"
@@ -212,7 +230,10 @@ function SegmentedProgress({ count, percent }: { count: number; percent: number 
           <span
             // biome-ignore lint/suspicious/noArrayIndexKey: Segments are fixed indexed positions in a progress scale.
             key={index}
-            className="relative h-(--progress-track-height) min-w-0 flex-1 overflow-hidden rounded-lg bg-muted shadow-inner"
+            className={cn(
+              'relative min-w-0 flex-1 overflow-hidden rounded-lg bg-muted shadow-inner',
+              trackHeights[size],
+            )}
           >
             <span
               style={{ transform: `scaleX(${fill})` }}

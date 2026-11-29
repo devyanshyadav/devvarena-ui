@@ -53,7 +53,7 @@ export const controlTextSizes = {
   lg: 'text-base',
 } as const satisfies Record<StandardControlSize, string>;
 
-/** Compact control heights (`1.25rem / 1.3rem / 1.625rem / 1.75rem`), one step smaller than standard, for switches and compact controls. */
+/** Compact control heights; shared with compact minimum heights. */
 export const compactControlHeights = {
   xs: 'h-[1.3rem]',
   sm: 'h-[1.35rem]',
@@ -61,7 +61,7 @@ export const compactControlHeights = {
   lg: 'h-[1.6rem]',
 } as const satisfies Record<StandardControlSize, string>;
 
-/** Compact minimum control heights (`1rem / 1.25rem / 1.5rem / 1.75rem`) for badges and tooltips. */
+/** Compact minimum heights for expandable badges and tooltips. */
 export const compactControlMinHeights = {
   xs: 'min-h-[1.3rem]',
   sm: 'min-h-[1.35rem]',
@@ -69,7 +69,14 @@ export const compactControlMinHeights = {
   lg: 'min-h-[1.6rem]',
 } as const satisfies Record<StandardControlSize, string>;
 
-/** Universal keyboard focus + invalid ring/border styles shared across controls. */
+/** Shared track heights for Meter and Progress (`4px / 6px / 8px / 12px`). */
+export const trackHeights = {
+  xs: 'h-1 [stroke-width:--spacing(1)]',
+  sm: 'h-1.5 [stroke-width:--spacing(1.5)]',
+  md: 'h-2 [stroke-width:--spacing(2)]',
+  lg: 'h-3 [stroke-width:--spacing(3)]',
+} as const satisfies Record<StandardControlSize, string>;
+
 export const focusRing =
   'touch-manipulation outline-none focus-visible:border-ring/30 transition-ring focus-visible:ring-3 focus-visible:ring-ring/15 focus-visible:brightness-[0.97] dark:focus-visible:brightness-[1.15] has-[:focus-visible]:border-ring/30 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/15 has-[:focus-visible]:brightness-[0.97] dark:has-[:focus-visible]:brightness-[1.15] data-active:border-ring/30 data-active:ring-3 data-active:ring-ring/15 data-active:brightness-[0.97] dark:data-active:brightness-[1.15] data-open:border-ring/30 data-open:ring-3 data-open:ring-ring/15 data-open:brightness-[0.97] dark:data-open:brightness-[1.15] data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/25 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/25 has-[[data-invalid]]:border-destructive has-[[data-invalid]]:ring-3 has-[[data-invalid]]:ring-destructive/25 group-aria-invalid/control:border-destructive group-aria-invalid/control:ring-3 group-aria-invalid/control:ring-destructive/25 group-data-invalid/control:border-destructive group-data-invalid/control:ring-3 group-data-invalid/control:ring-destructive/25 group-has-[input[aria-invalid=true]]/control:border-destructive group-has-[input[aria-invalid=true]]/control:ring-3 group-has-[input[aria-invalid=true]]/control:ring-destructive/25 hover:brightness-[0.97] dark:hover:brightness-[1.15]';
 
@@ -102,20 +109,6 @@ export const textFieldLayout = {
   floatingUnderlineIcon: 'start-6',
 } as const;
 
-export const textFieldLabelSegmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
-
-/** Clamps per-grapheme wave delay (ms) so total staggering stays within 300ms. */
-export function clampWaveDelay(waveDelay: number, count: number): number {
-  return Math.max(
-    0,
-    Math.min(Number.isFinite(waveDelay) ? waveDelay : 24, 80, 300 / Math.max(1, count - 1)),
-  );
-}
-
-/** Shared scale/color transition for floating labels inside a `group/field` wrapper. */
-export const textFieldLabelMotion =
-  'inline-block origin-left backdrop-blur-xs transition-[scale,color] duration-200 ease-out group-has-[input:focus]/field:scale-85 group-has-[input:not(:placeholder-shown)]/field:scale-85 rtl:origin-right motion-reduce:transition-none';
-
 /** Resolves start/end padding for a text field when a leading or trailing icon is present. */
 export function getTextFieldIconPadding(iconPosition: 'start' | 'end', underline: boolean): string {
   if (iconPosition === 'start') {
@@ -123,7 +116,3 @@ export function getTextFieldIconPadding(iconPosition: 'start' | 'end', underline
   }
   return underline ? textFieldLayout.underlinePadEnd : textFieldLayout.padEnd;
 }
-
-/** Shared per-grapheme ripple transition for wave labels inside a `group/field` wrapper. */
-export const textFieldWaveMotion =
-  'inline-block origin-left backdrop-blur-xs transition-[translate,scale,color] duration-200 ease-out group-has-[input:focus]/field:-translate-y-5 group-has-[input:focus]/field:scale-85 group-has-[input:focus]/field:text-primary group-has-[input:not(:placeholder-shown)]/field:-translate-y-5 group-has-[input:not(:placeholder-shown)]/field:scale-85 group-has-[input[aria-invalid=true]]/field:text-destructive rtl:origin-right motion-reduce:transition-none';
