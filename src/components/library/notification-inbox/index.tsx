@@ -12,7 +12,6 @@ import {
   selects,
 } from '@ui-sdk/core';
 import { createParts, type PartProps, usePart } from '@ui-sdk/react/primitive';
-import { ScrollArea, ScrollAreaViewport } from '@ui-sdk/react/scroll-area';
 import { cva } from 'class-variance-authority';
 import { ChevronLeft } from 'lucide-react';
 import { type ComponentProps, createContext, type ReactNode, useContext, useId } from 'react';
@@ -189,7 +188,7 @@ function NotificationInbox({ size = 'md', className, ...props }: NotificationInb
         data-slot="notification-inbox"
         data-size={size}
         className={cn(
-          'relative isolate w-full min-w-0 rounded-lg border border-border bg-popover text-card-foreground shadow-sm',
+          'relative isolate flex w-full min-w-0 flex-col rounded-lg border border-border bg-popover text-card-foreground shadow-sm',
           surfacePadding,
           inboxSurfaceSizes({ size }),
           className,
@@ -214,7 +213,7 @@ function NotificationInboxHeader({
       className={cn(
         surfaceHeaderRadius,
         surfaceRegionInset,
-        'relative [&.sticky]:top-1 flex flex-wrap items-center justify-between gap-2 bg-muted pb-2',
+        'relative shrink-0 [&.sticky]:top-1 flex flex-wrap items-center justify-between gap-2 bg-muted pb-2',
         className,
       )}
     >
@@ -357,7 +356,7 @@ function NotificationInboxFooter({
       className={cn(
         surfaceFooterRadius,
         surfaceRegionInset,
-        'relative [&.sticky]:bottom-1 flex flex-wrap items-center justify-between gap-2 text-muted-foreground',
+        'relative shrink-0 [&.sticky]:bottom-1 flex flex-wrap items-center justify-between gap-2 text-muted-foreground',
         controlTextSizes[size],
         className,
       )}
@@ -369,12 +368,12 @@ function NotificationInboxFooter({
 }
 
 function NotificationInboxTabs<Value extends string>({ className, ...props }: TabsProps<Value>) {
-  return <Tabs {...props} className={partClass('block', className)} />;
+  return <Tabs {...props} className={partClass('flex min-h-0 flex-1 flex-col gap-0', className)} />;
 }
 
 function NotificationInboxViewport({ className, ...props }: ComponentProps<typeof TabsViewport>) {
   const size = useContext(InboxSizeContext);
-  return <TabsViewport {...props} data-size={size} className={cn('min-w-0', className)} />;
+  return <TabsViewport {...props} data-size={size} className={cn('min-h-0 min-w-0', className)} />;
 }
 
 function NotificationInboxTabList({ className, ...props }: Omit<TabsListProps, 'variant'>) {
@@ -385,7 +384,7 @@ function NotificationInboxTabList({ className, ...props }: Omit<TabsListProps, '
       variant="connected"
       size={size}
       className={partClass(
-        'w-full flex-1 rounded-none border-0 bg-transparent shadow-none',
+        'w-full shrink-0 rounded-none border-0 bg-transparent shadow-none',
         className,
       )}
     />
@@ -416,37 +415,36 @@ function NotificationInboxList({
   });
 
   return (
-    <ScrollArea className="relative min-w-0">
-      <ScrollAreaViewport
-        role="region"
-        aria-label="Scrollable notifications"
-        {...viewportProps}
-        ref={containerRef}
-        data-slot="notification-inbox-viewport"
-        className={cn(
-          'scroll-fade relative isolate max-h-[min(26rem,55dvh)] overflow-y-auto overscroll-contain outline-none [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]',
-          viewportProps?.className,
-        )}
-      >
-        {slidingHighlight && (
-          <span
-            aria-hidden="true"
-            data-slot="notification-inbox-highlight"
-            style={highlightStyle}
-            className={slidingHighlightClass}
+    // biome-ignore lint/a11y/useSemanticElements: This named scroll viewport preserves the public div props and ref contract.
+    <div
+      role="region"
+      aria-label="Scrollable notifications"
+      {...viewportProps}
+      ref={containerRef}
+      data-slot="notification-inbox-viewport"
+      className={cn(
+        'scroll-fade relative isolate max-h-[min(26rem,55dvh)] overflow-y-auto overscroll-contain outline-none [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]',
+        viewportProps?.className,
+      )}
+    >
+      {slidingHighlight && (
+        <span
+          aria-hidden="true"
+          data-slot="notification-inbox-highlight"
+          style={highlightStyle}
+          className={slidingHighlightClass}
+        />
+      )}
+      <SwipeListScope value={true}>
+        <SwipeParts.Root>
+          <ul
+            {...props}
+            data-slot="notification-inbox-list"
+            className={cn('m-0 list-none space-y-1 p-0 py-1', className)}
           />
-        )}
-        <SwipeListScope value={true}>
-          <SwipeParts.Root>
-            <ul
-              {...props}
-              data-slot="notification-inbox-list"
-              className={cn('m-0 list-none space-y-1 p-0 py-1', className)}
-            />
-          </SwipeParts.Root>
-        </SwipeListScope>
-      </ScrollAreaViewport>
-    </ScrollArea>
+        </SwipeParts.Root>
+      </SwipeListScope>
+    </div>
   );
 }
 

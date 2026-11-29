@@ -1,8 +1,10 @@
 'use client';
 
 import { Slider, SliderControl, SliderThumb, SliderTrack } from '@ui-sdk/react/slider';
-import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { RotateCcw } from 'lucide-react';
+import { Fragment, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { DocsThemeControls } from '@/components/docs/docs-header-actions';
+import { Button } from '@/components/library/button';
 import { DvMonitor, DvPhone, DvTablet } from '@/components/library/dv-icons';
 import { Separator } from '@/components/library/separator';
 import { Tabs, TabsList, TabsTab, TabsTabIcon, TabsTabLabel } from '@/components/library/tabs';
@@ -56,6 +58,7 @@ export function PreviewFrame({
   const stageId = useId();
   const stageRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(100);
+  const [revision, setRevision] = useState(0);
   const activeViewport = size <= 25 ? 'mobile' : size <= 65 ? 'tablet' : 'desktop';
   const frameWidth = `calc(min(390px, 100%) + (100% - min(390px, 100%)) * ${size / 100})`;
 
@@ -111,6 +114,7 @@ export function PreviewFrame({
         </Tabs>
         <div className="flex items-center gap-2" data-agent-hidden="">
           {usage}
+
           <PreviewAgentButton stageRef={stageRef} title={title} />
           <DocsThemeControls stageRef={stageRef} />
         </div>
@@ -124,9 +128,23 @@ export function PreviewFrame({
           onPointerDownCapture={syncStageWidth}
           onTouchStartCapture={syncStageWidth}
           onFocusCapture={syncStageWidth}
-          className="example-stage overflow-hidden rounded-lg bg-background text-foreground ring-1 ring-border group-data-dragging/preview:pointer-events-none group-data-dragging/preview:select-none"
+          className="example-stage relative overflow-hidden rounded-lg bg-background text-foreground ring-1 ring-border group-data-dragging/preview:pointer-events-none group-data-dragging/preview:select-none"
         >
-          {children}
+          <Fragment key={revision}>{children}</Fragment>
+          <Button
+            className="absolute end-2 top-2 z-20 text-muted-foreground"
+            data-agent-hidden=""
+            variant="ghost"
+            size="icon-xs"
+            aria-label={`Reload ${title} preview`}
+            title="Reload preview"
+            onClick={() => {
+              syncStageWidth();
+              setRevision((value) => value + 1);
+            }}
+          >
+            <RotateCcw aria-hidden="true" />
+          </Button>
         </div>
         <SliderControl className="pointer-events-none absolute inset-y-0 start-[min(390px,100%)] end-0 hidden sm:block">
           <SliderTrack className="relative size-full">

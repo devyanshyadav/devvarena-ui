@@ -40,7 +40,7 @@ import {
   NotificationInboxTitle,
   NotificationInboxViewport,
 } from '@/components/library/notification-inbox';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/library/popover';
+import { Popover, PopoverBody, PopoverContent, PopoverTrigger } from '@/components/library/popover';
 import { Separator } from '@/components/library/separator';
 
 type Notice = {
@@ -152,7 +152,7 @@ export function NotificationInboxPopoverDemo() {
         </Button>
       </NotificationInboxHeader>
       <NotificationInboxTabs value={tab} onValueChange={(value) => setTab(String(value))}>
-        <div className="flex items-center bg-muted/70">
+        <div className="flex items-center bg-muted">
           <NotificationInboxTabList aria-label="Notification views" className="min-w-0 flex-1">
             {['inbox', 'general', 'archived'].map((view) => (
               <NotificationInboxTab key={view} value={view}>
@@ -203,157 +203,162 @@ export function NotificationInboxPopoverDemo() {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        <NotificationInboxViewport slide>
-          {['inbox', 'general', 'archived'].map((view) => {
-            const visible = notices.filter(
-              (notice) =>
-                (view === 'archived'
-                  ? notice.archived
-                  : !notice.archived && notice.category === view) &&
-                (filter === 'all' || (filter === 'unread' ? notice.unread : !notice.unread)),
-            );
-            return (
-              <NotificationInboxPanel key={view} value={view}>
-                {visible.length ? (
-                  <NotificationInboxList aria-label={`${view} notifications`}>
-                    {visible.map((notice) => {
-                      const content = (
-                        <>
-                          <span className="relative shrink-0" aria-hidden="true">
-                            <NotificationInboxAvatar>{notice.initials}</NotificationInboxAvatar>
-                            {notice.unread && (
-                              <span className="absolute -bottom-0.5 -end-0.5 size-2.5 rounded-full bg-primary ring-2 ring-card" />
-                            )}
-                          </span>
-                          <NotificationInboxContent>
-                            <p className="m-0 text-sm leading-relaxed">
-                              <span className="font-semibold">{notice.actor}</span> {notice.text}
-                            </p>
-                            <NotificationInboxMetadata>
-                              <time dateTime={notice.datetime}>{notice.time}</time> ·{' '}
-                              {notice.workspace}
-                            </NotificationInboxMetadata>
-                            {notice.invitation === 'pending' && (
-                              <NotificationInboxActions>
-                                <Button
-                                  variant="outline"
+        <PopoverBody className="p-0">
+          <NotificationInboxViewport slide>
+            {['inbox', 'general', 'archived'].map((view) => {
+              const visible = notices.filter(
+                (notice) =>
+                  (view === 'archived'
+                    ? notice.archived
+                    : !notice.archived && notice.category === view) &&
+                  (filter === 'all' || (filter === 'unread' ? notice.unread : !notice.unread)),
+              );
+              return (
+                <NotificationInboxPanel key={view} value={view}>
+                  {visible.length ? (
+                    <NotificationInboxList
+                      viewportProps={{ className: ' overflow-visible' }}
+                      aria-label={`${view} notifications`}
+                    >
+                      {visible.map((notice) => {
+                        const content = (
+                          <>
+                            <span className="relative shrink-0" aria-hidden="true">
+                              <NotificationInboxAvatar>{notice.initials}</NotificationInboxAvatar>
+                              {notice.unread && (
+                                <span className="absolute -bottom-0.5 -end-0.5 size-2.5 rounded-full bg-primary ring-2 ring-card" />
+                              )}
+                            </span>
+                            <NotificationInboxContent>
+                              <p className="m-0 text-sm leading-relaxed">
+                                <span className="font-semibold">{notice.actor}</span> {notice.text}
+                              </p>
+                              <NotificationInboxMetadata>
+                                <time dateTime={notice.datetime}>{notice.time}</time> ·{' '}
+                                {notice.workspace}
+                              </NotificationInboxMetadata>
+                              {notice.invitation === 'pending' && (
+                                <NotificationInboxActions>
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => {
+                                      update(notice.id, { invitation: 'declined', unread: false });
+                                      setMessage('Invitation declined.');
+                                    }}
+                                  >
+                                    Decline
+                                  </Button>
+                                  <Button
+                                    size="sm"
+                                    onClick={() => {
+                                      update(notice.id, { invitation: 'accepted', unread: false });
+                                      setMessage('Invitation accepted.');
+                                    }}
+                                  >
+                                    Accept
+                                  </Button>
+                                </NotificationInboxActions>
+                              )}
+                              {notice.invitation && notice.invitation !== 'pending' && (
+                                <Badge
                                   size="sm"
-                                  onClick={() => {
-                                    update(notice.id, { invitation: 'declined', unread: false });
-                                    setMessage('Invitation declined.');
-                                  }}
+                                  status={notice.invitation === 'accepted' ? 'success' : 'neutral'}
                                 >
-                                  Decline
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  onClick={() => {
-                                    update(notice.id, { invitation: 'accepted', unread: false });
-                                    setMessage('Invitation accepted.');
-                                  }}
+                                  {notice.invitation === 'accepted' ? 'Accepted' : 'Declined'}
+                                </Badge>
+                              )}
+                            </NotificationInboxContent>
+                            <div className="flex shrink-0 self-stretch items-center">
+                              <DropdownMenu>
+                                <DropdownMenuTrigger
+                                  variant="ghost"
+                                  size="icon-sm"
+                                  aria-label={`More actions for ${notice.actor}'s notification`}
+                                  title="More actions"
                                 >
-                                  Accept
-                                </Button>
-                              </NotificationInboxActions>
-                            )}
-                            {notice.invitation && notice.invitation !== 'pending' && (
-                              <Badge
-                                size="sm"
-                                status={notice.invitation === 'accepted' ? 'success' : 'neutral'}
-                              >
-                                {notice.invitation === 'accepted' ? 'Accepted' : 'Declined'}
-                              </Badge>
-                            )}
-                          </NotificationInboxContent>
-                          <div className="flex shrink-0 self-stretch items-center">
-                            <DropdownMenu>
-                              <DropdownMenuTrigger
-                                variant="ghost"
-                                size="icon-sm"
-                                aria-label={`More actions for ${notice.actor}'s notification`}
-                                title="More actions"
-                              >
-                                <DvDots aria-hidden="true" className="size-5 rotate-90" />
-                              </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end" mobileTitle="Notification actions">
-                                <DropdownMenuItem
-                                  onSelect={() => {
-                                    update(notice.id, { unread: !notice.unread });
-                                    setMessage(
-                                      notice.unread
-                                        ? 'Notification marked as read.'
-                                        : 'Notification marked as unread.',
-                                    );
-                                  }}
-                                >
-                                  <DvCheck aria-hidden="true" />
-                                  {notice.unread ? 'Mark as read' : 'Mark as unread'}
-                                </DropdownMenuItem>
-                                <DropdownMenuItem
-                                  onSelect={() => {
-                                    setArchiving((current) => new Set(current).add(notice.id));
-                                    setMessage(
-                                      notice.archived
-                                        ? 'Notification restored.'
-                                        : 'Notification archived.',
-                                    );
-                                  }}
-                                >
-                                  {notice.archived ? (
-                                    <DvRotateLeft aria-hidden="true" />
-                                  ) : (
-                                    <DvArchive aria-hidden="true" />
-                                  )}
-                                  {notice.archived ? 'Restore to inbox' : 'Archive'}
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            </DropdownMenu>
-                          </div>
-                        </>
-                      );
-                      return (
-                        <NotificationInboxItem
-                          key={notice.id}
-                          unread={notice.unread}
-                          inert={archiving.has(notice.id) || undefined}
-                          data-exiting={archiving.has(notice.id) ? '' : undefined}
-                          className={
-                            archiving.has(notice.id)
-                              ? 'animate-out fade-out slide-out-to-left-full fill-mode-forwards duration-250 ease-in rtl:slide-out-to-right-full motion-reduce:duration-1'
-                              : undefined
-                          }
-                          onAnimationEnd={(event) => {
-                            if (event.target !== event.currentTarget || !archiving.has(notice.id))
-                              return;
-                            update(notice.id, { archived: !notice.archived });
-                            setArchiving((current) => {
-                              const next = new Set(current);
-                              next.delete(notice.id);
-                              return next;
-                            });
-                          }}
-                        >
-                          {content}
-                        </NotificationInboxItem>
-                      );
-                    })}
-                  </NotificationInboxList>
-                ) : (
-                  <NotificationInboxEmpty>
-                    {filter === 'all' ? (
-                      <DvTray className="mx-auto mb-3 w-36" />
-                    ) : (
-                      <DvMagnifier className="mx-auto mb-3 w-36" />
-                    )}
-                    {filter === 'all' ? "You're all caught up." : 'No matching notifications.'}
-                    <br />
-                    No notifications in this view.
-                  </NotificationInboxEmpty>
-                )}
-              </NotificationInboxPanel>
-            );
-          })}
-        </NotificationInboxViewport>
+                                  <DvDots aria-hidden="true" className="size-5 rotate-90" />
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end" mobileTitle="Notification actions">
+                                  <DropdownMenuItem
+                                    onSelect={() => {
+                                      update(notice.id, { unread: !notice.unread });
+                                      setMessage(
+                                        notice.unread
+                                          ? 'Notification marked as read.'
+                                          : 'Notification marked as unread.',
+                                      );
+                                    }}
+                                  >
+                                    <DvCheck aria-hidden="true" />
+                                    {notice.unread ? 'Mark as read' : 'Mark as unread'}
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem
+                                    onSelect={() => {
+                                      setArchiving((current) => new Set(current).add(notice.id));
+                                      setMessage(
+                                        notice.archived
+                                          ? 'Notification restored.'
+                                          : 'Notification archived.',
+                                      );
+                                    }}
+                                  >
+                                    {notice.archived ? (
+                                      <DvRotateLeft aria-hidden="true" />
+                                    ) : (
+                                      <DvArchive aria-hidden="true" />
+                                    )}
+                                    {notice.archived ? 'Restore to inbox' : 'Archive'}
+                                  </DropdownMenuItem>
+                                </DropdownMenuContent>
+                              </DropdownMenu>
+                            </div>
+                          </>
+                        );
+                        return (
+                          <NotificationInboxItem
+                            key={notice.id}
+                            unread={notice.unread}
+                            inert={archiving.has(notice.id) || undefined}
+                            data-exiting={archiving.has(notice.id) ? '' : undefined}
+                            className={
+                              archiving.has(notice.id)
+                                ? 'animate-out fade-out slide-out-to-left-full fill-mode-forwards duration-250 ease-in rtl:slide-out-to-right-full motion-reduce:duration-1'
+                                : undefined
+                            }
+                            onAnimationEnd={(event) => {
+                              if (event.target !== event.currentTarget || !archiving.has(notice.id))
+                                return;
+                              update(notice.id, { archived: !notice.archived });
+                              setArchiving((current) => {
+                                const next = new Set(current);
+                                next.delete(notice.id);
+                                return next;
+                              });
+                            }}
+                          >
+                            {content}
+                          </NotificationInboxItem>
+                        );
+                      })}
+                    </NotificationInboxList>
+                  ) : (
+                    <NotificationInboxEmpty>
+                      {filter === 'all' ? (
+                        <DvTray className="mx-auto mb-3 w-36" />
+                      ) : (
+                        <DvMagnifier className="mx-auto mb-3 w-36" />
+                      )}
+                      {filter === 'all' ? "You're all caught up." : 'No matching notifications.'}
+                      <br />
+                      No notifications in this view.
+                    </NotificationInboxEmpty>
+                  )}
+                </NotificationInboxPanel>
+              );
+            })}
+          </NotificationInboxViewport>
+        </PopoverBody>
       </NotificationInboxTabs>
       <NotificationInboxFooter>
         <span>{`${unread} unread notifications`}</span>

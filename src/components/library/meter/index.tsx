@@ -88,7 +88,10 @@ function MeterIndicator({ className, ...props }: ComponentProps<typeof SDKMeterI
   return (
     <SDKMeterIndicator
       {...props}
-      className={partClass('h-full rounded-lg bg-primary', className)}
+      className={partClass(
+        'h-full origin-left rounded-lg bg-primary transition-[width,scale] duration-500 ease-out rtl:origin-right motion-safe:[@starting-style]:scale-x-0 motion-reduce:transition-none',
+        className,
+      )}
     />
   );
 }
@@ -100,7 +103,10 @@ function MeterBreakdown({ className, ...props }: MeterBreakdownProps) {
     <SDKMeterIndicator
       {...props}
       data-variant="breakdown"
-      className={partClass('flex h-full gap-0.5 rounded-lg', className)}
+      className={partClass(
+        'flex h-full origin-left gap-0.5 rounded-lg transition-[width,scale] duration-500 ease-out rtl:origin-right motion-safe:[@starting-style]:scale-x-0 motion-reduce:transition-none',
+        className,
+      )}
     />
   );
 }
