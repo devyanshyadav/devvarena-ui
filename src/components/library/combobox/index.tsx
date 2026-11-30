@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  ComboboxEmpty,
   Combobox as SDKCombobox,
   ComboboxArrow as SDKComboboxArrow,
   ComboboxChip as SDKComboboxChip,
@@ -10,7 +11,6 @@ import {
   ComboboxClear as SDKComboboxClear,
   ComboboxContent as SDKComboboxContent,
   ComboboxCreate as SDKComboboxCreate,
-  ComboboxEmpty as SDKComboboxEmpty,
   ComboboxGroup as SDKComboboxGroup,
   ComboboxGroupLabel as SDKComboboxGroupLabel,
   ComboboxInput as SDKComboboxInput,
@@ -190,7 +190,10 @@ function ComboboxList({
         )}
         <SDKComboboxList
           {...props}
-          className={partClass('relative grid min-w-0 gap-0.5 p-1', className)}
+          className={partClass(
+            'relative grid min-w-0 gap-0.5 p-1 [&_[data-slot=combobox-empty]:empty]:hidden [&_[data-slot=combobox-empty]:not(:empty)]:px-3 [&_[data-slot=combobox-empty]:not(:empty)]:py-4 [&_[data-slot=combobox-empty]:not(:empty)]:text-center [&_[data-slot=combobox-empty]:not(:empty)]:text-sm [&_[data-slot=combobox-empty]:not(:empty)]:text-muted-foreground',
+            className,
+          )}
         >
           {children}
         </SDKComboboxList>
@@ -332,18 +335,6 @@ function ComboboxGroupLabel({ className, ...props }: ComponentProps<typeof SDKCo
     <SDKComboboxGroupLabel
       {...props}
       className={partClass(comboboxGroupLabelStyles({ size }), className)}
-    />
-  );
-}
-
-function ComboboxEmpty({ className, ...props }: ComponentProps<typeof SDKComboboxEmpty>) {
-  return (
-    <SDKComboboxEmpty
-      {...props}
-      className={partClass(
-        'px-3 py-4 text-center text-sm text-muted-foreground empty:hidden',
-        className,
-      )}
     />
   );
 }

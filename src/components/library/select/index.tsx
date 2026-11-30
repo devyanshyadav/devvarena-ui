@@ -10,7 +10,6 @@ import {
   SelectArrow as SDKSelectArrow,
   SelectClear as SDKSelectClear,
   SelectContent as SDKSelectContent,
-  SelectEmpty as SDKSelectEmpty,
   SelectGroup as SDKSelectGroup,
   SelectGroupLabel as SDKSelectGroupLabel,
   SelectInput as SDKSelectInput,
@@ -27,6 +26,7 @@ import {
   SelectValue as SDKSelectValue,
   SelectValueIcon as SDKSelectValueIcon,
   type SelectController,
+  SelectEmpty,
   SelectItems,
   type SelectOpenChangeReason,
   type SelectValueChangeReason,
@@ -412,6 +412,7 @@ function SelectContent({
       className={partClass(
         'group/select-content not-prose isolate m-0 flex flex-col max-h-[min(18rem,var(--available-height,18rem))] w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-lg border border-border bg-popover text-popover-foreground shadow-sm outline-none',
         scroller,
+        '[&_[data-slot=select-empty]:empty]:hidden [&_[data-slot=select-empty]:not(:empty)]:px-3 [&_[data-slot=select-empty]:not(:empty)]:py-2 [&_[data-slot=select-empty]:not(:empty)]:text-xs [&_[data-slot=select-empty]:not(:empty)]:text-muted-foreground',
         'has-[[data-slot=select-list]]:overflow-hidden data-[presentation=sheet]:pb-[max(0.5rem,env(safe-area-inset-bottom))]',
         'data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:border-x-0 data-[presentation=sheet]:border-b-0',
         animateDropdown &&
@@ -582,10 +583,6 @@ function SelectInput({
 }
 
 const selectMessage = 'shrink-0 px-3 py-2 text-xs text-muted-foreground';
-
-function SelectEmpty({ className, ...props }: ComponentProps<typeof SDKSelectEmpty>) {
-  return <SDKSelectEmpty {...props} className={partClass(selectMessage, 'empty:p-0', className)} />;
-}
 
 function SelectStatus({ className, ...props }: ComponentProps<typeof SDKSelectStatus>) {
   return <SDKSelectStatus {...props} className={partClass(selectMessage, className)} />;

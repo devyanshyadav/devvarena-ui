@@ -3,7 +3,6 @@
 import { mergeProps } from '@ui-sdk/react/primitive';
 import {
   TriggerMenuContent as SDKTriggerMenuContent,
-  TriggerMenuEmpty as SDKTriggerMenuEmpty,
   TriggerMenuGroup as SDKTriggerMenuGroup,
   TriggerMenuGroupLabel as SDKTriggerMenuGroupLabel,
   TriggerMenuHint as SDKTriggerMenuHint,
@@ -12,6 +11,7 @@ import {
   TriggerMenuList as SDKTriggerMenuList,
   TriggerMenuSeparator as SDKTriggerMenuSeparator,
   TriggerMenuStatus as SDKTriggerMenuStatus,
+  TriggerMenuEmpty,
   TriggerMenuItemIcon,
 } from '@ui-sdk/react/trigger-menu';
 import { type ComponentProps, type ReactNode, useMemo } from 'react';
@@ -73,6 +73,7 @@ function TriggerMenuContent({
       sideOffset={sideOffset}
       className={partClass(
         'not-prose relative isolate z-50 min-w-[min(11rem,var(--available-width,100vw))] max-w-[min(22rem,var(--available-width,100vw))] [--trigger-menu-list-height:var(--available-height)] origin-(--transform-origin) rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-sm transition-[opacity,scale,filter] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-starting-style:blur-[3px] motion-safe:data-ending-style:scale-[0.98] motion-safe:data-ending-style:blur-[3px] motion-reduce:transition-none [&_[data-slot=trigger-menu-item]]:relative [&_[data-slot=trigger-menu-item]]:z-10',
+        '[&_[data-slot=trigger-menu-empty]:empty]:hidden [&_[data-slot=trigger-menu-empty]:not(:empty)]:px-3 [&_[data-slot=trigger-menu-empty]:not(:empty)]:py-2 [&_[data-slot=trigger-menu-empty]:not(:empty)]:text-center [&_[data-slot=trigger-menu-empty]:not(:empty)]:text-sm [&_[data-slot=trigger-menu-empty]:not(:empty)]:text-muted-foreground',
         className,
       )}
     >
@@ -95,15 +96,6 @@ function TriggerMenuList({ className, ...props }: ComponentProps<typeof SDKTrigg
         '[&_:where([data-slot=trigger-menu-item])]:px-2 [&_:where([data-slot=trigger-menu-item])]:py-1.5 [&_:where([data-slot=trigger-menu-item])]:text-sm [&_:where([data-slot=trigger-menu-item])]:rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] [&_:where([data-slot=trigger-menu-item][data-disabled])]:opacity-50',
         className,
       )}
-    />
-  );
-}
-
-function TriggerMenuEmpty({ className, ...props }: ComponentProps<typeof SDKTriggerMenuEmpty>) {
-  return (
-    <SDKTriggerMenuEmpty
-      {...props}
-      className={partClass('px-3 py-2 text-center text-sm text-muted-foreground', className)}
     />
   );
 }

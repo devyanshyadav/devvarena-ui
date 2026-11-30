@@ -38,7 +38,7 @@ function CardDemo() {
               src="/brand-icons/linear.svg"
               alt=""
               aria-hidden="true"
-              className="size-6 object-contain dark:invert"
+              className="size-6 object-contain invert dark:invert-0"
             />
           </CardMedia>
           <CardHeaderText>

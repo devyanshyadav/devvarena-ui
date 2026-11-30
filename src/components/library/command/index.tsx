@@ -1,8 +1,8 @@
 'use client';
 
 import {
+  CommandEmpty,
   Command as SDKCommand,
-  CommandEmpty as SDKCommandEmpty,
   CommandGroup as SDKCommandGroup,
   CommandGroupLabel as SDKCommandGroupLabel,
   CommandInput as SDKCommandInput,
@@ -186,7 +186,10 @@ function CommandList({ slidingHighlight = true, className, children, ...props }:
         )}
         <SDKCommandList
           {...props}
-          className={partClass('relative grid min-w-0 gap-0.5 p-1', className)}
+          className={partClass(
+            'relative grid min-w-0 gap-0.5 p-1 [&_[data-slot=command-empty]:empty]:hidden [&_[data-slot=command-empty]:not(:empty)]:px-3 [&_[data-slot=command-empty]:not(:empty)]:py-6 [&_[data-slot=command-empty]:not(:empty)]:text-center [&_[data-slot=command-empty]:not(:empty)]:text-sm [&_[data-slot=command-empty]:not(:empty)]:text-muted-foreground',
+            className,
+          )}
         >
           {children}
         </SDKCommandList>
@@ -250,18 +253,6 @@ function CommandGroupLabel({ className, ...props }: ComponentProps<typeof SDKCom
     <SDKCommandGroupLabel
       {...props}
       className={partClass(commandGroupLabelStyles({ size }), className)}
-    />
-  );
-}
-
-function CommandEmpty({ className, ...props }: ComponentProps<typeof SDKCommandEmpty>) {
-  return (
-    <SDKCommandEmpty
-      {...props}
-      className={partClass(
-        'px-3 py-6 text-center text-sm text-muted-foreground empty:hidden',
-        className,
-      )}
     />
   );
 }

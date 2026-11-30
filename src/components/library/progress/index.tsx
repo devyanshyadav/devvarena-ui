@@ -163,6 +163,13 @@ function ProgressValueMarker({ inlinePosition }: { inlinePosition?: number }) {
   );
 }
 
+const circularStrokeWidths = {
+  xs: '[stroke-width:--spacing(1)]',
+  sm: '[stroke-width:--spacing(1.5)]',
+  md: '[stroke-width:--spacing(2)]',
+  lg: '[stroke-width:--spacing(3)]',
+} as const;
+
 function CircularProgress({ percent }: { percent: number | null }) {
   const { size } = useContext(ProgressContext);
   const arcPercent = percent ?? 28;
@@ -183,7 +190,7 @@ function CircularProgress({ percent }: { percent: number | null }) {
             r="17"
             fill="none"
             vectorEffect="non-scaling-stroke"
-            className={cn('stroke-muted', trackHeights[size])}
+            className={cn('stroke-muted', circularStrokeWidths[size])}
           />
           <circle
             cx="20"
@@ -196,7 +203,7 @@ function CircularProgress({ percent }: { percent: number | null }) {
             strokeDasharray="100"
             strokeDashoffset={100 - arcPercent}
             className={cn(
-              trackHeights[size],
+              circularStrokeWidths[size],
               'stroke-primary transition-[stroke-dashoffset,opacity] duration-300 ease-out motion-reduce:transition-none',
               percent === 0 && 'opacity-0',
             )}

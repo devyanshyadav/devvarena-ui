@@ -71,10 +71,10 @@ export const compactControlMinHeights = {
 
 /** Shared track heights for Meter and Progress (`4px / 6px / 8px / 12px`). */
 export const trackHeights = {
-  xs: 'h-1 [stroke-width:--spacing(1)]',
-  sm: 'h-1.5 [stroke-width:--spacing(1.5)]',
-  md: 'h-2 [stroke-width:--spacing(2)]',
-  lg: 'h-3 [stroke-width:--spacing(3)]',
+  xs: 'h-1',
+  sm: 'h-1.5',
+  md: 'h-2',
+  lg: 'h-3',
 } as const satisfies Record<StandardControlSize, string>;
 
 export const focusRing =
@@ -82,7 +82,7 @@ export const focusRing =
 
 /** Shared sliding highlight indicator base (pointer-safe, concentric inner radius inside rounded-lg containers, 200ms transition). */
 export const slidingHighlight =
-  'pointer-events-none -z-10 rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] bg-primary/10 [clip-path:inset(0px_round_max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem))))] transition-[transform,width,height,opacity] duration-200 ease-out motion-reduce:transition-none';
+  'pointer-events-none -z-10 border border-transparent bg-clip-padding rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] bg-primary/10 [clip-path:inset(0px_round_max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem))))] transition-[transform,width,height,opacity] duration-200 ease-out motion-reduce:transition-none';
 
 export const textFieldSurfaces = {
   filled: 'border-input bg-card text-card-foreground',
