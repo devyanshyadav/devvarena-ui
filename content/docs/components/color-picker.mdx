@@ -8,6 +8,7 @@ import { ExampleSource } from '@/components/preview/example-source';
 import { ColorPickerDemo } from '@/components/library/color-picker/examples/demo';
 import { ColorPickerStudioDemo } from '@/components/library/color-picker/examples/studio-demo';
 import { ColorPickerSizesDemo } from '@/components/library/color-picker/examples/sizes';
+import { ColorPickerPopoverDemo } from '@/components/library/color-picker/examples/popover-demo';
 
 <ExamplePreview name="Color Picker" installation={<ComponentSetup name="color-picker" />} examples={[
   {
@@ -23,6 +24,13 @@ import { ColorPickerSizesDemo } from '@/components/library/color-picker/examples
     description: 'The picker scales its area, sliders, thumbs, controls, and presets together from xs through lg.',
     preview: <ColorPickerSizesDemo />,
     code: <ExampleSource file="src/components/library/color-picker/examples/sizes.tsx" />,
+  },
+  {
+    id: 'popover',
+    title: 'Popover',
+    description: 'A compact color picker opened from a trigger.',
+    preview: <ColorPickerPopoverDemo />,
+    code: <ExampleSource file="src/components/library/color-picker/examples/popover-demo.tsx" />,
   },
   {
     id: 'studio',

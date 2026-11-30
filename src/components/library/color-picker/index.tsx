@@ -62,7 +62,7 @@ const areaThumbStyles = cva(
 );
 
 const sliderStyles = cva(
-  'relative w-full touch-none rounded-lg border border-border bg-clip-padding [background-image:var(--color-slider-background)] data-[orientation=vertical]:aspect-[1/10] data-[orientation=vertical]:h-auto',
+  'relative w-full touch-none rounded-lg border border-border bg-clip-padding [background-color:var(--background)] [background-image:var(--color-slider-background),conic-gradient(var(--border)_25%,transparent_0_50%,var(--border)_0_75%,transparent_0)] [background-size:auto,0.5rem_0.5rem] data-[orientation=vertical]:aspect-[1/10] data-[orientation=vertical]:h-auto',
   {
     variants: {
       size: {
@@ -77,7 +77,7 @@ const sliderStyles = cva(
 );
 
 const swatchStyles = cva(
-  'shrink-0 aspect-square rounded-lg border border-border shadow-sm [background:var(--color-picker-color)]',
+  'shrink-0 aspect-square rounded-lg border border-border shadow-sm [background-color:var(--background)] [background-image:linear-gradient(var(--color-picker-color),var(--color-picker-color)),conic-gradient(var(--border)_25%,transparent_0_50%,var(--border)_0_75%,transparent_0)] [background-size:auto,0.5rem_0.5rem]',
   {
     variants: {
       size: {
@@ -260,7 +260,7 @@ function ColorPickerSwatchItem({
   return (
     <SDKColorPickerSwatchItem
       className={partClass(
-        'aspect-square rounded-lg border border-border shadow-sm [background:var(--color-picker-color)] ',
+        'aspect-square rounded-lg border border-border data-[selected]:ring-2 data-[selected]:ring-foreground shadow-sm [background-color:var(--background)] [background-image:linear-gradient(var(--color-picker-color),var(--color-picker-color)),conic-gradient(var(--border)_25%,transparent_0_50%,var(--border)_0_75%,transparent_0)] [background-size:auto,0.5rem_0.5rem]',
         controlHeights[size],
         focusRing,
         className,
