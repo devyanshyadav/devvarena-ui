@@ -20,8 +20,8 @@
       "files": [
         "src/components/library/pagination/index.tsx",
         "src/components/library/button/index.tsx",
-        "src/hooks/use-value-transition.tsx",
         "src/hooks/use-sliding-highlight.ts",
+        "src/hooks/use-value-transition.tsx",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
@@ -163,8 +163,8 @@
         "src/components/library/code-block/animated-code.tsx",
         "src/components/library/code-block/highlighter.ts",
         "src/components/library/button/index.tsx",
-        "src/components/library/clipboard/index.tsx",
         "src/components/library/clipboard/clipboard.ts",
+        "src/components/library/clipboard/index.tsx",
         "src/components/library/collapsible/index.tsx",
         "src/components/library/dv-icons/index.tsx",
         "src/components/library/separator/index.tsx",
@@ -895,6 +895,22 @@
         "src/components/library/clipboard/clipboard.ts",
         "src/components/library/button/index.tsx",
         "src/hooks/use-value-transition.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "color-picker",
+      "description": "Composable color picker powered by UI SDK with area, slider, input, swatch, and presets.",
+      "files": [
+        "src/components/library/color-picker/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/input/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [

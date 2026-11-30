@@ -3115,3 +3115,54 @@ describe('Clipboard composition', () => {
     expect(html).toContain('Copy invitation');
   });
 });
+
+describe('Color Picker control styling', () => {
+  test('root size scales composed parts while a part can override its size', async () => {
+    const {
+      ColorPicker,
+      ColorPickerArea,
+      ColorPickerAreaThumb,
+      ColorPickerSlider,
+      ColorPickerSliderThumb,
+      ColorPickerInput,
+      ColorPickerEyeDropper,
+    } = await import('../src/components/library/color-picker');
+    const html = render(
+      <ColorPicker aria-label="Accent" defaultValue="#0ea5e9" size="lg">
+        <ColorPickerArea aria-label="Saturation and brightness">
+          <ColorPickerAreaThumb />
+        </ColorPickerArea>
+        <ColorPickerSlider channel="hue" aria-label="Hue">
+          <ColorPickerSliderThumb />
+        </ColorPickerSlider>
+        <ColorPickerInput aria-label="CSS color" />
+        <ColorPickerEyeDropper aria-label="Pick from screen" size="icon-xs" />
+      </ColorPicker>,
+    );
+
+    expect(html).toContain('data-size="lg"');
+    expect(html).toContain('aspect-[3/2]');
+    expect(html).toContain('data-size="icon-xs"');
+  });
+
+  test('forwards input and button variants, sizes, and native attributes', async () => {
+    const { ColorPicker, ColorPickerInput, ColorPickerChannelInput, ColorPickerEyeDropper } =
+      await import('../src/components/library/color-picker');
+    const html = render(
+      <ColorPicker aria-label="Accent" defaultValue="#0ea5e9">
+        <ColorPickerInput aria-label="CSS color" variant="ghost" size="lg" htmlSize={12} />
+        <ColorPickerChannelInput channel="hue" aria-label="Hue" variant="filled" size="xs" />
+        <ColorPickerEyeDropper aria-label="Pick from screen" variant="secondary" size="icon-sm" />
+      </ColorPicker>,
+    );
+
+    expect(html).toContain('data-variant="ghost"');
+    expect(html).toContain('data-size="lg"');
+    expect(html).toContain('size="12"');
+    expect(html).toContain('data-variant="filled"');
+    expect(html).toContain('data-size="xs"');
+    expect(html).toContain('data-variant="secondary"');
+    expect(html).toContain('data-size="icon-sm"');
+    expect(html).toContain('aria-label="Pick from screen"');
+  });
+});

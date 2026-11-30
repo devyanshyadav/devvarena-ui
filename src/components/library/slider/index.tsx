@@ -28,6 +28,7 @@ import {
   focusRing,
   partClass,
   type StandardControlSize,
+  trackHeights,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
@@ -66,7 +67,7 @@ const controlBase =
   'relative flex w-full cursor-ew-resize touch-pan-y border border-border/50 transition-[box-shadow,border-color] duration-150 ease-out data-[orientation=vertical]:h-full data-[orientation=vertical]:cursor-ns-resize data-[orientation=vertical]:touch-pan-x data-disabled:cursor-not-allowed has-[[aria-readonly=true]]:cursor-default motion-reduce:transition-none';
 
 const pillControl =
-  'not-data-[orientation=vertical]:h-[calc(100%-0.5rem)] rounded-lg bg-muted data-[orientation=vertical]:w-4 [@media(pointer:coarse)]:before:absolute [@media(pointer:coarse)]:before:inset-x-0 [@media(pointer:coarse)]:before:top-1/2 [@media(pointer:coarse)]:before:min-h-11 [@media(pointer:coarse)]:before:-translate-y-1/2';
+  'rounded-lg bg-muted data-[orientation=vertical]:h-full data-[orientation=vertical]:w-4 [@media(pointer:coarse)]:before:absolute [@media(pointer:coarse)]:before:inset-x-0 [@media(pointer:coarse)]:before:top-1/2 [@media(pointer:coarse)]:before:min-h-11 [@media(pointer:coarse)]:before:-translate-y-1/2';
 
 const cellControl = 'rounded-[inherit] data-[orientation=vertical]:w-10';
 
@@ -79,7 +80,7 @@ const cellIndicator =
   'rounded-[inherit] bg-foreground/10 transition-colors duration-150 ease-out group-hover/control:bg-foreground/15 data-dragging:bg-foreground/20 group-data-disabled/control:bg-foreground/10 motion-reduce:transition-none';
 
 const pillThumb =
-  'not-data-[orientation=vertical]:h-[calc(100%+0.25rem)] data-[orientation=vertical]:w-[calc(100%+0.25rem)] aspect-square rounded-lg border-2 border-primary bg-background shadow-sm transition-shadow duration-150 has-focus:ring-5 has-focus:ring-primary/30 outline-none motion-reduce:transition-none';
+  'not-data-[orientation=vertical]:h-[calc(100%+0.5rem)] data-[orientation=vertical]:w-[calc(100%+0.25rem)] aspect-square rounded-lg border-2 border-primary bg-background shadow-sm transition-shadow duration-150 has-focus:ring-5 has-focus:ring-primary/30 outline-none motion-reduce:transition-none';
 
 const cellThumb =
   'flex h-full w-1 items-center justify-center outline-none before:absolute before:inset-y-0 before:-inset-x-3 data-[orientation=vertical]:before:inset-x-0 data-[orientation=vertical]:before:-inset-y-3 after:w-0.5 after:origin-center after:rounded-full after:bg-foreground/35 after:transition-[background-color,scale] after:duration-150 after:ease-[cubic-bezier(0.22,1,0.36,1)] data-[orientation=vertical]:h-1 data-[orientation=vertical]:w-full data-[orientation=vertical]:after:h-0.5 data-[orientation=vertical]:after:w-5 motion-safe:hover:not-data-disabled:not-data-readonly:not-data-dragging:after:scale-x-125 group-hover/control:after:bg-foreground/75 group-focus-within/control:after:bg-foreground motion-safe:data-dragging:after:scale-x-150 motion-safe:data-dragging:after:scale-y-110 data-dragging:after:bg-foreground group-data-disabled/control:after:bg-foreground/35 motion-reduce:after:transition-none';
@@ -92,16 +93,20 @@ function SliderControl({ className, ...props }: ComponentProps<typeof SDKSliderC
         'col-start-1 flex w-full items-center justify-center rounded-[inherit] group-data-[orientation=vertical]/control:h-full',
         pill
           ? [
-              'row-start-2 group-data-[orientation=vertical]/control:row-start-1 group-data-[orientation=vertical]/control:w-7',
-              compactControlHeights[size],
-            ]
+            'row-start-2 group-data-[orientation=vertical]/control:row-start-1 group-data-[orientation=vertical]/control:w-7',
+            compactControlHeights[size],
+          ]
           : 'row-start-1 group-data-[orientation=vertical]/control:w-auto',
       )}
     >
       <SDKSliderControl
         {...props}
         className={partClass(
-          cn(controlBase, focusRing, pill ? pillControl : [cellControl, controlHeights[size]]),
+          cn(
+            controlBase,
+            focusRing,
+            pill ? [pillControl, trackHeights[size]] : [cellControl, controlHeights[size]],
+          ),
           className,
         )}
       />
@@ -133,12 +138,15 @@ function SliderThumb({
   className,
   ...props
 }: Omit<ComponentProps<typeof SDKSliderThumb>, 'index'> & { index?: number }) {
-  const { pill } = useContext(SliderContext);
+  const { pill, size } = useContext(SliderContext);
   return (
     <SDKSliderThumb
       {...props}
       index={index}
-      className={partClass(pill ? pillThumb : cellThumb, className)}
+      className={partClass(
+        pill ? cn(pillThumb, compactControlHeights[size]) : cellThumb,
+        className,
+      )}
     />
   );
 }

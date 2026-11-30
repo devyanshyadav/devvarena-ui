@@ -61,6 +61,7 @@
     "tooltip",
     "tree",
     "trigger-menu",
-    "wallet-card"
+    "wallet-card",
+    "color-picker"
   ]
 }

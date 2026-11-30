@@ -29,6 +29,13 @@ export const surfaceBodyPadding =
 
 export type StandardControlSize = 'xs' | 'sm' | 'md' | 'lg';
 
+export const iconSizes = {
+  xs: 'icon-xs',
+  sm: 'icon-sm',
+  md: 'icon',
+  lg: 'icon-lg',
+} as const satisfies Record<StandardControlSize, 'icon-xs' | 'icon-sm' | 'icon' | 'icon-lg'>;
+
 /** Standard control heights (`28px / 32px / 40px / 48px`) for buttons, inputs, selects, tabs, and sliders. */
 export const controlHeights = {
   xs: 'h-7',
@@ -71,10 +78,10 @@ export const compactControlMinHeights = {
 
 /** Shared track heights for Meter and Progress (`4px / 6px / 8px / 12px`). */
 export const trackHeights = {
-  xs: 'h-1',
-  sm: 'h-1.5',
-  md: 'h-2',
-  lg: 'h-3',
+  xs: 'h-2',
+  sm: 'h-2.5',
+  md: 'h-3',
+  lg: 'h-3.5',
 } as const satisfies Record<StandardControlSize, string>;
 
 export const focusRing =

@@ -1,0 +1,67 @@
+---
+title: Color Picker
+description: A composable color picker with canvas, hue and transparency sliders, channel inputs, eyedropper, and presets.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { ColorPickerDemo } from '@/components/library/color-picker/examples/demo';
+import { ColorPickerStudioDemo } from '@/components/library/color-picker/examples/studio-demo';
+import { ColorPickerSizesDemo } from '@/components/library/color-picker/examples/sizes';
+
+<ExamplePreview name="Color Picker" installation={<ComponentSetup name="color-picker" />} examples={[
+  {
+    id: 'default',
+    title: 'Parts showcase',
+    description: 'Every public part displayed openly as a component collection.',
+    preview: <ColorPickerDemo />,
+    code: <ExampleSource file="src/components/library/color-picker/examples/demo.tsx" />,
+  },
+  {
+    id: 'sizes',
+    title: 'Sizes',
+    description: 'The picker scales its area, sliders, thumbs, controls, and presets together from xs through lg.',
+    preview: <ColorPickerSizesDemo />,
+    code: <ExampleSource file="src/components/library/color-picker/examples/sizes.tsx" />,
+  },
+  {
+    id: 'studio',
+    title: 'Studio layout',
+    description: 'A compact color editor with a large area, eyedropper, sliders, CSS color format selector, value field, and presets.',
+    preview: <ColorPickerStudioDemo />,
+    code: <ExampleSource file="src/components/library/color-picker/examples/studio-demo.tsx" />,
+  },
+ ]}>
+<div className="component-detail">
+
+## Purpose
+
+Color Picker lets people choose a CSS color with a two-dimensional area, channel sliders, text input, numeric channel inputs, an optional screen eyedropper, and presets.
+
+## Parts & Composition
+
+`ColorPicker` owns the value and groups the parts. Compose `ColorPickerArea` with `ColorPickerAreaThumb`; add `ColorPickerAreaCanvas` for spaces such as OKLCH that need pixel rendering. Pair each `ColorPickerSlider` with a `ColorPickerSliderThumb`. `ColorPickerInput`, `ColorPickerChannelInput`, `ColorPickerSwatch`, `ColorPickerEyeDropper`, `ColorPickerSwatches`, and `ColorPickerSwatchItem` are optional. Keep labels and application layout in usage code.
+
+## API & Props
+
+The root accepts `value` or `defaultValue`, `onValueChange`, `onValueCommit`, `space`, `format`, `gamut`, `name`, `disabled`, and `readOnly` through the SDK. Name the root with `aria-label` or a Field label. The parts showcase uses HSV to keep the entire area filled; use `ColorPickerAreaCanvas` with OKLCH when you want its visible gamut boundary. The studio example keeps the HSL editing space while its selector changes the CSS output format across HEX, RGB, HSL, HWB, Lab, LCH, OKLab, OKLCH, Display P3, linear RGB, and XYZ. Alpha is included in RGB and HSL syntax when transparency is below 100%. Set `channel="hue"` or `channel="alpha"` on sliders; numeric inputs accept the channels supported by the selected space. The root submits its CSS color through a hidden form input when `name` is set.
+
+`ColorPickerInput` and `ColorPickerChannelInput` accept the Input surface `variant` (`filled`, `outline`, `ghost`, or `underline`) and control `size` (`xs`, `sm`, `md`, or `lg`). Their native input character width remains available as `htmlSize`. `ColorPickerEyeDropper` accepts the Button `variant` and `size` values, including icon sizes. These parts forward native attributes, refs, and SDK behavior; their chosen presentation appears in `data-variant` and `data-size`.
+
+Set `size` on `ColorPicker` to scale the area, thumbs, sliders, swatches, preset spacing, and default control sizes together. Its tiers are `xs`, `sm`, `md` (default), and `lg`. The area height follows its width through its aspect ratio; slider heights use the shared `trackHeights` scale. Explicit `size` values on `ColorPickerInput`, `ColorPickerChannelInput`, and `ColorPickerEyeDropper` override the root for that part.
+
+## Theming, Layout & Responsiveness
+
+The wrapper uses semantic foreground, border, input, background, and ring tokens. Its color text and channel inputs reuse the library Input variants, and the eyedropper reuses Button variants. Its width is caller-overridable. Parts can be rearranged or omitted to suit a compact layout. Color surfaces use SDK CSS variables such as `--color-area-background`, `--color-slider-background`, and `--color-picker-color`.
+
+## Motion & Accessibility
+
+The SDK manages pointer, touch, keyboard, and focus interaction. The area and sliders expose slider semantics, while presets form a keyboard navigable list. Give each independent control an accessible name. The eyedropper hides itself when the browser does not support screen color picking. Focus styling uses the shared `focusRing` token; there is no decorative animation to disable.
+
+## Guidance for Coding Agents
+
+Install the component through the Install tab. Read this Info reference and the installed `@ui-sdk/react/docs/components/color-picker.md` documentation before implementing advanced features or inherited options. Import the public parts from `@/components/library/color-picker`. Keep color state on the SDK root and compose only the controls the interface needs. Use `defaultValue` for an uncontrolled picker or `value` with `onValueChange` for a controlled picker. Name the root, sliders, inputs, eyedropper, and preset list. Use Input `variant` and `size` on text and channel inputs and Button `variant` and `size` on the eyedropper; use `htmlSize` only for native character width. Keep application actions, optional tooltips, and layout in usage code. Use the SDK's `space`, `format`, channel, and gamut props rather than adding parallel state or custom color parsing.
+
+</div>
+</ExamplePreview>
+

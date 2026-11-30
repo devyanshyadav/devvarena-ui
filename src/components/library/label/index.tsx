@@ -48,7 +48,6 @@ function track(label: HTMLElement, id?: string) {
   const own = getComputedStyle(label);
   const labelInset = px(own.insetInlineStart) + px(own.paddingInlineStart);
   const observer = new ResizeObserver(() => measure());
-
   const measure = () => {
     // editors can be replaced (e.g. when emptied): follow the current control
     if (!field?.isConnected) {
@@ -57,7 +56,6 @@ function track(label: HTMLElement, id?: string) {
       if (field) observer.observe(field);
     }
     if (!field) return;
-
     const f = field.getBoundingClientRect();
     if (!f.width && !f.height) return; // hidden: keep the last position
 
@@ -81,7 +79,10 @@ function track(label: HTMLElement, id?: string) {
     const x = `${rtl ? -inline : inline}px`;
     const y = `${block}px`;
 
-    if (label.style.getPropertyValue('--label-x') !== x || label.style.getPropertyValue('--label-y') !== y) {
+    if (
+      label.style.getPropertyValue('--label-x') !== x ||
+      label.style.getPropertyValue('--label-y') !== y
+    ) {
       label.dataset.measuring = '';
       label.style.setProperty('--label-x', x);
       label.style.setProperty('--label-y', y);
@@ -103,7 +104,7 @@ function track(label: HTMLElement, id?: string) {
 /** `--on` is 1 while the field is focused or filled; every animated value derives from it. */
 const animatedClass = cn(
   'pointer-events-none absolute start-2 top-0 z-10 isolate max-w-[calc(100%-1rem)] px-1 text-muted-foreground *:pointer-events-auto',
-  '[--on:0] [:is(:focus-within,:has(:is(input,textarea)[placeholder]:not(:placeholder-shown),[data-slot=token-input-editor]:not([data-empty])))>&]:[--on:1]',
+  '[--on:0] [:is(:focus-within,:has(input[value]:not([value=""]),:is(input,textarea)[placeholder]:not(:placeholder-shown),[data-slot=token-input-editor]:not([data-empty])))>&]:[--on:1]',
   '[--label-scale:calc(1_-_0.15*var(--on))] [--label-tx:calc(var(--label-x,0px)*(1_-_var(--on)))] [--label-ty:calc(var(--label-y,0.5rem)*(1_-_var(--on))_-_50%*var(--on))]',
   // backdrop: moves and scales with the text
   'before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:origin-left rtl:before:origin-right before:[translate:var(--label-tx)_var(--label-ty)] before:scale-[var(--label-scale)] before:bg-linear-to-b before:from-background before:via-background before:via-50% before:to-transparent before:opacity-[var(--on)] before:backdrop-blur-xs before:transition-[translate,scale,opacity] before:[transition-duration:200ms,200ms,100ms] before:[transition-delay:0ms,0ms,calc(140ms*var(--on))] before:ease-out motion-reduce:before:transition-none',
@@ -115,7 +116,11 @@ const animatedClass = cn(
 );
 
 function labelVariantClass(variant?: LabelVariant, size: StandardControlSize = 'md') {
-  return cn(controlTextSizes[size], 'font-medium', variant && variant !== 'standard' && animatedClass);
+  return cn(
+    controlTextSizes[size],
+    'font-medium',
+    variant && variant !== 'standard' && animatedClass,
+  );
 }
 
 const motionClass =
@@ -135,7 +140,8 @@ function LabelText({
   if (!variant || variant === 'standard') return <>{children}</>;
 
   const nodes = Children.toArray(children);
-  const isText = nodes.length > 0 && nodes.every((n) => typeof n === 'string' || typeof n === 'number');
+  const isText =
+    nodes.length > 0 && nodes.every((n) => typeof n === 'string' || typeof n === 'number');
   if (variant === 'floating' || !isText) return <span className={motionClass}>{children}</span>;
 
   const text = nodes.join('');

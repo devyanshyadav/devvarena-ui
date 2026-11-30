@@ -110,7 +110,7 @@ function ProgressTrack({ className, children, segments = 6, ...props }: Progress
       {...props}
       className={partClass(
         'relative col-span-full min-w-0',
-        circular ? 'size-[5.5em]' : 'w-full',
+        circular ? 'size-[6em]' : 'w-full',
         showValueMarker && markerSpacing,
         !segmented && !circular && trackHeights[size],
         !segmented && !circular && 'rounded-lg bg-muted shadow-inner',
@@ -164,10 +164,10 @@ function ProgressValueMarker({ inlinePosition }: { inlinePosition?: number }) {
 }
 
 const circularStrokeWidths = {
-  xs: '[stroke-width:--spacing(1)]',
-  sm: '[stroke-width:--spacing(1.5)]',
-  md: '[stroke-width:--spacing(2)]',
-  lg: '[stroke-width:--spacing(3)]',
+  xs: '[stroke-width:--spacing(2)]',
+  sm: '[stroke-width:--spacing(2.5)]',
+  md: '[stroke-width:--spacing(3)]',
+  lg: '[stroke-width:--spacing(3.5)]',
 } as const;
 
 function CircularProgress({ percent }: { percent: number | null }) {
