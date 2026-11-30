@@ -32,7 +32,7 @@ export function ColorPickerPopoverDemo() {
         <InputGroupItem>
           <Popover>
             <PopoverTrigger
-              size={"icon"}
+              size="icon-md"
             >
               <ColorPickerSwatch className={"rounded-r-none"} size="sm" />
             </PopoverTrigger>

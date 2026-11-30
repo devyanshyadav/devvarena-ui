@@ -57,7 +57,7 @@ const buttonBase = cva(
         xs: `${controlHeights.xs} ${controlTextSizes.xs} gap-1 px-2.5 [--icon-size:0.875rem]`,
         sm: `${controlHeights.sm} ${controlTextSizes.sm} gap-1.5 px-3 [--icon-size:1rem]`,
         lg: `${controlHeights.lg} ${controlTextSizes.lg} gap-2 px-6 [--icon-size:1.25rem]`,
-        icon: `${controlHeights.md} aspect-square [--icon-size:1.2rem]`,
+        'icon-md': `${controlHeights.md} aspect-square [--icon-size:1.2rem]`,
         'icon-xs': `${controlHeights.xs} aspect-square [--icon-size:0.875rem]`,
         'icon-sm': `${controlHeights.sm} aspect-square [--icon-size:1rem]`,
         'icon-lg': `${controlHeights.lg} aspect-square [--icon-size:1.25rem]`,

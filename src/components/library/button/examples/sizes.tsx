@@ -8,7 +8,7 @@ import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function ButtonSizesDemo() {
   const [size, setSize] = useState<StandardControlSize>('md');
-  const iconSize = size === 'md' ? 'icon' : (`icon-${size}` as const);
+  const iconSize = `icon-${size}` as const;
 
   return (
     <ExampleSizeLayout label="Button size" size={size} onSizeChange={setSize}>

@@ -32,9 +32,9 @@ export type StandardControlSize = 'xs' | 'sm' | 'md' | 'lg';
 export const iconSizes = {
   xs: 'icon-xs',
   sm: 'icon-sm',
-  md: 'icon',
+  md: 'icon-md',
   lg: 'icon-lg',
-} as const satisfies Record<StandardControlSize, 'icon-xs' | 'icon-sm' | 'icon' | 'icon-lg'>;
+} as const satisfies Record<StandardControlSize, 'icon-xs' | 'icon-sm' | 'icon-md' | 'icon-lg'>;
 
 /** Standard control heights (`28px / 32px / 40px / 48px`) for buttons, inputs, selects, tabs, and sliders. */
 export const controlHeights = {

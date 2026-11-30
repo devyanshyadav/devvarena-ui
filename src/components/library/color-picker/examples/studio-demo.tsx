@@ -73,7 +73,7 @@ export function ColorPickerStudioDemo() {
 
       <div className='md:p-4 p-3 space-y-4'>
         <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
-          <ColorPickerEyeDropper size={"icon"} aria-label="Pick color from screen">
+          <ColorPickerEyeDropper size="icon-md" aria-label="Pick color from screen">
             <Pipette aria-hidden="true" />
           </ColorPickerEyeDropper>
           <div className=" min-w-0 space-y-2">
