@@ -62,18 +62,18 @@ export const controlTextSizes = {
 
 /** Compact control heights; shared with compact minimum heights. */
 export const compactControlHeights = {
-  xs: 'h-[1.3rem]',
-  sm: 'h-[1.35rem]',
-  md: 'h-[1.4rem]',
-  lg: 'h-[1.6rem]',
+  xs: 'h-[1.1rem]',
+  sm: 'h-[1.2rem]',
+  md: 'h-[1.3rem]',
+  lg: 'h-[1.5rem]',
 } as const satisfies Record<StandardControlSize, string>;
 
 /** Compact minimum heights for expandable badges and tooltips. */
 export const compactControlMinHeights = {
-  xs: 'min-h-[1.3rem]',
-  sm: 'min-h-[1.35rem]',
-  md: 'min-h-[1.4rem]',
-  lg: 'min-h-[1.6rem]',
+  xs: 'min-h-[1.1rem]',
+  sm: 'min-h-[1.2rem]',
+  md: 'min-h-[1.3rem]',
+  lg: 'min-h-[1.5rem]',
 } as const satisfies Record<StandardControlSize, string>;
 
 /** Shared track heights for Meter and Progress (`4px / 6px / 8px / 12px`). */
@@ -85,7 +85,7 @@ export const trackHeights = {
 } as const satisfies Record<StandardControlSize, string>;
 
 export const focusRing =
-  'touch-manipulation outline-none focus-visible:border-ring/30 transition-ring focus-visible:ring-3 focus-visible:ring-ring/15 focus-visible:brightness-[0.97] dark:focus-visible:brightness-[1.15] has-[:focus-visible]:border-ring/30 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/15 has-[:focus-visible]:brightness-[0.97] dark:has-[:focus-visible]:brightness-[1.15] data-active:border-ring/30 data-active:ring-3 data-active:ring-ring/15 data-active:brightness-[0.97] dark:data-active:brightness-[1.15] data-open:border-ring/30 data-open:ring-3 data-open:ring-ring/15 data-open:brightness-[0.97] dark:data-open:brightness-[1.15] data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/25 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/25 has-[[data-invalid]]:border-destructive has-[[data-invalid]]:ring-3 has-[[data-invalid]]:ring-destructive/25 group-aria-invalid/control:border-destructive group-aria-invalid/control:ring-3 group-aria-invalid/control:ring-destructive/25 group-data-invalid/control:border-destructive group-data-invalid/control:ring-3 group-data-invalid/control:ring-destructive/25 group-has-[input[aria-invalid=true]]/control:border-destructive group-has-[input[aria-invalid=true]]/control:ring-3 group-has-[input[aria-invalid=true]]/control:ring-destructive/25 hover:brightness-[0.97] dark:hover:brightness-[1.15]';
+  'touch-manipulation outline-none data-[selected]:ring-2 data-[selected]:ring-ring/30 focus-visible:border-ring/30 transition-ring focus-visible:ring-3 focus-visible:ring-ring/15 focus-visible:brightness-[0.97] dark:focus-visible:brightness-[1.15] has-[:focus-visible]:border-ring/30 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/15 has-[:focus-visible]:brightness-[0.97] dark:has-[:focus-visible]:brightness-[1.15] data-active:border-ring/30 data-active:ring-3 data-active:ring-ring/15 data-active:brightness-[0.97] dark:data-active:brightness-[1.15] data-open:border-ring/30 data-open:ring-3 data-open:ring-ring/15 data-open:brightness-[0.97] dark:data-open:brightness-[1.15] data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/25 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/25 has-[[data-invalid]]:border-destructive has-[[data-invalid]]:ring-3 has-[[data-invalid]]:ring-destructive/25 group-aria-invalid/control:border-destructive group-aria-invalid/control:ring-3 group-aria-invalid/control:ring-destructive/25 group-data-invalid/control:border-destructive group-data-invalid/control:ring-3 group-data-invalid/control:ring-destructive/25 group-has-[input[aria-invalid=true]]/control:border-destructive group-has-[input[aria-invalid=true]]/control:ring-3 group-has-[input[aria-invalid=true]]/control:ring-destructive/25 hover:brightness-[0.97] dark:hover:brightness-[1.15]';
 
 /** Shared sliding highlight indicator base (pointer-safe, concentric inner radius inside rounded-lg containers, 200ms transition). */
 export const slidingHighlight =

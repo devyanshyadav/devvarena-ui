@@ -104,8 +104,9 @@ function ColorPicker({ size = 'md', className, ...props }: ColorPickerProps) {
     </SizeContext>
   );
 }
-function ColorPickerArea({ className, ...props }: ComponentProps<typeof SDKColorPickerArea>) {
-  return <SDKColorPickerArea className={partClass(areaStyles, className)} {...props} />;
+function ColorPickerArea({ className, size, ...props }: ComponentProps<typeof SDKColorPickerArea> & { size?: StandardControlSize }) {
+  const rootSize = useContext(SizeContext);
+  return <SDKColorPickerArea data-size={size ?? rootSize} className={partClass(areaStyles, className)} {...props} />;
 }
 function ColorPickerAreaCanvas({
   className,
@@ -119,10 +120,12 @@ function ColorPickerAreaCanvas({
   );
 }
 function ColorPickerAreaThumb({
+  size: sizeProp,
   className,
   ...props
-}: ComponentProps<typeof SDKColorPickerAreaThumb>) {
-  const size = useContext(SizeContext);
+}: ComponentProps<typeof SDKColorPickerAreaThumb> & { size?: StandardControlSize }) {
+  const rootSize = useContext(SizeContext);
+  const size = sizeProp ?? rootSize;
   return (
     <SDKColorPickerAreaThumb
       className={partClass(areaThumbStyles({ size }), className)}
@@ -130,8 +133,9 @@ function ColorPickerAreaThumb({
     />
   );
 }
-function ColorPickerSlider({ className, ...props }: ComponentProps<typeof SDKColorPickerSlider>) {
-  const size = useContext(SizeContext);
+function ColorPickerSlider({ size: sizeProp, className, ...props }: ComponentProps<typeof SDKColorPickerSlider> & { size?: StandardControlSize }) {
+  const rootSize = useContext(SizeContext);
+  const size = sizeProp ?? rootSize;
   return (
     <SDKColorPickerSlider className={partClass(sliderStyles({ size }), className)} {...props} />
   );
@@ -233,8 +237,9 @@ function ColorPickerEyeDropper({
     />
   );
 }
-function ColorPickerSwatch({ className, ...props }: ComponentProps<typeof SDKColorPickerSwatch>) {
-  const size = useContext(SizeContext);
+function ColorPickerSwatch({ size: sizeProp, className, ...props }: ComponentProps<typeof SDKColorPickerSwatch> & { size?: StandardControlSize }) {
+  const rootSize = useContext(SizeContext);
+  const size = sizeProp ?? rootSize;
   return (
     <SDKColorPickerSwatch className={partClass(swatchStyles({ size }), className)} {...props} />
   );
@@ -246,14 +251,16 @@ function ColorPickerSwatches({
   return <SDKColorPickerSwatches className={cn('flex flex-wrap gap-1', className)} {...props} />;
 }
 function ColorPickerSwatchItem({
+  size: sizeProp,
   className,
   ...props
-}: ComponentProps<typeof SDKColorPickerSwatchItem>) {
-  const size = useContext(SizeContext);
+}: ComponentProps<typeof SDKColorPickerSwatchItem> & { size?: StandardControlSize }) {
+  const rootSize = useContext(SizeContext);
+  const size = sizeProp ?? rootSize;
   return (
     <SDKColorPickerSwatchItem
       className={partClass(
-        'aspect-square rounded-lg border border-border shadow-sm [background:var(--color-picker-color)]',
+        'aspect-square rounded-lg border border-border shadow-sm [background:var(--color-picker-color)] ',
         controlHeights[size],
         focusRing,
         className,
