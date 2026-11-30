@@ -14,6 +14,12 @@ import {
   CardTitle,
 } from '@/components/library/card';
 import {
+  Clipboard,
+  ClipboardIcon,
+  ClipboardLabel,
+  ClipboardTrigger,
+} from '@/components/library/clipboard';
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -99,14 +105,6 @@ export function TeamAccessProjectDemo() {
     { value: 'anyone', label: 'Anyone with the link' },
   ];
   const shareUrl = 'https://studio.example/projects/design-system';
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setMessage('Share link copied.');
-    } catch {
-      setMessage('Copy is unavailable. Select the link and copy it manually.');
-    }
-  }
   return (
     <Card aria-labelledby={`${id}-title`} className="max-w-xl">
       <CardHeader>
@@ -179,10 +177,22 @@ export function TeamAccessProjectDemo() {
                 onFocus={(event) => event.currentTarget.select()}
               />
             </div>
-            <Button variant="outline" onClick={copyLink}>
-              <DvCopy aria-hidden="true" />
-              Copy link
-            </Button>
+            <Clipboard
+              className="shrink-0"
+              value={shareUrl}
+              onCopySuccess={() => setMessage('Share link copied.')}
+              onCopyError={() =>
+                setMessage('Copy is unavailable. Select the link and copy it manually.')
+              }
+            >
+              <ClipboardTrigger className={"text-sm"} variant="outline">
+                <ClipboardIcon className='size-4' />
+                <ClipboardLabel
+                  idle={'Copy Link'}
+                  copied={'Link Copied'}
+                />
+              </ClipboardTrigger>
+            </Clipboard>
           </div>
         </section>
         <form
@@ -227,15 +237,16 @@ export function TeamAccessProjectDemo() {
                 className="pe-32"
               />
             </div>
-            <div className="absolute inset-y-0 end-1 flex items-center pt-2">
+            <div className="absolute inset-y-0 end-1 flex items-center">
               <Select
                 items={permissions}
                 value={permission}
                 onValueChange={(value) => setPermission(String(value))}
               >
                 <SelectTrigger
+                  size='sm'
                   aria-label="Invitation permission"
-                  className="h-8 min-h-8 w-auto shrink-0 gap-2 border-transparent bg-transparent px-2 shadow-none hover:border-transparent focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-ring/20 data-popup-open:border-transparent data-popup-open:ring-0 dark:bg-transparent"
+                  className=" w-auto shrink-0 gap-2 border-transparent bg-transparent px-2 shadow-none hover:border-transparent focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-ring/20 data-popup-open:border-transparent data-popup-open:ring-0 dark:bg-transparent"
                 >
                   <SelectValue />
                 </SelectTrigger>
@@ -381,10 +392,10 @@ export function TeamAccessProjectDemo() {
                                   reduced
                                     ? current.filter((entry) => entry.id !== person.id)
                                     : current.map((entry) =>
-                                        entry.id === person.id
-                                          ? { ...entry, exiting: true }
-                                          : entry,
-                                      ),
+                                      entry.id === person.id
+                                        ? { ...entry, exiting: true }
+                                        : entry,
+                                    ),
                                 );
                                 setMessage(
                                   person.pending ? 'Invitation revoked.' : 'Access removed.',

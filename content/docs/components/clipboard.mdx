@@ -53,7 +53,7 @@ The trigger uses shared button surfaces, focus treatment, typography, and xs/sm/
 
 ## Motion & Accessibility
 
-A UI SDK primitive owns clipboard state, copy actions, option changes, and timer cleanup. Its trigger renders the primitive button directly, reusing buttonVariants for appearance and sizing. The label uses ValueTransition with reduced-motion support. A polite status region announces success or failure; icons are decorative. Copy is attempted only after activation, so server rendering never accesses navigator. Pending state uses aria-busy and aria-disabled to preserve focus while duplicate writes are blocked.
+A UI SDK primitive owns clipboard state, copy actions, option changes, and timer cleanup. Its trigger renders the primitive button directly, reusing buttonVariants for appearance and sizing. The label uses ValueTransition, and keyed icons fade and scale between states, including icon-only triggers. Both respect reduced motion. A polite status region announces success or failure; icons are decorative. Copy is attempted only after activation, so server rendering never accesses navigator. Pending state uses aria-busy and aria-disabled to preserve focus while duplicate writes are blocked.
 
 ## Guidance for Coding Agents
 

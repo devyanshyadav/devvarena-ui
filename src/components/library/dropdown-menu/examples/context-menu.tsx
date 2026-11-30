@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Clipboard, ClipboardTrigger } from '@/components/library/clipboard';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,15 +28,6 @@ import {
 
 function DropdownMenuContextDemo() {
   const [layerAction, setLayerAction] = useState('Right-click, long-press, or press Shift+F10.');
-
-  async function copyAssetUrl() {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setLayerAction('Copied asset URL to clipboard.');
-    } catch {
-      setLayerAction('Clipboard unavailable in this browser.');
-    }
-  }
 
   return (
     <div className="w-full max-w-md space-y-3">
@@ -71,12 +63,19 @@ function DropdownMenuContextDemo() {
                 Duplicate layer
                 <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
               </DropdownMenuItem>
-              <DropdownMenuItem onSelect={copyAssetUrl}>
-                <DropdownMenuItemIcon>
-                  <DvLink />
-                </DropdownMenuItemIcon>
-                Copy asset link
-              </DropdownMenuItem>
+              <Clipboard
+                className="block w-full"
+                value={typeof window === 'undefined' ? '' : window.location.href}
+                onCopySuccess={() => setLayerAction('Copied asset URL to clipboard.')}
+                onCopyError={() => setLayerAction('Clipboard unavailable in this browser.')}
+              >
+                <ClipboardTrigger render={<DropdownMenuItem />} variant="ghost">
+                  <DropdownMenuItemIcon>
+                    <DvLink />
+                  </DropdownMenuItemIcon>
+                  Copy asset link
+                </ClipboardTrigger>
+              </Clipboard>
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
                   <DropdownMenuItemIcon>

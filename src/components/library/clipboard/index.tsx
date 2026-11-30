@@ -2,12 +2,12 @@
 
 import { createParts, mergeProps } from '@ui-sdk/react/primitive';
 import { Check, Copy, Loader2, TriangleAlert } from 'lucide-react';
-import type { ComponentProps, ComponentType } from 'react';
+import type { ComponentProps, ComponentType, ReactNode } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
 import { ValueTransition } from '@/hooks/use-value-transition';
 import { partClass } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
-import { clipboard } from './clipboard';
+import { type CopyStatus, clipboard } from './clipboard';
 
 const ClipboardParts = createParts(clipboard, {
   root: 'div',
@@ -16,7 +16,9 @@ const ClipboardParts = createParts(clipboard, {
   label: 'span',
   status: 'span',
 });
-type ClipboardProps = ComponentProps<typeof ClipboardParts.Root>;
+type ClipboardProps = Omit<ComponentProps<typeof ClipboardParts.Root>, 'children'> & {
+  children?: ReactNode | ((state: { status: CopyStatus }) => ReactNode);
+};
 function Clipboard({ className, children, ...props }: ClipboardProps) {
   return (
     <ClipboardParts.Root
@@ -97,10 +99,14 @@ function ClipboardIcon({
         const Icon = status === 'copied' ? copiedIcon : status === 'error' ? errorIcon : idleIcon;
         return (
           <Icon
+            key={status}
             {...mergeProps(elementProps, props)}
             aria-hidden="true"
             data-slot="clipboard-icon"
-            className={cn('shrink-0 in-data-pending:hidden in-data-loading:hidden', className)}
+            className={cn(
+              'shrink-0 transition-[opacity,scale] duration-200 ease-out starting:scale-75 starting:opacity-0 in-data-pending:hidden in-data-loading:hidden motion-reduce:transition-none',
+              className,
+            )}
           />
         );
       }}

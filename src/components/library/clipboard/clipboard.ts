@@ -1,6 +1,6 @@
 import { createChange, definePrimitive } from '@ui-sdk/core';
 
-type CopyStatus = 'idle' | 'pending' | 'copied' | 'error';
+export type CopyStatus = 'idle' | 'pending' | 'copied' | 'error';
 type ClipboardOptions = {
   value: string;
   resetAfter?: number;

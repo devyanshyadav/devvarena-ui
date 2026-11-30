@@ -20,6 +20,7 @@
       "files": [
         "src/components/library/pagination/index.tsx",
         "src/components/library/button/index.tsx",
+        "src/hooks/use-value-transition.tsx",
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
@@ -162,6 +163,8 @@
         "src/components/library/code-block/animated-code.tsx",
         "src/components/library/code-block/highlighter.ts",
         "src/components/library/button/index.tsx",
+        "src/components/library/clipboard/index.tsx",
+        "src/components/library/clipboard/clipboard.ts",
         "src/components/library/collapsible/index.tsx",
         "src/components/library/dv-icons/index.tsx",
         "src/components/library/separator/index.tsx",
@@ -516,6 +519,7 @@
       "description": "Compound notification inbox with native lists, Base UI tabs and shared sliding feedback.",
       "files": [
         "src/components/library/notification-inbox/index.tsx",
+        "src/components/library/notification-inbox/swipe.ts",
         "src/components/library/button/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/components/library/tabs/index.tsx",

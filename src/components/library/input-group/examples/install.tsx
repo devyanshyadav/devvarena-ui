@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@/components/library/button';
+import { Clipboard, ClipboardLabel, ClipboardTrigger } from '@/components/library/clipboard';
 import { Input } from '@/components/library/input';
 import { InputGroup, InputGroupItem } from '@/components/library/input-group';
 import { Select, SelectContent, SelectTrigger, SelectValue } from '@/components/library/select';
@@ -11,7 +11,6 @@ const pkg = 'bevel-ui add input-group';
 
 export function InputGroupInstallDemo() {
   const [runner, setRunner] = useState('bunx');
-  const [copied, setCopied] = useState(false);
   const command = `${runner} ${pkg}`;
 
   return (
@@ -23,7 +22,6 @@ export function InputGroupInstallDemo() {
           onValueChange={(value) => {
             if (value) {
               setRunner(value);
-              setCopied(false);
             }
           }}
         >
@@ -37,16 +35,11 @@ export function InputGroupInstallDemo() {
         <Input aria-label="CLI command" readOnly className="font-mono" value={pkg} />
       </InputGroupItem>
       <InputGroupItem>
-        <Button
-          type="button"
-          variant="secondary"
-          onClick={async () => {
-            await navigator.clipboard.writeText(command);
-            setCopied(true);
-          }}
-        >
-          {copied ? 'Copied' : 'Copy'}
-        </Button>
+        <Clipboard value={command}>
+          <ClipboardTrigger variant="secondary">
+            <ClipboardLabel />
+          </ClipboardTrigger>
+        </Clipboard>
       </InputGroupItem>
     </InputGroup>
   );

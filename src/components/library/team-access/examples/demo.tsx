@@ -13,6 +13,7 @@ import {
   CardHeaderText,
   CardTitle,
 } from '@/components/library/card';
+import { Clipboard, ClipboardTrigger } from '@/components/library/clipboard';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -274,21 +275,23 @@ export function TeamAccessDemo() {
                                     Resend invitation
                                   </DropdownMenuItem>
                                 )}
-                                <DropdownMenuItem
-                                  onSelect={async () => {
-                                    try {
-                                      await navigator.clipboard.writeText(person.email);
-                                      setMessage(`Email copied for ${person.name}.`);
-                                    } catch {
-                                      setMessage(
-                                        'Could not copy. You can select the email address in the list.',
-                                      );
-                                    }
-                                  }}
+                                <Clipboard
+                                  className="block w-full"
+                                  value={person.email}
+                                  onCopySuccess={() =>
+                                    setMessage(`Email copied for ${person.name}.`)
+                                  }
+                                  onCopyError={() =>
+                                    setMessage(
+                                      'Could not copy. You can select the email address in the list.',
+                                    )
+                                  }
                                 >
-                                  <DvCopy aria-hidden="true" />
-                                  Copy email address
-                                </DropdownMenuItem>
+                                  <ClipboardTrigger render={<DropdownMenuItem />} variant="ghost">
+                                    <DvCopy aria-hidden="true" />
+                                    Copy email address
+                                  </ClipboardTrigger>
+                                </Clipboard>
                                 <Separator className="my-1" />
                                 <DropdownMenuItem
                                   destructive

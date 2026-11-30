@@ -52,7 +52,7 @@ A code block displays source code in a readable format. It can show a filename, 
 | `CodeBlockContent.lineNumbers / startLine / highlightedLines` | Line gutter display and highlighted line numbers. |
 | `CodeBlockContent.indentGuides / showWhitespace / decorations` | Reading aids and character-range highlights. |
 | `CodeBlockContent.collapsedLines / wrap / animate` | Collapsible preview height, soft wrap, and lazy Magic Move animation. |
-| `CodeBlockCopyButton.code` | Raw source string copied to clipboard with live tooltip feedback. |
+| `CodeBlockCopyButton.code` | Raw source string copied through the shared Clipboard component with live tooltip feedback. |
 | `CodeBlockDisclosure.summary` | Collapsible toggle label for optional code output. Use `defaultOpen` to start expanded or `open` with `onOpenChange` for controlled disclosure. |
 
 Copy button uses same `code` string. Diff via `// [!code ++]` / `--` comments in source (no auto-diff between files).

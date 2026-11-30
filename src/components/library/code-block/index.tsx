@@ -11,12 +11,12 @@ import {
   type ReactNode,
   Suspense,
   useContext,
-  useEffect,
   useId,
   useState,
 } from 'react';
 import type { BundledLanguage } from 'shiki';
-import { Button, type ButtonProps, buttonVariants } from '@/components/library/button';
+import { Button } from '@/components/library/button';
+import { Clipboard, ClipboardTrigger } from '@/components/library/clipboard';
 import {
   Collapsible,
   CollapsiblePanel,
@@ -35,7 +35,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/library/to
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
   controlTextSizes,
-  partClass,
   type StandardControlSize,
   slidingHighlight,
   surfaceFooterRadius,
@@ -556,11 +555,10 @@ const CodeBlockContent = memo(function CodeBlockContent({
   );
 });
 
-type CodeBlockCopyButtonProps = Omit<ComponentProps<typeof TooltipTrigger>, 'children'> &
-  Pick<ButtonProps, 'variant' | 'size'> & {
-    code: string;
-    children?: ReactNode;
-  };
+type CodeBlockCopyButtonProps = Omit<ComponentProps<typeof ClipboardTrigger>, 'children'> & {
+  code: string;
+  children?: ReactNode;
+};
 
 /** Copy raw source, never line numbers or highlighted markup. */
 function CodeBlockCopyButton({
@@ -573,45 +571,39 @@ function CodeBlockCopyButton({
   'aria-label': label = 'Copy code',
   ...props
 }: CodeBlockCopyButtonProps) {
-  const [status, setStatus] = useState<'idle' | 'pending' | 'copied' | 'error'>('idle');
-  const feedback = status === 'copied' || status === 'error' ? status : null;
-  useEffect(() => {
-    if (!feedback) return;
-    const timer = setTimeout(() => setStatus('idle'), 1800);
-    return () => clearTimeout(timer);
-  }, [feedback]);
-
   return (
-    <Tooltip open={feedback ? true : undefined}>
-      <TooltipTrigger
-        {...props}
-        type="button"
-        aria-label={label}
-        aria-busy={status === 'pending' || props['aria-busy']}
-        disabled={props.disabled || status === 'pending'}
-        data-pending={status === 'pending' || undefined}
-        data-size={size}
-        data-variant={variant}
-        className={partClass(buttonVariants({ variant, size }), className)}
-        onClick={async (event) => {
-          onClick?.(event);
-          if (event.defaultPrevented || status === 'pending') return;
-          setStatus('pending');
-          try {
-            await navigator.clipboard.writeText(code);
-            setStatus('copied');
-          } catch {
-            setStatus('error');
-          }
-        }}
-      >
-        {children ??
-          (feedback === 'copied' ? <DvCheck aria-hidden="true" /> : <DvCopy aria-hidden="true" />)}
-      </TooltipTrigger>
-      <TooltipContent side="top">
-        {feedback === 'copied' ? 'Copied' : feedback === 'error' ? 'Copy failed' : 'Copy code'}
-      </TooltipContent>
-    </Tooltip>
+    <Clipboard value={code} resetAfter={1800}>
+      {({ status }) => {
+        const feedback = status === 'copied' || status === 'error' ? status : null;
+        return (
+          <Tooltip open={feedback ? true : undefined}>
+            <ClipboardTrigger
+              {...props}
+              render={<TooltipTrigger />}
+              onClick={onClick}
+              aria-label={label}
+              variant={variant}
+              size={size}
+              className={className}
+            >
+              {children ??
+                (feedback === 'copied' ? (
+                  <DvCheck aria-hidden="true" />
+                ) : (
+                  <DvCopy aria-hidden="true" />
+                ))}
+            </ClipboardTrigger>
+            <TooltipContent side="top">
+              {feedback === 'copied'
+                ? 'Copied'
+                : feedback === 'error'
+                  ? 'Copy failed'
+                  : 'Copy code'}
+            </TooltipContent>
+          </Tooltip>
+        );
+      }}
+    </Clipboard>
   );
 }
 
