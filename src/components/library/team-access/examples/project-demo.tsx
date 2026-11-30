@@ -30,7 +30,6 @@ import {
 } from '@/components/library/dropdown-menu';
 import {
   DvCaretDown,
-  DvCopy,
   DvLink,
   DvMail,
   DvRotateLeft,
@@ -185,12 +184,9 @@ export function TeamAccessProjectDemo() {
                 setMessage('Copy is unavailable. Select the link and copy it manually.')
               }
             >
-              <ClipboardTrigger className={"text-sm"} variant="outline">
-                <ClipboardIcon className='size-4' />
-                <ClipboardLabel
-                  idle={'Copy Link'}
-                  copied={'Link Copied'}
-                />
+              <ClipboardTrigger className={'text-sm'} variant="outline">
+                <ClipboardIcon className="size-4" />
+                <ClipboardLabel idle={'Copy Link'} copied={'Link Copied'} />
               </ClipboardTrigger>
             </Clipboard>
           </div>
@@ -244,7 +240,7 @@ export function TeamAccessProjectDemo() {
                 onValueChange={(value) => setPermission(String(value))}
               >
                 <SelectTrigger
-                  size='sm'
+                  size="sm"
                   aria-label="Invitation permission"
                   className=" w-auto shrink-0 gap-2 border-transparent bg-transparent px-2 shadow-none hover:border-transparent focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-ring/20 data-popup-open:border-transparent data-popup-open:ring-0 dark:bg-transparent"
                 >
@@ -392,10 +388,10 @@ export function TeamAccessProjectDemo() {
                                   reduced
                                     ? current.filter((entry) => entry.id !== person.id)
                                     : current.map((entry) =>
-                                      entry.id === person.id
-                                        ? { ...entry, exiting: true }
-                                        : entry,
-                                    ),
+                                        entry.id === person.id
+                                          ? { ...entry, exiting: true }
+                                          : entry,
+                                      ),
                                 );
                                 setMessage(
                                   person.pending ? 'Invitation revoked.' : 'Access removed.',

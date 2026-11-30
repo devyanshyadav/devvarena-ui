@@ -209,7 +209,7 @@ export function AudioPlayerPlaylistDemo() {
                   <div className="col-start-3 row-start-1 flex items-center md:col-start-5">
                     <Button
                       variant="ghost"
-                      size="icon"
+                      size="icon-md"
                       aria-label={`Favorite ${track.title}`}
                       aria-pressed={favorites.includes(track.src)}
                       onClick={() =>

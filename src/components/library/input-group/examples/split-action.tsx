@@ -35,7 +35,11 @@ export function InputGroupSplitActionDemo() {
         </InputGroupItem>
         <InputGroupItem>
           <DropdownMenu>
-            <DropdownMenuTrigger variant="primary" size="icon" aria-label="Choose merge strategy">
+            <DropdownMenuTrigger
+              variant="primary"
+              size="icon-md"
+              aria-label="Choose merge strategy"
+            >
               <DvCaretDown aria-hidden="true" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">

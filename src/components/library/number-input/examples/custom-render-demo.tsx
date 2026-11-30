@@ -18,7 +18,7 @@ function NumberInputCustomRenderDemo() {
         <InputGroupItem>
           <NumberInputDecrement
             render={(props) => (
-              <Button {...props} variant="secondary" size="icon">
+              <Button {...props} variant="secondary" size="icon-md">
                 <span aria-hidden="true">−</span>
               </Button>
             )}
@@ -32,7 +32,7 @@ function NumberInputCustomRenderDemo() {
         <InputGroupItem>
           <NumberInputIncrement
             render={(props) => (
-              <Button {...props} variant="secondary" size="icon">
+              <Button {...props} variant="secondary" size="icon-md">
                 <DvPlus aria-hidden="true" />
               </Button>
             )}

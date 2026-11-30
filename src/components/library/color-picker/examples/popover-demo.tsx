@@ -2,7 +2,6 @@
 
 import { Pipette } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@/components/library/button';
 import { Clipboard, ClipboardIcon, ClipboardTrigger } from '@/components/library/clipboard';
 import {
   ColorPicker,
@@ -28,13 +27,11 @@ export function ColorPickerPopoverDemo() {
       onValueChange={setValue}
       className="w-full max-w-xs"
     >
-      <InputGroup className='w-40 mx-auto' size="sm" aria-label="Accent color and copy action">
+      <InputGroup className="w-40 mx-auto" size="sm" aria-label="Accent color and copy action">
         <InputGroupItem>
           <Popover>
-            <PopoverTrigger
-              size="icon-md"
-            >
-              <ColorPickerSwatch className={"rounded-r-none"} size="sm" />
+            <PopoverTrigger size="icon-md">
+              <ColorPickerSwatch className={'rounded-r-none'} size="sm" />
             </PopoverTrigger>
             <PopoverContent align="start" className="w-72">
               <div className="grid gap-3">

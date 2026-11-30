@@ -386,7 +386,11 @@ export function NotificationInboxPopoverDemo() {
   );
   return (
     <Popover>
-      <PopoverTrigger variant="outline" size="icon" aria-label={`Notifications, ${unread} unread`}>
+      <PopoverTrigger
+        variant="outline"
+        size="icon-md"
+        aria-label={`Notifications, ${unread} unread`}
+      >
         <DvBell aria-hidden="true" />
       </PopoverTrigger>
       <PopoverContent

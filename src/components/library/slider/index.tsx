@@ -93,9 +93,9 @@ function SliderControl({ className, ...props }: ComponentProps<typeof SDKSliderC
         'col-start-1 flex w-full items-center justify-center rounded-[inherit] group-data-[orientation=vertical]/control:h-full',
         pill
           ? [
-            'row-start-2 group-data-[orientation=vertical]/control:row-start-1 group-data-[orientation=vertical]/control:w-7',
-            compactControlHeights[size],
-          ]
+              'row-start-2 group-data-[orientation=vertical]/control:row-start-1 group-data-[orientation=vertical]/control:w-7',
+              compactControlHeights[size],
+            ]
           : 'row-start-1 group-data-[orientation=vertical]/control:w-auto',
       )}
     >

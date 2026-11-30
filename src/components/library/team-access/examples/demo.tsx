@@ -239,7 +239,7 @@ export function TeamAccessDemo() {
                             <DropdownMenu>
                               <DropdownMenuTrigger
                                 variant="ghost"
-                                size="icon"
+                                size="icon-md"
                                 aria-label={`Manage ${person.name}`}
                               >
                                 <DvDots aria-hidden="true" />

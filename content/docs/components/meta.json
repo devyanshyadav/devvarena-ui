@@ -14,11 +14,12 @@
     "button",
     "card",
     "checkbox",
+    "clipboard",
     "code-block",
     "collapsible",
+    "color-picker",
     "combobox",
     "command",
-    "clipboard",
     "date-picker",
     "device-access",
     "dialog",
@@ -61,7 +62,6 @@
     "tooltip",
     "tree",
     "trigger-menu",
-    "wallet-card",
-    "color-picker"
+    "wallet-card"
   ]
 }

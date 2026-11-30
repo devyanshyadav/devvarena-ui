@@ -584,7 +584,7 @@ function AudioPlayerPlay({ children, onClick, disabled, className, ...props }: B
   const active = audio.playing || audio.pending;
   return (
     <Button
-      size="icon"
+      size="icon-md"
       aria-label={active ? 'Pause audio' : 'Play audio'}
       {...props}
       className={cn('motion-safe:active:scale-[0.96] motion-reduce:transform-none', className)}
@@ -815,7 +815,7 @@ function AudioPlayerMute({ children, onClick, disabled, ...props }: ButtonProps)
   return (
     <Button
       variant="ghost"
-      size="icon"
+      size="icon-md"
       aria-label={silent ? 'Unmute audio' : 'Mute audio'}
       aria-pressed={silent}
       {...props}
@@ -985,7 +985,7 @@ function AudioPlayerRepeat({ children, onClick, disabled, ...props }: ButtonProp
   return (
     <Button
       variant={audio.loop ? 'secondary' : 'ghost'}
-      size="icon"
+      size="icon-md"
       aria-label="Repeat audio"
       aria-pressed={audio.loop}
       {...props}
@@ -1006,7 +1006,7 @@ function AudioPlayerRestart({ children, onClick, disabled, ...props }: ButtonPro
   return (
     <Button
       variant="ghost"
-      size="icon"
+      size="icon-md"
       aria-label="Restart audio"
       {...props}
       disabled={disabled || !audio.canSeek || audio.duration === Infinity}
@@ -1036,7 +1036,7 @@ function AudioPlayerDownload({
   return (
     <Button
       variant="ghost"
-      size="icon"
+      size="icon-md"
       aria-label="Download audio"
       {...props}
       disabled={!src}
@@ -1471,14 +1471,14 @@ function AudioPlayerCaptions({ cues, className, ...props }: AudioPlayerCaptionsP
 
 function AudioPlayerPrevious({ children, ...props }: ButtonProps) {
   return (
-    <Button variant="ghost" size="icon" aria-label="Previous track" {...props}>
+    <Button variant="ghost" size="icon-md" aria-label="Previous track" {...props}>
       {children ?? <SkipBack aria-hidden="true" />}
     </Button>
   );
 }
 function AudioPlayerNext({ children, ...props }: ButtonProps) {
   return (
-    <Button variant="ghost" size="icon" aria-label="Next track" {...props}>
+    <Button variant="ghost" size="icon-md" aria-label="Next track" {...props}>
       {children ?? <SkipForward aria-hidden="true" />}
     </Button>
   );
@@ -1491,7 +1491,7 @@ function AudioPlayerShuffle({
   return (
     <Button
       variant={active ? 'secondary' : 'ghost'}
-      size="icon"
+      size="icon-md"
       aria-label="Shuffle"
       {...props}
       aria-pressed={active}
@@ -1550,7 +1550,7 @@ function AudioPlayerQueueMove({
   ...props
 }: ButtonProps & { direction: 'up' | 'down' }) {
   return (
-    <Button variant="ghost" size="icon" aria-label={`Move track ${direction}`} {...props}>
+    <Button variant="ghost" size="icon-md" aria-label={`Move track ${direction}`} {...props}>
       {children ??
         (direction === 'up' ? (
           <ChevronUp aria-hidden="true" />
@@ -1562,7 +1562,7 @@ function AudioPlayerQueueMove({
 }
 function AudioPlayerQueueRemove({ children, ...props }: ButtonProps) {
   return (
-    <Button variant="ghost" size="icon" aria-label="Remove track" {...props}>
+    <Button variant="ghost" size="icon-md" aria-label="Remove track" {...props}>
       {children ?? <Trash2 aria-hidden="true" />}
     </Button>
   );

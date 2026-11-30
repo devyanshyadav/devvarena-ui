@@ -171,7 +171,7 @@ export function DeviceAccessDemo() {
           <Button
             data-fixed
             variant="secondary"
-            size="icon"
+            size="icon-md"
             aria-label="Stop all devices"
             title="Stop all devices"
             disabled={!devices.some(({ key }) => access[key].stream?.active)}

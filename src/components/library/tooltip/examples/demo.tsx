@@ -29,7 +29,7 @@ export function TooltipDemo() {
           <TooltipTrigger
             controller={controller}
             payload={{ label: copied ? 'Copied!' : 'Copy link', shortcut: '⌘C' }}
-            render={<Button variant="ghost" size="icon" />}
+            render={<Button variant="ghost" size="icon-md" />}
             aria-label={copied ? 'Copied link' : 'Copy link'}
             onClick={() => {
               setCopied(true);
@@ -44,7 +44,7 @@ export function TooltipDemo() {
           <TooltipTrigger
             controller={controller}
             payload={{ label: saved ? 'Bookmarked' : 'Bookmark', shortcut: '⌘D' }}
-            render={<Button variant="ghost" size="icon" />}
+            render={<Button variant="ghost" size="icon-md" />}
             aria-label={saved ? 'Remove bookmark' : 'Bookmark'}
             aria-pressed={saved}
             onClick={() => setSaved((value) => !value)}
@@ -57,7 +57,7 @@ export function TooltipDemo() {
           <TooltipTrigger
             controller={controller}
             payload={{ label: 'Share with team' }}
-            render={<Button variant="ghost" size="icon" />}
+            render={<Button variant="ghost" size="icon-md" />}
             aria-label="Share"
           >
             <DvShare aria-hidden="true" />

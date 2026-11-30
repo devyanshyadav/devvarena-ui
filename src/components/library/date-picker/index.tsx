@@ -43,6 +43,7 @@ import {
   controlHeights,
   controlTextSizes,
   focusRing,
+  iconSizes,
   partClass,
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
@@ -102,8 +103,6 @@ function DatePickerFieldProvider({
   );
   return <FieldContext value={value}>{children}</FieldContext>;
 }
-
-const iconSize = { xs: 'icon-xs', sm: 'icon-sm', md: 'icon', lg: 'icon-lg' } as const;
 
 const sizeStyles = cva('', {
   variants: {
@@ -286,7 +285,7 @@ function DatePickerField({
       </InputGroupItem>
       {timeInput && <InputGroupItem>{timeInput}</InputGroupItem>}
       <InputGroupItem>
-        <DatePickerTrigger aria-label={triggerLabel} variant="secondary" size={iconSize[size]}>
+        <DatePickerTrigger aria-label={triggerLabel} variant="secondary" size={iconSizes[size]}>
           <Calendar aria-hidden="true" />
         </DatePickerTrigger>
       </InputGroupItem>

@@ -169,7 +169,7 @@ function PopoverAnchorDemo() {
         containerProps={{ className: 'flex-1' }}
       />
       <Popover>
-        <PopoverTrigger variant="outline" size="icon" aria-label="Search filters">
+        <PopoverTrigger variant="outline" size="icon-md" aria-label="Search filters">
           <DvSliders aria-hidden="true" />
         </PopoverTrigger>
         <PopoverContent anchor={anchor} align="start" sideOffset={8} className="w-(--anchor-width)">

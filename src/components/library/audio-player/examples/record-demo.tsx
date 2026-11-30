@@ -264,7 +264,7 @@ export function AudioPlayerRecordDemo() {
             </div>
             <div className="group/volume hover:bg-muted/50 rounded-md px-1 flex shrink-0 items-center">
               <AudioPlayerMute
-                size="icon"
+                size="icon-md"
                 className="text-muted-foreground"
                 onPointerDown={(event) => {
                   if (event.pointerType === 'touch') event.currentTarget.focus();

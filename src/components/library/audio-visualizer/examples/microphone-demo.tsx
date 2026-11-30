@@ -126,7 +126,7 @@ export function AudioVisualizerMicrophoneDemo() {
         >
           <DvMicrophone aria-hidden="true" /> Start microphone
         </Button>
-        <Button variant="outline" disabled={!analyser && !pending} size={'icon'} onClick={stop}>
+        <Button variant="outline" disabled={!analyser && !pending} size="icon-md" onClick={stop}>
           <DvStop aria-hidden="true" />
         </Button>
       </div>
