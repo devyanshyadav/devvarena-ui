@@ -882,6 +882,23 @@
         "@ui-sdk/react@0.1.0-beta.3",
         "class-variance-authority@^0.7.1"
       ]
+    },
+    {
+      "name": "clipboard",
+      "description": "Clipboard component.",
+      "files": [
+        "src/components/library/clipboard/index.tsx",
+        "src/components/library/clipboard/clipboard.ts",
+        "src/components/library/button/index.tsx",
+        "src/hooks/use-value-transition.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
     }
   ]
 }

@@ -41,7 +41,7 @@
     "meta:check": "node scripts/docs-sync.mjs --check",
     "registry:sync": "node scripts/docs-sync.mjs --registry-files",
     "registry:sync:deps": "node scripts/docs-sync.mjs --registry-files --deps",
-    "test": "node --test tests/*.test.mjs && bun test tests/component-render.test.jsx tests/site-themes.test.jsx tests/audio-visualizer.test.jsx tests/code-block.test.jsx",
+    "test": "node --test tests/*.test.mjs && bun test tests/clipboard.test.jsx tests/component-render.test.jsx tests/site-themes.test.jsx tests/audio-visualizer.test.jsx tests/code-block.test.jsx",
     "dev:scan": "REACT_SCAN=1 next dev",
     "doctor": "bunx react-doctor@0.9.18 --yes --no-telemetry --no-supply-chain",
     "doctor:a11y": "bun run doctor --category Accessibility",

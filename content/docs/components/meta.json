@@ -18,6 +18,7 @@
     "collapsible",
     "combobox",
     "command",
+    "clipboard",
     "date-picker",
     "device-access",
     "dialog",

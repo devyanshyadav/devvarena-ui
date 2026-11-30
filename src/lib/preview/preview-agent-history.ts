@@ -2,6 +2,8 @@ import type { createAgent } from '@ui-sdk/react/agent';
 import type { HistoryEntry } from '@ui-sdk/react/history';
 import { elementOf, type ObservedChange } from '@ui-sdk/react/observe';
 
+export type PreviewHistoryEntry = HistoryEntry & { readOnly?: boolean };
+
 type Agent = ReturnType<typeof createAgent>;
 
 function setter(key: string) {
@@ -23,7 +25,7 @@ function sameValue(a: unknown, b: unknown) {
 }
 
 export function createPreviewAgentHistory(agent: Agent, within: () => HTMLElement | null) {
-  const entries: HistoryEntry[] = [];
+  const entries: PreviewHistoryEntry[] = [];
   const listeners = new Set<() => void>();
   let position = 0;
   let nextId = 0;
@@ -49,7 +51,7 @@ export function createPreviewAgentHistory(agent: Agent, within: () => HTMLElemen
       change.previous !== '[redacted]' &&
       change.value !== '[redacted]' &&
       !sameValue(change.previous, change.value) &&
-      controlFor(change.ref)?.actions.includes(setter(change.key)) === true
+      controlFor(change.ref) !== undefined
     );
   }
 
@@ -64,6 +66,7 @@ export function createPreviewAgentHistory(agent: Agent, within: () => HTMLElemen
       previous: change.previous,
       source: change.source,
       reason: change.reason,
+      readOnly: !controlFor(change.ref)?.actions.includes(setter(change.key)),
     });
     position = entries.length;
     emit();
@@ -128,7 +131,10 @@ export function createPreviewAgentHistory(agent: Agent, within: () => HTMLElemen
         const index = backwards ? position - 1 : position;
         const entry = entries[index];
         const value = backwards ? valueBefore(index, entry) : entry.value;
-        if (pending.length || (!entry.reverted && !(await restore(entry, value)))) {
+        if (
+          pending.length ||
+          (!entry.readOnly && !entry.reverted && !(await restore(entry, value)))
+        ) {
           return [{ ref: entry.ref, key: entry.key, value }];
         }
         position += backwards ? -1 : 1;
@@ -148,7 +154,8 @@ export function createPreviewAgentHistory(agent: Agent, within: () => HTMLElemen
     try {
       for (const entry of applied.toReversed()) {
         if (destroyed) break;
-        if (entry.reverted || entry.source !== source || handled.has(entry)) continue;
+        if (entry.readOnly || entry.reverted || entry.source !== source || handled.has(entry))
+          continue;
         const related = applied.filter((candidate) => sameTarget(candidate, entry));
         const candidates = related.filter(
           (candidate) => !candidate.reverted && candidate.source === source,
@@ -173,7 +180,7 @@ export function createPreviewAgentHistory(agent: Agent, within: () => HTMLElemen
   }
 
   return {
-    entries: () => entries as readonly HistoryEntry[],
+    entries: () => entries as readonly PreviewHistoryEntry[],
     position: () => position,
     seek,
     undoSource,

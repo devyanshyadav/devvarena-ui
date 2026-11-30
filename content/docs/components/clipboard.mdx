@@ -1,0 +1,63 @@
+---
+title: Clipboard
+description: Copy text with composable trigger, icon, and animated status feedback.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { ClipboardDemo } from '@/components/library/clipboard/examples/demo';
+import { ClipboardSizesDemo } from '@/components/library/clipboard/examples/sizes';
+import { ClipboardVariantsDemo } from '@/components/library/clipboard/examples/variants';
+import { ClipboardCustomRenderingDemo } from '@/components/library/clipboard/examples/custom-rendering';
+
+<ExamplePreview name="Clipboard" installation={<ComponentSetup name="clipboard" />} examples={[
+  { id: 'default', title: 'Default', description: 'Copy an installation command.', preview: <ClipboardDemo />, code: <ExampleSource file="src/components/library/clipboard/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Choose the trigger size.', preview: <ClipboardSizesDemo />, code: <ExampleSource file="src/components/library/clipboard/examples/sizes.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Reuse the shared button surfaces.', preview: <ClipboardVariantsDemo />, code: <ExampleSource file="src/components/library/clipboard/examples/variants.tsx" /> },
+  { id: 'custom-rendering', title: 'Custom rendering', description: 'Customize icons, labels, styling, and content with slot state.', preview: <ClipboardCustomRenderingDemo />, code: <ExampleSource file="src/components/library/clipboard/examples/custom-rendering.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Copy a supplied text value after a user presses a trigger. Requires the browser Clipboard API, normally available in a secure context. Failures remain retryable; no deprecated document.execCommand fallback is used.
+
+## Parts & Composition
+
+| Part | Purpose |
+| --- | --- |
+| `Clipboard` | Owns the value, asynchronous copy state, and live feedback. |
+| `ClipboardTrigger` | Primitive button with shared buttonVariants styling. |
+| `ClipboardIcon` | Decorative copy, success, or error icon. |
+| `ClipboardLabel` | Animated text for idle, pending, copied, and error states. |
+
+Place a trigger inside the root and compose icon and label inside it. Multiple roots work independently. Tooltip composition belongs in usage. Icon-only triggers require an aria-label.
+
+## API & Props
+
+| Part / prop | Description |
+| --- | --- |
+| Root `value` | Required string, including empty or multiline text. |
+| Root `resetAfter` | Feedback duration in milliseconds; default 2000. Non-positive or non-finite values retain feedback until another copy or value change. |
+| Root `onCopySuccess`, `onCopyError` | Notifications after the clipboard operation settles. |
+| Trigger `variant`, `size` | Shared Button variants and sizes, with the same defaults as Button. |
+| Trigger `disabled`, `render`, `ref`, `onClick` | Inherited SDK Button props. Prevent default in onClick to cancel copying. |
+| Icon `idleIcon`, `copiedIcon`, `errorIcon` | SVG component overrides; default Copy, Check, and TriangleAlert. |
+| Label `idle`, `pending`, `copied`, `error` | Text overrides; default Copy, Copying…, Copied, Retry copy. |
+
+The root exposes data-state as idle, pending, copied, or error. The SDK agent bridge exposes copy() as an action; it performs the clipboard write rather than setting a success flag. Status changes are reported through the SDK observation API for agent-console history. A disabled trigger blocks the shared copy action, including agent calls. Browser clipboard permission and activation requirements still apply. Changing value hides stale feedback. Concurrent clipboard writes are blocked and timers clean up on unmount. Native props, children, classes, and refs pass through their respective parts.
+
+## Theming, Layout & Responsiveness
+
+The trigger uses shared button surfaces, focus treatment, typography, and xs/sm/md/lg sizing. The root is an inline flex container; consumers own surrounding layouts and responsive wrapping. No application content or tooltip is embedded in the component.
+
+## Motion & Accessibility
+
+A UI SDK primitive owns clipboard state, copy actions, option changes, and timer cleanup. Its trigger renders the primitive button directly, reusing buttonVariants for appearance and sizing. The label uses ValueTransition with reduced-motion support. A polite status region announces success or failure; icons are decorative. Copy is attempted only after activation, so server rendering never accesses navigator. Pending state uses aria-busy and aria-disabled to preserve focus while duplicate writes are blocked.
+
+## Guidance for Coding Agents
+
+Install the clipboard registry item and import its named compound parts from the installed module. Read this Info reference, the live examples, the installed @ui-sdk/react Button docs, and the core Define a Primitive copy-button example before extending inherited behavior. Supply value on the root and place ClipboardTrigger inside it. Compose ClipboardIcon and ClipboardLabel for default feedback, or supply your own trigger children. Keep clipboard values and application layouts in usage code. Use variant and size rather than local button geometry. Provide aria-label for icon-only triggers and disabled for unavailable actions. Respect error feedback, secure-context requirements, and reduced motion. Never claim copying succeeded before the Clipboard API resolves.
+
+</div>
+</ExamplePreview>

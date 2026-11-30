@@ -2,7 +2,7 @@
 
 import { bindPersistentLayer, supportsTopLayer } from '@ui-sdk/core';
 import type { AgentComponent, AgentStep } from '@ui-sdk/react/agent';
-import { describeEntry, type HistoryEntry } from '@ui-sdk/react/history';
+import { describeEntry } from '@ui-sdk/react/history';
 import { elementOf, observe } from '@ui-sdk/react/observe';
 import { ariaKeyshortcuts, registerShortcut } from '@ui-sdk/react/shortcuts';
 import { type RefObject, useCallback, useEffect, useRef, useState } from 'react';
@@ -46,7 +46,10 @@ import { Separator } from '@/components/library/separator';
 import { Tabs, TabsList, TabsTab, TabsTabIcon, TabsTabLabel } from '@/components/library/tabs';
 import { getComponentIcon } from '@/lib/docs/component-icons';
 import { getPreviewAgent, snapshotWithin } from '@/lib/preview/preview-agent';
-import { createPreviewAgentHistory } from '@/lib/preview/preview-agent-history';
+import {
+  createPreviewAgentHistory,
+  type PreviewHistoryEntry,
+} from '@/lib/preview/preview-agent-history';
 import { cn } from '@/lib/utils';
 import {
   ConsoleMoveHandle,
@@ -160,7 +163,7 @@ export function PreviewAgentButton({
     label: string;
   } | null>(null);
   const [historyNotice, setHistoryNotice] = useState<string>();
-  const [historyEntries, setHistoryEntries] = useState<readonly HistoryEntry[]>([]);
+  const [historyEntries, setHistoryEntries] = useState<readonly PreviewHistoryEntry[]>([]);
   const [historyPosition, setHistoryPosition] = useState(0);
   const historyRef = useRef<ReturnType<typeof createPreviewAgentHistory> | null>(null);
   const highlightRef = useRef<HTMLDivElement>(null);
@@ -538,7 +541,7 @@ export function PreviewAgentButton({
                             type="button"
                             variant="ghost"
                             size="xs"
-                            disabled={busy}
+                            disabled={busy || entry.readOnly}
                             onMouseEnter={() =>
                               highlightByRef(entry.ref, `${entry.label} · ${entry.ref}`)
                             }

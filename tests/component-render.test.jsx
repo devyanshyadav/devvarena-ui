@@ -3077,3 +3077,41 @@ describe('Meter breakdown', () => {
     expect(html).not.toContain('aria-label="Invalid"');
   });
 });
+
+describe('Clipboard composition', () => {
+  test('renders an accessible non-submit trigger without touching the clipboard on the server', async () => {
+    const { Clipboard, ClipboardTrigger, ClipboardIcon, ClipboardLabel } = await import(
+      '../src/components/library/clipboard'
+    );
+    const html = render(
+      <Clipboard value="hello">
+        <ClipboardTrigger>
+          <ClipboardIcon />
+          <ClipboardLabel />
+        </ClipboardTrigger>
+      </Clipboard>,
+    );
+    expect(html).toContain('type="button"');
+    expect(html).toContain('data-state="idle"');
+    expect(html).toContain('Copy');
+    expect(html).toContain('role="status"');
+    expect(html).not.toContain('Copied to clipboard.');
+  });
+  test('preserves disabled, size, variant, and custom labels', async () => {
+    const { Clipboard, ClipboardTrigger, ClipboardLabel } = await import(
+      '../src/components/library/clipboard'
+    );
+    const html = render(
+      <Clipboard value="">
+        <ClipboardTrigger disabled size="xs" variant="ghost" aria-label="Copy invite">
+          <ClipboardLabel idle="Copy invitation" />
+        </ClipboardTrigger>
+      </Clipboard>,
+    );
+    expect(html).toContain('disabled');
+    expect(html).toContain('data-size="xs"');
+    expect(html).toContain('data-variant="ghost"');
+    expect(html).toContain('aria-label="Copy invite"');
+    expect(html).toContain('Copy invitation');
+  });
+});
