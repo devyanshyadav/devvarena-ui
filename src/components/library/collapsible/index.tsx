@@ -17,6 +17,7 @@ import {
   partClass,
   type StandardControlSize,
   surfacePadding,
+  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -30,10 +31,10 @@ const collapsibleVariants = cva('group/collapsible min-w-0', {
       card: `rounded-lg border border-border bg-card text-card-foreground shadow-sm ${surfacePadding}`,
     },
     size: {
-      xs: `${controlTextSizes.xs} [--surface-padding:1.3rem]`,
-      sm: `${controlTextSizes.sm} [--surface-padding:1.35rem]`,
+      xs: `${controlTextSizes.xs} ${surfacePaddings.xs}`,
+      sm: `${controlTextSizes.sm} ${surfacePaddings.sm}`,
       md: controlTextSizes.md,
-      lg: `${controlTextSizes.lg} [--surface-padding:1.75rem]`,
+      lg: `${controlTextSizes.lg} ${surfacePaddings.lg}`,
     } satisfies Record<StandardControlSize, string>,
   },
 });

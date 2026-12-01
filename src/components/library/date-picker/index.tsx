@@ -51,6 +51,7 @@ import {
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
+  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -107,10 +108,10 @@ function DatePickerFieldProvider({
 const sizeStyles = cva('', {
   variants: {
     size: {
-      xs: [controlTextSizes.xs, '[--surface-padding:1.3rem] [--day-size:1.75rem]'],
-      sm: [controlTextSizes.sm, '[--surface-padding:1.35rem] [--day-size:2rem]'],
+      xs: [controlTextSizes.xs, `${surfacePaddings.xs} [--day-size:1.75rem]`],
+      sm: [controlTextSizes.sm, `${surfacePaddings.sm} [--day-size:2rem]`],
       md: [controlTextSizes.md, '[--day-size:2.3rem]'],
-      lg: [controlTextSizes.lg, '[--day-size:2.5rem] [--surface-padding:1.75rem]'],
+      lg: [controlTextSizes.lg, `[--day-size:2.5rem] ${surfacePaddings.lg}`],
     },
   },
   defaultVariants: { size: 'md' },

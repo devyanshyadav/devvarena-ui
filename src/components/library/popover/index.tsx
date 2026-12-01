@@ -32,6 +32,7 @@ import {
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
+  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -53,10 +54,10 @@ const popoverContentBase = cva(
   {
     variants: {
       size: {
-        xs: ['w-64 [--surface-padding:1.3rem]', controlTextSizes.xs],
-        sm: ['w-72 [--surface-padding:1.35rem]', controlTextSizes.sm],
+        xs: [`w-64 ${surfacePaddings.xs}`, controlTextSizes.xs],
+        sm: [`w-72 ${surfacePaddings.sm}`, controlTextSizes.sm],
         md: ['w-80', controlTextSizes.md],
-        lg: ['w-96 [--surface-padding:1.75rem]', controlTextSizes.lg],
+        lg: [`w-96 ${surfacePaddings.lg}`, controlTextSizes.lg],
       },
     },
   },

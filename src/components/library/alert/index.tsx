@@ -13,7 +13,7 @@ import {
   useState,
 } from 'react';
 import { Button, type ButtonProps } from '@/components/library/button';
-import { controlTextSizes, surfaceRegionInset } from '@/lib/devvarena-ui';
+import { controlTextSizes, surfacePaddings, surfaceRegionInset } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const tones = {
@@ -59,7 +59,7 @@ const alertVariants = cva(
       size: {
         xs: [
           controlTextSizes.xs,
-          '[--surface-padding:1.3rem] [--notice-icon-size:1rem] [--notice-glyph-size:1rem] gap-2 has-[>[data-slot=alert-close]]:min-h-10',
+          `${surfacePaddings.xs} [--notice-icon-size:1rem] [--notice-glyph-size:1rem] gap-2 has-[>[data-slot=alert-close]]:min-h-10`,
         ],
         sm: [
           controlTextSizes.sm,
@@ -67,11 +67,11 @@ const alertVariants = cva(
         ],
         md: [
           controlTextSizes.md,
-          '[--surface-padding:1.5rem] [--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]',
+          `${surfacePaddings.md} [--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]`,
         ],
         lg: [
           controlTextSizes.lg,
-          '[--surface-padding:1.75rem] [--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]',
+          `${surfacePaddings.lg} [--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]`,
         ],
       },
     },

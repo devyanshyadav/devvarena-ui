@@ -57,6 +57,7 @@ import {
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
+  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -81,10 +82,10 @@ const fileInputVariants = cva('relative grid w-full min-w-0', {
       ),
     },
     size: {
-      xs: `${controlTextSizes.xs} gap-2 [--surface-padding:1.3rem]`,
-      sm: `${controlTextSizes.sm} gap-2.5 [--surface-padding:1.35rem]`,
-      md: `${controlTextSizes.md} gap-3 [--surface-padding:1.5rem]`,
-      lg: `${controlTextSizes.lg} gap-4 [--surface-padding:1.75rem]`,
+      xs: `${controlTextSizes.xs} gap-2 ${surfacePaddings.xs}`,
+      sm: `${controlTextSizes.sm} gap-2.5 ${surfacePaddings.sm}`,
+      md: `${controlTextSizes.md} gap-3 ${surfacePaddings.md}`,
+      lg: `${controlTextSizes.lg} gap-4 ${surfacePaddings.lg}`,
     } satisfies Record<StandardControlSize, string>,
   },
   defaultVariants: { variant: 'plain', size: 'md' },

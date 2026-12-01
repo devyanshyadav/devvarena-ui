@@ -22,6 +22,7 @@ import {
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
+  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -51,12 +52,11 @@ const dialogPopupVariants = cva(
   {
     variants: {
       size: {
-        xs: 'max-w-sm [--surface-padding:1.3rem]',
-        sm: 'max-w-md [--surface-padding:1.35rem]',
+        xs: `max-w-sm ${surfacePaddings.xs}`,
+        sm: `max-w-md ${surfacePaddings.sm}`,
         md: 'max-w-lg',
-        lg: 'max-w-2xl [--surface-padding:1.75rem]',
-        fullscreen:
-          'max-w-none w-screen h-[100dvh] rounded-none border-0 p-1 md:p-2 [--surface-padding:1.3rem] md:[--surface-padding:2rem] before:hidden',
+        lg: `max-w-2xl ${surfacePaddings.lg}`,
+        fullscreen: `max-w-none w-screen h-[100dvh] rounded-none border-0 p-1 md:p-2 ${surfacePaddings.xs} md:[--surface-padding:2rem] before:hidden`,
       },
       animation: {
         scale:

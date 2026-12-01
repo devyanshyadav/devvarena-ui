@@ -64,6 +64,7 @@ import {
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
+  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -88,10 +89,10 @@ const audioPlayerSizes = cva(
   {
     variants: {
       size: {
-        xs: `${controlTextSizes.xs} gap-3 [--surface-padding:1.3rem] [--audio-waveform-height:1.75rem]`,
-        sm: `${controlTextSizes.sm} gap-4 [--surface-padding:1.35rem] [--audio-waveform-height:2.25rem]`,
-        md: `${controlTextSizes.md} gap-6 [--surface-padding:1.5rem] [--audio-waveform-height:2.75rem]`,
-        lg: `${controlTextSizes.lg} gap-7 [--surface-padding:1.75rem] [--audio-waveform-height:3.25rem]`,
+        xs: `${controlTextSizes.xs} gap-3 ${surfacePaddings.xs} [--audio-waveform-height:1.75rem]`,
+        sm: `${controlTextSizes.sm} gap-4 ${surfacePaddings.sm} [--audio-waveform-height:2.25rem]`,
+        md: `${controlTextSizes.md} gap-6 ${surfacePaddings.md} [--audio-waveform-height:2.75rem]`,
+        lg: `${controlTextSizes.lg} gap-7 ${surfacePaddings.lg} [--audio-waveform-height:3.25rem]`,
       } satisfies Record<StandardControlSize, string>,
     },
     defaultVariants: { size: 'md' },

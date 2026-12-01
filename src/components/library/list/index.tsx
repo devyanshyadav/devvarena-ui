@@ -18,6 +18,7 @@ import {
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
+  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -29,15 +30,14 @@ const listVariants = cva('group/list relative isolate flex w-full min-w-0 flex-c
         'gap-3.5 rounded-lg border border-border bg-card text-card-foreground shadow-sm',
         surfacePadding,
       ),
-      inset:
-        'gap-3 rounded-lg border border-border/70 bg-muted/35 p-1 md:p-1.5 md:[--concentric-inset:0.375rem] text-foreground [--surface-padding:1.3rem] md:[--surface-padding:1.35rem]',
-      plain: 'gap-3 p-0 text-foreground [--surface-padding:1.3rem]',
+      inset: `gap-3 rounded-lg border border-border/70 bg-muted/35 p-1 md:p-1.5 md:[--concentric-inset:0.375rem] text-foreground ${surfacePaddings.xs} md:${surfacePaddings.sm}`,
+      plain: `gap-3 p-0 text-foreground ${surfacePaddings.xs}`,
     },
     size: {
-      xs: 'max-w-xs [--surface-padding:1.3rem]',
-      sm: 'max-w-sm [--surface-padding:1.35rem]',
+      xs: `max-w-xs ${surfacePaddings.xs}`,
+      sm: `max-w-sm ${surfacePaddings.sm}`,
       md: 'max-w-lg',
-      lg: 'max-w-2xl [--surface-padding:1.75rem]',
+      lg: `max-w-2xl ${surfacePaddings.lg}`,
     },
   },
   defaultVariants: {

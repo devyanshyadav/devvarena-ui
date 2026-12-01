@@ -26,6 +26,7 @@ import {
   partClass,
   type StandardControlSize,
   surfacePadding,
+  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -35,10 +36,10 @@ const regionStyles = cva(
   {
     variants: {
       size: {
-        xs: 'max-w-xs [--surface-padding:1.3rem]',
+        xs: `max-w-xs ${surfacePaddings.xs}`,
         sm: 'max-w-sm [--surface-padding:1.125rem]',
-        md: 'max-w-sm [--surface-padding:1.5rem]',
-        lg: 'max-w-md [--surface-padding:1.75rem]',
+        md: `max-w-sm ${surfacePaddings.md}`,
+        lg: `max-w-md ${surfacePaddings.lg}`,
       } satisfies Record<StandardControlSize, string>,
     },
     defaultVariants: { size: 'md' },
@@ -97,7 +98,7 @@ const toastVariants = cva(`group/toast ${toastToneTokens} ${toastMotion}`, {
     size: {
       xs: [
         controlTextSizes.xs,
-        '[--surface-padding:1.3rem] [--notice-icon-size:1rem] [--notice-glyph-size:1rem]',
+        `${surfacePaddings.xs} [--notice-icon-size:1rem] [--notice-glyph-size:1rem]`,
       ],
       sm: [
         controlTextSizes.sm,
@@ -105,11 +106,11 @@ const toastVariants = cva(`group/toast ${toastToneTokens} ${toastMotion}`, {
       ],
       md: [
         controlTextSizes.md,
-        '[--surface-padding:1.5rem] [--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]',
+        `${surfacePaddings.md} [--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]`,
       ],
       lg: [
         controlTextSizes.lg,
-        '[--surface-padding:1.75rem] [--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]',
+        `${surfacePaddings.lg} [--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]`,
       ],
     } satisfies Record<StandardControlSize, string[]>,
   },

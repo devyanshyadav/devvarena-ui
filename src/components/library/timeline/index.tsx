@@ -22,6 +22,7 @@ import {
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
+  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -31,10 +32,10 @@ const timelineSurfaceSizes = cva(
   {
     variants: {
       size: {
-        xs: '[--surface-padding:1.3rem]',
-        sm: '[--surface-padding:1.35rem]',
+        xs: `${surfacePaddings.xs}`,
+        sm: `${surfacePaddings.sm}`,
         md: '',
-        lg: '[--surface-padding:1.75rem]',
+        lg: `${surfacePaddings.lg}`,
       } satisfies Record<StandardControlSize, string>,
     },
     defaultVariants: { size: 'md' },

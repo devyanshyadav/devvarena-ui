@@ -26,6 +26,7 @@ import {
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
+  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -46,10 +47,10 @@ const drawerSurface = cva(
   {
     variants: {
       size: {
-        xs: 'max-w-xs [--surface-padding:1.3rem]',
-        sm: 'max-w-sm [--surface-padding:1.35rem]',
+        xs: `max-w-xs ${surfacePaddings.xs}`,
+        sm: `max-w-sm ${surfacePaddings.sm}`,
         md: 'max-w-lg',
-        lg: 'max-w-2xl [--surface-padding:1.75rem]',
+        lg: `max-w-2xl ${surfacePaddings.lg}`,
       } satisfies Record<StandardControlSize, string>,
     },
     defaultVariants: { size: 'md' },

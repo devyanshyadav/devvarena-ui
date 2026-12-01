@@ -7,6 +7,7 @@ import {
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
+  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -14,10 +15,10 @@ import { cn } from '@/lib/utils';
 const cardSizes = cva(null, {
   variants: {
     size: {
-      xs: 'max-w-xs [--surface-padding:1.3rem]',
-      sm: 'max-w-sm [--surface-padding:1.35rem]',
+      xs: `max-w-xs ${surfacePaddings.xs}`,
+      sm: `max-w-sm ${surfacePaddings.sm}`,
       md: 'max-w-sm',
-      lg: 'max-w-lg [--surface-padding:1.75rem]',
+      lg: `max-w-lg ${surfacePaddings.lg}`,
     },
   },
 });
