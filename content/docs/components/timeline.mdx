@@ -38,14 +38,13 @@ A timeline shows how events unfold in order, with room for dates, status, and re
 
 ## Parts & Composition
 
-Use `Timeline` to group events in order, with a marker and content for each item. For a card with its own heading or actions, place the timeline inside `TimelineSurface` and `TimelineBody` alongside the header and footer.
+Use `Timeline` to group events in order, with a marker and content for each item. For a card with its own heading or actions, compose it inside `Card` (`CardHeader`, `CardBody`, `CardFooter`).
 
 ## API & Props
 
 | Part | Purpose |
 | --- | --- |
 | `Timeline` | Root (`orientation`, `loop`, `feed`, `busy`, `controller`, `connectorStyle`: `solid` \| `dashed`). |
-| `TimelineSurface`, `TimelineHeader`, `TimelineBody`, `TimelineFooter` | Card surface (`surfacePadding`) and inset regions (`separator` default `false` on header, `true` on footer). |
 | `TimelineItem`, `TimelineConnector`, `TimelineMarker` | Event row (`status`: `complete` \| `current` \| `upcoming`, `variant`: `inline` \| `card`), rail segment, and marker (`variant`: `soft` \| `outline` \| `plain`). |
 | `TimelineContent`, `TimelineTitle`, `TimelineDescription`, `TimelineTime` | Event body, heading, supporting text, and `tabular-nums` timestamp. |
 | `TimelineBranch`, `TimelineBranchTrigger` | Native `<details>` disclosure for nested child events. |
@@ -64,9 +63,9 @@ See the [UI SDK Timeline reference](https://ui-sdk.dev/docs/react/components/tim
 
 The surface uses Card’s padding scale. The shared inset tokens derive region padding from `--surface-padding` at `xs` (1.3rem), `sm` (1.35rem), `md` (1.5rem), and `lg` (1.75rem).
 
-`TimelineSurface` uses `bg-card`, `border-border`, `rounded-lg`, and `shadow-sm`. `TimelineMarker` (`soft`) and `TimelineContent` (`variant="card"`) use `bg-popover`, `border-border`, `shadow-sm`, and `hover:shadow-md` on interactive cards. `TimelineHeader` defaults to `separator={false}` and `TimelineFooter` defaults to `separator={true}`.
+`TimelineMarker` (`soft`) and `TimelineContent` (`variant="card"`) use `bg-popover`, `border-border`, `shadow-sm`, and `hover:shadow-md` on interactive cards.
 
-`TimelineSurface` uses `surfacePadding`, `surfaceRegionInset`, and `surfaceBodyPadding` inside `TimelineBody`. Horizontal timelines scroll smoothly with `overscroll-x-contain`.
+Horizontal timelines scroll smoothly with `overscroll-x-contain`.
 
 ## Motion & Accessibility
 
@@ -76,9 +75,7 @@ UI SDK manages roving focus and sets `aria-current="step"` on the current event.
 
 ## Guidance for Coding Agents
 
-Compose event items with stable values and meaningful titles, times, and status text. Use TimelineBody for the inset surface and the built-in connector parts for rails. Let the app own data order, pagination, and any related event disclosures.
-
-Always wrap `Timeline` content inside `TimelineBody` when using `TimelineSurface`.
+Compose event items with stable values and meaningful titles, times, and status text. Use `Card` for a card frame and the built-in connector parts for rails. Let the app own data order, pagination, and any related event disclosures.
 
 Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Timeline](https://ui-sdk.dev/docs/react/components/timeline).
 

@@ -1,26 +1,26 @@
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/library/card';
 import { DvClock } from '@/components/library/dv-icons';
 import { DvTray } from '@/components/library/dv-illustrations';
-import {
-  TimelineBody,
-  TimelineHeader,
-  TimelineSurface,
-  TimelineSurfaceDescription,
-  TimelineSurfaceTitle,
-} from '@/components/library/timeline';
 
 export function TimelineEmptyDemo() {
   return (
-    <TimelineSurface aria-labelledby="empty-activity-title" className="max-w-xl">
-      <TimelineHeader>
+    <Card aria-labelledby="empty-activity-title" className="max-w-xl">
+      <CardHeader>
         <div>
-          <TimelineSurfaceTitle id="empty-activity-title">
+          <CardTitle id="empty-activity-title" className="flex items-center gap-2">
             <DvClock aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />{' '}
             Workspace activity
-          </TimelineSurfaceTitle>
-          <TimelineSurfaceDescription>Your team's story starts here.</TimelineSurfaceDescription>
+          </CardTitle>
+          <CardDescription>Your team's story starts here.</CardDescription>
         </div>
-      </TimelineHeader>
-      <TimelineBody>
+      </CardHeader>
+      <CardContent>
         <div className="flex flex-col items-center gap-4 py-6 text-center">
           <DvTray className="w-36" />
           <div>
@@ -30,7 +30,7 @@ export function TimelineEmptyDemo() {
             </p>
           </div>
         </div>
-      </TimelineBody>
-    </TimelineSurface>
+      </CardContent>
+    </Card>
   );
 }

@@ -2,7 +2,6 @@
 
 import type { SwipeSide } from '@ui-sdk/core';
 import { createParts, type PartProps, usePart } from '@ui-sdk/react/primitive';
-import { cva } from 'class-variance-authority';
 import { ChevronLeft } from 'lucide-react';
 import { type ComponentProps, createContext, type ReactNode, useContext, useId } from 'react';
 import { buttonVariants } from '@/components/library/button';
@@ -34,18 +33,6 @@ import { swipePrimitive } from './swipe';
 const LIST_HIGHLIGHT_SELECTOR =
   '[data-slot="notification-inbox-item"]:not([inert]):not(:has([data-slot="notification-inbox-swipe-row"][data-open]))';
 const RAIL_HIGHLIGHT_SELECTOR = 'button:not(:disabled)';
-
-const inboxItemVariants = cva(`relative grid min-w-0 grid-rows-[1fr] gap-3 ${concentricRadius}`, {
-  variants: {
-    size: {
-      xs: controlTextSizes.xs,
-      sm: controlTextSizes.sm,
-      md: controlTextSizes.md,
-      lg: controlTextSizes.lg,
-    },
-  },
-  defaultVariants: { size: 'md' },
-});
 
 const CARET_ICON = (
   <ChevronLeft
@@ -91,12 +78,10 @@ function NotificationInboxHeader({
   children,
   ...props
 }: ComponentProps<'div'> & { separator?: boolean }) {
-  const size = 'md' as const;
   return (
     <div
       {...props}
       data-slot="notification-inbox-header"
-      data-size={size}
       className={cn(
         surfaceHeaderRadius,
         surfaceRegionInset,
@@ -111,12 +96,10 @@ function NotificationInboxHeader({
 }
 
 function NotificationInboxTitle({ className, ...props }: ComponentProps<'h2'>) {
-  const size = 'md' as const;
   return (
     <h2
       {...props}
       data-slot="notification-inbox-title"
-      data-size={size}
       className={cn('m-0 text-lg font-semibold tracking-tight', className)}
     />
   );
@@ -137,17 +120,16 @@ function NotificationInboxItem({
   actionsLabel?: string;
 }) {
   const hasSwipe = Boolean(swipeActions);
-  const size = 'md' as const;
   return (
     <li
       {...props}
       data-slot="notification-inbox-item"
-      data-size={size}
       aria-description={unread ? unreadLabel : undefined}
       data-unread={unread || undefined}
       data-highlight-item=""
       className={cn(
-        inboxItemVariants({ size }),
+        `relative grid min-w-0 grid-rows-[1fr] gap-3 ${concentricRadius}`,
+        controlTextSizes.md,
         'duration-250 ease-in data-exiting:grid-rows-[0fr] data-exiting:transition-[grid-template-rows] motion-reduce:transition-none',
         className,
       )}
@@ -166,16 +148,14 @@ function NotificationInboxItem({
 }
 
 function NotificationInboxAvatar({ className, ...props }: ComponentProps<'span'>) {
-  const size = 'md' as const;
   return (
     <span
       {...props}
       data-slot="notification-inbox-avatar"
-      data-size={size}
       className={cn(
         'flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-lg bg-muted font-semibold text-muted-foreground [&>img]:size-full [&>img]:object-cover',
-        controlHeights[size],
-        controlTextSizes[size],
+        controlHeights.md,
+        controlTextSizes.md,
         className,
       )}
     />
@@ -213,15 +193,13 @@ function NotificationInboxActions({ className, ...props }: ComponentProps<'div'>
 }
 
 function NotificationInboxEmpty({ className, ...props }: ComponentProps<'div'>) {
-  const size = 'md' as const;
   return (
     <div
       {...props}
       data-slot="notification-inbox-empty"
-      data-size={size}
       className={cn(
         'px-5 py-12 text-center leading-relaxed text-muted-foreground',
-        controlTextSizes[size],
+        controlTextSizes.md,
         className,
       )}
     />
@@ -234,17 +212,15 @@ function NotificationInboxFooter({
   children,
   ...props
 }: ComponentProps<'div'> & { separator?: boolean }) {
-  const size = 'md' as const;
   return (
     <div
       {...props}
       data-slot="notification-inbox-footer"
-      data-size={size}
       className={cn(
         surfaceFooterRadius,
         surfaceRegionInset,
         'relative shrink-0 [&.sticky]:bottom-1 flex flex-wrap items-center justify-between gap-2 text-muted-foreground',
-        controlTextSizes[size],
+        controlTextSizes.md,
         className,
       )}
     >
@@ -259,17 +235,15 @@ function NotificationInboxTabs<Value extends string>({ className, ...props }: Ta
 }
 
 function NotificationInboxViewport({ className, ...props }: ComponentProps<typeof TabsViewport>) {
-  const size = 'md' as const;
-  return <TabsViewport {...props} data-size={size} className={cn('min-h-0 min-w-0', className)} />;
+  return <TabsViewport {...props} className={cn('min-h-0 min-w-0', className)} />;
 }
 
 function NotificationInboxTabList({ className, ...props }: Omit<TabsListProps, 'variant'>) {
-  const size = 'md' as const;
   return (
     <TabsList
       {...props}
       variant="connected"
-      size={size}
+      size="md"
       className={partClass(
         'w-full shrink-0 rounded-none border-0 bg-transparent shadow-none',
         className,
@@ -285,20 +259,13 @@ function NotificationInboxTab(props: ComponentProps<typeof TabsTab>) {
 const NotificationInboxPanel = TabsPanel;
 
 type NotificationInboxListProps = ComponentProps<'ul'> & {
-  slidingHighlight?: boolean;
   /** Customize scrolling and attach pagination handlers without changing list semantics. */
   viewportProps?: Omit<ComponentProps<'div'>, 'children' | 'ref'>;
 };
 
-function NotificationInboxList({
-  slidingHighlight = true,
-  className,
-  viewportProps,
-  ...props
-}: NotificationInboxListProps) {
+function NotificationInboxList({ className, viewportProps, ...props }: NotificationInboxListProps) {
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector: LIST_HIGHLIGHT_SELECTOR,
-    disabled: !slidingHighlight,
   });
 
   return (
@@ -314,14 +281,12 @@ function NotificationInboxList({
         viewportProps?.className,
       )}
     >
-      {slidingHighlight && (
-        <span
-          aria-hidden="true"
-          data-slot="notification-inbox-highlight"
-          style={highlightStyle}
-          className={slidingHighlightClass}
-        />
-      )}
+      <span
+        aria-hidden="true"
+        data-slot="notification-inbox-highlight"
+        style={highlightStyle}
+        className={slidingHighlightClass}
+      />
       <SwipeListScope value={true}>
         <SwipeParts.Root>
           <ul

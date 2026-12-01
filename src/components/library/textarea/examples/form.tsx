@@ -50,7 +50,6 @@ function TextareaFormDemo() {
           maxLength={MAX_LENGTH}
           aria-invalid={Boolean(error)}
           placeholder="Describe what happened and how to reproduce it…"
-          description={error ?? 'Submitted via native FormData. Reset clears the field.'}
         />
       </div>
       <div className="flex items-center justify-between gap-2">

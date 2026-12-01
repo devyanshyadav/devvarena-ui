@@ -74,34 +74,28 @@ type AccordionOrientation = 'horizontal' | 'vertical';
 const AccordionContext = createContext<{
   orientation: AccordionOrientation;
   variant: AccordionVariant;
-  slidingHighlight: boolean;
-}>({ orientation: 'vertical', variant: 'flush', slidingHighlight: true });
+}>({ orientation: 'vertical', variant: 'flush' });
 
 const defaultChevron = <ChevronDown />;
 
 type AccordionProps<T extends string = string> = ComponentProps<typeof SDKAccordion<T>> & {
   variant?: AccordionVariant;
   orientation?: AccordionOrientation;
-  slidingHighlight?: boolean;
 };
 
 function Accordion<T extends string = string>({
   variant = 'flush',
   orientation = 'vertical',
-  slidingHighlight: enableHighlight = true,
   className,
   children,
   ref,
   ...props
 }: AccordionProps<T>) {
   const horizontal = orientation === 'horizontal';
-  const context = useMemo(
-    () => ({ orientation, variant, slidingHighlight: enableHighlight }),
-    [orientation, variant, enableHighlight],
-  );
+  const context = useMemo(() => ({ orientation, variant }), [orientation, variant]);
   const highlightId = useId();
   const { containerRef, highlightStyle } = useSlidingHighlight({
-    disabled: props.disabled || !enableHighlight,
+    disabled: props.disabled,
     itemSelector: `[data-accordion-highlight-root="${highlightId}"] > [data-slot="accordion-item"]${horizontal ? ':not([data-open])' : ''} > [data-slot="accordion-header"] > [data-slot="accordion-trigger"]:not([data-disabled])`,
   });
   const rootRef = useMemo(
@@ -134,14 +128,12 @@ function Accordion<T extends string = string>({
       >
         {(state) => (
           <>
-            {enableHighlight && (
-              <span
-                aria-hidden="true"
-                data-slot="accordion-highlight"
-                className={cn(slidingHighlight, 'z-10')}
-                style={highlightStyle}
-              />
-            )}
+            <span
+              aria-hidden="true"
+              data-slot="accordion-highlight"
+              className={cn(slidingHighlight, 'z-10')}
+              style={highlightStyle}
+            />
             {typeof children === 'function' ? children(state) : children}
           </>
         )}
@@ -187,7 +179,7 @@ type AccordionTriggerProps = ComponentProps<typeof SDKAccordionTrigger> & {
 };
 
 function AccordionTrigger({ icon, className, children, ...props }: AccordionTriggerProps) {
-  const { orientation, variant, slidingHighlight: enableHighlight } = useContext(AccordionContext);
+  const { orientation, variant } = useContext(AccordionContext);
   const horizontal = orientation === 'horizontal';
   const trailingIcon = icon === undefined && !horizontal ? defaultChevron : icon;
   return (
@@ -196,7 +188,6 @@ function AccordionTrigger({ icon, className, children, ...props }: AccordionTrig
       data-variant={variant}
       className={partClass(
         accordionTrigger,
-        !enableHighlight && 'not-data-disabled:hover:bg-accent/60 focus-visible:bg-accent/60',
         horizontal
           ? 'h-full min-w-[var(--accordion-rail-width,2.5rem)] flex-col justify-start px-1 py-3 text-center data-open:focus-visible:bg-primary/10 [&>span:first-child]:flex-none'
           : undefined,

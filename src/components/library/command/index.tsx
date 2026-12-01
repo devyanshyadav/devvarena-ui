@@ -37,7 +37,7 @@ import { cn } from '@/lib/utils';
 const CommandSizeContext = createContext<StandardControlSize>('md');
 
 const commandItemStyles = cva(
-  `relative flex min-w-0 cursor-pointer touch-manipulation select-none items-center ${concentricRadius} text-start outline-none [@media(pointer:coarse)]:min-h-11 data-highlighted:text-accent-foreground group-not-data-sliding-highlight/command-list:data-highlighted:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:cursor-progress data-pending:opacity-60`,
+  `relative flex min-w-0 cursor-pointer touch-manipulation select-none items-center ${concentricRadius} text-start outline-none [@media(pointer:coarse)]:min-h-11 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:cursor-progress data-pending:opacity-60`,
   {
     variants: {
       size: {
@@ -163,26 +163,18 @@ function CommandInput({
   );
 }
 
-type CommandListProps = ComponentProps<typeof SDKCommandList> & {
-  slidingHighlight?: boolean;
-};
+type CommandListProps = ComponentProps<typeof SDKCommandList>;
 
-function CommandList({ slidingHighlight = true, className, children, ...props }: CommandListProps) {
+function CommandList({ className, children, ...props }: CommandListProps) {
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector: HIGHLIGHT_SELECTOR,
     activeAttribute: 'data-highlighted',
-    disabled: !slidingHighlight,
   });
 
   return (
-    <div
-      data-sliding-highlight={slidingHighlight ? '' : undefined}
-      className="group/command-list scroll-fade max-h-72 min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
-    >
+    <div className="scroll-fade max-h-72 min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]">
       <div ref={containerRef} className="relative isolate">
-        {slidingHighlight && (
-          <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
-        )}
+        <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
         <SDKCommandList
           {...props}
           className={partClass(

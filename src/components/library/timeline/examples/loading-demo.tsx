@@ -1,30 +1,32 @@
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/library/card';
 import { DvClock } from '@/components/library/dv-icons';
 import {
   Timeline,
-  TimelineBody,
   TimelineConnector,
   TimelineContent,
-  TimelineHeader,
   TimelineItem,
   TimelineMarker,
-  TimelineSurface,
-  TimelineSurfaceDescription,
-  TimelineSurfaceTitle,
 } from '@/components/library/timeline';
 
 export function TimelineLoadingDemo() {
   return (
-    <TimelineSurface aria-labelledby="loading-activity-title" aria-busy="true" className="max-w-xl">
-      <TimelineHeader>
+    <Card aria-labelledby="loading-activity-title" aria-busy="true" className="max-w-xl">
+      <CardHeader>
         <div>
-          <TimelineSurfaceTitle id="loading-activity-title">
+          <CardTitle id="loading-activity-title" className="flex items-center gap-2">
             <DvClock aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />{' '}
             Activity
-          </TimelineSurfaceTitle>
-          <TimelineSurfaceDescription>Loading the latest updates…</TimelineSurfaceDescription>
+          </CardTitle>
+          <CardDescription>Loading the latest updates…</CardDescription>
         </div>
-      </TimelineHeader>
-      <TimelineBody>
+      </CardHeader>
+      <CardContent>
         <Timeline aria-hidden="true" inert>
           {[0, 1, 2].map((row) => (
             <TimelineItem key={row}>
@@ -39,7 +41,7 @@ export function TimelineLoadingDemo() {
             </TimelineItem>
           ))}
         </Timeline>
-      </TimelineBody>
-    </TimelineSurface>
+      </CardContent>
+    </Card>
   );
 }

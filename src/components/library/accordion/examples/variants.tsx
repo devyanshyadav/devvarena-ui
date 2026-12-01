@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import {
   Accordion,
   AccordionHeader,
@@ -9,8 +8,6 @@ import {
   AccordionTrigger,
 } from '@/components/library/accordion';
 import { DvFolder, DvSliders, DvUsers } from '@/components/library/dv-icons';
-import { Label } from '@/components/library/label';
-import { Switch } from '@/components/library/switch';
 
 const topics = [
   {
@@ -34,21 +31,8 @@ const topics = [
 ] as const;
 
 function AccordionVariantsDemo() {
-  const [slidingHighlight, setSlidingHighlight] = useState(true);
-
   return (
     <div className="grid w-full max-w-2xl gap-5">
-      <div className="flex items-center justify-end gap-2">
-        <Label htmlFor="accordion-sliding-highlight" className="text-xs text-muted-foreground">
-          Sliding highlight
-        </Label>
-        <Switch
-          id="accordion-sliding-highlight"
-          size="xs"
-          checked={slidingHighlight}
-          onCheckedChange={setSlidingHighlight}
-        />
-      </div>
       <div className="grid items-start gap-6 sm:grid-cols-2">
         {(['flush', 'outline', 'pill', 'grouped'] as const).map((variant) => (
           <div key={variant} className="grid min-w-0 gap-2">
@@ -56,7 +40,6 @@ function AccordionVariantsDemo() {
             <Accordion
               aria-label={`${variant} workspace topics`}
               variant={variant}
-              slidingHighlight={slidingHighlight}
               defaultValue={['members']}
             >
               {topics.map(({ id, title, detail, icon: Icon }) => (

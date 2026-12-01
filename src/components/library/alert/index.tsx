@@ -134,7 +134,7 @@ function Alert({
         className={cn(
           alertVariants({ variant }),
           compact ? controlTextSizes.sm : controlTextSizes.md,
-          compact ? [surfaceRegionInset] : [surfacePadding, surfaceRegionInset],
+          compact ? 'p-3' : 'p-4',
           tones[tone].className,
           variant === 'stripe' && 'ps-7',
           className,
@@ -148,7 +148,7 @@ function Alert({
           if (!event.defaultPrevented)
             setPaused(
               timed &&
-                event.currentTarget.contains(event.currentTarget.ownerDocument.activeElement),
+              event.currentTarget.contains(event.currentTarget.ownerDocument.activeElement),
             );
         }}
         onFocusCapture={(event) => {
@@ -184,7 +184,7 @@ function AlertIcon({ className, children, ...props }: ComponentProps<'div'>) {
         'dark:group-data-[variant=outline]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)] dark:group-data-[variant=accent]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)]',
         'group-data-[variant=soft]/alert:ring-0 group-data-[variant=soft]/alert:bg-card group-data-[variant=soft]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_color-mix(in_oklab,var(--notice-fill)_10%,transparent)] dark:group-data-[variant=soft]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.12)]',
         'group-data-[variant=stripe]/alert:size-5 group-data-[variant=stripe]/alert:rounded-none group-data-[variant=stripe]/alert:bg-transparent! group-data-[variant=stripe]/alert:text-[var(--notice-color)]! group-data-[variant=stripe]/alert:ring-0! group-data-[variant=stripe]/alert:shadow-none!',
-        'group-data-[compact]/alert:size-4 group-data-[compact]/alert:rounded-none group-data-[compact]/alert:bg-transparent! group-data-[compact]/alert:text-[var(--notice-color)]! group-data-[compact]/alert:ring-0! group-data-[compact]/alert:shadow-none! group-data-[compact]/alert:[&>svg]:size-4',
+        'group-data-[compact]/alert:size-5 group-data-[compact]/alert:rounded-none group-data-[compact]/alert:bg-transparent! group-data-[compact]/alert:text-[var(--notice-color)]! group-data-[compact]/alert:ring-0! group-data-[compact]/alert:shadow-none! group-data-[compact]/alert:[&>svg]:size-5',
         className,
       )}
     >

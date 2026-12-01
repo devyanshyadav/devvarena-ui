@@ -43,7 +43,6 @@ import { cn } from '@/lib/utils';
 
 type NumberInputProps = ComponentProps<typeof SDKNumberInput> & {
   size?: StandardControlSize;
-  animated?: boolean;
 };
 
 /* Rolling digits: the real <input> keeps editing/a11y (its text is made
@@ -61,7 +60,6 @@ const NumberInputContext = createContext<{ roll: Roll | null; size: StandardCont
 });
 
 function NumberInput({
-  animated = true,
   size = 'md',
   className,
   onValueChange,
@@ -85,13 +83,10 @@ function NumberInput({
 
   useLayoutEffect(() => {
     void props.value;
-    if (animated) sync();
-  }, [animated, props.value, sync]); // initial + externally controlled values
+    sync();
+  }, [props.value, sync]); // initial + externally controlled values
 
-  const contextValue = useMemo(
-    () => ({ roll: animated ? roll : null, size }),
-    [animated, roll, size],
-  );
+  const contextValue = useMemo(() => ({ roll, size }), [roll, size]);
 
   return (
     <NumberInputContext value={contextValue}>
@@ -100,13 +95,12 @@ function NumberInput({
         ref={attachRoot}
         onInput={(event) => {
           onInput?.(event);
-          if (animated) sync();
+          sync();
         }}
         onValueChange={(value, details) => {
           onValueChange?.(value, details);
           if (details.canceled) return;
           if (
-            animated &&
             value !== null &&
             last.current !== null &&
             value !== last.current &&
@@ -115,7 +109,7 @@ function NumberInput({
             dir.current = value > last.current ? 1 : -1;
           }
           last.current = value;
-          if (animated) requestAnimationFrame(sync); // the input has updated by next frame
+          requestAnimationFrame(sync); // the input has updated by next frame
         }}
         data-size={size}
         className={partClass(

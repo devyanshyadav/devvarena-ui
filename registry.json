@@ -98,7 +98,6 @@
       "files": [
         "src/components/library/timeline/index.tsx",
         "src/components/library/button/index.tsx",
-        "src/components/library/separator/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [

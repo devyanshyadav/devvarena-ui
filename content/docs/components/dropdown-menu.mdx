@@ -36,7 +36,7 @@ Use `DropdownMenuTrigger` to open `DropdownMenuContent`. Compose menu items dire
 | --- | --- |
 | `DropdownMenu` | Root provider (`open`, `defaultOpen`, `onOpenChange`, `controller`, `modal`, `items`, `onAction`, `size`: `xs` \| `sm` \| `md` \| `lg`, `presentation`: `auto` \| `popover` \| `sheet`) |
 | `DropdownMenuTrigger` / `DropdownMenuContextTrigger` | Button trigger styled via `buttonVariants({ variant, size })` (defaults to `variant="secondary"`, inherits `size` from `DropdownMenu`) or right-click/touch-hold context trigger |
-| `DropdownMenuContent` / `DropdownMenuSubContent` | Top-layer popup/sheet (`slidingHighlight` default `true`, `mobileTitle`, `mobileBackLabel`, `side`, `align`, `sideOffset`, `container`, `keepMounted`, `finalFocus`) |
+| `DropdownMenuContent` / `DropdownMenuSubContent` | Top-layer popup/sheet (`mobileTitle`, `mobileBackLabel`, `side`, `align`, `sideOffset`, `container`, `keepMounted`, `finalFocus`) |
 | `DropdownMenuItem` | Action row (`value`, `onSelect`, `closeOnSelect`, `inset`, `destructive`, `shortcut`, `disabled`) |
 | `DropdownMenuCheckboxItem` / `DropdownMenuRadioItem` | Selection rows with `DropdownMenuItemIndicator` (animated stroke-drawn SVG check by default) |
 | `DropdownMenuSub` / `DropdownMenuSubTrigger` | Nested submenu container and trigger with trailing directional chevron |
@@ -55,7 +55,7 @@ Use `DropdownMenuTrigger` to open `DropdownMenuContent`. Compose menu items dire
 
 | State | Behavior |
 | --- | --- |
-| Highlight / Hover | `useSlidingHighlight` glides the shared `slidingHighlight` (`bg-primary/10`) across `[role^="menuitem"]` rows; destructive rows (`data-destructive`) use `bg-destructive/10` and `slidingHighlight={false}` falls back to `bg-accent`. |
+| Highlight / Hover | `useSlidingHighlight` glides the shared `slidingHighlight` (`bg-primary/10`) across `[role^="menuitem"]` rows; destructive rows (`data-destructive`) use `bg-destructive/10`. |
 | Open / Submenu | `data-[presentation=popover]` fades and scales in (`150ms`); `data-[presentation=sheet]` drills into nested `DropdownMenuSubContent` with horizontal slide and a sticky back header. |
 | Checked | `DropdownMenuItemIndicator` renders `text-primary` and animates the stroke-drawn check SVG (`stroke-dashoffset` `300ms` under `motion-safe:`). |
 | Pending | Returning a promise from `onSelect` or `onAction` sets `data-pending` (`cursor-progress opacity-60`) and announces `pendingAnnouncement` if slow. |

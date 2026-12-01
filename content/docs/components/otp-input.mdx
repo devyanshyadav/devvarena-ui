@@ -30,12 +30,11 @@ Wrap the visible slots in `OTPInputGroup` inside `OTPInput`. Give each slot its 
 
 | Part / Prop | Purpose |
 | --- | --- |
-| `OTPInput` | Root container & hidden input (`maxLength`, `pattern`: `'digits'` \| `'alphanumeric'` \| `'letters'` \| `RegExp`, `value`, `defaultValue`, `onValueChange`, `onValueCommit`, `inputMode`, `autoComplete`, `textAlign`, `disabled`, `readOnly`, `required`, `name`, `form`, `controller`, `size`, `success`) |
+| `OTPInput` | Root container & hidden input (`maxLength`, `pattern`: `'digits'` \| `'alphanumeric'` \| `'letters'` \| `RegExp`, `value`, `defaultValue`, `onValueChange`, `onValueCommit`, `inputMode`, `autoComplete`, `textAlign`, `disabled`, `readOnly`, `required`, `name`, `form`, `controller`, `size`) |
 | `OTPInputGroup` | Flex run of adjacent slots |
-| `OTPInputSlot` | Indexed character cell (`index` zero-based, `animated` default `true`, or custom `({ char, active, hasFakeCaret }) => ReactNode`) |
+| `OTPInputSlot` | Indexed character cell (`index` zero-based, or custom `({ char, active, hasFakeCaret }) => ReactNode`) |
 | `OTPInputSeparator` | Decorative divider between groups (defaults to `'–'`, `aria-hidden="true"`) |
 | `size` | `xs` (28px), `sm` (32px), `md` (40px), `lg` (48px) via `controlHeights` (`h-7`–`h-12` + `aspect-square` slots) |
-| `success` | Applies verified emerald border (`border-emerald-500`) and active ring (`ring-emerald-500/25`) |
 | `createOTPInputController()` | Programmatic `getValue()`, `setValue()`, `clear()`, `focus()`, and `select()` |
 
 ### Common props in detail
@@ -44,7 +43,6 @@ Wrap the visible slots in `OTPInputGroup` inside `OTPInput`. Give each slot its 
 | --- | --- |
 | `value / defaultValue` | Use a string so leading zeroes are preserved. |
 | `onValueCommit` | Runs when a change fills the code, including paste and autofill. Changing an already full code runs it again. |
-| `success` | Set from the app’s verification result. A full input does not imply success. |
 
 ## State & forms
 
@@ -56,19 +54,18 @@ The value is always a string (preserving leading zeros). `onValueCommit` fires o
 | --- | --- |
 | Rest | Slots render with `border-input bg-card text-foreground shadow-sm`. |
 | Hover / Active slot | `useSlidingHighlight` tracks the hovered or `data-active` slot (`slidingHighlight`); the active slot gets `focusRing` (`border-ring/30 ring-3 ring-ring/15`) and an animated `data-fake-caret` pulse when empty. |
-| Character entry | When `animated` is true, newly entered characters slide/fade/blur in (`duration-180`). |
-| Invalid | `aria-invalid="true"` applies `border-destructive`, `data-active:ring-destructive/25`, and a 280ms horizontal wobble (`otp-wobble`). |
-| Success | `success` (`data-success`) applies `border-emerald-500` and `data-active:ring-emerald-500/25`. |
+| Character entry | Newly entered characters slide/fade/blur in (`duration-180`). |
+| Invalid | `aria-invalid="true"` applies `border-destructive` and `data-active:ring-destructive/25`. |
 | Disabled / Read-only | `data-disabled` sets `opacity-50` and `cursor-not-allowed`; `readOnly` keeps slots readable/copyable with `cursor-default`. |
 
 ## Theming, Layout & Responsiveness
 
-Uses shadcn semantic tokens (`input`, `secondary`, `foreground`, `muted-foreground`, `ring`, `destructive`) plus `emerald-500` for `success`, compatible with light, dark, and custom themes.
+Uses shadcn semantic tokens (`input`, `secondary`, `foreground`, `muted-foreground`, `ring`, `destructive`), compatible with light, dark, and custom themes.
 
 | Attribute / CSS Var | Meaning |
 | --- | --- |
 | `data-slot="otp-input"` / `otp-input-group` / `otp-input-slot` / `otp-input-separator` / `otp-input-highlight` | Stable slot selectors on each part. |
-| `data-size`, `data-success`, `data-disabled` | Root size (`xs`–`lg`), verified state, and disabled state. |
+| `data-size`, `data-disabled` | Root size (`xs`–`lg`) and disabled state. |
 | `data-active`, `data-filled`, `data-fake-caret` | Present on the active slot, filled slots, and empty focused slot displaying a synthetic caret. |
 
 `OTPInput` uses `inline-flex max-w-full touch-manipulation items-center gap-2` with `tabular-nums` on every slot so digits never shift width.

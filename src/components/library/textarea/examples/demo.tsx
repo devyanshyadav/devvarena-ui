@@ -27,7 +27,6 @@ function TextareaDemo() {
             value={value}
             onValueChange={setValue}
             placeholder="Summarize what changed in this release…"
-            description="Shown in the changelog and weekly customer digest."
           />
         </div>
         <div className="flex justify-end">

@@ -1,15 +1,17 @@
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/library/card';
 import { DvClock } from '@/components/library/dv-icons';
 import {
   Timeline,
-  TimelineBody,
   TimelineConnector,
   TimelineContent,
-  TimelineHeader,
   TimelineItem,
   TimelineMarker,
-  TimelineSurface,
-  TimelineSurfaceDescription,
-  TimelineSurfaceTitle,
   TimelineTime,
   TimelineTitle,
 } from '@/components/library/timeline';
@@ -65,19 +67,17 @@ export function TimelineVersionsDemo() {
   ];
 
   return (
-    <TimelineSurface aria-labelledby="version-history-title" className="max-w-xl">
-      <TimelineHeader>
+    <Card aria-labelledby="version-history-title" className="max-w-xl">
+      <CardHeader>
         <div>
-          <TimelineSurfaceTitle id="version-history-title">
+          <CardTitle id="version-history-title" className="flex items-center gap-2">
             <DvClock aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
             Version history
-          </TimelineSurfaceTitle>
-          <TimelineSurfaceDescription>
-            The milestones and small improvements along the way.
-          </TimelineSurfaceDescription>
+          </CardTitle>
+          <CardDescription>The milestones and small improvements along the way.</CardDescription>
         </div>
-      </TimelineHeader>
-      <TimelineBody>
+      </CardHeader>
+      <CardContent>
         <Timeline aria-label="Course version history">
           {changes.map((change, index) => (
             <TimelineItem key={change.id} status={index === 0 ? 'current' : undefined}>
@@ -108,7 +108,7 @@ export function TimelineVersionsDemo() {
             </TimelineItem>
           ))}
         </Timeline>
-      </TimelineBody>
-    </TimelineSurface>
+      </CardContent>
+    </Card>
   );
 }

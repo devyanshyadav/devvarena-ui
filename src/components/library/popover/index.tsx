@@ -47,7 +47,7 @@ const popoverContentBase = cn(
   'data-[presentation=popover]:transition-[opacity,scale,filter] data-[presentation=popover]:duration-200 data-[presentation=popover]:ease-out data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=popover]:data-ending-style:opacity-0 motion-safe:data-[presentation=popover]:data-starting-style:scale-95 motion-safe:data-[presentation=popover]:data-starting-style:blur-[3px] motion-safe:data-[presentation=popover]:data-ending-style:scale-[0.98] motion-safe:data-[presentation=popover]:data-ending-style:blur-[3px] motion-reduce:data-[presentation=popover]:transition-none',
 );
 
-const popoverActionClasses = `group/popover-action relative flex w-full min-w-0 items-center justify-start gap-3 ${concentricRadius} px-3 text-start text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground group-data-sliding-highlight/popover-list:hover:bg-transparent group-data-sliding-highlight/popover-list:focus-visible:bg-transparent [@media(pointer:coarse)]:min-h-11 disabled:pointer-events-none disabled:opacity-45 data-disabled:pointer-events-none data-disabled:opacity-45 motion-reduce:transition-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4`;
+const popoverActionClasses = `group/popover-action relative flex w-full min-w-0 items-center justify-start gap-3 ${concentricRadius} px-3 text-start text-sm font-medium transition-colors hover:bg-transparent hover:text-accent-foreground focus-visible:bg-transparent focus-visible:text-accent-foreground [@media(pointer:coarse)]:min-h-11 disabled:pointer-events-none disabled:opacity-45 data-disabled:pointer-events-none data-disabled:opacity-45 motion-reduce:transition-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4`;
 
 function Popover({ presentation = 'auto', controller, ...props }: PopoverProps) {
   return (
@@ -281,34 +281,24 @@ function PopoverFooter({
 }
 
 /** Decorative feedback only: actions keep ordinary button and Tab semantics. */
-function PopoverList({
-  slidingHighlight = true,
-  className,
-  children,
-  ref,
-  ...props
-}: ComponentProps<'div'> & { slidingHighlight?: boolean }) {
+function PopoverList({ className, children, ref, ...props }: ComponentProps<'div'>) {
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector:
       ':is([data-popover-action],[data-highlight-item]):not(:disabled):not([data-disabled]):not([aria-disabled=true])',
-    disabled: !slidingHighlight,
   });
-  const listRef = useMemo(() => {
-    if (!slidingHighlight) return ref;
-    return ref ? mergeProps({ ref: containerRef }, { ref }).ref : containerRef;
-  }, [containerRef, ref, slidingHighlight]);
+  const listRef = useMemo(
+    () => (ref ? mergeProps({ ref: containerRef }, { ref }).ref : containerRef),
+    [containerRef, ref],
+  );
 
   return (
     <div
       {...props}
       ref={listRef}
       data-slot="popover-list"
-      data-sliding-highlight={slidingHighlight ? '' : undefined}
-      className={cn('group/popover-list relative isolate flex flex-col gap-1', className)}
+      className={cn('relative isolate flex flex-col gap-1', className)}
     >
-      {slidingHighlight && (
-        <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
-      )}
+      <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
       {children}
     </div>
   );

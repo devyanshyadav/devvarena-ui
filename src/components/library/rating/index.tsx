@@ -16,7 +16,7 @@ import {
 import { cva } from 'class-variance-authority';
 import { Star } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
-import { focusRing, partClass, type StandardControlSize } from '@/lib/devvarena-ui';
+import { partClass, type StandardControlSize } from '@/lib/devvarena-ui';
 
 const defaultIcon = <Star />;
 
@@ -67,7 +67,6 @@ function RatingItem({ icon = defaultIcon, children, className, ...props }: Ratin
       {...props}
       className={partClass(
         'group/rating-item relative inline-grid size-[var(--rating-size,2.25rem)] shrink-0 cursor-pointer touch-manipulation place-items-center rounded-lg text-muted-foreground/50 group-aria-invalid/rating:text-destructive/50 data-disabled:cursor-not-allowed data-readonly:cursor-default [@media(pointer:coarse)]:not-data-readonly:min-h-11 [@media(pointer:coarse)]:not-data-readonly:min-w-11',
-        focusRing,
         className,
       )}
     >

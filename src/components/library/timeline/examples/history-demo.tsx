@@ -1,4 +1,11 @@
 import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/library/card';
+import {
   DvCalendar,
   DvCheck,
   DvFileDocument,
@@ -7,36 +14,31 @@ import {
 } from '@/components/library/dv-icons';
 import {
   Timeline,
-  TimelineBody,
   TimelineBranch,
   TimelineBranchTrigger,
   TimelineConnector,
   TimelineContent,
-  TimelineHeader,
   TimelineItem,
   TimelineMarker,
-  TimelineSurface,
-  TimelineSurfaceDescription,
-  TimelineSurfaceTitle,
   TimelineTime,
   TimelineTitle,
 } from '@/components/library/timeline';
 
 export function TimelineHistoryDemo() {
   return (
-    <TimelineSurface aria-labelledby="history-timeline-title" className="max-w-xl">
-      <TimelineHeader>
+    <Card aria-labelledby="history-timeline-title" className="max-w-xl">
+      <CardHeader>
         <div>
-          <TimelineSurfaceTitle id="history-timeline-title">
+          <CardTitle id="history-timeline-title" className="flex items-center gap-2">
             <DvCalendar aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />{' '}
             Release journal
-          </TimelineSurfaceTitle>
-          <TimelineSurfaceDescription>
+          </CardTitle>
+          <CardDescription>
             Related updates stay together, without crowding the feed.
-          </TimelineSurfaceDescription>
+          </CardDescription>
         </div>
-      </TimelineHeader>
-      <TimelineBody>
+      </CardHeader>
+      <CardContent>
         <Timeline aria-label="Release activity">
           <TimelineItem status="current">
             <TimelineConnector />
@@ -129,7 +131,7 @@ export function TimelineHistoryDemo() {
             </TimelineContent>
           </TimelineItem>
         </Timeline>
-      </TimelineBody>
-    </TimelineSurface>
+      </CardContent>
+    </Card>
   );
 }

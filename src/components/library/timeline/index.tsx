@@ -12,76 +12,8 @@ import {
 import { ChevronDown } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { Button } from '@/components/library/button';
-import { Separator } from '@/components/library/separator';
-import {
-  focusRing,
-  partClass,
-  surfaceBodyPadding,
-  surfaceFooterRadius,
-  surfaceHeaderRadius,
-  surfacePadding,
-  surfaceRegionInset,
-} from '@/lib/devvarena-ui';
+import { focusRing, partClass } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
-
-const timelineSurfaceClass =
-  'flex min-w-0 w-full flex-col gap-2 rounded-lg border border-border bg-card text-card-foreground shadow-sm [--timeline-marker:2rem] [--timeline-gap:0.75rem] [--timeline-row-gap:1.5rem] [--timeline-icon:1rem] [--timeline-text:0.875rem] [--timeline-card-padding:0.75rem] md:[--timeline-card-padding:1rem]';
-
-type TimelineSurfaceProps = ComponentProps<'section'>;
-
-/** A display surface; event data, grouping, fetching and actions stay consumer-owned. */
-function TimelineSurface({ className, ...props }: TimelineSurfaceProps) {
-  return (
-    <section
-      {...props}
-      data-slot="timeline-surface"
-      className={cn(surfacePadding, timelineSurfaceClass, className)}
-    />
-  );
-}
-
-function TimelineHeader({
-  separator = false,
-  className,
-  children,
-  ...props
-}: ComponentProps<'header'> & { separator?: boolean }) {
-  return (
-    <header
-      {...props}
-      data-slot="timeline-surface-header"
-      className={cn(
-        'relative flex min-w-0 flex-wrap items-start justify-between gap-3',
-        surfaceHeaderRadius,
-        surfaceRegionInset,
-        className,
-      )}
-    >
-      {separator ? <Separator className="absolute inset-x-0 bottom-0 w-auto" /> : null}
-      {children}
-    </header>
-  );
-}
-
-function TimelineSurfaceTitle({ className, ...props }: ComponentProps<'h2'>) {
-  return (
-    <h2
-      {...props}
-      data-slot="timeline-surface-title"
-      className={cn('flex items-center gap-2 text-xl font-semibold tracking-tight', className)}
-    />
-  );
-}
-
-function TimelineSurfaceDescription({ className, ...props }: ComponentProps<'p'>) {
-  return (
-    <p
-      {...props}
-      data-slot="timeline-surface-description"
-      className={cn('mt-1 text-sm leading-relaxed text-muted-foreground', className)}
-    />
-  );
-}
 
 type TimelineProps = ComponentProps<typeof SDKTimeline> & {
   connectorStyle?: 'solid' | 'dashed';
@@ -214,39 +146,6 @@ function TimelineDescription({
   );
 }
 
-function TimelineBody({ className, ...props }: ComponentProps<'div'>) {
-  return (
-    <div
-      {...props}
-      data-slot="timeline-surface-body"
-      className={cn(surfaceRegionInset, surfaceBodyPadding, 'min-w-0', className)}
-    />
-  );
-}
-
-function TimelineFooter({
-  separator = true,
-  className,
-  children,
-  ...props
-}: ComponentProps<'footer'> & { separator?: boolean }) {
-  return (
-    <footer
-      {...props}
-      data-slot="timeline-surface-footer"
-      className={cn(
-        'relative flex flex-wrap items-center justify-between gap-3 text-xs leading-relaxed text-muted-foreground',
-        surfaceFooterRadius,
-        surfaceRegionInset,
-        className,
-      )}
-    >
-      {separator ? <Separator className="absolute inset-x-0 top-0 w-auto" /> : null}
-      {children}
-    </footer>
-  );
-}
-
 /** Related events belong inside the parent Item, after its Content. */
 function TimelineBranch({ className, ...props }: ComponentProps<'details'>) {
   return (
@@ -300,19 +199,13 @@ export { createTimelineController } from '@ui-sdk/react/timeline';
 
 export {
   Timeline,
-  TimelineBody,
   TimelineBranch,
   TimelineBranchTrigger,
   TimelineConnector,
   TimelineContent,
   TimelineDescription,
-  TimelineFooter,
-  TimelineHeader,
   TimelineItem,
   TimelineMarker,
-  TimelineSurface,
-  TimelineSurfaceDescription,
-  TimelineSurfaceTitle,
   TimelineTime,
   TimelineTitle,
 };

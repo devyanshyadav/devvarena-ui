@@ -111,22 +111,12 @@ type ListItemsProps = Omit<ComponentProps<'ul'>, 'ref'> & {
   as?: 'ul' | 'ol';
   /** Divides consecutive `ListItem` rows with the shared `Separator`. Defaults to true. */
   divided?: boolean;
-  /** Enables zero-rerender pointer and focus sliding highlight across items. Defaults to true. */
-  slidingHighlight?: boolean;
 };
 
-function ListItems({
-  as = 'ul',
-  divided = true,
-  slidingHighlight = true,
-  className,
-  children,
-  ...props
-}: ListItemsProps) {
+function ListItems({ as = 'ul', divided = true, className, children, ...props }: ListItemsProps) {
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector:
       '[data-slot=list-item]:not([data-disabled]):not([aria-disabled=true]):not([inert]), [data-highlight-item]:not(:disabled):not([data-disabled]):not([aria-disabled=true]):not([inert])',
-    disabled: !slidingHighlight,
   });
 
   const listClasses = cn(
@@ -139,18 +129,14 @@ function ListItems({
     <div
       ref={containerRef}
       data-slot="list-items-container"
-      data-sliding-highlight={slidingHighlight || undefined}
       className={cn(surfaceRegionInset, 'relative isolate py-0')}
     >
-      {slidingHighlight && (
-        <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
-      )}
+      <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
       {as === 'ol' ? (
         <ol
           {...props}
           data-slot="list-items"
           data-divided={divided || undefined}
-          data-sliding-highlight={slidingHighlight || undefined}
           className={listClasses}
         >
           {children}
@@ -160,7 +146,6 @@ function ListItems({
           {...props}
           data-slot="list-items"
           data-divided={divided || undefined}
-          data-sliding-highlight={slidingHighlight || undefined}
           className={listClasses}
         >
           {children}
@@ -197,14 +182,10 @@ function ListItem({ disabled = false, inert, className, children, ...props }: Li
 type ListOptionsProps<
   Value = string,
   Multiple extends boolean | undefined = false,
-> = SDKListboxProps<Value, Multiple> & {
-  /** Enables zero-rerender pointer and keyboard sliding highlight across options. Defaults to true. */
-  slidingHighlight?: boolean;
-};
+> = SDKListboxProps<Value, Multiple>;
 
 /** Interactive listbox rows with UI SDK Up/Down/Home/End keyboard navigation and selection. */
 function ListOptions<Value = string, Multiple extends boolean | undefined = false>({
-  slidingHighlight = true,
   className,
   children,
   ...props
@@ -212,26 +193,18 @@ function ListOptions<Value = string, Multiple extends boolean | undefined = fals
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector: '[data-slot=listbox-item]:not([data-disabled]):not([aria-disabled=true])',
     activeAttribute: 'data-highlighted',
-    disabled: !slidingHighlight,
   });
 
   return (
     <div
       ref={containerRef}
       data-slot="list-items-container"
-      data-sliding-highlight={slidingHighlight || undefined}
       className={cn(surfaceRegionInset, 'relative isolate py-0')}
     >
-      {slidingHighlight && (
-        <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
-      )}
+      <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
       <SDKListbox<Value, Multiple>
         {...(props as SDKListboxProps<Value, Multiple>)}
-        data-sliding-highlight={slidingHighlight || undefined}
-        className={partClass(
-          'group/list-options relative m-0 flex flex-col gap-0.5 p-0 outline-none',
-          className,
-        )}
+        className={partClass('relative m-0 flex flex-col gap-0.5 p-0 outline-none', className)}
       >
         {children}
       </SDKListbox>
@@ -247,7 +220,7 @@ function ListOption<Value = string>({
     <SDKListboxItem<Value>
       {...props}
       className={partClass(
-        `group/list-item relative -mx-2.5 flex min-w-0 cursor-pointer touch-manipulation items-center gap-3 ${concentricRadius} px-2.5 py-2.5 text-start outline-none select-none transition-colors duration-150 motion-reduce:transition-none group-not-data-sliding-highlight/list-options:data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-50`,
+        `group/list-item relative -mx-2.5 flex min-w-0 cursor-pointer touch-manipulation items-center gap-3 ${concentricRadius} px-2.5 py-2.5 text-start outline-none select-none transition-colors duration-150 motion-reduce:transition-none data-disabled:cursor-not-allowed data-disabled:opacity-50`,
         className,
       )}
     />

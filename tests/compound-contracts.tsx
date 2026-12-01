@@ -203,7 +203,6 @@ export const inboxContracts = (
       <NotificationInboxPanel value="inbox">
         <NotificationInboxList
           ref={inboxListRef}
-          slidingHighlight={false}
           viewportProps={{
             className: 'max-h-none',
             onScroll: (event) => {

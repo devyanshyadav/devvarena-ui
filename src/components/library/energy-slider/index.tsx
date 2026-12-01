@@ -155,12 +155,7 @@ function EnergySliderLabel({ className, id, ...props }: ComponentProps<'span'>) 
     />
   );
 }
-function EnergySliderValue({
-  animated = true,
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof SliderValue> & { animated?: boolean }) {
+function EnergySliderValue({ className, children, ...props }: ComponentProps<typeof SliderValue>) {
   const { steps } = useEnergySlider();
   return (
     <SliderValue
@@ -171,9 +166,7 @@ function EnergySliderValue({
       )}
     >
       {children ??
-        (({ value }) => (
-          <ValueTransition value={steps[stepIndex(value, steps)]?.label ?? ''} enabled={animated} />
-        ))}
+        (({ value }) => <ValueTransition value={steps[stepIndex(value, steps)]?.label ?? ''} />)}
     </SliderValue>
   );
 }

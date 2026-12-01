@@ -1,37 +1,39 @@
 import { Badge } from '@/components/library/badge';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/library/card';
 import { DvArchive, DvArrowRight, DvCheck, DvClock, DvRoute } from '@/components/library/dv-icons';
 import {
   Timeline,
-  TimelineBody,
   TimelineConnector,
   TimelineContent,
-  TimelineFooter,
-  TimelineHeader,
   TimelineItem,
   TimelineMarker,
-  TimelineSurface,
-  TimelineSurfaceDescription,
-  TimelineSurfaceTitle,
   TimelineTime,
   TimelineTitle,
 } from '@/components/library/timeline';
 
 export function TimelineDeliveryDemo() {
   return (
-    <TimelineSurface aria-labelledby="delivery-timeline-title" className="max-w-xl">
-      <TimelineHeader>
+    <Card aria-labelledby="delivery-timeline-title" className="max-w-xl">
+      <CardHeader>
         <div>
-          <TimelineSurfaceTitle id="delivery-timeline-title">
+          <CardTitle id="delivery-timeline-title" className="flex items-center gap-2">
             <DvRoute aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" /> On its
             way
-          </TimelineSurfaceTitle>
-          <TimelineSurfaceDescription>Shipment ST–2048 · Expected today</TimelineSurfaceDescription>
+          </CardTitle>
+          <CardDescription>Shipment ST–2048 · Expected today</CardDescription>
         </div>
         <Badge status="progress" size="sm">
           In transit
         </Badge>
-      </TimelineHeader>
-      <TimelineBody>
+      </CardHeader>
+      <CardContent>
         <Timeline aria-label="Delivery progress">
           {[
             {
@@ -84,8 +86,8 @@ export function TimelineDeliveryDemo() {
             </TimelineItem>
           ))}
         </Timeline>
-      </TimelineBody>
-      <TimelineFooter>
+      </CardContent>
+      <CardFooter>
         <span>Updates may take a few minutes to appear.</span>
         <a
           className="inline-flex min-h-9 items-center rounded-md font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
@@ -93,7 +95,7 @@ export function TimelineDeliveryDemo() {
         >
           Contact support
         </a>
-      </TimelineFooter>
-    </TimelineSurface>
+      </CardFooter>
+    </Card>
   );
 }

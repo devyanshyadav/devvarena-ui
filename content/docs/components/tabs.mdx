@@ -36,7 +36,7 @@ Put `TabsList` and its `TabsTab` children inside `Tabs`. Place the matching `Tab
 | Part / Prop | Purpose |
 | --- | --- |
 | `Tabs` | Root (`value`, `defaultValue`, `onValueChange`, `orientation`, `activation` default `'manual'`, `loop`, `hiddenUntilFound`, `controller`) |
-| `TabsList` | Rail (`variant`: `pill` \| `connected` \| `underline` \| `outline` \| `compact`, `size`: `xs` \| `sm` \| `md` \| `lg`, `slidingHighlight` default `true`, `indicator` default `true`) |
+| `TabsList` | Rail (`variant`: `pill` \| `connected` \| `underline` \| `outline` \| `compact`, `size`: `xs` \| `sm` \| `md` \| `lg`, `indicator` default `true`) |
 | `TabsTab` | Tab trigger (`value`, `disabled`, `render`) |
 | `TabsTabIcon`, `TabsTabLabel` | Decorative icon (`mirror` flips in RTL) and collapsible label (`compact` variant) |
 | `TabsIndicator` | Animated selection indicator (`indicator={false}` on `TabsList` to supply a custom one) |
@@ -56,7 +56,7 @@ Put `TabsList` and its `TabsTab` children inside `Tabs`. Place the matching `Tab
 
 | State | Behavior |
 | --- | --- |
-| Rest / Hover | `TabsList` slides an `bg-accent` highlight across unselected enabled tabs when `slidingHighlight` is enabled (`hover:text-accent-foreground`). |
+| Rest / Hover | `TabsList` slides a `bg-accent` highlight across unselected enabled tabs (`hover:text-accent-foreground`). |
 | Selected | `TabsIndicator` animates (`--active-tab-*`) using `buttonSurfaces.secondary` (`pill`), `buttonSurfaces.tertiary` (`compact`), or `buttonSurfaces.outline` (`outline`), a card surface for `connected`, and a primary line for `underline`. |
 | Focus | Keyboard focus applies `focusRing` (`ring-3 ring-inset ring-ring/30`) on `TabsTab`. |
 | Disabled | `data-disabled` dims the tab (`opacity-50`) and sets `cursor-not-allowed`. |

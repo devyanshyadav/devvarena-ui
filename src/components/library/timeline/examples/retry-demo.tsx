@@ -2,19 +2,21 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/library/card';
 import { DvCheck, DvClock, DvRotateLeft } from '@/components/library/dv-icons';
 import { DvAlertFrame } from '@/components/library/dv-illustrations';
 import {
   Timeline,
-  TimelineBody,
   TimelineConnector,
   TimelineContent,
-  TimelineHeader,
   TimelineItem,
   TimelineMarker,
-  TimelineSurface,
-  TimelineSurfaceDescription,
-  TimelineSurfaceTitle,
   TimelineTime,
 } from '@/components/library/timeline';
 
@@ -22,17 +24,17 @@ export function TimelineRetryDemo() {
   const [failed, setFailed] = useState(true);
   // Demo recovery uses local data. Replace this handler with your application's query retry.
   return (
-    <TimelineSurface aria-labelledby="retry-activity-title" className="max-w-xl">
-      <TimelineHeader>
+    <Card aria-labelledby="retry-activity-title" className="max-w-xl">
+      <CardHeader>
         <div>
-          <TimelineSurfaceTitle id="retry-activity-title">
+          <CardTitle id="retry-activity-title" className="flex items-center gap-2">
             <DvClock aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" /> Recent
             activity
-          </TimelineSurfaceTitle>
-          <TimelineSurfaceDescription>Keep errors local to the feed.</TimelineSurfaceDescription>
+          </CardTitle>
+          <CardDescription>Keep errors local to the feed.</CardDescription>
         </div>
-      </TimelineHeader>
-      <TimelineBody>
+      </CardHeader>
+      <CardContent>
         <div role="status" aria-live="polite" className="sr-only">
           {failed ? 'Activity could not be loaded.' : 'Activity loaded.'}
         </div>
@@ -65,7 +67,7 @@ export function TimelineRetryDemo() {
             </TimelineItem>
           </Timeline>
         )}
-      </TimelineBody>
-    </TimelineSurface>
+      </CardContent>
+    </Card>
   );
 }

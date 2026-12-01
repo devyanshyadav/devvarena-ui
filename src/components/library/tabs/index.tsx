@@ -79,7 +79,6 @@ const tabsTriggerClasses = cn(
   focusRing,
   'hover:text-accent-foreground data-selected:text-foreground aria-selected:text-foreground',
   'data-disabled:cursor-not-allowed data-disabled:opacity-50',
-  'group-not-data-sliding-highlight/tabs-list:focus-visible:not-data-selected:bg-accent',
   '[&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-[var(--tabs-icon)]',
   // Vertical layout
   'data-[orientation=vertical]:h-auto data-[orientation=vertical]:w-full data-[orientation=vertical]:flex-none data-[orientation=vertical]:justify-start',
@@ -154,14 +153,12 @@ function Tabs<Value extends string = string>({
 type TabsListProps = ComponentProps<typeof SDKTabsList> & {
   size?: TabsSize;
   variant?: TabsVariant;
-  slidingHighlight?: boolean;
   indicator?: boolean;
 };
 
 function TabsList({
   variant = 'pill',
   size = 'md',
-  slidingHighlight = true,
   indicator = true,
   className,
   children,
@@ -170,13 +167,12 @@ function TabsList({
 }: TabsListProps) {
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector: '[data-slot=tabs-tab]:not([data-disabled]):not([aria-selected=true])',
-    disabled: !slidingHighlight,
   });
 
-  const listRef = useMemo(() => {
-    if (!slidingHighlight) return ref;
-    return ref ? mergeProps({ ref: containerRef }, { ref }).ref : containerRef;
-  }, [containerRef, ref, slidingHighlight]);
+  const listRef = useMemo(
+    () => (ref ? mergeProps({ ref: containerRef }, { ref }).ref : containerRef),
+    [containerRef, ref],
+  );
   const listStyle = useMemo(() => ({ size, variant }), [size, variant]);
 
   return (
@@ -184,24 +180,21 @@ function TabsList({
       <SDKTabsList
         {...props}
         ref={listRef}
-        data-sliding-highlight={slidingHighlight ? '' : undefined}
         data-variant={variant}
         data-size={size}
         className={partClass(tabsListVariants({ variant, size }), className)}
       >
         {(state) => (
           <>
-            {slidingHighlight && (
-              <span
-                aria-hidden="true"
-                style={highlightStyle}
-                className={cn(
-                  slidingHighlightClass,
-                  variant === 'connected' &&
-                    '[clip-path:none] group-data-[orientation=horizontal]/tabs-list:rounded-b-none group-data-[orientation=vertical]/tabs-list:rounded-r-none',
-                )}
-              />
-            )}
+            <span
+              aria-hidden="true"
+              style={highlightStyle}
+              className={cn(
+                slidingHighlightClass,
+                variant === 'connected' &&
+                  '[clip-path:none] group-data-[orientation=horizontal]/tabs-list:rounded-b-none group-data-[orientation=vertical]/tabs-list:rounded-r-none',
+              )}
+            />
             {typeof children === 'function' ? children(state) : children}
             {variant === 'underline' && (
               <>

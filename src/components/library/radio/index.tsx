@@ -91,26 +91,17 @@ function Radio({ className, size: sizeProp, variant = 'bevel', children, ...prop
   );
 }
 
-type RadioIndicatorProps = ComponentProps<typeof SDKRadioIndicator> & {
-  animated?: boolean;
-};
+type RadioIndicatorProps = ComponentProps<typeof SDKRadioIndicator>;
 
 const defaultDot = <span className="size-full rounded-2xl bg-current" />;
 
-function RadioIndicator({
-  animated = true,
-  className,
-  children = defaultDot,
-  ...props
-}: RadioIndicatorProps) {
+function RadioIndicator({ className, children = defaultDot, ...props }: RadioIndicatorProps) {
   return (
     <SDKRadioIndicator
       aria-hidden="true"
       {...props}
       className={partClass(
-        'pointer-events-none grid size-1/2 place-items-center data-unchecked:opacity-0',
-        animated &&
-          'transition-[opacity,scale] duration-230 ease-[cubic-bezier(0.2,1.7,0.45,1)] motion-safe:data-starting-style:scale-25 data-starting-style:opacity-0 motion-safe:data-unchecked:scale-25 motion-safe:data-ending-style:scale-25 data-ending-style:opacity-0 data-unchecked:duration-100 data-unchecked:ease-in motion-reduce:transition-none',
+        'pointer-events-none grid size-1/2 place-items-center data-unchecked:opacity-0 transition-[opacity,scale] duration-230 ease-[cubic-bezier(0.2,1.7,0.45,1)] motion-safe:data-starting-style:scale-25 data-starting-style:opacity-0 motion-safe:data-unchecked:scale-25 motion-safe:data-ending-style:scale-25 data-ending-style:opacity-0 data-unchecked:duration-100 data-unchecked:ease-in motion-reduce:transition-none',
         className,
       )}
     >

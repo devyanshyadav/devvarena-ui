@@ -1,36 +1,36 @@
 import { Badge } from '@/components/library/badge';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/library/card';
 import { DvBolt, DvCheck, DvClock, DvFileDocument, DvUsers } from '@/components/library/dv-icons';
 import {
   Timeline,
-  TimelineBody,
   TimelineConnector,
   TimelineContent,
-  TimelineFooter,
-  TimelineHeader,
   TimelineItem,
   TimelineMarker,
-  TimelineSurface,
-  TimelineSurfaceDescription,
-  TimelineSurfaceTitle,
   TimelineTime,
   TimelineTitle,
 } from '@/components/library/timeline';
 
 export function TimelineDemo() {
   return (
-    <TimelineSurface aria-labelledby="project-activity-title" className="max-w-xl">
-      <TimelineHeader>
+    <Card aria-labelledby="project-activity-title" className="max-w-xl">
+      <CardHeader>
         <div>
-          <TimelineSurfaceTitle id="project-activity-title">
+          <CardTitle id="project-activity-title" className="flex items-center gap-2">
             <DvClock aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" /> Project
             activity
-          </TimelineSurfaceTitle>
-          <TimelineSurfaceDescription>
-            A little momentum, one update at a time.
-          </TimelineSurfaceDescription>
+          </CardTitle>
+          <CardDescription>A little momentum, one update at a time.</CardDescription>
         </div>
-      </TimelineHeader>
-      <TimelineBody>
+      </CardHeader>
+      <CardContent>
         <Timeline connectorStyle="dashed" aria-label="Recent project updates">
           <TimelineItem status="current">
             <TimelineConnector />
@@ -94,11 +94,11 @@ export function TimelineDemo() {
             </TimelineContent>
           </TimelineItem>
         </Timeline>
-      </TimelineBody>
-      <TimelineFooter className="bg-muted/40">
+      </CardContent>
+      <CardFooter className="bg-muted/40">
         <span>4 recent updates</span>
         <span>All times in UTC</span>
-      </TimelineFooter>
-    </TimelineSurface>
+      </CardFooter>
+    </Card>
   );
 }

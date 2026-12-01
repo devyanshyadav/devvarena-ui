@@ -38,7 +38,7 @@ The standard step buttons are flat and share the group’s sliding highlight. Us
 
 | Part / Prop | Purpose |
 | --- | --- |
-| `NumberInput` | Root (`size`: `xs` \| `sm` \| `md` \| `lg`, `animated` default `true`, `value`, `defaultValue`, `onValueChange`, `onValueCommit`, `min`, `max`, `step`, `largeStep`, `smallStep`, `format`, `locale`, `wheel`, `disabled`, `readOnly`, `required`, `name`, `form`, `controller`, `debug`) |
+| `NumberInput` | Root (`size`: `xs` \| `sm` \| `md` \| `lg`, `value`, `defaultValue`, `onValueChange`, `onValueCommit`, `min`, `max`, `step`, `largeStep`, `smallStep`, `format`, `locale`, `wheel`, `disabled`, `readOnly`, `required`, `name`, `form`, `controller`, `debug`) |
 | `NumberInputGroup` | Input & button bar (`buttonPosition`: `'split'` default, `'end'`, or `'bottom'`) |
 | `NumberInputControl` | Text field displaying the formatted number and mirrored rolling digits |
 | `NumberInputDecrement`, `NumberInputIncrement` | Step buttons (repeat while held; `Shift` uses `largeStep`) |
@@ -63,7 +63,7 @@ An empty field has value `null`. When `name` is set, the hidden input submits th
 | State | Behavior |
 | --- | --- |
 | Rest | `NumberInputGroup` renders with `border-input bg-popover text-foreground shadow-sm dark:bg-popover`. |
-| Step / scrub | When `animated` is true, stepped or scrubbed digits roll vertically (`300ms`). The shared sliding highlight follows enabled step buttons. |
+| Step / scrub | Stepped or scrubbed digits roll vertically (`300ms`). The shared sliding highlight follows enabled step buttons. |
 | Focus | Keyboard or input focus applies `focusRing` (`has-[:focus-visible]:ring-3 has-[:focus-visible]:border-border has-[:focus-visible]:ring-border/50`) on `NumberInputGroup`. |
 | Invalid | `aria-invalid="true"` applies `border-destructive` and `ring-3 ring-destructive/25` via `focusRing`. |
 | Disabled / Read-only | `data-disabled` dims the group (`opacity-50`) and disables step buttons; at `min`/`max` bounds, the corresponding step button disables (`opacity-40`). |

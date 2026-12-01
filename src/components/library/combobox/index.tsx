@@ -48,7 +48,7 @@ import {
 const ComboboxSizeContext = createContext<StandardControlSize>('md');
 
 const comboboxRowStyles = cva(
-  `relative flex min-w-0 cursor-pointer touch-manipulation select-none items-center ${concentricRadius} text-start outline-none [@media(pointer:coarse)]:min-h-11 data-highlighted:text-accent-foreground group-not-data-sliding-highlight/combobox-list:data-highlighted:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:cursor-progress data-pending:opacity-60 data-selected:font-medium`,
+  `relative flex min-w-0 cursor-pointer touch-manipulation select-none items-center ${concentricRadius} text-start outline-none [@media(pointer:coarse)]:min-h-11 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:cursor-progress data-pending:opacity-60 data-selected:font-medium`,
   {
     variants: {
       size: {
@@ -155,31 +155,18 @@ function ComboboxInput({ variant = 'filled', htmlSize, className, ...props }: Co
   );
 }
 
-type ComboboxListProps = ComponentProps<typeof SDKComboboxList> & {
-  slidingHighlight?: boolean;
-};
+type ComboboxListProps = ComponentProps<typeof SDKComboboxList>;
 
-function ComboboxList({
-  slidingHighlight = true,
-  className,
-  children,
-  ...props
-}: ComboboxListProps) {
+function ComboboxList({ className, children, ...props }: ComboboxListProps) {
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector: HIGHLIGHT_SELECTOR,
     activeAttribute: 'data-highlighted',
-    disabled: !slidingHighlight,
   });
 
   return (
-    <div
-      data-sliding-highlight={slidingHighlight ? '' : undefined}
-      className="group/combobox-list scroll-fade min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
-    >
+    <div className="scroll-fade min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]">
       <div ref={containerRef} className="relative isolate">
-        {slidingHighlight && (
-          <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
-        )}
+        <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
         <SDKComboboxList
           {...props}
           className={partClass(

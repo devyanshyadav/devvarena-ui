@@ -65,7 +65,7 @@ const selectItemDescriptionStyles =
   '[&:has([data-slot=select-item-description])]:min-h-0 [&:has([data-slot=select-item-description])]:items-start [&:has([data-slot=select-item-description])]:gap-x-2 [&:has([data-slot=select-item-description])]:gap-y-0 [&:has([data-slot=select-item-description])_[data-slot=select-item-icon]]:self-start [&:has([data-slot=select-item-description])_[data-slot=select-item-description]]:leading-snug [&:has([data-slot=select-item-description])_[data-slot=select-item-indicator]]:translate-y-0';
 
 const selectItemVariants = cva(
-  `relative flex w-full min-w-0 cursor-default touch-manipulation items-center ${concentricRadius} outline-none select-none [@media(pointer:coarse)]:min-h-11 [&[data-selected]]:bg-accent [&[data-selected]]:text-accent-foreground [&[data-selected]]:font-medium group-not-data-sliding-highlight/select-list:data-highlighted:not-data-selected:bg-accent [&[data-highlighted]:not([data-selected])]:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-40`,
+  `relative flex w-full min-w-0 cursor-default touch-manipulation items-center ${concentricRadius} outline-none select-none [@media(pointer:coarse)]:min-h-11 [&[data-selected]]:bg-accent [&[data-selected]]:text-accent-foreground [&[data-selected]]:font-medium [&[data-highlighted]:not([data-selected])]:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-40`,
   {
     variants: {
       size: {
@@ -294,14 +294,13 @@ function SelectTrigger({
 }
 
 function SelectValue({
-  animated = true,
   className,
   maxLabels,
   getMoreLabel,
   render,
   children,
   ...props
-}: ComponentProps<typeof SDKSelectValue> & { animated?: boolean }) {
+}: ComponentProps<typeof SDKSelectValue>) {
   const useDefaultRender = children == null && !render && !getMoreLabel;
   const useBadge = maxLabels != null && useDefaultRender;
   const limit = Math.max(0, Math.floor(maxLabels ?? 0));
@@ -326,11 +325,11 @@ function SelectValue({
                     <span {...valueProps} className={cn('items-center gap-1.5', valueClassName)}>
                       {visible && (
                         <span className="min-w-0 truncate">
-                          <ValueTransition value={visible} enabled={animated} />
+                          <ValueTransition value={visible} />
                         </span>
                       )}
                       <Badge aria-hidden="true" size="sm" className="shrink-0">
-                        <ValueTransition value={`+${remaining}`} enabled={animated} />
+                        <ValueTransition value={`+${remaining}`} />
                       </Badge>
                       <span className="sr-only">
                         {visible ? ` and ${remaining} more selected` : `${remaining} selected`}
@@ -343,7 +342,7 @@ function SelectValue({
               return (
                 <span {...valueProps} className={valueClassName}>
                   {typeof label === 'string' || typeof label === 'number' ? (
-                    <ValueTransition value={label} enabled={animated} />
+                    <ValueTransition value={label} />
                   ) : (
                     label
                   )}
@@ -360,14 +359,12 @@ function SelectValue({
 
 type SelectContentProps = Omit<ComponentProps<typeof SDKSelectContent>, 'children'> & {
   children?: ReactNode;
-  slidingHighlight?: boolean;
   mobileTitle?: ReactNode;
 };
 
 function SelectContent({
   className,
   children,
-  slidingHighlight = true,
   mobileTitle = 'Choose an option',
   side = 'bottom',
   align = 'center',
@@ -380,20 +377,13 @@ function SelectContent({
   const menuSize = useContext(SelectSizeContext);
   const animateDropdown = !alignItemWithTrigger;
 
-  const highlight = slidingHighlight;
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector: HIGHLIGHT_SELECTOR,
     activeAttribute: 'data-highlighted',
-    disabled: !highlight,
   });
   const contentRef = useMemo<Ref<HTMLDivElement>>(
-    () =>
-      mergeProps(
-        { ref: bindSelectHoverScroll },
-        highlight ? { ref: containerRef } : {},
-        ref ? { ref } : {},
-      ).ref,
-    [containerRef, highlight, ref],
+    () => mergeProps({ ref: bindSelectHoverScroll }, { ref: containerRef }, ref ? { ref } : {}).ref,
+    [containerRef, ref],
   );
 
   const scroller =
@@ -404,7 +394,6 @@ function SelectContent({
       ref={contentRef}
       data-size={menuSize}
       data-variant={popupStyle}
-      data-sliding-highlight={highlight ? '' : undefined}
       side={side}
       align={align}
       sideOffset={sideOffset ?? (popupStyle === 'joined' ? 0 : 4)}
@@ -429,9 +418,7 @@ function SelectContent({
         <p className="m-0 break-words text-base font-semibold leading-6">{mobileTitle}</p>
         <Separator className="absolute inset-x-1 bottom-0 w-auto" />
       </div>
-      {highlight && (
-        <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
-      )}
+      <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
       {children ?? <SelectList />}
     </SDKSelectContent>
   );
@@ -621,7 +608,7 @@ function SelectSelectAll({ className, ...props }: ComponentProps<typeof SDKSelec
     <SDKSelectSelectAll
       {...props}
       className={partClass(
-        `relative flex min-h-9 cursor-default select-none items-center ${concentricRadius} px-2.5 text-sm group-not-data-sliding-highlight/select-list:data-highlighted:bg-accent data-disabled:opacity-40 data-checked:font-semibold ${focusRing}`,
+        `relative flex min-h-9 cursor-default select-none items-center ${concentricRadius} px-2.5 text-sm data-disabled:opacity-40 data-checked:font-semibold ${focusRing}`,
         className,
       )}
     />
@@ -634,7 +621,7 @@ function SelectList({ className, ...props }: ComponentProps<typeof SDKSelectList
       {...props}
       className={partClass(
         'scroll-fade min-h-0 overflow-y-auto overscroll-contain p-1 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] group-data-[presentation=sheet]/select-content:px-2',
-        '[&_[data-slot=select-item]:not([data-size])]:relative [&_[data-slot=select-item]:not([data-size])]:z-10 [&_[data-slot=select-item]:not([data-size])]:rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] [&_[data-slot=select-item]:not([data-size])]:px-2.5 [&_[data-slot=select-item]:not([data-size])]:py-2 [&_[data-slot=select-item]:not([data-size])]:text-sm [&_[data-slot=select-item]:not([data-size])[data-selected]]:bg-accent [&_[data-slot=select-item]:not([data-size])[data-selected]]:font-medium [&_[data-slot=select-item]:not([data-size])[data-selected]]:text-accent-foreground group-not-data-sliding-highlight/select-list:[&_[data-slot=select-item]:not([data-size])[data-highlighted]:not([data-selected])]:bg-accent [&_[data-slot=select-item]:not([data-size])[data-highlighted]]:text-accent-foreground [&_[data-slot=select-item][data-disabled]]:opacity-40',
+        '[&_[data-slot=select-item]:not([data-size])]:relative [&_[data-slot=select-item]:not([data-size])]:z-10 [&_[data-slot=select-item]:not([data-size])]:rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] [&_[data-slot=select-item]:not([data-size])]:px-2.5 [&_[data-slot=select-item]:not([data-size])]:py-2 [&_[data-slot=select-item]:not([data-size])]:text-sm [&_[data-slot=select-item]:not([data-size])[data-selected]]:bg-accent [&_[data-slot=select-item]:not([data-size])[data-selected]]:font-medium [&_[data-slot=select-item]:not([data-size])[data-selected]]:text-accent-foreground [&_[data-slot=select-item]:not([data-size])[data-highlighted]]:text-accent-foreground [&_[data-slot=select-item][data-disabled]]:opacity-40',
         className,
       )}
     />

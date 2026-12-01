@@ -1,33 +1,35 @@
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/library/card';
 import { DvCalendar, DvCheck, DvClock, DvFileDocument } from '@/components/library/dv-icons';
 import {
   Timeline,
-  TimelineBody,
   TimelineConnector,
   TimelineContent,
-  TimelineHeader,
   TimelineItem,
   TimelineMarker,
-  TimelineSurface,
-  TimelineSurfaceDescription,
-  TimelineSurfaceTitle,
   TimelineTime,
 } from '@/components/library/timeline';
 
 export function TimelineVariantsDemo() {
   return (
-    <TimelineSurface aria-labelledby="timeline-variants-title" className="max-w-xl">
-      <TimelineHeader>
+    <Card aria-labelledby="timeline-variants-title" className="max-w-xl">
+      <CardHeader>
         <div>
-          <TimelineSurfaceTitle id="timeline-variants-title">
+          <CardTitle id="timeline-variants-title" className="flex items-center gap-2">
             <DvClock aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" /> A
             quieter rhythm
-          </TimelineSurfaceTitle>
-          <TimelineSurfaceDescription>
+          </CardTitle>
+          <CardDescription>
             Choose a rail and marker treatment to suit the information.
-          </TimelineSurfaceDescription>
+          </CardDescription>
         </div>
-      </TimelineHeader>
-      <TimelineBody className="space-y-6">
+      </CardHeader>
+      <CardContent className="space-y-6">
         <section aria-labelledby="timeline-variants-soft">
           <h3
             id="timeline-variants-soft"
@@ -114,7 +116,7 @@ export function TimelineVariantsDemo() {
             </TimelineItem>
           </Timeline>
         </section>
-      </TimelineBody>
-    </TimelineSurface>
+      </CardContent>
+    </Card>
   );
 }

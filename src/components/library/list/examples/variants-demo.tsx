@@ -24,7 +24,7 @@ function ListVariantsDemo() {
           <ListDescription>Muted secondary container for grouped metadata.</ListDescription>
         </ListHeader>
 
-        <ListItems slidingHighlight={false}>
+        <ListItems>
           <ListItem>
             <ListItemContent>
               <ListItemTitle>Deployment region</ListItemTitle>

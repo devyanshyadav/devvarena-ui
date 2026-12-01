@@ -8,13 +8,11 @@ import { ExampleSource } from '@/components/preview/example-source';
 import { ToastDemo } from '@/components/library/toast/examples/demo';
 import { ToastDeploymentPipelineDemo } from '@/components/library/toast/examples/deployment-pipeline';
 import { ToastPlacementStackingDemo } from '@/components/library/toast/examples/placement-stacking';
-import { ToastSizesDemo } from '@/components/library/toast/examples/sizes';
 import { ToastVariantsDemo } from '@/components/library/toast/examples/variants';
 
 <ExamplePreview name="Toast" installation={<ComponentSetup name="toast" />} examples={[
-  { id: 'default', title: 'Default', description: 'Trigger a toast with countdown progress, action buttons, and tone variants.', preview: <ToastSizesDemo />, code: <ExampleSource file="src/components/library/toast/examples/sizes.tsx" /> },
-  { id: 'variants', title: 'Variants', description: 'Alert-matched outline, soft, stripe, and accent surfaces across semantic tones with toggleable progress bar.', preview: <ToastVariantsDemo />, code: <ExampleSource file="src/components/library/toast/examples/variants.tsx" /> },
-  { id: 'actions', title: 'Actions & Undo', description: 'Workspace projects list with async Undo action, cancel callback, link action, countdown progress, and Alt+T focus shortcut.', preview: <ToastDemo />, code: <ExampleSource file="src/components/library/toast/examples/demo.tsx" /> },
+  { id: 'default', title: 'Default', description: 'Trigger a toast notification from a button.', preview: <ToastDemo />, code: <ExampleSource file="src/components/library/toast/examples/demo.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Alert-matched outline, soft, stripe, and accent surfaces across semantic tones with compact and progress bar toggles.', preview: <ToastVariantsDemo />, code: <ExampleSource file="src/components/library/toast/examples/variants.tsx" /> },
   { id: 'pipeline', title: 'Promise & Live Updates', description: 'Release pipeline combining toast.promise() with retry action, stepped toast.update() progress, dismiss, and non-dismissible high-priority alerts.', preview: <ToastDeploymentPipelineDemo />, code: <ExampleSource file="src/components/library/toast/examples/deployment-pipeline.tsx" /> },
   { id: 'placement', title: 'Placement, Stacking & Custom', description: 'Live side/align placement, expanded stack toggle, 3-toast burst with swipe-to-dismiss, and a custom-rendered invite card.', preview: <ToastPlacementStackingDemo />, code: <ExampleSource file="src/components/library/toast/examples/placement-stacking.tsx" /> },
 ]}>

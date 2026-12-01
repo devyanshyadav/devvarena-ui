@@ -51,12 +51,11 @@ Use `variant` (`card`, `inset`, or `plain`) to style the list surface. `card` an
 | `ListTitle` | `as` | `'h2' / 'h3' / 'h4'` (`'h3'`) | Semantic heading level |
 | `ListItems` | `as` | `'ul' / 'ol'` (`'ul'`) | List semantics |
 | `ListItems` | `divided` | `boolean` (`true`) | Divides consecutive `ListItem` rows using `Separator` |
-| `ListItems` | `slidingHighlight` | `boolean` (`true`) | Enables zero-rerender hover/focus sliding highlight |
+| `ListItems` | `as` | `'ul' \| 'ol'` (`'ul'`) | Semantic list wrapper (`ul` or `ol`) |
 | `ListItem` | `disabled` | `boolean` (`false`) | Dims the row and makes its content inert |
 | `ListOptions` | `value` / `defaultValue` | `T \| null` or `T[]` with `multiple` | Controls the current selection or sets the initial selection |
 | `ListOptions` | `onValueChange` | `(value, details) => void` | Receives changes to the selection. Call `details.cancel()` to prevent the change |
 | `ListOptions` | `multiple` | `boolean` (`false`) | Allows selecting multiple options |
-| `ListOptions` | `slidingHighlight` | `boolean` (`true`) | Enables sliding focus feedback. Turning it off uses a stationary highlight |
 | `ListOption` | `value` | `T` | Identifies the option in the selection |
 | `ListOption` | `label` | `string` | Supplies the option label for typeahead when using rich content |
 | `ListOption` | `disabled` | `boolean` (`false`) | Makes the option unavailable for selection |

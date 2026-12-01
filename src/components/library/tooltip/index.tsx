@@ -53,7 +53,7 @@ const tooltipSurfaces = {
     '[--tooltip-border:color-mix(in_oklch,var(--tooltip-surface),black_8%)] bg-clip-padding bg-[linear-gradient(180deg,rgb(255_255_255/0.16),rgb(255_255_255/0)_75%)] [text-shadow:0_1px_2px_color-mix(in_srgb,var(--tooltip-surface),transparent_60%)] shadow-[inset_0_1.5px_0_rgb(255_255_255/0.22),inset_0_-1px_0_rgb(0_0_0/0.12),0_1px_1px_rgb(0_0_0/0.08),0_3px_6px_rgb(0_0_0/0.16)] dark:[--tooltip-border:color-mix(in_oklch,var(--tooltip-surface),black_12%)] dark:bg-[linear-gradient(180deg,rgb(255_255_255/0.22),rgb(255_255_255/0)_78%)] dark:[text-shadow:none] dark:shadow-[inset_0_1.5px_0_rgb(255_255_255/0.38),inset_0_-1px_0_rgb(0_0_0/0.08),0_1px_1px_rgb(0_0_0/0.06),0_2px_4px_rgb(0_0_0/0.12)]',
   flat: 'shadow-sm',
   fancy:
-    'before:pointer-events-none before:absolute before:inset-x-2 before:-top-0.5 before:h-0.5 before:bg-[linear-gradient(90deg,transparent,var(--tooltip-ink),transparent)] before:opacity-50 before:[mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]',
+    'before:pointer-events-none before:absolute before:inset-x-0 before:-top-[1.5px] before:h-0.5 before:bg-[linear-gradient(90deg,transparent,#ec4899,#8b5cf6,#3b82f6,#10b981,#f59e0b,transparent)]',
 } as const;
 
 type TooltipContentProps<Payload = unknown> = ComponentProps<typeof SDKTooltipContent<Payload>> & {

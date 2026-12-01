@@ -3,6 +3,13 @@
 import { useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/library/card';
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -23,17 +30,12 @@ import {
 import { Separator } from '@/components/library/separator';
 import {
   Timeline,
-  TimelineBody,
   TimelineBranch,
   TimelineBranchTrigger,
   TimelineConnector,
   TimelineContent,
-  TimelineHeader,
   TimelineItem,
   TimelineMarker,
-  TimelineSurface,
-  TimelineSurfaceDescription,
-  TimelineSurfaceTitle,
   TimelineTime,
 } from '@/components/library/timeline';
 
@@ -74,16 +76,16 @@ export function TimelineCompanyDemo() {
   const visible = recent.filter((event) => filter === 'all' || event.kind === filter);
 
   return (
-    <TimelineSurface aria-labelledby="company-activity-title" className="max-w-2xl">
-      <TimelineHeader>
+    <Card aria-labelledby="company-activity-title" className="max-w-2xl">
+      <CardHeader>
         <div>
-          <TimelineSurfaceTitle id="company-activity-title">
+          <CardTitle id="company-activity-title" className="flex items-center gap-2">
             <DvUsers aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />{' '}
             Northstar activity
-          </TimelineSurfaceTitle>
-          <TimelineSurfaceDescription>
+          </CardTitle>
+          <CardDescription>
             Meetings, shared files, and the conversations between them.
-          </TimelineSurfaceDescription>
+          </CardDescription>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger variant="outline" size="sm">
@@ -113,8 +115,8 @@ export function TimelineCompanyDemo() {
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-      </TimelineHeader>
-      <TimelineBody className="space-y-6">
+      </CardHeader>
+      <CardContent className="space-y-6">
         <p role="status" className="sr-only">
           Showing{' '}
           {filter === 'all'
@@ -263,7 +265,7 @@ export function TimelineCompanyDemo() {
             </Timeline>
           </section>
         )}
-      </TimelineBody>
-    </TimelineSurface>
+      </CardContent>
+    </Card>
   );
 }

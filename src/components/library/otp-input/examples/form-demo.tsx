@@ -30,10 +30,16 @@ function OTPInputFormDemo() {
     >
       <Field className="grid gap-2">
         <FieldLabel className="text-sm font-medium">Access code</FieldLabel>
+        <style href="otp-feedback" precedence="components">
+          {
+            '@keyframes otp-wobble{0%,100%{translate:0}20%,60%{translate:-4px}40%,80%{translate:4px}}'
+          }
+        </style>
         <OTPInput
           name="code"
-          success={message === 'Code verified.'}
+          data-success={message === 'Code verified.' || undefined}
           aria-invalid={message === 'Incorrect code. Try again.' ? true : undefined}
+          className="motion-safe:has-[input[aria-invalid=true]]:animate-[otp-wobble_280ms_ease-out]"
           value={value}
           onValueChange={(next) => {
             setValue(next);
@@ -47,7 +53,11 @@ function OTPInputFormDemo() {
         >
           <OTPInputGroup>
             {[0, 1, 2, 3].map((index) => (
-              <OTPInputSlot index={index} key={index} />
+              <OTPInputSlot
+                index={index}
+                key={index}
+                className="group-data-success/otp:border-[var(--status-success,var(--color-emerald-500))] group-data-success/otp:data-active:ring-[color-mix(in_oklab,var(--status-success,var(--color-emerald-500))_25%,transparent)]"
+              />
             ))}
           </OTPInputGroup>
         </OTPInput>

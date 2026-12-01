@@ -52,12 +52,10 @@ const groups =
 
 type TreeProps<Mode extends TreeMode = 'single'> = SDKTreeProps<Mode> & {
   size?: StandardControlSize;
-  slidingHighlight?: boolean;
 };
 
 function Tree<Mode extends TreeMode = 'single'>({
   size = 'md',
-  slidingHighlight: animatedHighlight = true,
   className,
   children,
   ...props
@@ -66,7 +64,6 @@ function Tree<Mode extends TreeMode = 'single'>({
     itemSelector:
       '[data-slot="tree-label"]:not([data-disabled], :has([data-slot="tree-indicator"]:hover))',
     focusItemSelector: ':scope > [data-slot="tree-label"]',
-    disabled: !animatedHighlight,
   });
 
   const checkable = Boolean(props.checkable);
@@ -85,18 +82,14 @@ function Tree<Mode extends TreeMode = 'single'>({
           typeof className === 'string' && className,
         )}
       >
-        {animatedHighlight && (
-          <span aria-hidden="true" style={highlightStyle} className={cn(slidingHighlight, 'z-0')} />
-        )}
+        <span aria-hidden="true" style={highlightStyle} className={cn(slidingHighlight, 'z-0')} />
         <SDKTree<Mode>
           {...props}
           data-size={size}
           className={partClass(
             'w-full min-w-0 text-foreground',
             rowStates,
-            animatedHighlight
-              ? '[&_[data-slot=tree-label]]:relative [&_[data-slot=tree-label]]:z-10'
-              : '[&_[data-slot=tree-label]:not([data-disabled],:has([data-slot=tree-indicator]:hover)):hover]:bg-accent [&_[data-slot=tree-item]:focus-visible>[data-slot=tree-label]]:bg-accent',
+            '[&_[data-slot=tree-label]]:relative [&_[data-slot=tree-label]]:z-10',
             groups,
             typeof className === 'function' ? className : undefined,
           )}

@@ -16,23 +16,37 @@ const variants: { value: ToastVariant; label: string }[] = [
 function ToastVariantsDemo() {
   const [variant, setVariant] = useState<ToastVariant>('accent');
   const [progress, setProgress] = useState(true);
+  const [compact, setCompact] = useState(false);
   const [queue] = useState(() => createToaster());
 
   return (
     <div className="flex flex-col items-center gap-3.5">
-      <Label
-        htmlFor="toast-variants-progress"
-        className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground"
-      >
-        <Switch
-          id="toast-variants-progress"
-          size="xs"
-          checked={progress}
-          onCheckedChange={setProgress}
-        />
-        Progress bar
-      </Label>
-      <br />
+      <div className="flex flex-wrap items-center justify-center gap-4">
+        <Label
+          htmlFor="toast-variants-progress"
+          className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground"
+        >
+          <Switch
+            id="toast-variants-progress"
+            size="xs"
+            checked={progress}
+            onCheckedChange={setProgress}
+          />
+          Progress bar
+        </Label>
+        <Label
+          htmlFor="toast-variants-compact"
+          className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground"
+        >
+          <Switch
+            id="toast-variants-compact"
+            size="xs"
+            checked={compact}
+            onCheckedChange={setCompact}
+          />
+          Compact
+        </Label>
+      </div>
       <div className="flex flex-wrap items-center justify-center gap-1.5">
         {variants.map((item) => (
           <Button
@@ -93,7 +107,7 @@ function ToastVariantsDemo() {
         </Button>
       </div>
 
-      <ToastRegion variant={variant} progress={progress} toaster={queue} />
+      <ToastRegion variant={variant} compact={compact} progress={progress} toaster={queue} />
     </div>
   );
 }

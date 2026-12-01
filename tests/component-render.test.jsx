@@ -230,7 +230,7 @@ describe('component server-render contracts (not browser interaction tests)', ()
   test('popover action preserves native button semantics and caller classes', () => {
     const html = render(
       <form>
-        <PopoverList slidingHighlight={false}>
+        <PopoverList>
           <PopoverAction disabled name="intent" value="share" className="consumer-disabled">
             Share file
           </PopoverAction>
@@ -834,7 +834,6 @@ test('notification list customizes its viewport independently of native ul attri
     <NotificationInboxList
       id="messages"
       aria-label="Messages"
-      slidingHighlight={false}
       viewportProps={{ id: 'scroll-container', className: 'max-h-none', 'aria-busy': true }}
     >
       <NotificationInboxItem>Message</NotificationInboxItem>
@@ -844,7 +843,6 @@ test('notification list customizes its viewport independently of native ul attri
   expect(html).toContain('aria-busy="true"');
   expect(html).toContain('<ul id="messages"');
   expect(html).toContain('aria-label="Messages"');
-  expect(html).not.toContain('--sliding-highlight');
 });
 
 test('notification swipe actions start hidden and retain a named keyboard reveal control', async () => {
@@ -967,7 +965,6 @@ describe('tabs render contracts (not browser keyboard tests)', () => {
       <Tabs defaultValue="one" orientation="vertical" id="settings-tabs">
         <TabsList
           aria-label="Settings"
-          slidingHighlight={false}
           className={(state) => `consumer-${state.orientation}`}
         >
           <TabsTab value="one" className={(state) => (state.selected ? 'consumer-selected' : '')}>
@@ -987,7 +984,6 @@ describe('tabs render contracts (not browser keyboard tests)', () => {
     expect(html).toContain('consumer-vertical');
     expect(html).toContain('consumer-selected');
     expect(html).toContain('data-consumer="panel"');
-    expect(html).not.toContain('--sliding-highlight');
     expect(html).not.toContain('slidingHighlight=');
   });
 });

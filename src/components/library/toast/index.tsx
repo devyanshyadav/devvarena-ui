@@ -30,13 +30,38 @@ import { cn } from '@/lib/utils';
 
 const regionStyles = `group/toast-region mx-4 my-0 w-[calc(100vw-2rem)] max-w-sm data-[align=center]:mx-0 data-[side=top]:mt-[max(1rem,env(safe-area-inset-top))] data-[side=bottom]:mb-[max(1rem,env(safe-area-inset-bottom))] [--toast-gap:0.625rem] [--toast-direction:-1] data-[side=top]:[--toast-direction:1] ${surfacePadding} p-0 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+max(0,var(--toast-count)-1)*var(--toast-gap))] transition-[height] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none`;
 
-const toastToneTokens = cn(
-  '[--notice-color:var(--muted-foreground)] [--notice-fill:var(--muted-foreground)] [--notice-ink:var(--background)]',
-  'data-[type=info]:[--notice-color:var(--status-info,var(--color-blue-600))] dark:data-[type=info]:[--notice-color:var(--status-info,var(--color-blue-400))] data-[type=info]:[--notice-fill:var(--status-info,var(--color-blue-500))] data-[type=info]:[--notice-ink:white]',
-  'data-[type=success]:[--notice-color:var(--status-success,var(--color-green-700))] dark:data-[type=success]:[--notice-color:var(--status-success,var(--color-green-400))] data-[type=success]:[--notice-fill:var(--status-success,var(--color-green-500))] data-[type=success]:[--notice-ink:white]',
-  'data-[type=warning]:[--notice-color:var(--status-pending,var(--color-yellow-800))] dark:data-[type=warning]:[--notice-color:var(--status-pending,var(--color-yellow-300))] data-[type=warning]:[--notice-fill:var(--status-pending,var(--color-yellow-400))] data-[type=warning]:[--notice-ink:white]',
-  'data-[type=error]:[--notice-color:var(--status-error,var(--color-red-600))] dark:data-[type=error]:[--notice-color:var(--status-error,var(--color-red-400))] data-[type=error]:[--notice-fill:var(--status-error,var(--color-red-500))] data-[type=error]:[--notice-ink:white]',
-);
+const toastTones: Record<ToastType, { icon: ReactNode; className: string }> = {
+  default: {
+    icon: <Bell aria-hidden="true" />,
+    className:
+      '[--toast-color:var(--muted-foreground)] [--toast-fill:var(--muted-foreground)] [--toast-ink:var(--background)]',
+  },
+  info: {
+    icon: <Bell aria-hidden="true" />,
+    className:
+      '[--toast-color:var(--status-info,var(--color-blue-600))] dark:[--toast-color:var(--status-info,var(--color-blue-400))] [--toast-fill:var(--status-info,var(--color-blue-500))] [--toast-ink:white]',
+  },
+  success: {
+    icon: <CircleCheck aria-hidden="true" />,
+    className:
+      '[--toast-color:var(--status-success,var(--color-green-700))] dark:[--toast-color:var(--status-success,var(--color-green-400))] [--toast-fill:var(--status-success,var(--color-green-500))] [--toast-ink:white]',
+  },
+  warning: {
+    icon: <TriangleAlert aria-hidden="true" />,
+    className:
+      '[--toast-color:var(--status-pending,var(--color-yellow-800))] dark:[--toast-color:var(--status-pending,var(--color-yellow-300))] [--toast-fill:var(--status-pending,var(--color-yellow-400))] [--toast-ink:white]',
+  },
+  error: {
+    icon: <CircleX aria-hidden="true" />,
+    className:
+      '[--toast-color:var(--status-error,var(--color-red-600))] dark:[--toast-color:var(--status-error,var(--color-red-400))] [--toast-fill:var(--status-error,var(--color-red-500))] [--toast-ink:white]',
+  },
+  loading: {
+    icon: <Loader2 aria-hidden="true" className="motion-safe:animate-spin" />,
+    className:
+      '[--toast-color:var(--muted-foreground)] [--toast-fill:var(--muted-foreground)] [--toast-ink:var(--background)]',
+  },
+};
 
 const toastMotion = cn(
   // Layout
@@ -69,15 +94,15 @@ const toastMotion = cn(
   'motion-reduce:transition-opacity motion-reduce:duration-150 motion-reduce:data-starting-style:transform-none motion-reduce:data-ending-style:transform-none',
 );
 
-const toastVariants = cva(`group/toast ${toastToneTokens} ${toastMotion}`, {
+const toastVariants = cva(`group/toast ${toastMotion}`, {
   variants: {
     variant: {
       outline: '',
-      soft: '[--notice-soft-surface:color-mix(in_oklab,var(--notice-fill)_8%,var(--card))] ring-2 [--notice-soft-edge:color-mix(in_oklab,var(--notice-soft-surface)_30%,white)] dark:[--notice-soft-surface:color-mix(in_oklab,var(--notice-fill)_12%,var(--card))] dark:[--notice-soft-edge:color-mix(in_oklab,var(--notice-soft-surface)_78%,black)] ring-[var(--notice-soft-edge)] bg-[var(--notice-soft-surface)]',
+      soft: '[--toast-soft-surface:color-mix(in_oklab,var(--toast-fill)_8%,var(--card))] ring-2 [--toast-soft-edge:color-mix(in_oklab,var(--toast-soft-surface)_30%,white)] dark:[--toast-soft-surface:color-mix(in_oklab,var(--toast-fill)_12%,var(--card))] dark:[--toast-soft-edge:color-mix(in_oklab,var(--toast-soft-surface)_78%,black)] ring-[var(--toast-soft-edge)] bg-[var(--toast-soft-surface)]',
       stripe:
-        'ring-[color-mix(in_oklab,var(--notice-color)_18%,var(--border))] bg-[color-mix(in_oklab,var(--notice-fill)_4%,var(--card))] before:pointer-events-none before:absolute before:inset-y-3 before:start-3 before:w-0.5 before:rounded-full before:bg-[var(--notice-color)]',
+        'ring-[color-mix(in_oklab,var(--toast-color)_18%,var(--border))] bg-[color-mix(in_oklab,var(--toast-fill)_4%,var(--card))] before:pointer-events-none before:absolute before:inset-y-3 before:start-3 before:w-0.5 before:rounded-full before:bg-[var(--toast-color)]',
       accent:
-        'bg-[linear-gradient(110deg,color-mix(in_oklab,var(--notice-fill)_12%,var(--card)),var(--card)_55%)] rtl:bg-[linear-gradient(250deg,color-mix(in_oklab,var(--notice-fill)_12%,var(--card)),var(--card)_55%)]',
+        'bg-[linear-gradient(110deg,color-mix(in_oklab,var(--toast-fill)_12%,var(--card)),var(--card)_55%)] rtl:bg-[linear-gradient(250deg,color-mix(in_oklab,var(--toast-fill)_12%,var(--card)),var(--card)_55%)]',
     },
   },
   defaultVariants: { variant: 'accent' },
@@ -85,35 +110,32 @@ const toastVariants = cva(`group/toast ${toastToneTokens} ${toastMotion}`, {
 
 type ToastVariant = NonNullable<VariantProps<typeof toastVariants>['variant']>;
 
-const toastIcons: Record<Exclude<ToastType, 'default'>, ReactNode> = {
-  success: <CircleCheck aria-hidden="true" />,
-  error: <CircleX aria-hidden="true" />,
-  warning: <TriangleAlert aria-hidden="true" />,
-  info: <Bell aria-hidden="true" />,
-  loading: <Loader2 aria-hidden="true" className="motion-safe:animate-spin" />,
-};
-const defaultIcon = <Bell aria-hidden="true" />;
 const closeIcon = <X aria-hidden="true" />;
 const toastProgressKeyframes =
   '@keyframes toast-progress{from{transform:scaleX(1)}to{transform:scaleX(0)}}';
 
-const ToastAppearanceContext = createContext<ToastVariant>('accent');
+const ToastAppearanceContext = createContext<{ variant: ToastVariant; compact: boolean }>({
+  variant: 'accent',
+  compact: false,
+});
 
 type ToastRegionProps = SDKToastRegionProps & {
   variant?: ToastVariant;
+  compact?: boolean;
   /** Show a bottom countdown progress bar with soft glow for timed toasts. */
   progress?: boolean;
 };
 
 function ToastRegion({
   variant = 'accent',
+  compact = false,
   progress = true,
   className,
   children,
   ...props
 }: ToastRegionProps) {
   return (
-    <ToastAppearanceContext value={variant}>
+    <ToastAppearanceContext value={{ variant, compact }}>
       {progress && (
         <style>
           {'@keyframes toast-progress{from{transform:scaleX(1)}to{transform:scaleX(0)}}'}
@@ -128,13 +150,7 @@ function ToastRegion({
         {children ??
           ((message) => (
             <Toast>
-              <div
-                className={cn(
-                  surfaceRegionInset,
-                  'flex items-start gap-3',
-                  variant === 'stripe' && 'ps-7',
-                )}
-              >
+              <div className={cn('flex items-start gap-3', variant === 'stripe' && 'ps-7')}>
                 {message.type && message.type !== 'default' && <ToastIcon type={message.type} />}
                 <div className="grid min-w-0 flex-1 gap-1">
                   <ToastTitle />
@@ -162,22 +178,26 @@ function ToastRegion({
 
 type ToastProps = ComponentProps<typeof SDKToast> & {
   variant?: ToastVariant;
+  compact?: boolean;
 };
 
-function Toast({ variant: variantProp, className, ...props }: ToastProps) {
+function Toast({ variant: variantProp, compact: compactProp, className, ...props }: ToastProps) {
   const inherited = useContext(ToastAppearanceContext);
-  const variant = variantProp ?? inherited;
+  const variant = variantProp ?? inherited.variant;
+  const compact = compactProp ?? inherited.compact;
 
   return (
-    <ToastAppearanceContext value={variant}>
+    <ToastAppearanceContext value={{ variant, compact }}>
       <SDKToast
         {...props}
         data-variant={variant}
+        data-compact={compact ? '' : undefined}
         className={partClass(
           toastVariants({ variant }),
-          controlTextSizes.md,
-          surfacePadding,
-          '[--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]',
+          (state) => toastTones[state.type ?? 'default'].className,
+          compact ? controlTextSizes.sm : controlTextSizes.md,
+          compact ? "p-3" : cn("p-4"),
+          '[--toast-icon-size:2.5rem] [--toast-glyph-size:1.25rem]',
           className,
         )}
       />
@@ -191,9 +211,9 @@ function ToastIcon({
   children,
   ...props
 }: ComponentProps<'div'> & { type?: ToastType }) {
-  const variant = useContext(ToastAppearanceContext);
+  const { variant } = useContext(ToastAppearanceContext);
   const plainIcon = variant === 'stripe';
-  const defaultGlyph = type && type !== 'default' ? toastIcons[type] : defaultIcon;
+  const defaultGlyph = toastTones[type ?? 'default'].icon;
 
   return (
     <div
@@ -201,18 +221,19 @@ function ToastIcon({
       {...props}
       data-slot="toast-icon"
       className={cn(
-        'flex shrink-0 items-center justify-center [&>svg]:size-[var(--notice-glyph-size)]',
+        'flex shrink-0 items-center justify-center [&>svg]:size-[var(--toast-glyph-size)]',
         plainIcon
-          ? 'mt-0.5 size-[var(--notice-glyph-size)] text-[var(--notice-color)]'
+          ? 'mt-0.5 size-[var(--toast-glyph-size)] text-[var(--toast-color)]'
           : [
-              'size-[var(--notice-icon-size)] rounded-lg ring-1 ring-border bg-[color-mix(in_oklab,var(--notice-fill)_10%,var(--card))] text-[var(--notice-color)]',
-              'group-data-[variant=outline]/toast:bg-[var(--notice-fill)] group-data-[variant=outline]/toast:text-[var(--notice-ink)] group-data-[variant=accent]/toast:bg-[var(--notice-fill)] group-data-[variant=accent]/toast:text-[var(--notice-ink)]',
-              'group-data-[variant=outline]/toast:ring-[color-mix(in_oklab,var(--notice-fill)_30%,white)] group-data-[variant=accent]/toast:ring-[color-mix(in_oklab,var(--notice-fill)_30%,white)]',
-              'group-data-[variant=outline]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_color-mix(in_oklab,var(--notice-fill)_12%,transparent),0_1px_2px_color-mix(in_oklab,var(--notice-fill)_12%,transparent)] group-data-[variant=accent]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_color-mix(in_oklab,var(--notice-fill)_12%,transparent),0_1px_2px_color-mix(in_oklab,var(--notice-fill)_12%,transparent)]',
-              'dark:group-data-[variant=outline]/toast:ring-[color-mix(in_oklab,var(--notice-fill),black_25%)] dark:group-data-[variant=accent]/toast:ring-[color-mix(in_oklab,var(--notice-fill),black_25%)]',
-              'dark:group-data-[variant=outline]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)] dark:group-data-[variant=accent]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)]',
-              'group-data-[variant=soft]/toast:ring-0 group-data-[variant=soft]/toast:bg-card group-data-[variant=soft]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_color-mix(in_oklab,var(--notice-fill)_10%,transparent)] dark:group-data-[variant=soft]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.12)]',
-            ],
+            'size-[var(--toast-icon-size)] rounded-lg ring-1 ring-border bg-[color-mix(in_oklab,var(--toast-fill)_10%,var(--card))] text-[var(--toast-color)]',
+            'group-data-[variant=outline]/toast:bg-[var(--toast-fill)] group-data-[variant=outline]/toast:text-[var(--toast-ink)] group-data-[variant=accent]/toast:bg-[var(--toast-fill)] group-data-[variant=accent]/toast:text-[var(--toast-ink)]',
+            'group-data-[variant=outline]/toast:ring-[color-mix(in_oklab,var(--toast-fill)_30%,white)] group-data-[variant=accent]/toast:ring-[color-mix(in_oklab,var(--toast-fill)_30%,white)]',
+            'group-data-[variant=outline]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_color-mix(in_oklab,var(--toast-fill)_12%,transparent),0_1px_2px_color-mix(in_oklab,var(--toast-fill)_12%,transparent)] group-data-[variant=accent]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_color-mix(in_oklab,var(--toast-fill)_12%,transparent),0_1px_2px_color-mix(in_oklab,var(--toast-fill)_12%,transparent)]',
+            'dark:group-data-[variant=outline]/toast:ring-[color-mix(in_oklab,var(--toast-fill),black_25%)] dark:group-data-[variant=accent]/toast:ring-[color-mix(in_oklab,var(--toast-fill),black_25%)]',
+            'dark:group-data-[variant=outline]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)] dark:group-data-[variant=accent]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)]',
+            'group-data-[variant=soft]/toast:ring-0 group-data-[variant=soft]/toast:bg-card group-data-[variant=soft]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_color-mix(in_oklab,var(--toast-fill)_10%,transparent)] dark:group-data-[variant=soft]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.12)]',
+          ],
+        'group-data-[compact]/toast:mt-0.5 group-data-[compact]/toast:size-5 group-data-[compact]/toast:rounded-none group-data-[compact]/toast:bg-transparent! group-data-[compact]/toast:text-[var(--toast-color)]! group-data-[compact]/toast:ring-0! group-data-[compact]/toast:shadow-none! group-data-[compact]/toast:[&>svg]:size-5',
         className,
       )}
     >
@@ -297,8 +318,8 @@ function ToastProgress({ duration, className, style, ...props }: ToastProgressPr
       <div
         className={cn(
           'h-full w-full origin-left rtl:origin-right',
-          'bg-[var(--notice-fill)] group-data-[type=default]/toast:bg-foreground/85',
-          'shadow-[0_0_6px_color-mix(in_oklab,var(--notice-fill)_30%,transparent),0_-1px_4px_color-mix(in_oklab,var(--notice-fill)_18%,transparent)]',
+          'bg-[var(--toast-fill)] group-data-[type=default]/toast:bg-foreground/85',
+          'shadow-[0_0_6px_color-mix(in_oklab,var(--toast-fill)_30%,transparent),0_-1px_4px_color-mix(in_oklab,var(--toast-fill)_18%,transparent)]',
           'group-data-[type=default]/toast:shadow-[0_0_6px_color-mix(in_oklab,var(--foreground)_22%,transparent),0_-1px_4px_color-mix(in_oklab,var(--foreground)_12%,transparent)]',
           'motion-safe:[animation:toast-progress_var(--toast-duration)_linear_forwards]',
           'group-hover/toast-region:[animation-play-state:paused] group-focus-within/toast-region:[animation-play-state:paused] group-data-swiping/toast:[animation-play-state:paused]',

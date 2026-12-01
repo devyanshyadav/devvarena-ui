@@ -46,7 +46,7 @@ Put `PopoverTrigger` and `PopoverContent` inside `Popover`. Use header, body, an
 | `PopoverContent` | Top-layer popup/sheet (`arrow` default `false`, `mobileTitle`, `mobileCloseLabel`, `side`, `sideOffset`, `align`, `alignOffset`, `collisionPadding`, `initialFocus`, `finalFocus`, `anchor`, `container`, `keepMounted`) |
 | `PopoverHeader`, `PopoverTitle`, `PopoverDescription`, `PopoverBody`, `PopoverFooter`, `PopoverClose` | Structured header (`separator` default `false`), accessible name/description, scrollable body, footer (`separator` default `true`), and dismiss button |
 | `PopoverArrow` | Curved pointer SVG (pass `arrow` on `PopoverContent` or compose manually; automatically hidden in `sheet` presentation) |
-| `PopoverList`, `PopoverAction`, `PopoverShortcut` | Action list with `slidingHighlight` (default `true`), native button rows, and keycap hints |
+| `PopoverList`, `PopoverAction`, `PopoverShortcut` | Action list with sliding highlight, native button rows, and keycap hints |
 | `createPopoverController()` | Programmatic shared-popover and multi-trigger control |
 
 ### Common props in detail
@@ -62,7 +62,7 @@ Put `PopoverTrigger` and `PopoverContent` inside `Popover`. Use header, body, an
 | State | Behavior |
 | --- | --- |
 | Open / Close | `data-[presentation=popover]` transitions opacity, scale (`0.95` -> `1` -> `0.98`), and blur (`3px`) over `200ms`; shared controller popovers animate `left`/`top` between anchors. |
-| Hover / Focus (`PopoverList`) | `useSlidingHighlight` glides the shared `slidingHighlight` (`bg-primary/10`) across enabled `[data-popover-action]` / `[data-highlight-item]` elements; `slidingHighlight={false}` falls back to `bg-accent`. |
+| Hover / Focus (`PopoverList`) | `useSlidingHighlight` glides the shared `slidingHighlight` (`bg-primary/10`) across enabled `[data-popover-action]` / `[data-highlight-item]` elements. |
 | Focus | `PopoverAction` applies `focus-visible:ring-3 focus-visible:ring-ring/30`; `PopoverTrigger` inherits `Button` `focusRing`. |
 | Disabled | `disabled` / `data-disabled` sets `opacity-45` and `pointer-events-none` on `PopoverAction`. |
 

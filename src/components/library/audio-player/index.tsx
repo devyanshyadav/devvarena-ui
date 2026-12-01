@@ -622,10 +622,9 @@ function AudioPlayerSkip({
 }
 function AudioPlayerTime({
   mode = 'elapsed',
-  animated = true,
   className,
   ...props
-}: ComponentProps<'span'> & { mode?: 'elapsed' | 'duration' | 'remaining'; animated?: boolean }) {
+}: ComponentProps<'span'> & { mode?: 'elapsed' | 'duration' | 'remaining' }) {
   const { duration } = useAudioPlayer();
   const { time } = useAudioPlayerProgress();
   const value =
@@ -643,7 +642,7 @@ function AudioPlayerTime({
       data-slot="audio-player-time"
       className={cn('text-xs tabular-nums text-muted-foreground', className)}
     >
-      <ValueTransition value={formatted} enabled={animated} />
+      <ValueTransition value={formatted} />
     </span>
   );
 }

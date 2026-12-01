@@ -14,7 +14,7 @@ import { AccordionVariantsDemo } from '@/components/library/accordion/examples/v
 
 <ExamplePreview name="Accordion" installation={<ComponentSetup name="accordion" />} examples={[
   { id: 'default', title: 'Default', description: 'Order & shipping FAQ with live xs to lg sizing, leading icon tiles, and animated panels.', preview: <AccordionDemo />, code: <ExampleSource file="src/components/library/accordion/examples/demo.tsx" /> },
-  { id: 'variants', title: 'Variants & Highlight', description: 'Compare flush, outline, pill, and grouped surfaces with a live slidingHighlight toggle.', preview: <AccordionVariantsDemo />, code: <ExampleSource file="src/components/library/accordion/examples/variants.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Compare flush, outline, pill, and grouped surfaces.', preview: <AccordionVariantsDemo />, code: <ExampleSource file="src/components/library/accordion/examples/variants.tsx" /> },
   { id: 'faq-search', title: 'FAQ Search & Find in Page', description: 'Searchable help center that auto-expands matching items, highlights matches, and supports hiddenUntilFound.', preview: <AccordionFaqSearchDemo />, code: <ExampleSource file="src/components/library/accordion/examples/faq-search.tsx" /> },
   { id: 'draft-guard', title: 'Keep Mounted, Controller & Guard', description: 'Preserves a Textarea draft via keepMounted, drives openAll/closeAll/focus with createAccordionController, and cancels collapse via onOpenChange.', preview: <AccordionDraftGuardDemo />, code: <ExampleSource file="src/components/library/accordion/examples/draft-guard.tsx" /> },
   { id: 'nested', title: 'Nested', description: 'Nested sections with collapsible={false}, custom h4 heading levels via render, and browser find support.', preview: <AccordionNestedDemo />, code: <ExampleSource file="src/components/library/accordion/examples/nested-demo.tsx" /> },
@@ -40,7 +40,7 @@ An accordion groups related content into sections people can open and close. Use
 
 | Part | Options |
 | --- | --- |
-| Root appearance | `variant` accepts `flush`, `outline`, `pill`, and `grouped`. `orientation` accepts `vertical` (default) and `horizontal`. `slidingHighlight` defaults to `true` (`false` falls back to `hover:bg-accent/60`). |
+| Root appearance | `variant` accepts `flush`, `outline`, `pill`, and `grouped`. `orientation` accepts `vertical` (default) and `horizontal`. |
 | Root expansion | Use `defaultValue` for the initial open items or `value` with `onValueChange(values, details)` for controlled state. Both values are arrays, including in single-item mode. Set `multiple` for independent sections or `collapsible={false}` to keep a single section open. |
 | Root lifecycle | `disabled`, `keepMounted`, `hiddenUntilFound`, `controller`, and `debug` are forwarded to UI SDK. |
 | Item | `value` identifies the section. `disabled` prevents toggling. `onOpenChange(open, details)` runs before the root callback and supports `details.cancel()`. `onOpenChangeComplete(open)` runs after the transition. |

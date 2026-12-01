@@ -54,7 +54,7 @@ import {
 type DropdownMenuSize = StandardControlSize;
 
 const dropdownMenuItemVariants = cva(
-  `group/dropdown-menu-item relative flex w-full min-w-0 cursor-default touch-manipulation items-center ${concentricRadius} outline-none select-none [@media(pointer:coarse)]:min-h-11 data-highlighted:bg-accent data-highlighted:text-accent-foreground group-data-sliding-highlight/dropdown-menu:[&:not([data-destructive],[data-highlight-disabled])]:data-highlighted:bg-transparent data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:cursor-progress data-pending:opacity-60 [&_svg]:pointer-events-none [&_svg]:shrink-0`,
+  `group/dropdown-menu-item relative flex w-full min-w-0 cursor-default touch-manipulation items-center ${concentricRadius} outline-none select-none [@media(pointer:coarse)]:min-h-11 data-highlighted:text-accent-foreground [&:is([data-destructive],[data-highlight-disabled])]:data-highlighted:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:cursor-progress data-pending:opacity-60 [&_svg]:pointer-events-none [&_svg]:shrink-0`,
   {
     variants: {
       size: {
@@ -148,7 +148,6 @@ function DropdownMenu({
 type DropdownMenuContentProps<Payload = unknown> = ComponentProps<typeof MenuContent<Payload>> & {
   mobileTitle?: ReactNode;
   mobileBackLabel?: string;
-  slidingHighlight?: boolean;
 };
 
 function DropdownMenuSurface<Payload>({
@@ -158,7 +157,6 @@ function DropdownMenuSurface<Payload>({
   ref,
   mobileTitle = 'Actions',
   mobileBackLabel = 'Back',
-  slidingHighlight = true,
   ...props
 }: DropdownMenuContentProps<Payload> & { submenu?: boolean }) {
   const Content = submenu ? MenuSubContent<Payload> : MenuContent<Payload>;
@@ -168,19 +166,17 @@ function DropdownMenuSurface<Payload>({
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector: highlightSelector,
     activeAttribute: 'data-highlighted',
-    disabled: !slidingHighlight,
   });
-  const contentRef = useMemo<Ref<HTMLDivElement>>(() => {
-    if (!slidingHighlight) return ref ?? null;
-    return ref ? mergeProps({ ref: containerRef }, { ref }).ref : containerRef;
-  }, [containerRef, ref, slidingHighlight]);
+  const contentRef = useMemo<Ref<HTMLDivElement>>(
+    () => (ref ? mergeProps({ ref: containerRef }, { ref }).ref : containerRef),
+    [containerRef, ref],
+  );
 
   return (
     <Content
       {...props}
       ref={contentRef}
       data-size={size}
-      data-sliding-highlight={slidingHighlight ? '' : undefined}
       className={partClass(
         'group/dropdown-menu not-prose relative isolate m-0 flex flex-col gap-px min-w-[min(12rem,var(--available-width,100vw))] max-w-[min(24rem,var(--available-width,100vw))] max-h-(--available-height) origin-(--transform-origin) overflow-y-auto overscroll-contain rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-sm outline-none [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]',
         'data-[presentation=popover]:transition-[opacity,scale,filter] data-[presentation=popover]:duration-200 data-[presentation=popover]:ease-out data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=popover]:data-ending-style:opacity-0 motion-safe:data-[presentation=popover]:data-starting-style:scale-95 motion-safe:data-[presentation=popover]:data-starting-style:blur-[3px] motion-safe:data-[presentation=popover]:data-ending-style:scale-[0.98] motion-safe:data-[presentation=popover]:data-ending-style:blur-[3px] motion-reduce:data-[presentation=popover]:transition-none',
@@ -218,9 +214,7 @@ function DropdownMenuSurface<Payload>({
               <Separator className="absolute inset-x-1 bottom-0 w-auto" />
             </div>
           )}
-          {slidingHighlight && (
-            <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
-          )}
+          <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
           {typeof children === 'function' ? children(state) : children}
         </>
       )}

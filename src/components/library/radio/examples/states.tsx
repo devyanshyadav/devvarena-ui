@@ -23,7 +23,7 @@ function RadioStatesDemo() {
                 variant={state.checked ? 'primary' : 'secondary'}
                 className="capitalize"
               >
-                <RadioIndicator animated={false} keepMounted />
+                <RadioIndicator keepMounted />
                 {layout}
               </Button>
             )}

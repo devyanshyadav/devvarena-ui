@@ -43,14 +43,11 @@ const paginationControlSize = cva('', {
 const paginationHoverSelector =
   ':is([data-slot="pagination-link"], [data-slot="pagination-previous"], [data-slot="pagination-next"], [data-slot="pagination-first"], [data-slot="pagination-last"]):not([data-current], [data-disabled])';
 
-const ghostPageSurface = cn(
-  buttonSurfaces.ghost,
-  'group-data-sliding-highlight/pagination-list:hover:bg-transparent',
-);
+const ghostPageSurface = cn(buttonSurfaces.ghost, 'hover:bg-transparent');
 
 const currentPageSurface = cn(
   buttonSurfaces.primary,
-  'group-data-sliding-highlight/pagination-list:border-transparent group-data-sliding-highlight/pagination-list:bg-transparent group-data-sliding-highlight/pagination-list:bg-none group-data-sliding-highlight/pagination-list:shadow-none',
+  'border-transparent bg-transparent bg-none shadow-none',
 );
 
 const controlClass =
@@ -70,61 +67,49 @@ function Pagination({ size = 'md', className, ...props }: PaginationProps) {
   );
 }
 
-type PaginationListProps = ComponentProps<typeof SDKPaginationList> & {
-  slidingHighlight?: boolean;
-};
-
 function PaginationList({
   children,
   className,
   ref,
-  slidingHighlight = true,
   ...props
-}: PaginationListProps) {
+}: ComponentProps<typeof SDKPaginationList>) {
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector: paginationHoverSelector,
-    disabled: !slidingHighlight,
   });
   const { containerRef: currentRef, highlightStyle: currentStyle } = useSlidingHighlight({
     itemSelector: '[data-slot="pagination-link"]',
     activeAttribute: 'data-current',
-    disabled: !slidingHighlight,
   });
-  const listRef = useMemo(() => {
-    if (!slidingHighlight) return ref;
-    return mergeProps({ ref: containerRef }, { ref: currentRef }, { ref }).ref;
-  }, [containerRef, currentRef, ref, slidingHighlight]);
+  const listRef = useMemo(
+    () => mergeProps({ ref: containerRef }, { ref: currentRef }, { ref }).ref,
+    [containerRef, currentRef, ref],
+  );
 
   return (
     <SDKPaginationList
       {...props}
       ref={listRef}
-      data-sliding-highlight={slidingHighlight ? '' : undefined}
       className={partClass(
-        'group/pagination-list relative isolate m-0 flex list-none flex-wrap items-center gap-1 p-0 [--concentric-inset:0px]',
+        'relative isolate m-0 flex list-none flex-wrap items-center gap-1 p-0 [--concentric-inset:0px]',
         className,
       )}
     >
       {(state) => (
         <>
-          {slidingHighlight && (
-            <>
-              <li
-                aria-hidden="true"
-                style={highlightStyle}
-                className={cn(slidingHighlightClass, 'bg-accent')}
-              />
-              <li
-                aria-hidden="true"
-                style={currentStyle}
-                className={cn(
-                  slidingHighlightClass,
-                  buttonSurfaces.primary,
-                  'rounded-lg border [clip-path:none]',
-                )}
-              />
-            </>
-          )}
+          <li
+            aria-hidden="true"
+            style={highlightStyle}
+            className={cn(slidingHighlightClass, 'bg-accent')}
+          />
+          <li
+            aria-hidden="true"
+            style={currentStyle}
+            className={cn(
+              slidingHighlightClass,
+              buttonSurfaces.primary,
+              'rounded-lg border [clip-path:none]',
+            )}
+          />
           {typeof children === 'function'
             ? children(state)
             : (children ?? (
