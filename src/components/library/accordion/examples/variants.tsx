@@ -62,8 +62,11 @@ function AccordionVariantsDemo() {
               {topics.map(({ id, title, detail, icon: Icon }) => (
                 <AccordionItem key={id} value={id}>
                   <AccordionHeader>
-                    <AccordionTrigger leadingIcon={variant === 'grouped' ? <Icon /> : undefined}>
-                      {title}
+                    <AccordionTrigger>
+                      <span className="flex items-center gap-3">
+                        <Icon className="size-4 shrink-0 text-muted-foreground" />
+                        <span>{title}</span>
+                      </span>
                     </AccordionTrigger>
                   </AccordionHeader>
                   <AccordionPanel>{detail}</AccordionPanel>

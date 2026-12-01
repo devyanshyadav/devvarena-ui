@@ -41,7 +41,6 @@ import {
   NotificationInboxViewport,
 } from '@/components/library/notification-inbox';
 import { Separator } from '@/components/library/separator';
-import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 type Notice = {
   id: string;
@@ -120,7 +119,7 @@ const initial: Notice[] = [
   },
 ];
 
-export function NotificationInboxDemo({ size = 'md' }: { size?: StandardControlSize }) {
+export function NotificationInboxDemo() {
   const id = useId();
   const [notices, setNotices] = useState(initial);
   const [tab, setTab] = useState('inbox');
@@ -369,7 +368,7 @@ export function NotificationInboxDemo({ size = 'md' }: { size?: StandardControlS
           Reset demo
         </Button>
         {message ? (
-          <Alert key={message} tone="info" variant="soft" size="sm" duration={4000} role="status">
+          <Alert key={message} tone="info" variant="soft" compact duration={4000} role="status">
             <AlertIcon />
             <AlertContent>
               <AlertTitle>{message}</AlertTitle>
@@ -379,9 +378,5 @@ export function NotificationInboxDemo({ size = 'md' }: { size?: StandardControlS
       </NotificationInboxFooter>
     </>
   );
-  return (
-    <NotificationInbox size={size} aria-labelledby={`${id}-title`}>
-      {body}
-    </NotificationInbox>
-  );
+  return <NotificationInbox aria-labelledby={`${id}-title`}>{body}</NotificationInbox>;
 }

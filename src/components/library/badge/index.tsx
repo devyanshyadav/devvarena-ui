@@ -97,8 +97,6 @@ type BadgeProps = ComponentProps<'span'> &
     icon?: ReactNode;
     /** Place the icon before or after the label. */
     iconPosition?: 'start' | 'end';
-    /** Rotate the preset icon, typically for the progress status. */
-    animated?: boolean;
     size?: BadgeSize;
     variant?: BadgeVariant;
     /** Render the badge as another element, such as an anchor or button. */
@@ -111,7 +109,6 @@ function Badge({
   size = 'md',
   icon,
   iconPosition = 'start',
-  animated = false,
   children,
   className,
   render,
@@ -135,13 +132,7 @@ function Badge({
       <span
         aria-hidden="true"
         data-slot="badge-icon"
-        className={cn(
-          'inline-flex shrink-0 items-center justify-center [&>svg]:size-full [&>svg]:stroke-[1.75]',
-          animated &&
-            icon === undefined &&
-            DefaultIcon &&
-            'motion-safe:animate-spin motion-safe:[animation-duration:1.6s]',
-        )}
+        className="inline-flex shrink-0 items-center justify-center [&>svg]:size-full [&>svg]:stroke-[1.75]"
       >
         {content}
       </span>

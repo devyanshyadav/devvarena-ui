@@ -5,7 +5,6 @@ description: One native input with consistent surfaces, CSS floating labels, and
 
 import { ExamplePreview } from '@/components/preview/example-preview';
 import { ExampleSource } from '@/components/preview/example-source';
-import { InputGroupDemo } from '@/components/library/input/examples/group-demo';
 import { InputDemo } from '@/components/library/input/examples/demo';
 import { InputLabelsDemo } from '@/components/library/input/examples/labels-demo';
 import { InputControlledDemo } from '@/components/library/input/examples/controlled-demo';
@@ -17,7 +16,6 @@ import { InputFormDemo } from '@/components/library/input/examples/form-demo';
   { id: 'sizes', title: 'Sizes', description: 'Shared control heights `h-7` … `h-12` (xs–lg) with padding, icons, and label motion.', preview: <InputSizesDemo />, code: <ExampleSource file="src/components/library/input/examples/sizes-demo.tsx" /> },
   { id: 'labels', title: 'Labels', description: 'Standard, floating, and wave labels—position driven by value and focus in CSS.', preview: <InputLabelsDemo />, code: <ExampleSource file="src/components/library/input/examples/labels-demo.tsx" /> },
   { id: 'validation', title: 'Validation', description: 'Controlled value, `aria-invalid`, readonly, and disabled fields.', preview: <InputControlledDemo />, code: <ExampleSource file="src/components/library/input/examples/controlled-demo.tsx" /> },
-  { id: 'groups', title: 'Groups and Controllers', description: 'Clear buttons, adornments, filtered input, and external controller actions.', preview: <InputGroupDemo />, code: <ExampleSource file="src/components/library/input/examples/group-demo.tsx" /> },
   { id: 'form', title: 'Form', description: 'Named inputs with native validation and submitted form values.', preview: <InputFormDemo />, code: <ExampleSource file="src/components/library/input/examples/form-demo.tsx" /> },
 ]}>
 <div className="component-detail">
@@ -28,16 +26,15 @@ An input lets people enter or edit one line of text, such as a name, email addre
 
 ## Parts & Composition
 
-Use `Input` on its own for a labeled field. Use `InputGroup` when the field shares a row with `InputClear` or an action button. Compose a visible label with `Label`. Use `description` for helper text.
+Use `Input` on its own for a labeled field. Compose a visible label with `Label`.
 
 ## API & Props
 
 | Part / Prop | Purpose |
 | --- | --- |
-| `Input` | Control (`variant`: `filled` \| `outline` \| `ghost` \| `underline`, `size`: `xs` \| `sm` \| `md` \| `lg`, `icon`, `iconPosition`: `start` \| `end`, `description`, `htmlSize`, `containerProps`, `value`, `defaultValue`, `onValueChange`, `controller`) |
-| `InputGroup` | Wrapper (`data-slot="input-group"`, `group/control`) that flexes child `Input` alongside `InputClear` or action buttons |
+| `Input` | Control (`variant`: `filled` \| `outline` \| `ghost` \| `underline`, `size`: `xs` \| `sm` \| `md` \| `lg`, `icon`, `iconPosition`: `start` \| `end`, `value`, `defaultValue`, `onValueChange`, `controller`) |
 | `InputClear` | Clears the grouped input and returns focus (`variant` / `size` via `buttonVariants`, defaults to `ghost` / `icon-sm` with `<DvClose />`) |
-| `InputDescription`, `InputControlShell` | Helper/error copy (`aria-describedby`), and control chrome wrapper |
+| `InputControlShell` | Control chrome wrapper |
 | `createInputController()` | Programmatic `getValue()`, `setValue()`, `clear()`, and `focus()` |
 
 ### Common props in detail
@@ -75,9 +72,9 @@ Uses shadcn semantic tokens (`secondary`, `secondary-foreground`, `foreground`, 
 
 ## Guidance for Coding Agents
 
-Use Input with a visible label or an explicit accessible name. Pass outer layout props through containerProps and field props to the input. Keep controlled text in onValueChange and use the input’s native form semantics.
+Use Input with a visible label or an explicit accessible name. Keep controlled text in onValueChange and use the input’s native form semantics.
 
-Pass `className` / `ref` for the `<input>` itself and `containerProps` for outer layout (`w-full`, `max-w-sm`, etc.). Use standard labels for native non-text controls such as dates.
+Pass `className` / `ref` for the `<input>` itself. Use standard labels for native non-text controls such as dates.
 
 Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Input](https://ui-sdk.dev/docs/react/components/input).
 

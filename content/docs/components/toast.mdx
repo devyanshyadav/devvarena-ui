@@ -12,7 +12,7 @@ import { ToastSizesDemo } from '@/components/library/toast/examples/sizes';
 import { ToastVariantsDemo } from '@/components/library/toast/examples/variants';
 
 <ExamplePreview name="Toast" installation={<ComponentSetup name="toast" />} examples={[
-  { id: 'default', title: 'Default', description: 'Trigger a toast and scale its width, inset, icon tile, and typography from xs to lg.', preview: <ToastSizesDemo />, code: <ExampleSource file="src/components/library/toast/examples/sizes.tsx" /> },
+  { id: 'default', title: 'Default', description: 'Trigger a toast with countdown progress, action buttons, and tone variants.', preview: <ToastSizesDemo />, code: <ExampleSource file="src/components/library/toast/examples/sizes.tsx" /> },
   { id: 'variants', title: 'Variants', description: 'Alert-matched outline, soft, stripe, and accent surfaces across semantic tones with toggleable progress bar.', preview: <ToastVariantsDemo />, code: <ExampleSource file="src/components/library/toast/examples/variants.tsx" /> },
   { id: 'actions', title: 'Actions & Undo', description: 'Workspace projects list with async Undo action, cancel callback, link action, countdown progress, and Alt+T focus shortcut.', preview: <ToastDemo />, code: <ExampleSource file="src/components/library/toast/examples/demo.tsx" /> },
   { id: 'pipeline', title: 'Promise & Live Updates', description: 'Release pipeline combining toast.promise() with retry action, stepped toast.update() progress, dismiss, and non-dismissible high-priority alerts.', preview: <ToastDeploymentPipelineDemo />, code: <ExampleSource file="src/components/library/toast/examples/deployment-pipeline.tsx" /> },
@@ -37,7 +37,7 @@ Mount one `ToastRegion` for the application queue. The region displays styled ti
 | `duration`, `priority`, `dismissible`, `action`, `cancel` | Configure timing, announcements, and available actions. |
 | `ToastRegion.side`, `align`, `maxVisible`, `expanded`, `shortcut` | Configure placement, stack behavior, and keyboard access. |
 | `ToastRegion.variant` | Alert-matched surface style: `accent` (default), `outline`, `soft`, or `stripe`. |
-| `ToastRegion.size` | Alert-matched width, inset, icon tile, and text scale from `xs` to `lg`. Defaults to `md`. |
+| `ToastRegion.progress` | Show the bottom countdown progress bar with soft glow for timed toasts (`true` by default). |
 | `ToastRegion.progress` | Show a glowing bottom countdown progress bar for timed toasts (`ToastProgress`, default `false`). Pauses automatically on hover, focus, or swipe. |
 | `ToastIcon`, `ToastProgress`, `ToastAction`, `ToastClose` | Tone-aware icon tile, countdown progress bar, and SDK actions with the library button props. |
 

@@ -28,7 +28,7 @@ export function EmptyStateDemo() {
           <Button render={<a href="/docs/components/team-access" />}>
             <DvPlus aria-hidden="true" /> Explore team access
           </Button>
-          <Button variant="outline" render={<a href="/docs/components/file-upload" />}>
+          <Button variant="outline" render={<a href="/docs/components/file-input" />}>
             Explore file upload
           </Button>
         </EmptyStateActions>

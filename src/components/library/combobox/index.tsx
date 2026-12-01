@@ -137,20 +137,12 @@ function ComboboxSeparator({ className, ...props }: ComponentProps<typeof SDKCom
 }
 
 type ComboboxInputProps = Omit<ComponentProps<typeof SDKComboboxInput>, 'size'> & {
-  size?: StandardControlSize;
   variant?: keyof typeof textFieldSurfaces;
   htmlSize?: number;
 };
 
-function ComboboxInput({
-  size,
-  variant = 'filled',
-  htmlSize,
-  className,
-  ...props
-}: ComboboxInputProps) {
-  const contextSize = useContext(ComboboxSizeContext);
-  const inputSize = size ?? contextSize;
+function ComboboxInput({ variant = 'filled', htmlSize, className, ...props }: ComboboxInputProps) {
+  const inputSize = useContext(ComboboxSizeContext);
 
   return (
     <SDKComboboxInput

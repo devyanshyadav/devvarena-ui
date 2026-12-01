@@ -22,16 +22,16 @@ A notification inbox collects updates in one place so people can review them, ma
 
 ## Parts & Composition
 
-`NotificationInbox` owns the surface and size context. Compose `NotificationInboxHeader` and `NotificationInboxTitle`, optional `NotificationInboxTabs` with a list, tabs, viewport, and panels, then a `NotificationInboxList` containing `NotificationInboxItem` rows. Use `NotificationInboxAvatar`, `NotificationInboxContent`, `NotificationInboxMetadata`, and `NotificationInboxActions` for row content. Put `NotificationInboxEmpty` inside an empty panel and `NotificationInboxFooter` after the tabs.
+`NotificationInbox` owns the surface container. Compose `NotificationInboxHeader` and `NotificationInboxTitle`, optional `NotificationInboxTabs` with a list, tabs, viewport, and panels, then a `NotificationInboxList` containing `NotificationInboxItem` rows. Use `NotificationInboxAvatar`, `NotificationInboxContent`, `NotificationInboxMetadata`, and `NotificationInboxActions` for row content. Put `NotificationInboxEmpty` inside an empty panel and `NotificationInboxFooter` after the tabs.
 
 ## API & Props
 
 | Part | Purpose |
 | --- | --- |
-| `NotificationInbox` | Section surface. `size` accepts `xs`, `sm`, `md` (default), or `lg`; remaining section props pass through. |
+| `NotificationInbox` | Section surface (`max-w-md` by default; remaining section props pass through). |
 | `NotificationInboxHeader` / `Footer` | Region containers. Both accept `separator` (header defaults off, footer defaults on) and standard `div` props. |
 | `NotificationInboxTabs` | UI SDK Tabs root props such as `value`, `defaultValue`, `onValueChange`, `orientation`, and activation behavior. |
-| `NotificationInboxTabList` / `Tab` / `Panel` / `Viewport` | Tabs list uses the inbox size and the library connected style. Tabs and panels inherit the the library Tabs APIs; viewport accepts `slide`. |
+| `NotificationInboxTabList` / `Tab` / `Panel` / `Viewport` | Tabs list uses the library connected style. Tabs and panels inherit the library Tabs APIs; viewport accepts `slide`. |
 | `NotificationInboxList` | Scrollable list. `slidingHighlight` defaults to true; `viewportProps` configures the scroll viewport. |
 | `NotificationInboxItem` | Standard `li` props plus `unread`, `unreadLabel`, `swipeActions`, and `actionsLabel`. |
 | `NotificationInboxSwipe` | Optional swipe row wrapper. `actions` contains accessible action controls; `actionsLabel` names the action group. |
@@ -41,7 +41,7 @@ A notification inbox collects updates in one place so people can review them, ma
 
 The surface uses Card’s padding scale. The shared inset tokens derive region padding from `--surface-padding` at `xs` (1.3rem), `sm` (1.35rem), `md` (1.5rem), and `lg` (1.75rem).
 
-Uses the semantic card, muted, border, and foreground tokens with shared surface padding, insets, and header/footer radii. The size prop changes notification row density and avatar scale. The list has a bounded scroll viewport; place the inbox in a wider layout or style its root class when a larger width is needed.
+Uses the semantic card, muted, border, and foreground tokens with shared surface padding, insets, and header/footer radii. The list has a bounded scroll viewport; place the inbox in a wider layout or style its root class when a larger width is needed.
 
 ## State & Forms
 

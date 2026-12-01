@@ -27,7 +27,7 @@ function PopoverProfileCardDemo() {
     <div className="flex w-full max-w-md flex-col items-center gap-3">
       <div className="flex flex-wrap items-center justify-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm shadow-sm">
         <span className="text-muted-foreground">Reviewed by</span>
-        <Popover size="xs" openOnHover delay={180} closeDelay={160} presentation="popover">
+        <Popover openOnHover delay={180} closeDelay={160} presentation="popover">
           <PopoverTrigger
             variant="outline"
             shortcut="mod+shift+k"

@@ -14,7 +14,7 @@ function CollapsibleSizesDemo() {
 
   return (
     <ExampleSizeLayout label="Collapsible size" size={size} onSizeChange={setSize}>
-      <Collapsible size={size} variant="card" defaultOpen className="w-full max-w-sm">
+      <Collapsible variant="card" defaultOpen className="w-full max-w-sm">
         <CollapsibleTrigger>Delivery details</CollapsibleTrigger>
         <CollapsiblePanel separator>
           Standard delivery takes three to five business days.

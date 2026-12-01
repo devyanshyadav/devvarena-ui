@@ -87,7 +87,7 @@ function AccordionFaqSearchDemo() {
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search help articles (try “SSO” or “audit”)…"
           aria-label="Search help articles"
-          containerProps={{ className: 'flex-1' }}
+          className="flex-1"
         />
         <Badge variant="soft" size="sm" className="shrink-0">
           {matches.length} {matches.length === 1 ? 'match' : 'matches'}

@@ -23,7 +23,7 @@ export function InputFormDemo() {
       }}
     >
       {confirmation ? (
-        <Alert duration={5000} tone="success" variant="soft">
+        <Alert duration={5000} tone="success" variant="soft" compact>
           <AlertIcon />
           <AlertContent>
             <AlertTitle>{confirmation}</AlertTitle>
@@ -52,7 +52,6 @@ export function InputFormDemo() {
           autoComplete="email"
           required
           icon={<DvMail />}
-          description="We only use this to send the invite."
         />
       </div>
 

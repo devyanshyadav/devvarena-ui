@@ -14,7 +14,7 @@ import {
   FileInputItemRemove,
   FileInputList,
   FileInputTrigger,
-} from '../src/components/library/file-upload';
+} from '../src/components/library/file-input';
 import {
   createPopoverController,
   Popover,
@@ -272,7 +272,6 @@ export function InputContract() {
         type="email"
         form="contract-form"
         size="lg"
-        htmlSize={24}
         variant="underline"
         autoComplete="email"
         required
@@ -281,7 +280,6 @@ export function InputContract() {
           const value: string = event.currentTarget.value;
           void value;
         }}
-        containerProps={{ ref: inputContainerRef, className: 'w-full' }}
       />
     </div>
   );

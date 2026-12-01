@@ -51,13 +51,13 @@ const commandItemStyles = cva(
   },
 );
 
-const commandGroupLabelStyles = cva('font-medium text-muted-foreground', {
+const commandGroupLabelStyles = cva('px-2.5 py-1.5 font-medium text-muted-foreground', {
   variants: {
     size: {
-      xs: 'px-2 py-1 text-xs',
-      sm: 'px-2.5 py-1 text-xs',
-      md: 'px-2.5 py-1.5 text-xs',
-      lg: 'px-3 py-2 text-sm',
+      xs: controlTextSizes.xs,
+      sm: controlTextSizes.sm,
+      md: controlTextSizes.xs,
+      lg: controlTextSizes.md,
     } satisfies Record<StandardControlSize, string>,
   },
   defaultVariants: { size: 'md' },
@@ -104,8 +104,7 @@ function CommandInput({
   className,
   ...props
 }: CommandInputProps) {
-  const contextSize = useContext(CommandSizeContext);
-  const inputSize = size ?? contextSize;
+  const inputSize = useContext(CommandSizeContext);
   const underline = variant === 'underline';
   const paddingForIcon = icon ? getTextFieldIconPadding(iconPosition, underline) : undefined;
 

@@ -388,7 +388,7 @@ export function AppearanceSettingsDemo() {
                 key={feedbackText}
                 tone="info"
                 variant="soft"
-                size="sm"
+                compact
                 duration={4000}
                 role="status"
               >

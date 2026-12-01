@@ -20,10 +20,10 @@ function AutocompleteSizesDemo() {
   return (
     <ExampleSizeLayout label="Autocomplete size" size={size} onSizeChange={setSize}>
       <div className="w-full max-w-md space-y-4">
-        <Autocomplete items={destinations} openOnFocus>
+        <Autocomplete items={destinations} openOnFocus size={size}>
           <div className="grid w-full gap-2">
             <Label htmlFor={`${labelId}-1`}>Destination</Label>
-            <AutocompleteInput id={`${labelId}-1`} size={size} placeholder="Search cities…" />
+            <AutocompleteInput id={`${labelId}-1`} placeholder="Search cities…" />
           </div>
           <AutocompleteContent />
         </Autocomplete>

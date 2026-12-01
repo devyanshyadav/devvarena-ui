@@ -13,10 +13,14 @@ export function BadgeInteractiveDemo() {
     <div className="flex max-w-md flex-col items-center gap-5">
       <Badge
         status={status}
-        animated={status === 'progress'}
         role="status"
         aria-live="polite"
         aria-atomic="true"
+        className={
+          status === 'progress'
+            ? '[&_[data-slot=badge-icon]]:motion-safe:animate-spin'
+            : undefined
+        }
       />
       <div className="flex flex-wrap justify-center gap-2">
         <Button

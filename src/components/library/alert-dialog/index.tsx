@@ -13,31 +13,14 @@ import {
   AlertDialogTitle as SDKAlertDialogTitle,
   AlertDialogTrigger as SDKAlertDialogTrigger,
 } from '@ui-sdk/react/alert-dialog';
-import { cva } from 'class-variance-authority';
 import { Loader2 } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
 import { DialogBody, DialogFooter, DialogHeader } from '@/components/library/dialog';
-import {
-  partClass,
-  type StandardControlSize,
-  surfacePadding,
-  surfacePaddings,
-} from '@/lib/devvarena-ui';
+import { partClass, surfacePadding } from '@/lib/devvarena-ui';
 
-const contentStyles = cva(
-  'fixed inset-0 m-auto isolate flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col rounded-lg border border-border bg-background text-foreground shadow-sm outline-none transition-[opacity,scale,filter] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-[0.98] motion-safe:data-starting-style:blur-xs motion-safe:data-ending-style:blur-xs motion-reduce:transition-none',
-  {
-    variants: {
-      size: {
-        xs: `max-w-xs ${surfacePaddings.xs}`,
-        sm: `max-w-sm ${surfacePaddings.sm}`,
-        md: 'max-w-md',
-        lg: `max-w-lg ${surfacePaddings.lg}`,
-      },
-    },
-  },
-);
+const contentStyles =
+  'fixed inset-0 m-auto isolate flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md flex-col rounded-lg border border-border bg-background text-foreground shadow-sm outline-none transition-[opacity,scale,filter] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-[0.98] motion-safe:data-starting-style:blur-xs motion-safe:data-ending-style:blur-xs motion-reduce:transition-none';
 
 type TriggerAppearance = Pick<ButtonProps, 'size' | 'variant'>;
 
@@ -73,15 +56,13 @@ function AlertDialogBackdrop({
 }
 
 function AlertDialogContent<Payload = unknown>({
-  size = 'md',
   className,
   ...props
-}: ComponentProps<typeof SDKAlertDialogContent<Payload>> & { size?: StandardControlSize }) {
+}: ComponentProps<typeof SDKAlertDialogContent<Payload>>) {
   return (
     <SDKAlertDialogContent<Payload>
       {...props}
-      data-size={size}
-      className={partClass(surfacePadding, contentStyles({ size }), className)}
+      className={partClass(surfacePadding, contentStyles, className)}
     />
   );
 }

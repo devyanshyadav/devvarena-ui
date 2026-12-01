@@ -31,7 +31,7 @@ export function ColorPickerPopoverDemo() {
         <InputGroupItem>
           <Popover>
             <PopoverTrigger size="icon-md">
-              <ColorPickerSwatch className={'rounded-r-none'} size="sm" />
+              <ColorPickerSwatch className={'rounded-r-none'} />
             </PopoverTrigger>
             <PopoverContent align="start" className="w-72">
               <div className="grid gap-3">
@@ -44,10 +44,10 @@ export function ColorPickerPopoverDemo() {
                     <Pipette aria-hidden="true" />
                   </ColorPickerEyeDropper>
                   <div className="grid min-w-0 flex-1 gap-1">
-                    <ColorPickerSlider size="xs" channel="hue" aria-label="Hue">
+                    <ColorPickerSlider channel="hue" aria-label="Hue">
                       <ColorPickerSliderThumb />
                     </ColorPickerSlider>
-                    <ColorPickerSlider size="xs" channel="alpha" aria-label="Transparency">
+                    <ColorPickerSlider channel="alpha" aria-label="Transparency">
                       <ColorPickerSliderThumb />
                     </ColorPickerSlider>
                   </div>

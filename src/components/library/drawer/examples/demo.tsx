@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useState } from 'react';
+import { Fragment } from 'react';
 import { Badge } from '@/components/library/badge';
 import {
   Drawer,
@@ -17,8 +17,6 @@ import {
 } from '@/components/library/drawer';
 import { DvActivity } from '@/components/library/dv-icons';
 import { Separator } from '@/components/library/separator';
-import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 const events = [
   {
@@ -80,53 +78,49 @@ const events = [
 ];
 
 function DrawerDemo() {
-  const [size, setSize] = useState<StandardControlSize>('md');
-
   return (
-    <ExampleSizeLayout label="Drawer size" size={size} onSizeChange={setSize}>
-      <Drawer side="end" size={size}>
-        <DrawerTrigger>
-          <DvActivity aria-hidden="true" />
-          Workspace activity
-        </DrawerTrigger>
-        <DrawerBackdrop />
-        <DrawerContent>
-          <DrawerHandle aria-label="Drag activity drawer" />
-          <DrawerHeader separator>
-            <DrawerTitle>Workspace activity</DrawerTitle>
-            <DrawerClose />
-            <DrawerDescription>Recent deployments, merges, and team updates.</DrawerDescription>
-          </DrawerHeader>
-          <DrawerBody>
-            <ul className="m-0 list-none p-0">
-              {events.map((event, index) => (
-                <Fragment key={event.id}>
-                  {index > 0 && (
-                    <li aria-hidden="true" className="my-2.5">
-                      <Separator />
-                    </li>
-                  )}
-                  <li className="flex items-start justify-between gap-3 py-1">
-                    <div className="min-w-0">
-                      <p className="m-0 text-sm font-medium text-foreground">{event.title}</p>
-                      <p className="m-0 mt-0.5 text-xs text-muted-foreground">{event.meta}</p>
-                    </div>
-                    <Badge size="xs" status={event.status} icon={null} className="shrink-0">
-                      {event.label}
-                    </Badge>
+    <Drawer side="end">
+      <DrawerTrigger>
+        <DvActivity aria-hidden="true" />
+        Workspace activity
+      </DrawerTrigger>
+      <DrawerBackdrop />
+      <DrawerContent>
+        <DrawerHandle aria-label="Drag activity drawer" />
+        <DrawerHeader separator>
+          <DrawerTitle>Workspace activity</DrawerTitle>
+          <DrawerClose />
+          <DrawerDescription>Recent deployments, merges, and team updates.</DrawerDescription>
+        </DrawerHeader>
+        <DrawerBody>
+          <ul className="m-0 list-none p-0">
+            {events.map((event, index) => (
+              <Fragment key={event.id}>
+                {index > 0 && (
+                  <li aria-hidden="true" className="my-2.5">
+                    <Separator />
                   </li>
-                </Fragment>
-              ))}
-            </ul>
-          </DrawerBody>
-          <DrawerFooter>
-            <DrawerClose variant="primary" size="sm">
-              Done
-            </DrawerClose>
-          </DrawerFooter>
-        </DrawerContent>
-      </Drawer>
-    </ExampleSizeLayout>
+                )}
+                <li className="flex items-start justify-between gap-3 py-1">
+                  <div className="min-w-0">
+                    <p className="m-0 text-sm font-medium text-foreground">{event.title}</p>
+                    <p className="m-0 mt-0.5 text-xs text-muted-foreground">{event.meta}</p>
+                  </div>
+                  <Badge size="xs" status={event.status} icon={null} className="shrink-0">
+                    {event.label}
+                  </Badge>
+                </li>
+              </Fragment>
+            ))}
+          </ul>
+        </DrawerBody>
+        <DrawerFooter>
+          <DrawerClose variant="primary" size="sm">
+            Done
+          </DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
   );
 }
 

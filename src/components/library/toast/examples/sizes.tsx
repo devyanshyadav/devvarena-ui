@@ -21,7 +21,7 @@ function ToastSizesDemo() {
       >
         Show toast
       </Button>
-      <ToastRegion size={size} toaster={queue} />
+      <ToastRegion toaster={queue} />
     </ExampleSizeLayout>
   );
 }

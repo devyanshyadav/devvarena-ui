@@ -1,41 +1,31 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
-import { controlTextSizes, type StandardControlSize } from '@/lib/devvarena-ui';
+import { controlTextSizes } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const emptyStateVariants = cva(
-  'group/empty-state flex h-auto w-full min-w-0 flex-col items-center rounded-lg text-center text-foreground opacity-100 blur-none [interpolate-size:allow-keywords] transition-[display,opacity,filter] [transition-behavior:allow-discrete] duration-250 ease-out starting:opacity-0 motion-safe:starting:blur-[6px] [&[hidden]]:hidden [&[hidden]]:h-0 [&[hidden]]:overflow-hidden [&[hidden]]:gap-0 [&[hidden]]:p-0 [&[hidden]]:opacity-0 motion-safe:[&[hidden]]:blur-[6px] [&[hidden]]:transition-[display,height,padding,gap,opacity,filter] motion-reduce:transition-none motion-reduce:blur-none',
+  `group/empty-state flex h-auto w-full min-w-0 flex-col items-center gap-6 rounded-lg p-6 md:p-8 text-center text-foreground ${controlTextSizes.md} [&_[data-slot=empty-state-media][data-variant=illustration]]:w-40 [&_[data-slot=empty-state-title]]:text-xl opacity-100 blur-none [interpolate-size:allow-keywords] transition-[display,opacity,filter] [transition-behavior:allow-discrete] duration-250 ease-out starting:opacity-0 motion-safe:starting:blur-[6px] [&[hidden]]:hidden [&[hidden]]:h-0 [&[hidden]]:overflow-hidden [&[hidden]]:gap-0 [&[hidden]]:p-0 [&[hidden]]:opacity-0 motion-safe:[&[hidden]]:blur-[6px] [&[hidden]]:transition-[display,height,padding,gap,opacity,filter] motion-reduce:transition-none motion-reduce:blur-none`,
   {
     variants: {
       variant: {
         plain: '',
         card: 'border border-border bg-card text-card-foreground shadow-sm',
       },
-      size: {
-        xs: `${controlTextSizes.xs} gap-3 p-4 [&_[data-slot=empty-state-media][data-variant=illustration]]:w-24 [&_[data-slot=empty-state-title]]:text-sm`,
-        sm: `${controlTextSizes.sm} gap-4 p-5 [&_[data-slot=empty-state-media][data-variant=illustration]]:w-32 [&_[data-slot=empty-state-title]]:text-base`,
-        md: `${controlTextSizes.md} gap-6 p-6 md:p-8 [&_[data-slot=empty-state-media][data-variant=illustration]]:w-40 [&_[data-slot=empty-state-title]]:text-xl`,
-        lg: `${controlTextSizes.lg} gap-7 p-8 md:p-10 [&_[data-slot=empty-state-media][data-variant=illustration]]:w-48 [&_[data-slot=empty-state-title]]:text-2xl`,
-      } satisfies Record<StandardControlSize, string>,
     },
-    defaultVariants: { variant: 'plain', size: 'md' },
+    defaultVariants: { variant: 'plain' },
   },
 );
 
-type EmptyStateProps = ComponentProps<'div'> &
-  VariantProps<typeof emptyStateVariants> & {
-    size?: StandardControlSize;
-  };
+type EmptyStateProps = ComponentProps<'div'> & VariantProps<typeof emptyStateVariants>;
 
 /** A display-only composition; the consumer owns visibility and actions. */
-function EmptyState({ variant = 'plain', size = 'md', className, ...props }: EmptyStateProps) {
+function EmptyState({ variant = 'plain', className, ...props }: EmptyStateProps) {
   return (
     <div
       {...props}
       data-slot="empty-state"
       data-variant={variant}
-      data-size={size}
-      className={cn(emptyStateVariants({ variant, size }), className)}
+      className={cn(emptyStateVariants({ variant }), className)}
     />
   );
 }

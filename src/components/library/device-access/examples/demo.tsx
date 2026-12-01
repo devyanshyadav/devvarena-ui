@@ -105,7 +105,6 @@ export function DeviceAccessDemo() {
                           ? null
                           : undefined
                       }
-                      animated={access[key].pending}
                     >
                       {access[key].error
                         ? 'Access issue'
@@ -187,7 +186,7 @@ export function DeviceAccessDemo() {
           Enabling a device requests real browser access. Nothing is recorded or sent.
         </p>
         {message ? (
-          <Alert key={message} tone="info" variant="soft" size="sm" duration={4000} role="status">
+          <Alert key={message} tone="info" variant="soft" compact duration={4000} role="status">
             <AlertIcon />
             <AlertContent>
               <AlertTitle>{message}</AlertTitle>

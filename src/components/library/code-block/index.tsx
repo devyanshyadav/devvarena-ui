@@ -1,16 +1,12 @@
 'use client';
-
-import { cva } from 'class-variance-authority';
 import {
   Component,
   type ComponentProps,
   type CSSProperties,
-  createContext,
   lazy,
   memo,
   type ReactNode,
   Suspense,
-  useContext,
   useId,
   useState,
 } from 'react';
@@ -35,7 +31,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/library/to
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
   controlTextSizes,
-  type StandardControlSize,
   slidingHighlight,
   surfaceFooterRadius,
   surfaceHeaderRadius,
@@ -54,56 +49,23 @@ import {
 
 const noHighlightedLines: readonly number[] = [];
 
-const CodeBlockSizeContext = createContext<StandardControlSize>('md');
+const codeBlockContentClass = `group/code-content m-0 max-h-96 min-w-0 overflow-auto overscroll-contain rounded-lg font-mono outline-none scroll-fade ${controlTextSizes.md} py-4 leading-6`;
 
-const codeBlockContentSizes = cva(
-  'group/code-content m-0 max-h-96 min-w-0 overflow-auto overscroll-contain rounded-lg font-mono outline-none scroll-fade',
-  {
-    variants: {
-      size: {
-        xs: `${controlTextSizes.xs} py-2 leading-5`,
-        sm: `${controlTextSizes.sm} py-3 leading-5`,
-        md: `${controlTextSizes.md} py-4 leading-6`,
-        lg: `${controlTextSizes.lg} py-5 leading-7`,
-      } satisfies Record<StandardControlSize, string>,
-    },
-    defaultVariants: { size: 'md' },
-  },
-);
+const codeBlockHeaderClass = `relative flex min-w-0 flex-wrap items-center gap-2 ${surfaceHeaderRadius} text-muted-foreground ${controlTextSizes.xs} px-3 py-2`;
 
-const codeBlockHeaderSizes = cva(
-  `relative flex min-w-0 flex-wrap items-center gap-2 ${surfaceHeaderRadius} text-muted-foreground`,
-  {
-    variants: {
-      size: {
-        xs: `${controlTextSizes.xs} px-2.5 py-1.5`,
-        sm: `${controlTextSizes.sm} px-3 py-1.5`,
-        md: `${controlTextSizes.xs} px-3 py-2`,
-        lg: `${controlTextSizes.sm} px-4 py-2.5`,
-      } satisfies Record<StandardControlSize, string>,
-    },
-    defaultVariants: { size: 'md' },
-  },
-);
-
-type CodeBlockProps = ComponentProps<'figure'> & {
-  size?: StandardControlSize;
-};
+type CodeBlockProps = ComponentProps<'figure'>;
 
 /** Composable surface. Compose headers, code and actions without a provider. */
-function CodeBlock({ size = 'md', className, ...props }: CodeBlockProps) {
+function CodeBlock({ className, ...props }: CodeBlockProps) {
   return (
-    <CodeBlockSizeContext value={size}>
-      <figure
-        {...props}
-        data-slot="code-block"
-        data-size={size}
-        className={cn(
-          'group/code-block relative isolate m-0 w-full min-w-0 overflow-hidden rounded-lg border border-border bg-card p-1 text-card-foreground shadow-sm',
-          className,
-        )}
-      />
-    </CodeBlockSizeContext>
+    <figure
+      {...props}
+      data-slot="code-block"
+      className={cn(
+        'group/code-block relative isolate m-0 w-full min-w-0 overflow-hidden rounded-lg border border-border bg-card p-1 text-card-foreground shadow-sm',
+        className,
+      )}
+    />
   );
 }
 
@@ -113,13 +75,11 @@ function CodeBlockHeader({
   children,
   ...props
 }: ComponentProps<'figcaption'> & { separator?: boolean }) {
-  const size = useContext(CodeBlockSizeContext);
   return (
     <figcaption
       {...props}
       data-slot="code-block-header"
-      data-size={size}
-      className={cn(codeBlockHeaderSizes({ size }), className)}
+      className={cn(codeBlockHeaderClass, className)}
     >
       {children}
       {separator ? <Separator className="absolute inset-x-0 bottom-0 w-auto" /> : null}
@@ -149,12 +109,10 @@ function CodeBlockFooter({
   children,
   ...props
 }: ComponentProps<'div'> & { separator?: boolean }) {
-  const size = useContext(CodeBlockSizeContext);
   return (
     <div
       {...props}
       data-slot="code-block-footer"
-      data-size={size}
       className={cn(
         `relative flex flex-wrap items-center justify-between gap-2 ${surfaceFooterRadius} px-3 py-2 text-xs text-muted-foreground`,
         className,
@@ -176,11 +134,9 @@ function CodeBlockDisclosure({
   children,
   ...props
 }: CodeBlockDisclosureProps) {
-  const size = useContext(CodeBlockSizeContext);
   return (
     <Collapsible
       {...props}
-      size={size}
       data-slot="code-block-disclosure"
       className={cn('group/code-disclosure', className)}
     >
@@ -463,7 +419,6 @@ const CodeBlockContent = memo(function CodeBlockContent({
   style,
   ...props
 }: CodeBlockContentProps) {
-  const size = useContext(CodeBlockSizeContext);
   const canAnimate =
     animate &&
     !wrap &&
@@ -524,7 +479,6 @@ const CodeBlockContent = memo(function CodeBlockContent({
     <section
       {...props}
       data-slot="code-block-content"
-      data-size={size}
       dir={props.dir ?? 'ltr'}
       tabIndex={props.tabIndex ?? 0}
       aria-label={props['aria-label'] ?? `${language} code`}
@@ -538,7 +492,7 @@ const CodeBlockContent = memo(function CodeBlockContent({
         } as CSSProperties
       }
       className={cn(
-        codeBlockContentSizes({ size }),
+        codeBlockContentClass,
         wrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre',
         previewLines !== null && 'max-h-none',
         className,

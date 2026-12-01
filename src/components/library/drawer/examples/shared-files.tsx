@@ -91,7 +91,7 @@ function DrawerSharedFilesDemo() {
         ))}
       </ul>
 
-      <Drawer controller={controller} size="sm">
+      <Drawer controller={controller}>
         <DrawerBackdrop />
         <DrawerContent<SharedFile>>
           {({ payload }) => (

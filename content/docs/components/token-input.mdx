@@ -45,7 +45,7 @@ A token input lets people write text and insert distinct items, such as mentions
 | `name / form / required / disabled / readOnly` | Native form submission and standard form/editability behavior. A named field submits the codec's text representation. |
 | `controller / history / debug` | Programmatic read, edit, focus, clear, and undo history. `debug` logs state changes in development. |
 | `renderToken` | Return custom token content. The default renderer uses `TokenInputToken` and `TokenInputTokenRemove`; `getTokenIcon` supplies an optional icon to it. |
-| `TokenInputEditor.variant / size` | `filled`, `outline`, `ghost`, or `underline`; and `xs`, `sm`, `md`, or `lg`. Defaults to `filled` and `md`. Size sets minimum height, padding, and text scale while the editor can grow for wrapped content. |
+| `TokenInputEditor.variant` | `filled` (default), `outline`, `ghost`, or `underline`. Inherits `size` from `TokenInput` while the editor can grow for wrapped content. |
 | `TokenInputEditor.placeholder / render` | Empty-state hint and SDK rendering override. Show the placeholder with the editor's `data-empty` state. |
 | `TokenInputToken.icon / TokenInputTokenRemove` | Optional decorative icon and built-in token removal control. The remove control is revealed on hover or keyboard focus and stays available on touch devices. |
 | `TriggerMenu / TriggerMenuContent / TriggerMenuList / TriggerMenuItem` | Supply trigger definitions and compose the suggestion surface. `TriggerMenuItem` accepts `value`, `label`, `disabled`, and an optional decorative `icon`. |

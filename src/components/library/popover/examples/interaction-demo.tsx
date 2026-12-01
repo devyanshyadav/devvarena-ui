@@ -166,7 +166,7 @@ function PopoverAnchorDemo() {
         type="search"
         placeholder="Search files…"
         aria-label="Search files"
-        containerProps={{ className: 'flex-1' }}
+        className="flex-1"
       />
       <Popover>
         <PopoverTrigger variant="outline" size="icon-md" aria-label="Search filters">

@@ -73,18 +73,18 @@ export function ColorPickerStudioDemo() {
 
       <div className="md:p-4 p-3 space-y-4">
         <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
-          <ColorPickerEyeDropper size="icon-md" aria-label="Pick color from screen">
+          <ColorPickerEyeDropper aria-label="Pick color from screen">
             <Pipette aria-hidden="true" />
           </ColorPickerEyeDropper>
           <div className=" min-w-0 space-y-2">
-            <ColorPickerSlider size="xs" channel="hue" aria-label="Hue">
+            <ColorPickerSlider channel="hue" aria-label="Hue">
               <ColorPickerSliderThumb />
             </ColorPickerSlider>
-            <ColorPickerSlider size="xs" channel="alpha" aria-label="Transparency">
+            <ColorPickerSlider channel="alpha" aria-label="Transparency">
               <ColorPickerSliderThumb />
             </ColorPickerSlider>
           </div>
-          <ColorPickerSwatch size={'md'} />
+          <ColorPickerSwatch />
         </div>
 
         <Clipboard value={value} className="block w-full">
@@ -128,7 +128,7 @@ export function ColorPickerStudioDemo() {
 
         <ColorPickerSwatches aria-label="Preset colors" className="grid grid-cols-8 gap-2">
           {presets.map((color) => (
-            <ColorPickerSwatchItem size="sm" key={color} value={color} />
+            <ColorPickerSwatchItem key={color} value={color} />
           ))}
         </ColorPickerSwatches>
       </div>

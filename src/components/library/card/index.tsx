@@ -1,41 +1,25 @@
-import { cva } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { Separator } from '@/components/library/separator';
 import {
-  type StandardControlSize,
   surfaceBodyPadding,
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
-  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
-const cardSizes = cva(null, {
-  variants: {
-    size: {
-      xs: `max-w-xs ${surfacePaddings.xs}`,
-      sm: `max-w-sm ${surfacePaddings.sm}`,
-      md: 'max-w-sm',
-      lg: `max-w-lg ${surfacePaddings.lg}`,
-    },
-  },
-});
-
-type CardProps = ComponentProps<'article'> & { size?: StandardControlSize };
+type CardProps = ComponentProps<'article'>;
 
 /** Compound display surface with elevation and composable regions. */
-function Card({ className, children, size = 'md', ...props }: CardProps) {
+function Card({ className, children, ...props }: CardProps) {
   return (
     <article
       {...props}
       data-slot="card"
-      data-size={size}
       className={cn(
-        'group/card relative isolate flex w-full min-w-0 flex-col',
+        'group/card relative isolate flex w-full max-w-sm min-w-0 flex-col',
         surfacePadding,
-        cardSizes({ size }),
         'rounded-lg border border-border bg-card text-card-foreground shadow-sm transition-[box-shadow,border-color] duration-200 hover:shadow-md motion-reduce:transition-none',
         className,
       )}

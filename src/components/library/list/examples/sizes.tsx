@@ -16,7 +16,7 @@ function ListSizesDemo() {
   const [size, setSize] = useState<StandardControlSize>('md');
   return (
     <ExampleSizeLayout label="List size" size={size} onSizeChange={setSize}>
-      <List size={size} aria-label="Workspace activity">
+      <List aria-label="Workspace activity">
         <ListHeader>
           <ListTitle>Workspace activity</ListTitle>
         </ListHeader>

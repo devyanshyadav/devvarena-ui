@@ -6,8 +6,13 @@
     {
       "name": "input-group",
       "description": "Join fields, autocomplete, and buttons in one control row.",
-      "files": ["src/components/library/input-group/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["class-variance-authority@^0.7.1"]
+      "files": [
+        "src/components/library/input-group/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "pagination",
@@ -64,7 +69,10 @@
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.3", "class-variance-authority@^0.7.1"]
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "autocomplete",
@@ -129,12 +137,17 @@
         "src/components/library/audio-visualizer/analyzer.ts",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["class-variance-authority@^0.7.1"]
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "button",
       "description": "A tactile Base UI button with an inset edge highlight, soft gradient, and raised shadow.",
-      "files": ["src/components/library/button/index.tsx", "src/lib/devvarena-ui.ts"],
+      "files": [
+        "src/components/library/button/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
         "@ui-sdk/react@0.1.0-beta.3",
@@ -190,6 +203,7 @@
         "src/components/library/date-picker/index.tsx",
         "src/components/library/button/index.tsx",
         "src/components/library/input-group/index.tsx",
+        "src/components/library/input/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
@@ -205,7 +219,9 @@
       "name": "use-device-access",
       "description": "Headless microphone, camera, and screen capture state with start, stop, and stopAll.",
       "type": "registry:hook",
-      "files": ["src/hooks/use-device-access.ts"]
+      "files": [
+        "src/hooks/use-device-access.ts"
+      ]
     },
     {
       "name": "account-menu",
@@ -244,13 +260,21 @@
     {
       "name": "empty-state",
       "description": "Server-compatible compound empty states with optional media, descriptions, supporting content, and actions.",
-      "files": ["src/components/library/empty-state/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["class-variance-authority@^0.7.1"]
+      "files": [
+        "src/components/library/empty-state/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "rating",
       "description": "UI SDK rating with fractional stars, custom icons, and native form support.",
-      "files": ["src/components/library/rating/index.tsx", "src/lib/devvarena-ui.ts"],
+      "files": [
+        "src/components/library/rating/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
         "@ui-sdk/react@0.1.0-beta.3",
@@ -270,7 +294,6 @@
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
         "@ui-sdk/react@0.1.0-beta.3",
-        "class-variance-authority@^0.7.1",
         "lucide-react@^1.61.0"
       ]
     },
@@ -377,7 +400,10 @@
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.3", "@ui-sdk/react@0.1.0-beta.3"]
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3"
+      ]
     },
     {
       "name": "input",
@@ -397,8 +423,14 @@
     {
       "name": "textarea",
       "description": "Multiline UI SDK text field with Input variants, labels, and automatic resizing.",
-      "files": ["src/components/library/textarea/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.3", "class-variance-authority@^0.7.1"]
+      "files": [
+        "src/components/library/textarea/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "select",
@@ -421,16 +453,11 @@
       ]
     },
     {
-      "name": "file-upload",
-      "description": "UI SDK File Input with styled drop zones, file lists, and native forms.",
+      "name": "file-input",
+      "description": "Choose, drop, or paste files, validate them, and submit them with a form.",
       "files": [
-        "src/components/library/file-upload/index.tsx",
-        "src/components/library/file-upload/file-types.ts",
-        "src/components/library/alert/index.tsx",
-        "src/components/library/badge/index.tsx",
+        "src/components/library/file-input/index.tsx",
         "src/components/library/button/index.tsx",
-        "src/components/library/separator/index.tsx",
-        "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
@@ -443,11 +470,13 @@
     {
       "name": "image-comparison",
       "description": "Composable before/after comparison with native slider interaction.",
-      "files": ["src/components/library/image-comparison/index.tsx", "src/lib/devvarena-ui.ts"],
+      "files": [
+        "src/components/library/image-comparison/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
         "@ui-sdk/react@0.1.0-beta.3",
-        "class-variance-authority@^0.7.1",
         "lucide-react@^1.61.0"
       ]
     },
@@ -459,7 +488,9 @@
         "src/components/library/separator/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.3", "class-variance-authority@^0.7.1"]
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3"
+      ]
     },
     {
       "name": "alert",
@@ -547,8 +578,13 @@
     {
       "name": "separator",
       "description": "A server-compatible theme-derived gradient rule with horizontal and vertical orientations.",
-      "files": ["src/components/library/separator/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.3"]
+      "files": [
+        "src/components/library/separator/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3"
+      ]
     },
     {
       "name": "dv-icons",
@@ -583,13 +619,21 @@
     {
       "name": "ticket-card",
       "description": "Native server-compatible compound receipt parts with paper texture, cutouts, reflective payment summary, and real barcode encoding.",
-      "files": ["src/components/library/ticket-card/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["class-variance-authority@^0.7.1", "jsbarcode@^3.12.3"]
+      "files": [
+        "src/components/library/ticket-card/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "jsbarcode@^3.12.3"
+      ]
     },
     {
       "name": "tooltip",
       "description": "Compact compound tooltips with curved pointers, theme-aware surfaces, and UI SDK hover and focus behavior.",
-      "files": ["src/components/library/tooltip/index.tsx", "src/lib/devvarena-ui.ts"],
+      "files": [
+        "src/components/library/tooltip/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.3",
         "@ui-sdk/react@0.1.0-beta.3",
@@ -600,7 +644,9 @@
       "name": "use-sliding-highlight",
       "description": "A headless hover and focus highlight for lists and grouped controls.",
       "type": "registry:hook",
-      "files": ["src/hooks/use-sliding-highlight.ts"]
+      "files": [
+        "src/hooks/use-sliding-highlight.ts"
+      ]
     },
     {
       "name": "wallet-card",
@@ -610,7 +656,9 @@
         "src/hooks/use-value-transition.tsx",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["class-variance-authority@^0.7.1", "lucide-react@^1.61.0"]
+      "dependencies": [
+        "lucide-react@^1.61.0"
+      ]
     },
     {
       "name": "alert-dialog",
@@ -653,13 +701,21 @@
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.3", "class-variance-authority@^0.7.1"]
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "field",
       "description": "Give form controls a consistent label, description, and error message.",
-      "files": ["src/components/library/field/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.3"]
+      "files": [
+        "src/components/library/field/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3"
+      ]
     },
     {
       "name": "combobox",
@@ -736,13 +792,21 @@
         "src/hooks/use-value-transition.tsx",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.3", "class-variance-authority@^0.7.1"]
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "hover-card",
       "description": "Preview a link on hover or keyboard focus while keeping its normal navigation.",
-      "files": ["src/components/library/hover-card/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.3", "class-variance-authority@^0.7.1"]
+      "files": [
+        "src/components/library/hover-card/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3"
+      ]
     },
     {
       "name": "menubar",
@@ -769,13 +833,21 @@
         "src/components/library/separator/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.3", "lucide-react@^1.61.0"]
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "lucide-react@^1.61.0"
+      ]
     },
     {
       "name": "label",
       "description": "Name and activate native fields and composite controls with a shared label.",
-      "files": ["src/components/library/label/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.3"]
+      "files": [
+        "src/components/library/label/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3"
+      ]
     },
     {
       "name": "trigger-menu",
@@ -787,7 +859,10 @@
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.3", "class-variance-authority@^0.7.1"]
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "meter",
@@ -797,7 +872,10 @@
         "src/hooks/use-value-transition.tsx",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.3", "class-variance-authority@^0.7.1"]
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "clipboard",

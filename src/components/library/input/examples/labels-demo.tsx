@@ -19,11 +19,10 @@ export function InputLabelsDemo() {
           name="fullName"
           autoComplete="name"
           icon={<DvUser />}
-          description="Focus or enter a value to lift the label."
         />
       </div>
       <div className="relative grid w-full min-w-0 gap-2">
-        <Label htmlFor={`${fieldId}-2`} variant="wave" waveDelay={24}>
+        <Label htmlFor={`${fieldId}-2`} variant="wave">
           {'Work email'}
         </Label>
         <Input id={`${fieldId}-2`} name="email" type="email" autoComplete="email" />
@@ -46,13 +45,7 @@ export function InputLabelsDemo() {
         <Label htmlFor={`${fieldId}-4`} variant="floating">
           {'Workspace'}
         </Label>
-        <Input
-          id={`${fieldId}-4`}
-          variant="ghost"
-          name="workspace"
-          defaultValue="Design studio"
-          description="Prefilled values keep their label raised."
-        />
+        <Input id={`${fieldId}-4`} variant="ghost" name="workspace" defaultValue="Design studio" />
       </div>
     </div>
   );

@@ -351,7 +351,7 @@ export function NotificationInboxSwipeDemo() {
           Reset demo
         </Button>
         {message ? (
-          <Alert key={message} tone="info" variant="soft" size="sm" duration={4000} role="status">
+          <Alert key={message} tone="info" variant="soft" compact duration={4000} role="status">
             <AlertIcon />
             <AlertContent>
               <AlertTitle>{message}</AlertTitle>

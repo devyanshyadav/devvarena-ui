@@ -16,8 +16,6 @@ type LabelVariant = 'standard' | 'floating' | 'wave';
 type LabelProps = ComponentProps<typeof SDKLabel> & {
   variant?: LabelVariant;
   size?: StandardControlSize;
-  /** Per-character stagger in ms for the `wave` variant (clamped to 0–80). */
-  waveDelay?: number;
 };
 
 const EDITABLE = 'input,textarea,select,[contenteditable]:not([contenteditable=false])';
@@ -128,15 +126,9 @@ const motionClass =
 
 const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 
-function LabelText({
-  children,
-  variant,
-  waveDelay = 20,
-}: {
-  children: ReactNode;
-  variant?: LabelVariant;
-  waveDelay?: number;
-}) {
+const WAVE_DELAY = 20;
+
+function LabelText({ children, variant }: { children: ReactNode; variant?: LabelVariant }) {
   if (!variant || variant === 'standard') return <>{children}</>;
 
   const nodes = Children.toArray(children);
@@ -147,7 +139,7 @@ function LabelText({
   const text = nodes.join('');
   const segments = Array.from(segmenter.segment(text), (s) => s.segment);
   // at most 80ms per character and 300ms for the whole label
-  const step = Math.max(0, Math.min(waveDelay || 0, 80, 300 / Math.max(1, segments.length - 1)));
+  const step = Math.max(0, Math.min(WAVE_DELAY, 80, 300 / Math.max(1, segments.length - 1)));
 
   return (
     <>
@@ -172,7 +164,6 @@ function Label({
   className,
   variant = 'standard',
   size = 'md',
-  waveDelay,
   children,
   htmlFor,
   ref,
@@ -214,7 +205,7 @@ function Label({
       }
     >
       {(state) => (
-        <LabelText variant={variant} waveDelay={waveDelay}>
+        <LabelText variant={variant}>
           {typeof children === 'function' ? children(state) : children}
         </LabelText>
       )}

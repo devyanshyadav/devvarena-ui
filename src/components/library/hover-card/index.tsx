@@ -7,28 +7,12 @@ import {
   type HoverCardProps as SDKHoverCardProps,
   HoverCardTrigger as SDKHoverCardTrigger,
 } from '@ui-sdk/react/hover-card';
-import { cva } from 'class-variance-authority';
 import { type ComponentProps, createContext, useContext } from 'react';
-import { controlTextSizes, partClass, type StandardControlSize } from '@/lib/devvarena-ui';
+import { partClass } from '@/lib/devvarena-ui';
 
 const SharedHoverCardContext = createContext(false);
 
-const contentSizes = cva('', {
-  variants: {
-    size: {
-      xs: `w-48 p-3 ${controlTextSizes.xs}`,
-      sm: `w-56 p-3 ${controlTextSizes.sm}`,
-      md: `w-72 p-4 ${controlTextSizes.md}`,
-      lg: `w-80 p-5 ${controlTextSizes.lg}`,
-    } satisfies Record<StandardControlSize, string>,
-  },
-  defaultVariants: { size: 'md' },
-});
-
-type HoverCardSize = StandardControlSize;
-type HoverCardContentProps<Payload = unknown> = ComponentProps<
-  typeof SDKHoverCardContent<Payload>
-> & { size?: HoverCardSize };
+type HoverCardContentProps<Payload = unknown> = ComponentProps<typeof SDKHoverCardContent<Payload>>;
 
 function HoverCard({ controller, ...props }: SDKHoverCardProps) {
   return (
@@ -51,7 +35,6 @@ function HoverCardTrigger({ className, ...props }: ComponentProps<typeof SDKHove
 }
 
 function HoverCardContent<Payload = unknown>({
-  size = 'md',
   collisionPadding = 8,
   sideOffset = 8,
   className,
@@ -63,13 +46,11 @@ function HoverCardContent<Payload = unknown>({
       {...props}
       sideOffset={sideOffset}
       collisionPadding={collisionPadding}
-      data-size={size}
       className={partClass(
-        'not-prose z-50 m-0 max-w-[min(var(--available-width,100vw),calc(100vw-1rem))] origin-(--transform-origin) rounded-lg border border-border bg-popover text-popover-foreground shadow-sm [overflow-wrap:anywhere]',
+        'not-prose z-50 m-0 w-72 max-w-[min(var(--available-width,100vw),calc(100vw-1rem))] origin-(--transform-origin) rounded-lg border border-border bg-popover p-4 text-sm text-popover-foreground shadow-sm [overflow-wrap:anywhere]',
         'transition-[opacity,scale,filter] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-starting-style:blur-[3px] motion-safe:data-ending-style:scale-[0.98] motion-safe:data-ending-style:blur-[3px] motion-reduce:transition-none',
         shared &&
-          'motion-safe:data-open:not-data-starting-style:transition-[left,top,opacity,scale,filter]',
-        contentSizes({ size }),
+        'motion-safe:data-open:not-data-starting-style:transition-[left,top,opacity,scale,filter]',
         className,
       )}
     />
@@ -106,6 +87,5 @@ export {
   HoverCardArrow,
   HoverCardContent,
   type HoverCardContentProps,
-  type HoverCardSize,
   HoverCardTrigger,
 };

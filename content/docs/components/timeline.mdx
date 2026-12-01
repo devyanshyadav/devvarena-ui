@@ -45,7 +45,7 @@ Use `Timeline` to group events in order, with a marker and content for each item
 | Part | Purpose |
 | --- | --- |
 | `Timeline` | Root (`orientation`, `loop`, `feed`, `busy`, `controller`, `connectorStyle`: `solid` \| `dashed`). |
-| `TimelineSurface`, `TimelineHeader`, `TimelineBody`, `TimelineFooter` | Card surface (`size`: `xs` \| `sm` \| `md` \| `lg`) and inset regions (`separator` default `false` on header, `true` on footer). |
+| `TimelineSurface`, `TimelineHeader`, `TimelineBody`, `TimelineFooter` | Card surface (`surfacePadding`) and inset regions (`separator` default `false` on header, `true` on footer). |
 | `TimelineItem`, `TimelineConnector`, `TimelineMarker` | Event row (`status`: `complete` \| `current` \| `upcoming`, `variant`: `inline` \| `card`), rail segment, and marker (`variant`: `soft` \| `outline` \| `plain`). |
 | `TimelineContent`, `TimelineTitle`, `TimelineDescription`, `TimelineTime` | Event body, heading, supporting text, and `tabular-nums` timestamp. |
 | `TimelineBranch`, `TimelineBranchTrigger` | Native `<details>` disclosure for nested child events. |
@@ -66,7 +66,7 @@ The surface uses Card’s padding scale. The shared inset tokens derive region p
 
 `TimelineSurface` uses `bg-card`, `border-border`, `rounded-lg`, and `shadow-sm`. `TimelineMarker` (`soft`) and `TimelineContent` (`variant="card"`) use `bg-popover`, `border-border`, `shadow-sm`, and `hover:shadow-md` on interactive cards. `TimelineHeader` defaults to `separator={false}` and `TimelineFooter` defaults to `separator={true}`.
 
-`TimelineSurface` `size` (`xs` \| `sm` \| `md` \| `lg`) scales `--surface-padding`, `surfaceRegionInset`, and `surfaceBodyPadding` inside `TimelineBody`. Horizontal timelines scroll smoothly with `overscroll-x-contain`.
+`TimelineSurface` uses `surfacePadding`, `surfaceRegionInset`, and `surfaceBodyPadding` inside `TimelineBody`. Horizontal timelines scroll smoothly with `overscroll-x-contain`.
 
 ## Motion & Accessibility
 

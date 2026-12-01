@@ -68,7 +68,7 @@ export function ExamplePreview({ name, examples, installation, children }: Previ
                     <DvCode aria-hidden="true" />
                     Usage
                   </DialogTrigger>
-                  <DialogContent size="lg">
+                  <DialogContent className="max-w-2xl">
                     <DialogHeader>
                       <DialogTitle>{example.title} usage</DialogTitle>
                     </DialogHeader>
@@ -84,8 +84,7 @@ export function ExamplePreview({ name, examples, installation, children }: Previ
                             size="sm"
                             readOnly
                             value={installCommand}
-                            className="font-mono text-xs"
-                            containerProps={{ className: 'm-0 min-w-0 flex-1' }}
+                            className="m-0 min-w-0 flex-1 font-mono text-xs"
                           />
                         </div>
                         <CodeBlockCopyButton code={installCommand} />

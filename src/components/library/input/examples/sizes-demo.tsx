@@ -18,7 +18,6 @@ export function InputSizesDemo() {
           size="xs"
           name="xsName"
           icon={<DvUser />}
-          description="h-7 — 28px control height."
         />
       </div>
       <div className="relative grid w-full min-w-0 gap-2">
@@ -30,7 +29,6 @@ export function InputSizesDemo() {
           size="sm"
           name="smallName"
           icon={<DvUser />}
-          description="h-8 — 32px control height."
         />
       </div>
       <div className="relative grid w-full min-w-0 gap-2">
@@ -42,7 +40,6 @@ export function InputSizesDemo() {
           size="md"
           name="defaultName"
           icon={<DvUser />}
-          description="h-10 — 40px control height."
         />
       </div>
       <div className="relative grid w-full min-w-0 gap-2">
@@ -54,7 +51,6 @@ export function InputSizesDemo() {
           size="lg"
           name="largeName"
           icon={<DvUser />}
-          description="h-12 — 48px control height."
         />
       </div>
     </div>

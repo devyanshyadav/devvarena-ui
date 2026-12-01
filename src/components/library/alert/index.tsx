@@ -13,7 +13,7 @@ import {
   useState,
 } from 'react';
 import { Button, type ButtonProps } from '@/components/library/button';
-import { controlTextSizes, surfacePaddings, surfaceRegionInset } from '@/lib/devvarena-ui';
+import { controlTextSizes, surfacePadding, surfaceRegionInset } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const tones = {
@@ -56,36 +56,14 @@ const alertVariants = cva(
         accent:
           'bg-[linear-gradient(110deg,color-mix(in_oklab,var(--notice-fill)_12%,var(--card)),var(--card)_55%)] rtl:bg-[linear-gradient(250deg,color-mix(in_oklab,var(--notice-fill)_12%,var(--card)),var(--card)_55%)]',
       },
-      size: {
-        xs: [
-          controlTextSizes.xs,
-          `${surfacePaddings.xs} [--notice-icon-size:1rem] [--notice-glyph-size:1rem] gap-2 has-[>[data-slot=alert-close]]:min-h-10`,
-        ],
-        sm: [
-          controlTextSizes.sm,
-          '[--surface-padding:1.125rem] [--notice-icon-size:1.125rem] [--notice-glyph-size:1.125rem] gap-2 has-[>[data-slot=alert-close]]:min-h-10',
-        ],
-        md: [
-          controlTextSizes.md,
-          `${surfacePaddings.md} [--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]`,
-        ],
-        lg: [
-          controlTextSizes.lg,
-          `${surfacePaddings.lg} [--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]`,
-        ],
-      },
     },
-    compoundVariants: [
-      { variant: 'stripe', size: ['xs', 'sm'], className: 'before:inset-y-2 before:start-2' },
-    ],
-    defaultVariants: { variant: 'outline', size: 'md' },
+    defaultVariants: { variant: 'outline' },
   },
 );
 
 type NoticeTone = keyof typeof tones;
 const NoticeContext = createContext<{
   tone: NoticeTone;
-  plainIcon: boolean;
   close: () => void;
 } | null>(null);
 function useNotice() {
@@ -97,6 +75,7 @@ function useNotice() {
 type AlertProps = Omit<ComponentProps<'div'>, 'hidden'> &
   VariantProps<typeof alertVariants> & {
     tone?: NoticeTone;
+    compact?: boolean;
     open?: boolean;
     defaultOpen?: boolean;
     onOpenChange?: (open: boolean) => void;
@@ -108,7 +87,7 @@ type AlertProps = Omit<ComponentProps<'div'>, 'hidden'> &
 function Alert({
   tone = 'neutral',
   variant = 'outline',
-  size: sizeProp,
+  compact = false,
   open,
   defaultOpen = true,
   onOpenChange,
@@ -123,7 +102,6 @@ function Alert({
   onBlurCapture,
   ...props
 }: AlertProps) {
-  const size = sizeProp ?? 'md';
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const [paused, setPaused] = useState(false);
   const visible = open ?? internalOpen;
@@ -140,8 +118,7 @@ function Alert({
     const timer = window.setTimeout(expire, duration);
     return () => window.clearTimeout(timer);
   }, [visible, paused, duration, timed]);
-  const plainIcon = variant === 'stripe' || size === 'xs' || size === 'sm';
-  const noticeValue = useMemo(() => ({ tone, plainIcon, close }), [tone, plainIcon, close]);
+  const noticeValue = useMemo(() => ({ tone, close }), [tone, close]);
   return (
     <NoticeContext.Provider value={noticeValue}>
       <div
@@ -152,11 +129,12 @@ function Alert({
         inert={!visible || undefined}
         data-slot="alert"
         data-tone={tone}
-        data-size={size}
         data-variant={variant}
+        data-compact={compact ? '' : undefined}
         className={cn(
-          alertVariants({ variant, size }),
-          surfaceRegionInset,
+          alertVariants({ variant }),
+          compact ? controlTextSizes.sm : controlTextSizes.md,
+          compact ? [surfaceRegionInset] : [surfacePadding, surfaceRegionInset],
           tones[tone].className,
           variant === 'stripe' && 'ps-7',
           className,
@@ -190,7 +168,7 @@ function Alert({
 }
 
 function AlertIcon({ className, children, ...props }: ComponentProps<'div'>) {
-  const { tone, plainIcon } = useNotice();
+  const { tone } = useNotice();
 
   return (
     <div
@@ -198,18 +176,15 @@ function AlertIcon({ className, children, ...props }: ComponentProps<'div'>) {
       {...props}
       data-slot="alert-icon"
       className={cn(
-        'col-start-1 row-start-1 flex shrink-0 items-center justify-center [&>svg]:size-[var(--notice-glyph-size)]',
-        plainIcon
-          ? 'size-[var(--notice-glyph-size)] text-[var(--notice-color)]'
-          : [
-              'size-[var(--notice-icon-size)] rounded-lg ring-1 ring-border bg-[color-mix(in_oklab,var(--notice-fill)_10%,var(--card))] text-[var(--notice-color)]',
-              'group-data-[variant=outline]/alert:bg-[var(--notice-fill)] group-data-[variant=outline]/alert:text-[var(--notice-ink)] group-data-[variant=accent]/alert:bg-[var(--notice-fill)] group-data-[variant=accent]/alert:text-[var(--notice-ink)]',
-              'group-data-[variant=outline]/alert:ring-[color-mix(in_oklab,var(--notice-fill)_30%,white)] group-data-[variant=accent]/alert:ring-[color-mix(in_oklab,var(--notice-fill)_30%,white)]',
-              'group-data-[variant=outline]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_color-mix(in_oklab,var(--notice-fill)_12%,transparent),0_1px_2px_color-mix(in_oklab,var(--notice-fill)_12%,transparent)] group-data-[variant=accent]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_color-mix(in_oklab,var(--notice-fill)_12%,transparent),0_1px_2px_color-mix(in_oklab,var(--notice-fill)_12%,transparent)]',
-              'dark:group-data-[variant=outline]/alert:ring-[color-mix(in_oklab,var(--notice-fill),black_25%)] dark:group-data-[variant=accent]/alert:ring-[color-mix(in_oklab,var(--notice-fill),black_25%)]',
-              'dark:group-data-[variant=outline]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)] dark:group-data-[variant=accent]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)]',
-              'group-data-[variant=soft]/alert:ring-0 group-data-[variant=soft]/alert:bg-card group-data-[variant=soft]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_color-mix(in_oklab,var(--notice-fill)_10%,transparent)] dark:group-data-[variant=soft]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.12)]',
-            ],
+        'col-start-1 row-start-1 flex size-10 shrink-0 items-center justify-center rounded-lg ring-1 ring-border bg-[color-mix(in_oklab,var(--notice-fill)_10%,var(--card))] text-[var(--notice-color)] [&>svg]:size-5',
+        'group-data-[variant=outline]/alert:bg-[var(--notice-fill)] group-data-[variant=outline]/alert:text-[var(--notice-ink)] group-data-[variant=accent]/alert:bg-[var(--notice-fill)] group-data-[variant=accent]/alert:text-[var(--notice-ink)]',
+        'group-data-[variant=outline]/alert:ring-[color-mix(in_oklab,var(--notice-fill)_30%,white)] group-data-[variant=accent]/alert:ring-[color-mix(in_oklab,var(--notice-fill)_30%,white)]',
+        'group-data-[variant=outline]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_color-mix(in_oklab,var(--notice-fill)_12%,transparent),0_1px_2px_color-mix(in_oklab,var(--notice-fill)_12%,transparent)] group-data-[variant=accent]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_color-mix(in_oklab,var(--notice-fill)_12%,transparent),0_1px_2px_color-mix(in_oklab,var(--notice-fill)_12%,transparent)]',
+        'dark:group-data-[variant=outline]/alert:ring-[color-mix(in_oklab,var(--notice-fill),black_25%)] dark:group-data-[variant=accent]/alert:ring-[color-mix(in_oklab,var(--notice-fill),black_25%)]',
+        'dark:group-data-[variant=outline]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)] dark:group-data-[variant=accent]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)]',
+        'group-data-[variant=soft]/alert:ring-0 group-data-[variant=soft]/alert:bg-card group-data-[variant=soft]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_color-mix(in_oklab,var(--notice-fill)_10%,transparent)] dark:group-data-[variant=soft]/alert:shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.12)]',
+        'group-data-[variant=stripe]/alert:size-5 group-data-[variant=stripe]/alert:rounded-none group-data-[variant=stripe]/alert:bg-transparent! group-data-[variant=stripe]/alert:text-[var(--notice-color)]! group-data-[variant=stripe]/alert:ring-0! group-data-[variant=stripe]/alert:shadow-none!',
+        'group-data-[compact]/alert:size-4 group-data-[compact]/alert:rounded-none group-data-[compact]/alert:bg-transparent! group-data-[compact]/alert:text-[var(--notice-color)]! group-data-[compact]/alert:ring-0! group-data-[compact]/alert:shadow-none! group-data-[compact]/alert:[&>svg]:size-4',
         className,
       )}
     >

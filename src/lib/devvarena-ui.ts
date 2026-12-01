@@ -14,14 +14,6 @@ export function partClass<State>(...parts: PartClassValue<State>[]) {
 
 export const surfacePadding = 'p-1 [--surface-padding:1.5rem] [--concentric-inset:0.25rem]';
 
-/** Standard surface padding scale (`1.3rem / 1.35rem / 1.5rem / 1.75rem`) paired with `StandardControlSize`. */
-export const surfacePaddings = {
-  xs: '[--surface-padding:1.3rem]',
-  sm: '[--surface-padding:1.35rem]',
-  md: '[--surface-padding:1.5rem]',
-  lg: '[--surface-padding:1.75rem]',
-} as const satisfies Record<StandardControlSize, string>;
-
 export const surfaceRegionInset = 'p-[calc(var(--surface-padding,1rem)-0.5rem)]';
 
 export const surfaceHeaderRadius = 'rounded-t-[max(0px,calc(var(--radius-lg,0.5rem)-0.25rem))]';

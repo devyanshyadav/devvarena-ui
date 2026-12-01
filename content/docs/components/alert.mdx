@@ -9,16 +9,11 @@ import { AlertDemo } from '@/components/library/alert/examples/demo';
 import { AlertSurfacesDemo } from '@/components/library/alert/examples/surfaces-demo';
 import { AlertActionsDemo } from '@/components/library/alert/examples/actions-demo';
 import { AlertDismissDemo } from '@/components/library/alert/examples/dismiss-demo';
-import { AlertStripeDemo } from '@/components/library/alert/examples/stripe-demo';
 import { AlertFramedDemo } from '@/components/library/alert/examples/framed-demo';
-
-import { AlertSizesDemo } from '@/components/library/alert/examples/sizes';
 
 <ExamplePreview name="Alert" installation={<ComponentSetup name="alert" />} examples={[
   { id: 'default', title: 'Default', description: 'Success, warning, info, and error tones with Dv Icons.', preview: <AlertDemo />, code: <ExampleSource file="src/components/library/alert/examples/demo.tsx" /> },
-  { id: 'sizes', title: 'Sizes', description: 'Resize a live alert.', preview: <AlertSizesDemo />, code: <ExampleSource file="src/components/library/alert/examples/sizes.tsx" /> },
-  { id: 'variants', title: 'Variants', description: 'Outline, soft, and accent on the same tone.', preview: <AlertSurfacesDemo />, code: <ExampleSource file="src/components/library/alert/examples/surfaces-demo.tsx" /> },
-  { id: 'stripe', title: 'Stripe', description: '`variant="stripe"` Status stripe with a leading icon.', preview: <AlertStripeDemo />, code: <ExampleSource file="src/components/library/alert/examples/stripe-demo.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Outline, soft, accent, and stripe across tones.', preview: <AlertSurfacesDemo />, code: <ExampleSource file="src/components/library/alert/examples/surfaces-demo.tsx" /> },
   { id: 'actions', title: 'Actions', description: 'Simulated retry with pending and success; actions wrap on small viewports.', preview: <AlertActionsDemo />, code: <ExampleSource file="src/components/library/alert/examples/actions-demo.tsx" /> },
   { id: 'framed', title: 'Framed', description: 'Inset recovery notice, retry row, and idle dismiss after twelve seconds.', preview: <AlertFramedDemo />, code: <ExampleSource file="src/components/library/alert/examples/framed-demo.tsx" /> },
   { id: 'dismiss', title: 'Dismiss', description: 'Close control and timeout that pauses on hover or focus.', preview: <AlertDismissDemo />, code: <ExampleSource file="src/components/library/alert/examples/dismiss-demo.tsx" /> },
@@ -39,14 +34,14 @@ Place `AlertTitle` and optional `AlertDescription` inside `AlertContent`. Add `A
 | --- | --- |
 | `tone` | `neutral`, `info`, `success`, `warning`, or `error`. Controls the meaning and default icon. |
 | `variant` | `outline` (default), `soft`, `accent`, or `stripe`. |
-| `size` | `xs`, `sm`, `md` (default), or `lg`. Sets text and surface spacing. The `xs` and `sm` sizes use a plain icon aligned with the first line. |
+| `compact` | Renders smaller text, tighter padding, and a plain `size-4` icon without a container. |
 | `open`, `defaultOpen`, `onOpenChange` | Control or initialize visibility. Keep the alert mounted to allow exit motion. |
 | `duration` | Optional idle timeout in milliseconds. Restarts when the pointer and focus both leave. |
 | `AlertClose` | Button props. Call `preventDefault()` in its click handler to cancel dismissal. |
 
 ## Theming, Layout & Responsiveness
 
-Uses shared surface spacing and semantic color tokens. Info uses blue, success green, warning yellow, and error red out of the box. Override the palette with the corresponding `--status-*` color tokens. The stripe runs along the logical start edge. Its status icon appears without a tile at every size. Actions stack beneath the message on narrow screens and sit alongside it on wider screens.
+Uses shared surface spacing and semantic color tokens. Info uses blue, success green, warning yellow, and error red out of the box. Override the palette with the corresponding `--status-*` color tokens. The stripe runs along the logical start edge and displays its status icon without a tile. Actions stack beneath the message on narrow screens and sit alongside it on wider screens.
 
 ## Motion & Accessibility
 

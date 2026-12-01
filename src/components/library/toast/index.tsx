@@ -18,33 +18,17 @@ import {
   createContext,
   type ReactNode,
   useContext,
-  useMemo,
 } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
 import {
   controlTextSizes,
   partClass,
-  type StandardControlSize,
   surfacePadding,
-  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
-const regionStyles = cva(
-  `group/toast-region mx-4 my-0 w-[calc(100vw-2rem)] data-[align=center]:mx-0 data-[side=top]:mt-[max(1rem,env(safe-area-inset-top))] data-[side=bottom]:mb-[max(1rem,env(safe-area-inset-bottom))] [--toast-gap:0.625rem] [--toast-direction:-1] data-[side=top]:[--toast-direction:1] ${surfacePadding} p-0 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+max(0,var(--toast-count)-1)*var(--toast-gap))] transition-[height] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none`,
-  {
-    variants: {
-      size: {
-        xs: `max-w-xs ${surfacePaddings.xs}`,
-        sm: 'max-w-sm [--surface-padding:1.125rem]',
-        md: `max-w-sm ${surfacePaddings.md}`,
-        lg: `max-w-md ${surfacePaddings.lg}`,
-      } satisfies Record<StandardControlSize, string>,
-    },
-    defaultVariants: { size: 'md' },
-  },
-);
+const regionStyles = `group/toast-region mx-4 my-0 w-[calc(100vw-2rem)] max-w-sm data-[align=center]:mx-0 data-[side=top]:mt-[max(1rem,env(safe-area-inset-top))] data-[side=bottom]:mb-[max(1rem,env(safe-area-inset-bottom))] [--toast-gap:0.625rem] [--toast-direction:-1] data-[side=top]:[--toast-direction:1] ${surfacePadding} p-0 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+max(0,var(--toast-count)-1)*var(--toast-gap))] transition-[height] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none`;
 
 const toastToneTokens = cn(
   '[--notice-color:var(--muted-foreground)] [--notice-fill:var(--muted-foreground)] [--notice-ink:var(--background)]',
@@ -95,29 +79,8 @@ const toastVariants = cva(`group/toast ${toastToneTokens} ${toastMotion}`, {
       accent:
         'bg-[linear-gradient(110deg,color-mix(in_oklab,var(--notice-fill)_12%,var(--card)),var(--card)_55%)] rtl:bg-[linear-gradient(250deg,color-mix(in_oklab,var(--notice-fill)_12%,var(--card)),var(--card)_55%)]',
     },
-    size: {
-      xs: [
-        controlTextSizes.xs,
-        `${surfacePaddings.xs} [--notice-icon-size:1rem] [--notice-glyph-size:1rem]`,
-      ],
-      sm: [
-        controlTextSizes.sm,
-        '[--surface-padding:1.125rem] [--notice-icon-size:1.125rem] [--notice-glyph-size:1.125rem]',
-      ],
-      md: [
-        controlTextSizes.md,
-        `${surfacePaddings.md} [--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]`,
-      ],
-      lg: [
-        controlTextSizes.lg,
-        `${surfacePaddings.lg} [--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]`,
-      ],
-    } satisfies Record<StandardControlSize, string[]>,
   },
-  compoundVariants: [
-    { variant: 'stripe', size: ['xs', 'sm'], className: 'before:inset-y-2 before:start-2' },
-  ],
-  defaultVariants: { variant: 'accent', size: 'md' },
+  defaultVariants: { variant: 'accent' },
 });
 
 type ToastVariant = NonNullable<VariantProps<typeof toastVariants>['variant']>;
@@ -134,30 +97,23 @@ const closeIcon = <X aria-hidden="true" />;
 const toastProgressKeyframes =
   '@keyframes toast-progress{from{transform:scaleX(1)}to{transform:scaleX(0)}}';
 
-const ToastAppearanceContext = createContext<{
-  variant: ToastVariant;
-  size: StandardControlSize;
-}>({ variant: 'accent', size: 'md' });
+const ToastAppearanceContext = createContext<ToastVariant>('accent');
 
 type ToastRegionProps = SDKToastRegionProps & {
   variant?: ToastVariant;
-  size?: StandardControlSize;
   /** Show a bottom countdown progress bar with soft glow for timed toasts. */
   progress?: boolean;
 };
 
 function ToastRegion({
   variant = 'accent',
-  size = 'md',
   progress = true,
   className,
   children,
   ...props
 }: ToastRegionProps) {
-  const appearance = useMemo(() => ({ variant, size }), [variant, size]);
-
   return (
-    <ToastAppearanceContext value={appearance}>
+    <ToastAppearanceContext value={variant}>
       {progress && (
         <style>
           {'@keyframes toast-progress{from{transform:scaleX(1)}to{transform:scaleX(0)}}'}
@@ -167,8 +123,7 @@ function ToastRegion({
       <SDKToastRegion
         {...props}
         data-variant={variant}
-        data-size={size}
-        className={partClass(regionStyles({ size }), className)}
+        className={partClass(regionStyles, className)}
       >
         {children ??
           ((message) => (
@@ -176,8 +131,7 @@ function ToastRegion({
               <div
                 className={cn(
                   surfaceRegionInset,
-                  'flex items-start',
-                  size === 'xs' || size === 'sm' ? 'gap-2' : 'gap-3',
+                  'flex items-start gap-3',
                   variant === 'stripe' && 'ps-7',
                 )}
               >
@@ -208,22 +162,24 @@ function ToastRegion({
 
 type ToastProps = ComponentProps<typeof SDKToast> & {
   variant?: ToastVariant;
-  size?: StandardControlSize;
 };
 
-function Toast({ variant: variantProp, size: sizeProp, className, ...props }: ToastProps) {
+function Toast({ variant: variantProp, className, ...props }: ToastProps) {
   const inherited = useContext(ToastAppearanceContext);
-  const variant = variantProp ?? inherited.variant;
-  const size = sizeProp ?? inherited.size;
-  const appearance = useMemo(() => ({ variant, size }), [variant, size]);
+  const variant = variantProp ?? inherited;
 
   return (
-    <ToastAppearanceContext value={appearance}>
+    <ToastAppearanceContext value={variant}>
       <SDKToast
         {...props}
         data-variant={variant}
-        data-size={size}
-        className={partClass(toastVariants({ variant, size }), className)}
+        className={partClass(
+          toastVariants({ variant }),
+          controlTextSizes.md,
+          surfacePadding,
+          '[--notice-icon-size:2.5rem] [--notice-glyph-size:1.25rem]',
+          className,
+        )}
       />
     </ToastAppearanceContext>
   );
@@ -235,8 +191,8 @@ function ToastIcon({
   children,
   ...props
 }: ComponentProps<'div'> & { type?: ToastType }) {
-  const { variant, size } = useContext(ToastAppearanceContext);
-  const plainIcon = variant === 'stripe' || size === 'xs' || size === 'sm';
+  const variant = useContext(ToastAppearanceContext);
+  const plainIcon = variant === 'stripe';
   const defaultGlyph = type && type !== 'default' ? toastIcons[type] : defaultIcon;
 
   return (

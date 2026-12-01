@@ -7,17 +7,21 @@ import {
   AutocompleteClear as SDKAutocompleteClear,
   AutocompleteContent as SDKAutocompleteContent,
   AutocompleteInput as SDKAutocompleteInput,
+  AutocompleteItem as SDKAutocompleteItem,
   AutocompleteSeparator as SDKAutocompleteSeparator,
   AutocompleteTrigger as SDKAutocompleteTrigger,
 } from '@ui-sdk/react/autocomplete';
 import { mergeProps } from '@ui-sdk/react/primitive';
 import { ChevronDown, X } from 'lucide-react';
-import { type ComponentProps, useMemo } from 'react';
+import { type ComponentProps, createContext, useContext, useMemo } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
 import { inputVariants } from '@/components/library/input';
 import { Separator } from '@/components/library/separator';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
+  concentricRadius,
+  controlMinHeights,
+  controlTextSizes,
   partClass,
   type StandardControlSize,
   slidingHighlight,
@@ -25,10 +29,18 @@ import {
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
-type AutocompleteProps = ComponentProps<typeof SDKAutocomplete>;
+const AutocompleteSizeContext = createContext<StandardControlSize>('md');
 
-function Autocomplete({ presentation = 'auto', ...props }: AutocompleteProps) {
-  return <SDKAutocomplete {...props} presentation={presentation} />;
+type AutocompleteProps = ComponentProps<typeof SDKAutocomplete> & {
+  size?: StandardControlSize;
+};
+
+function Autocomplete({ presentation = 'auto', size = 'md', ...props }: AutocompleteProps) {
+  return (
+    <AutocompleteSizeContext value={size}>
+      <SDKAutocomplete {...props} presentation={presentation} />
+    </AutocompleteSizeContext>
+  );
 }
 
 const toggleIcon = (
@@ -40,19 +52,18 @@ const toggleIcon = (
 const clearIcon = <X aria-hidden="true" />;
 
 type AutocompleteInputProps = Omit<ComponentProps<typeof SDKAutocompleteInput>, 'size'> & {
-  size?: StandardControlSize;
   htmlSize?: number;
   variant?: keyof typeof textFieldSurfaces;
 };
 
 function AutocompleteInput({
-  size = 'md',
   variant = 'filled',
   htmlSize,
   placeholder,
   className,
   ...props
 }: AutocompleteInputProps) {
+  const size = useContext(AutocompleteSizeContext);
   return (
     <SDKAutocompleteInput
       {...props}
@@ -137,6 +148,13 @@ function AutocompleteClear({
   );
 }
 
+const itemSizeClasses = {
+  xs: '[&_[data-slot=autocomplete-item]]:min-h-7 [&_[data-slot=autocomplete-item]]:text-xs',
+  sm: '[&_[data-slot=autocomplete-item]]:min-h-8 [&_[data-slot=autocomplete-item]]:text-xs',
+  md: '[&_[data-slot=autocomplete-item]]:min-h-10 [&_[data-slot=autocomplete-item]]:text-sm',
+  lg: '[&_[data-slot=autocomplete-item]]:min-h-12 [&_[data-slot=autocomplete-item]]:text-base',
+} as const satisfies Record<StandardControlSize, string>;
+
 function AutocompleteContent({
   sideOffset = 4,
   className,
@@ -144,6 +162,7 @@ function AutocompleteContent({
   ref,
   ...props
 }: ComponentProps<typeof SDKAutocompleteContent>) {
+  const size = useContext(AutocompleteSizeContext);
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector: suggestionSelector,
     activeAttribute: 'data-highlighted',
@@ -164,7 +183,8 @@ function AutocompleteContent({
         'data-[presentation=popover]:transition-[opacity,scale,filter] data-[presentation=popover]:duration-200 data-[presentation=popover]:ease-out data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=popover]:data-ending-style:opacity-0 motion-safe:data-[presentation=popover]:data-starting-style:scale-95 motion-safe:data-[presentation=popover]:data-starting-style:blur-[3px] motion-safe:data-[presentation=popover]:data-ending-style:scale-[0.98] motion-safe:data-[presentation=popover]:data-ending-style:blur-[3px] motion-reduce:data-[presentation=popover]:transition-none',
         '[&_[data-slot=autocomplete-empty]:empty]:hidden [&_[data-slot=autocomplete-empty]:not(:empty)]:px-3 [&_[data-slot=autocomplete-empty]:not(:empty)]:py-2 [&_[data-slot=autocomplete-empty]:not(:empty)]:text-sm [&_[data-slot=autocomplete-empty]:not(:empty)]:text-muted-foreground [&_[data-slot=autocomplete-status]:empty]:hidden [&_[data-slot=autocomplete-status]]:px-3 [&_[data-slot=autocomplete-status]]:text-xs [&_[data-slot=autocomplete-status]]:text-muted-foreground',
         '[&_[data-slot=autocomplete-list]]:scroll-fade [&_[data-slot=autocomplete-list]]:min-h-0 [&_[data-slot=autocomplete-list]]:overflow-y-auto [&_[data-slot=autocomplete-list]]:overscroll-contain [&_[data-slot=autocomplete-list]]:[scrollbar-width:thin] [&_[data-slot=autocomplete-list]]:[scrollbar-color:var(--border)_transparent]',
-        '[&_[data-slot=autocomplete-item]]:flex [&_[data-slot=autocomplete-item]]:min-h-10 [&_[data-slot=autocomplete-item]]:cursor-default [&_[data-slot=autocomplete-item]]:items-center [&_[data-slot=autocomplete-item]]:gap-2 [&_[data-slot=autocomplete-item]]:rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] [&_[data-slot=autocomplete-item]]:px-3 [&_[data-slot=autocomplete-item]]:py-2 [&_[data-slot=autocomplete-item]]:text-sm [&_[data-slot=autocomplete-item]]:[overflow-wrap:anywhere]',
+        '[&_[data-slot=autocomplete-item]]:flex [&_[data-slot=autocomplete-item]]:cursor-default [&_[data-slot=autocomplete-item]]:items-center [&_[data-slot=autocomplete-item]]:gap-2 [&_[data-slot=autocomplete-item]]:rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] [&_[data-slot=autocomplete-item]]:px-3 [&_[data-slot=autocomplete-item]]:py-1.5 [&_[data-slot=autocomplete-item]]:[overflow-wrap:anywhere]',
+        itemSizeClasses[size],
         '[&_[data-slot=autocomplete-item][data-highlighted]]:text-accent-foreground [&_[data-slot=autocomplete-item][data-disabled]]:opacity-50',
         '[&_[data-slot=autocomplete-group-label]]:px-3 [&_[data-slot=autocomplete-group-label]]:py-2 [&_[data-slot=autocomplete-group-label]]:text-xs [&_[data-slot=autocomplete-group-label]]:font-medium [&_[data-slot=autocomplete-group-label]]:text-muted-foreground',
         '[&_[data-slot=autocomplete-item-icon]]:size-4 [&_[data-slot=autocomplete-item-icon]]:shrink-0 [&_[data-slot=autocomplete-item-icon]>svg]:size-full [&_[data-slot=autocomplete-item-icon]]:text-muted-foreground',
@@ -206,6 +226,22 @@ function AutocompleteArrow({ className, ...props }: ComponentProps<typeof SDKAut
 
 const separatorSurface = <Separator decorative={false} className="my-1" />;
 
+function AutocompleteItem({ className, ...props }: ComponentProps<typeof SDKAutocompleteItem>) {
+  const size = useContext(AutocompleteSizeContext);
+  return (
+    <SDKAutocompleteItem
+      {...props}
+      data-size={size}
+      className={partClass(
+        `flex cursor-default items-center gap-2 ${concentricRadius} px-3 py-1.5 [overflow-wrap:anywhere]`,
+        controlMinHeights[size],
+        controlTextSizes[size],
+        className,
+      )}
+    />
+  );
+}
+
 function AutocompleteSeparator(props: ComponentProps<typeof SDKAutocompleteSeparator>) {
   return <SDKAutocompleteSeparator render={separatorSurface} {...props} />;
 }
@@ -223,7 +259,6 @@ export {
   AutocompleteEmpty,
   AutocompleteGroup,
   AutocompleteGroupLabel,
-  AutocompleteItem,
   AutocompleteItemIcon,
   AutocompleteItems,
   AutocompleteItemText,
@@ -239,6 +274,7 @@ export {
   AutocompleteInput,
   AutocompleteInputGroup,
   type AutocompleteInputProps,
+  AutocompleteItem,
   AutocompleteList,
   type AutocompleteProps,
   AutocompleteSeparator,

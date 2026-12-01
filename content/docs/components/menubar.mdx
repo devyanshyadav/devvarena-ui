@@ -30,7 +30,7 @@ Place one `MenubarMenu` per trigger inside `Menubar`. Pair each `MenubarTrigger`
 | --- | --- |
 | `Menubar` | `orientation`, `loop`, `disabled`, `modal`, and `controller`. |
 | `MenubarMenu` | Shared Dropdown Menu API, including `items`, `onAction`, `onCheckedChange`, and `onValueChange`. |
-| `MenubarTrigger` | Native Menu trigger props plus shared Button `size` and `variant`. Defaults to `md` and `ghost`. |
+| `MenubarTrigger` | Native Menu trigger props plus shared Button `variant` (defaults to `ghost`; inherits `size` from `Menubar`). |
 | `MenubarContent` | Shared Dropdown Menu surface with native placement props and optional sliding item highlight. |
 | `createMenubarController` | Returns `focus()`, `isOpen()`, and `close()`. |
 

@@ -19,7 +19,7 @@ export function ImageComparisonStatesDemo() {
     <div className="grid w-full max-w-2xl gap-4 md:grid-cols-2">
       <div className="space-y-1.5">
         <p className="text-xs font-medium text-muted-foreground">Disabled</p>
-        <ImageComparison size="sm" defaultValue={35} disabled>
+        <ImageComparison className="max-w-sm" defaultValue={35} disabled>
           <ImageComparisonViewport>
             <ImageComparisonAfter label="After">
               <Image
@@ -46,7 +46,7 @@ export function ImageComparisonStatesDemo() {
 
       <div className="space-y-1.5">
         <p className="text-xs font-medium text-muted-foreground">Read-only</p>
-        <ImageComparison size="sm" defaultValue={65} readOnly>
+        <ImageComparison className="max-w-sm" defaultValue={65} readOnly>
           <ImageComparisonViewport>
             <ImageComparisonAfter label="After">
               <Image

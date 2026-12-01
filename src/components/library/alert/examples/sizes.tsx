@@ -15,7 +15,7 @@ function AlertSizesDemo() {
   const [size, setSize] = useState<StandardControlSize>('md');
   return (
     <ExampleSizeLayout label="Alert size" size={size} onSizeChange={setSize}>
-      <Alert size={size} variant={'accent'} tone="success" className="max-w-md">
+      <Alert variant={'accent'} tone="success" className="max-w-md">
         <AlertIcon />
         <AlertContent>
           <AlertTitle>Export ready</AlertTitle>

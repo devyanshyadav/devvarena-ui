@@ -40,7 +40,7 @@ function DialogDestructiveDemo() {
         <DvTrash aria-hidden="true" />
         Delete cluster
       </DialogTrigger>
-      <DialogContent size="sm">
+      <DialogContent className="max-w-md">
         <DialogHeader>
           <div className="flex items-center gap-2">
             <span className="flex size-7 items-center justify-center rounded-md bg-destructive/10 text-destructive">

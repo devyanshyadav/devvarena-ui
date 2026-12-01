@@ -13,7 +13,7 @@ function CheckboxStatesDemo() {
       <div className="grid gap-3">
         <Label htmlFor={`${id}-mixed`} className="flex cursor-pointer items-center gap-2">
           <Checkbox id={`${id}-mixed`} checked={checked} onCheckedChange={setChecked}>
-            <CheckboxIndicator keepMounted animated={false} />
+            <CheckboxIndicator keepMounted />
           </Checkbox>
           Partial selection
         </Label>

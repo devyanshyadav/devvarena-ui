@@ -47,8 +47,7 @@ type MenubarProps = ComponentProps<typeof SDKMenubar> & {
   size?: StandardControlSize;
 };
 
-type MenubarTriggerProps = ComponentProps<typeof MenuTrigger> & {
-  size?: StandardControlSize;
+type MenubarTriggerProps = Omit<ComponentProps<typeof MenuTrigger>, 'size'> & {
   variant?: ButtonProps['variant'];
 };
 
@@ -92,14 +91,8 @@ function Menubar({
   );
 }
 
-function MenubarTrigger({
-  size: sizeProp,
-  variant = 'ghost',
-  className,
-  ...props
-}: MenubarTriggerProps) {
-  const { size: barSize, orientation } = useContext(MenubarContext);
-  const size = sizeProp ?? barSize;
+function MenubarTrigger({ variant = 'ghost', className, ...props }: MenubarTriggerProps) {
+  const { size, orientation } = useContext(MenubarContext);
   return (
     <MenuTrigger
       {...props}

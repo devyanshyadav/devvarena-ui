@@ -12,82 +12,45 @@ import {
   DrawerTitle as SDKDrawerTitle,
   DrawerTrigger as SDKDrawerTrigger,
 } from '@ui-sdk/react/drawer';
-import { cva } from 'class-variance-authority';
 import { X } from 'lucide-react';
-import { type ComponentProps, createContext, useContext } from 'react';
+import type { ComponentProps } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
 import { Separator } from '@/components/library/separator';
 import {
   compactControlMinHeights,
   focusRing,
   partClass,
-  type StandardControlSize,
   surfaceBodyPadding,
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
-  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
-const DrawerSizeContext = createContext<StandardControlSize>('md');
-
-const drawerSurface = cva(
-  cn(
-    'group/drawer-content relative flex w-full min-h-0 max-h-[100dvh] flex-col overflow-visible border border-border bg-popover text-popover-foreground shadow-sm',
-    surfacePadding,
-    'after:pointer-events-none after:absolute after:bg-popover after:content-[""]',
-    'data-[side=bottom]:mx-auto data-[side=bottom]:rounded-t-lg data-[side=bottom]:border-b-0 data-[side=bottom]:pb-[max(0.5rem,env(safe-area-inset-bottom))] data-[side=bottom]:after:-inset-x-px data-[side=bottom]:after:top-full data-[side=bottom]:after:h-[50dvh] data-[side=bottom]:after:border-x data-[side=bottom]:after:border-border',
-    'data-[side=top]:mx-auto data-[side=top]:rounded-b-lg data-[side=top]:border-t-0 data-[side=top]:after:-inset-x-px data-[side=top]:after:bottom-full data-[side=top]:after:h-[50dvh] data-[side=top]:after:border-x data-[side=top]:after:border-border',
-    'data-[side=left]:h-full data-[side=left]:rounded-r-lg data-[side=left]:border-l-0 data-[side=left]:has-[[data-slot=drawer-handle]]:pe-6 data-[side=left]:after:-inset-y-px data-[side=left]:after:right-full data-[side=left]:after:w-[50vw] data-[side=left]:after:border-y data-[side=left]:after:border-border',
-    'data-[side=right]:h-full data-[side=right]:rounded-l-lg data-[side=right]:border-r-0 data-[side=right]:has-[[data-slot=drawer-handle]]:ps-6 data-[side=right]:after:-inset-y-px data-[side=right]:after:left-full data-[side=right]:after:w-[50vw] data-[side=right]:after:border-y data-[side=right]:after:border-border',
-    'motion-safe:[scale:calc(1-var(--drawer-stack,0)*0.04)] transition-[scale] duration-200 ease-out motion-reduce:transition-none',
-  ),
-  {
-    variants: {
-      size: {
-        xs: `max-w-xs ${surfacePaddings.xs}`,
-        sm: `max-w-sm ${surfacePaddings.sm}`,
-        md: 'max-w-lg',
-        lg: `max-w-2xl ${surfacePaddings.lg}`,
-      } satisfies Record<StandardControlSize, string>,
-    },
-    defaultVariants: { size: 'md' },
-  },
+const drawerSurface = cn(
+  'group/drawer-content relative flex w-full min-h-0 max-h-[100dvh] max-w-lg flex-col overflow-visible border border-border bg-popover text-popover-foreground shadow-sm',
+  surfacePadding,
+  'after:pointer-events-none after:absolute after:bg-popover after:content-[""]',
+  'data-[side=bottom]:mx-auto data-[side=bottom]:rounded-t-lg data-[side=bottom]:border-b-0 data-[side=bottom]:pb-[max(0.5rem,env(safe-area-inset-bottom))] data-[side=bottom]:after:-inset-x-px data-[side=bottom]:after:top-full data-[side=bottom]:after:h-[50dvh] data-[side=bottom]:after:border-x data-[side=bottom]:after:border-border',
+  'data-[side=top]:mx-auto data-[side=top]:rounded-b-lg data-[side=top]:border-t-0 data-[side=top]:after:-inset-x-px data-[side=top]:after:bottom-full data-[side=top]:after:h-[50dvh] data-[side=top]:after:border-x data-[side=top]:after:border-border',
+  'data-[side=left]:h-full data-[side=left]:rounded-r-lg data-[side=left]:border-l-0 data-[side=left]:has-[[data-slot=drawer-handle]]:pe-6 data-[side=left]:after:-inset-y-px data-[side=left]:after:right-full data-[side=left]:after:w-[50vw] data-[side=left]:after:border-y data-[side=left]:after:border-border',
+  'data-[side=right]:h-full data-[side=right]:rounded-l-lg data-[side=right]:border-r-0 data-[side=right]:has-[[data-slot=drawer-handle]]:ps-6 data-[side=right]:after:-inset-y-px data-[side=right]:after:left-full data-[side=right]:after:w-[50vw] data-[side=right]:after:border-y data-[side=right]:after:border-border',
+  'motion-safe:[scale:calc(1-var(--drawer-stack,0)*0.04)] transition-[scale] duration-200 ease-out motion-reduce:transition-none',
 );
 
 const closeIcon = <X aria-hidden="true" />;
 
-type DrawerProps = SDKDrawerProps & { size?: StandardControlSize };
+type DrawerProps = SDKDrawerProps;
 
-function Drawer({ size = 'md', ...props }: DrawerProps) {
-  return (
-    <DrawerSizeContext value={size}>
-      <SDKDrawer {...props} />
-    </DrawerSizeContext>
-  );
+function Drawer(props: DrawerProps) {
+  return <SDKDrawer {...props} />;
 }
 
-type DrawerContentProps<Payload = unknown> = ComponentProps<typeof SDKDrawerContent<Payload>> & {
-  size?: StandardControlSize;
-};
+type DrawerContentProps<Payload = unknown> = ComponentProps<typeof SDKDrawerContent<Payload>>;
 
-function DrawerContent<Payload = unknown>({
-  size,
-  className,
-  ...props
-}: DrawerContentProps<Payload>) {
-  const contextSize = useContext(DrawerSizeContext);
-  const contentSize = size ?? contextSize;
-
-  return (
-    <SDKDrawerContent<Payload>
-      {...props}
-      data-size={contentSize}
-      className={partClass(drawerSurface({ size: contentSize }), className)}
-    />
-  );
+function DrawerContent<Payload = unknown>({ className, ...props }: DrawerContentProps<Payload>) {
+  return <SDKDrawerContent<Payload> {...props} className={partClass(drawerSurface, className)} />;
 }
 
 function DrawerHeader({
@@ -156,21 +119,18 @@ type DrawerTriggerProps = ComponentProps<typeof SDKDrawerTrigger> &
   Pick<ButtonProps, 'size' | 'variant'>;
 
 function DrawerTrigger({
-  size,
+  size = 'md',
   variant = 'secondary',
   className,
   children,
   ...props
 }: DrawerTriggerProps) {
-  const contextSize = useContext(DrawerSizeContext);
-  const triggerSize = size ?? contextSize;
-
   return (
     <SDKDrawerTrigger
       {...props}
-      data-size={triggerSize}
+      data-size={size}
       data-variant={variant}
-      className={partClass(buttonVariants({ size: triggerSize, variant }), className)}
+      className={partClass(buttonVariants({ size, variant }), className)}
     >
       {children}
     </SDKDrawerTrigger>
@@ -188,10 +148,9 @@ function DrawerClose({
   'aria-label': label,
   ...props
 }: DrawerCloseProps) {
-  const contextSize = useContext(DrawerSizeContext);
   const isCornerClose = children == null && props.render === undefined;
   const resolvedVariant = variant ?? (isCornerClose ? 'ghost' : 'secondary');
-  const resolvedSize = size ?? (isCornerClose ? 'icon-xs' : contextSize);
+  const resolvedSize = size ?? (isCornerClose ? 'icon-xs' : 'md');
 
   return (
     <SDKDrawerClose

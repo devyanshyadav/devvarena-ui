@@ -74,14 +74,17 @@ function AccordionDraftGuardDemo() {
           }}
         >
           <AccordionHeader>
-            <AccordionTrigger leadingIcon={<DvMessage />}>
-              <span className="flex items-center gap-2">
-                Reply draft
-                {lockReply && (
-                  <Badge variant="soft" status="warning" size="xs" icon={<DvLock />}>
-                    Locked
-                  </Badge>
-                )}
+            <AccordionTrigger>
+              <span className="flex items-center gap-3">
+                <DvMessage className="size-4 shrink-0 text-muted-foreground" />
+                <span className="flex items-center gap-2">
+                  Reply draft
+                  {lockReply && (
+                    <Badge variant="soft" status="warning" size="xs" icon={<DvLock />}>
+                      Locked
+                    </Badge>
+                  )}
+                </span>
               </span>
             </AccordionTrigger>
           </AccordionHeader>
@@ -102,8 +105,11 @@ function AccordionDraftGuardDemo() {
 
         <AccordionItem value="security">
           <AccordionHeader>
-            <AccordionTrigger leadingIcon={<DvShieldCheck />}>
-              Audit &amp; escalation log
+            <AccordionTrigger>
+              <span className="flex items-center gap-3">
+                <DvShieldCheck className="size-4 shrink-0 text-muted-foreground" />
+                <span>Audit &amp; escalation log</span>
+              </span>
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionPanel>
@@ -113,8 +119,11 @@ function AccordionDraftGuardDemo() {
 
         <AccordionItem value="billing" disabled>
           <AccordionHeader>
-            <AccordionTrigger leadingIcon={<DvCreditCard />}>
-              Billing overrides (owners only)
+            <AccordionTrigger>
+              <span className="flex items-center gap-3">
+                <DvCreditCard className="size-4 shrink-0 text-muted-foreground" />
+                <span>Billing overrides (owners only)</span>
+              </span>
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionPanel>Only workspace owners can issue invoice credits.</AccordionPanel>

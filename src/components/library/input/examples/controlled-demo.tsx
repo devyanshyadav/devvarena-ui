@@ -25,11 +25,6 @@ export function InputControlledDemo() {
           maxLength={24}
           aria-invalid={invalid}
           icon={<DvUser />}
-          description={
-            invalid
-              ? 'Use at least 3 characters.'
-              : `${username.length}/24 characters. Letters, numbers, and punctuation are welcome.`
-          }
         />
       </div>
       <div className="relative grid w-full min-w-0 gap-2">
@@ -40,7 +35,6 @@ export function InputControlledDemo() {
           id={`${fieldId}-2`}
           value="Studio workspace"
           readOnly
-          description="This value is managed by your organization."
         />
       </div>
       <div className="relative grid w-full min-w-0 gap-2">
@@ -50,7 +44,6 @@ export function InputControlledDemo() {
           placeholder="Email address"
           type="email"
           disabled
-          description="Your administrator has paused invitations."
         />
       </div>
     </div>

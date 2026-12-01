@@ -7,7 +7,7 @@ import {
 } from '@ui-sdk/react/collapsible';
 import { cva } from 'class-variance-authority';
 import { ChevronDown } from 'lucide-react';
-import { type ComponentProps, createContext, type ReactNode, useContext } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Separator } from '@/components/library/separator';
 import {
   concentricRadius,
@@ -15,76 +15,55 @@ import {
   controlMinHeights,
   controlTextSizes,
   partClass,
-  type StandardControlSize,
   surfacePadding,
-  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
-const SizeContext = createContext<StandardControlSize>('md');
-
-const collapsibleVariants = cva('group/collapsible min-w-0', {
+const collapsibleVariants = cva(`group/collapsible min-w-0 ${controlTextSizes.md}`, {
   variants: {
     variant: {
       plain: 'text-foreground',
       card: `rounded-lg border border-border bg-card text-card-foreground shadow-sm ${surfacePadding}`,
     },
-    size: {
-      xs: `${controlTextSizes.xs} ${surfacePaddings.xs}`,
-      sm: `${controlTextSizes.sm} ${surfacePaddings.sm}`,
-      md: controlTextSizes.md,
-      lg: `${controlTextSizes.lg} ${surfacePaddings.lg}`,
-    } satisfies Record<StandardControlSize, string>,
   },
 });
 
 const defaultIcon = <ChevronDown />;
 
 type CollapsibleProps = ComponentProps<typeof SDKCollapsible> & {
-  size?: StandardControlSize;
   variant?: 'plain' | 'card';
 };
 
-function Collapsible({ size = 'md', variant = 'plain', className, ...props }: CollapsibleProps) {
+function Collapsible({ variant = 'plain', className, ...props }: CollapsibleProps) {
   return (
-    <SizeContext value={size}>
-      <SDKCollapsible
-        {...props}
-        data-size={size}
-        data-variant={variant}
-        className={partClass(collapsibleVariants({ variant, size }), className)}
-      />
-    </SizeContext>
+    <SDKCollapsible
+      {...props}
+      data-variant={variant}
+      className={partClass(collapsibleVariants({ variant }), className)}
+    />
   );
 }
 
 type CollapsibleTriggerProps = ComponentProps<typeof SDKCollapsibleTrigger> & {
-  size?: StandardControlSize;
   icon?: ReactNode;
-  iconOnly?: boolean;
 };
 
 function CollapsibleTrigger({
-  size: sizeProp,
   icon = defaultIcon,
-  iconOnly = false,
   children,
   className,
   render,
   ...props
 }: CollapsibleTriggerProps) {
-  const inheritedSize = useContext(SizeContext);
-  const size = sizeProp ?? inheritedSize;
-
+  const iconOnly = children == null && render === undefined;
   return (
     <SDKCollapsibleTrigger
       {...props}
       render={render}
-      data-size={size}
       className={partClass(
         `group/collapsible-trigger flex min-w-0 cursor-pointer touch-manipulation items-center gap-2 ${concentricRadius} text-start font-medium transition-colors hover:not-data-disabled:bg-accent hover:not-data-disabled:text-accent-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:transition-none`,
-        iconOnly ? controlHeights[size] : controlMinHeights[size],
+        iconOnly ? controlHeights.md : controlMinHeights.md,
         iconOnly ? 'aspect-square shrink-0 justify-center' : 'w-full justify-between px-3 py-1',
         className,
       )}

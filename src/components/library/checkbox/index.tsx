@@ -36,7 +36,7 @@ function checkboxSurface(checked: boolean) {
   return checked ? buttonSurfaces.primary : cn(buttonSurfaces.secondary, 'border-ring/40');
 }
 
-function CheckboxMark({ mixed, animated = true }: { mixed?: boolean; animated?: boolean }) {
+function CheckboxMark({ mixed }: { mixed?: boolean }) {
   if (mixed) return <span className="h-0.5 w-2/3 rounded-full bg-current" />;
 
   return (
@@ -50,10 +50,7 @@ function CheckboxMark({ mixed, animated = true }: { mixed?: boolean; animated?: 
         strokeLinejoin="round"
         strokeWidth={2.9}
         d="M5 11L11 17L21 7"
-        className={cn(
-          animated &&
-            'motion-safe:transition-[stroke-dashoffset] motion-safe:duration-300 motion-safe:group-data-unchecked/checkbox-indicator:[stroke-dashoffset:24] motion-safe:starting:[stroke-dashoffset:24]',
-        )}
+        className="motion-safe:transition-[stroke-dashoffset] motion-safe:duration-300 motion-safe:group-data-unchecked/checkbox-indicator:[stroke-dashoffset:24] motion-safe:starting:[stroke-dashoffset:24]"
       />
     </svg>
   );
@@ -84,50 +81,40 @@ type CheckboxProps = ComponentProps<typeof SDKCheckbox> & {
 };
 
 function Checkbox({ size = 'md', className, children, ...props }: CheckboxProps) {
-  const hasRender = props.render !== undefined;
   return (
     <SDKCheckbox
       {...props}
       data-size={size}
       className={partClass(
-        !hasRender && checkboxStyles({ size }),
-        !hasRender && focusRing,
-        hasRender
-          ? undefined
-          : (state: CheckboxState) => checkboxSurface(state.checked || state.indeterminate),
+        checkboxStyles({ size }),
+        focusRing,
+        (state: CheckboxState) => checkboxSurface(state.checked || state.indeterminate),
         className,
       )}
     >
-      {children === undefined && !hasRender ? defaultIndicator : children}
+      {children ?? defaultIndicator}
     </SDKCheckbox>
   );
 }
 
-type CheckboxIndicatorProps = ComponentProps<typeof SDKCheckboxIndicator> & {
-  animated?: boolean;
-};
-
 function CheckboxIndicator({
-  animated = true,
   children,
   className,
   ...props
-}: CheckboxIndicatorProps) {
+}: ComponentProps<typeof SDKCheckboxIndicator>) {
   return (
     <SDKCheckboxIndicator
       aria-hidden="true"
       {...props}
       className={partClass(
-        'group/checkbox-indicator pointer-events-none grid size-[var(--checkbox-icon-size,1.0625rem)] place-items-center data-unchecked:opacity-0 [&>svg]:size-full',
-        animated &&
-          'transition-[opacity,scale] duration-150 data-starting-style:scale-75 data-starting-style:opacity-0 data-ending-style:scale-75 data-ending-style:opacity-0 motion-reduce:transition-none',
+        'group/checkbox-indicator pointer-events-none grid size-[var(--checkbox-icon-size,1.0625rem)] place-items-center data-unchecked:opacity-0 [&>svg]:size-full transition-[opacity,scale] duration-150 data-starting-style:scale-75 data-starting-style:opacity-0 data-ending-style:scale-75 data-ending-style:opacity-0 motion-reduce:transition-none',
         className,
       )}
     >
       {(state) => {
         if (typeof children === 'function') return children(state);
         if (children != null) return children;
-        return <CheckboxMark mixed={state.indeterminate} animated={animated} />;
+        return <CheckboxMark mixed={state.indeterminate} />;
       }}
     </SDKCheckboxIndicator>
   );

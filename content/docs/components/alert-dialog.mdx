@@ -7,11 +7,9 @@ import { ExamplePreview } from '@/components/preview/example-preview';
 import { ExampleSource } from '@/components/preview/example-source';
 import { AlertDialogConfirmationDemo } from '@/components/library/alert-dialog/examples/confirmation';
 import { AlertDialogDemo } from '@/components/library/alert-dialog/examples/demo';
-import { AlertDialogSizesDemo } from '@/components/library/alert-dialog/examples/sizes';
 
 <ExamplePreview name="Alert Dialog" installation={<ComponentSetup name="alert-dialog" />} examples={[
   { id: 'default', title: 'Default', description: 'Confirm or cancel a destructive action and show pending feedback.', preview: <AlertDialogDemo />, code: <ExampleSource file="src/components/library/alert-dialog/examples/demo.tsx" /> },
-  { id: 'sizes', title: 'Sizes', description: 'Resize the same confirmation dialog.', preview: <AlertDialogSizesDemo />, code: <ExampleSource file="src/components/library/alert-dialog/examples/sizes.tsx" /> },
   { id: 'confirmation', title: 'Programmatic Confirmation', description: 'Await a decision with a shared controller and payload.', preview: <AlertDialogConfirmationDemo />, code: <ExampleSource file="src/components/library/alert-dialog/examples/confirmation.tsx" /> },
 ]}>
 <div className="component-detail">

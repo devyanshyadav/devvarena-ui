@@ -20,7 +20,7 @@ function PopoverSizesDemo() {
 
   return (
     <ExampleSizeLayout label="Popover size" size={size} onSizeChange={setSize}>
-      <Popover size={size}>
+      <Popover>
         <PopoverTrigger>Workspace details</PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>

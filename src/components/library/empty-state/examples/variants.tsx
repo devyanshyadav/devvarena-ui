@@ -14,7 +14,7 @@ import {
 export function EmptyStateVariantsDemo() {
   return (
     <div className="grid w-full max-w-2xl gap-4 md:grid-cols-2">
-      <EmptyState variant="plain" size="sm">
+      <EmptyState variant="plain">
         <EmptyStateHeader>
           <EmptyStateMedia variant="icon">
             <DvInbox aria-hidden="true" />
@@ -26,7 +26,7 @@ export function EmptyStateVariantsDemo() {
         </EmptyStateHeader>
       </EmptyState>
 
-      <EmptyState variant="card" size="sm">
+      <EmptyState variant="card">
         <EmptyStateHeader>
           <EmptyStateMedia variant="icon">
             <DvInbox aria-hidden="true" />

@@ -1,7 +1,6 @@
 'use client';
 
 import type { DatePickerController, DatePickerState } from '@ui-sdk/core/date-picker';
-import { DateInput as SDKDateInput } from '@ui-sdk/react/date-input';
 import {
   CalendarWeekdays,
   CalendarWeeks,
@@ -20,7 +19,6 @@ import {
   DatePickerPreset as SDKDatePickerPreset,
   DatePickerTrigger as SDKDatePickerTrigger,
 } from '@ui-sdk/react/date-picker';
-import { TimeInput as SDKTimeInput } from '@ui-sdk/react/time-input';
 import { cva } from 'class-variance-authority';
 import { Calendar, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import {
@@ -35,12 +33,12 @@ import {
   useState,
 } from 'react';
 import { Button, type ButtonProps, buttonVariants } from '@/components/library/button';
-import { InputGroup, InputGroupItem } from '@/components/library/input-group';
+import { inputVariants } from '@/components/library/input';
+import { InputGroup, InputGroupItem, InputGroupText } from '@/components/library/input-group';
 import { Separator } from '@/components/library/separator';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
   concentricRadius,
-  controlHeights,
   controlTextSizes,
   focusRing,
   iconSizes,
@@ -51,23 +49,9 @@ import {
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
-  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
-
-const segmentedInputSize = {
-  xs: `${controlHeights.xs} ${controlTextSizes.xs}`,
-  sm: `${controlHeights.sm} ${controlTextSizes.sm}`,
-  md: `${controlHeights.md} ${controlTextSizes.md}`,
-  lg: `${controlHeights.lg} ${controlTextSizes.lg}`,
-} as const satisfies Record<StandardControlSize, string>;
-
-const segmentedInputClasses = cn(
-  'inline-flex min-w-0 items-center rounded-lg border border-input bg-card px-2.5 text-foreground shadow-sm',
-  focusRing,
-  '[&_[data-slot=date-input-segment]]:rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] [&_[data-slot=date-input-segment]]:text-center [&_[data-slot=date-input-segment]]:outline-none [&_[data-slot=date-input-segment]:focus]:bg-accent [&_[data-slot=date-input-segment]:focus]:text-accent-foreground [&_[data-slot=date-input-segment]]:selection:bg-accent [&_[data-slot=date-input-segment]]:selection:text-accent-foreground [&_[data-type=literal]]:text-muted-foreground [&_[data-empty]]:text-muted-foreground',
-);
 
 type DatePickerSize = StandardControlSize;
 type DatePickerProps = ComponentProps<typeof SDKDatePicker> & {
@@ -108,10 +92,10 @@ function DatePickerFieldProvider({
 const sizeStyles = cva('', {
   variants: {
     size: {
-      xs: [controlTextSizes.xs, `${surfacePaddings.xs} [--day-size:1.75rem]`],
-      sm: [controlTextSizes.sm, `${surfacePaddings.sm} [--day-size:2rem]`],
+      xs: [controlTextSizes.xs, '[--day-size:1.75rem]'],
+      sm: [controlTextSizes.sm, '[--day-size:2rem]'],
       md: [controlTextSizes.md, '[--day-size:2.3rem]'],
-      lg: [controlTextSizes.lg, `[--day-size:2.5rem] ${surfacePaddings.lg}`],
+      lg: [controlTextSizes.lg, '[--day-size:2.5rem]'],
     },
   },
   defaultVariants: { size: 'md' },
@@ -178,115 +162,45 @@ type DatePickerFieldProps = Omit<
   startLabel?: string;
   endLabel?: string;
   triggerLabel?: string;
-  timeInput?: ReactNode;
 };
 
 function DatePickerField({
   startLabel,
   endLabel = 'End date',
   triggerLabel,
-  timeInput,
   ...props
 }: DatePickerFieldProps) {
   const size = useContext(SizeContext);
   const field = useContext(FieldContext);
-  const [draft, setDraft] = useState<[string | null, string | null] | null>(null);
-
-  const hasCommittedRange = Array.isArray(field?.state.value);
-  useLayoutEffect(() => {
-    if (hasCommittedRange) setDraft(null);
-  }, [hasCommittedRange]);
-
   if (!field) return null;
-  const { state, options, controller, fieldId } = field;
+  const { state, fieldId } = field;
   const isRange = state.mode === 'range';
-  const dates = Array.isArray(state.value) ? state.value : (draft ?? [null, null]);
-  const updateRange = (
-    index: 0 | 1,
-    value: string | null,
-    details: Parameters<NonNullable<ComponentProps<typeof SDKDateInput>['onValueChange']>>[1],
-  ) => {
-    if (details.reason === 'reset') {
-      setDraft(null);
-      return;
-    }
-    const start = index === 0 ? value : dates[0];
-    const end = index === 1 ? value : dates[1];
-
-    if (start && end) {
-      if (start === dates[0] && end === dates[1] && state.value !== null) return;
-      if (controller.setValue([start, end], { reason: 'input-commit' })) setDraft(null);
-      else details.cancel();
-    } else if (state.value === null || controller.clear({ reason: 'input-commit' })) {
-      setDraft([start, end]);
-    } else {
-      details.cancel();
-    }
-  };
-
-  const startInput = (
-    <DateInput
-      {...options}
-      aria-label={startLabel ?? (isRange ? 'Start date' : 'Date')}
-      disabled={state.disabled}
-      readOnly={state.readOnly}
-      value={isRange ? dates[0] : typeof state.value === 'string' ? state.value : null}
-      onValueChange={(next, details) => {
-        if (isRange) updateRange(0, next, details);
-        else if (
-          details.reason !== 'reset' &&
-          next !== state.value &&
-          !controller.setValue(next, { reason: 'input-commit' })
-        )
-          details.cancel();
-      }}
-      className={
-        isRange
-          ? 'h-full rounded-none! border-0 bg-transparent shadow-none ring-0! has-[:focus-visible]:ring-0! focus-visible:ring-0! hover:brightness-100!'
-          : 'rounded-e-none border-e-0'
-      }
-    />
-  );
 
   return (
     <InputGroup
       {...props}
+      size={size}
       data-date-picker-field={fieldId}
-      data-size={size}
       className={cn('w-fit max-w-full', props.className)}
     >
       <InputGroupItem>
-        {isRange ? (
-          <div
-            data-slot="date-picker-range"
-            data-input-group-control=""
-            className={cn(
-              'flex min-w-0 items-center bg-transparent',
-              focusRing,
-              segmentedInputSize[size],
-            )}
-          >
-            {startInput}
-            <span aria-hidden="true" className="shrink-0 text-muted-foreground">
-              –
-            </span>
-            <DateInput
-              {...options}
-              aria-label={endLabel}
-              disabled={state.disabled}
-              readOnly={state.readOnly}
-              value={dates[1]}
-              onValueChange={(next, details) => updateRange(1, next, details)}
-              className="h-full rounded-none! border-0 bg-transparent shadow-none ring-0! has-[:focus-visible]:ring-0! focus-visible:ring-0! hover:brightness-100!"
-            />
-          </div>
-        ) : (
-          startInput
-        )}
+        <DatePickerInput
+          aria-label={startLabel ?? (isRange ? 'Start date' : 'Date')}
+          className="w-30"
+        />
       </InputGroupItem>
-      {timeInput && <InputGroupItem>{timeInput}</InputGroupItem>}
+      {isRange && (
+        <>
+          <InputGroupItem>
+            <InputGroupText aria-hidden="true">–</InputGroupText>
+          </InputGroupItem>
+          <InputGroupItem>
+            <DatePickerInput end aria-label={endLabel} className="w-30" />
+          </InputGroupItem>
+        </>
+      )}
       <InputGroupItem>
-        <DatePickerTrigger aria-label={triggerLabel} variant="secondary" size={iconSizes[size]}>
+        <DatePickerTrigger aria-label={triggerLabel} variant="secondary">
           <Calendar aria-hidden="true" />
         </DatePickerTrigger>
       </InputGroupItem>
@@ -294,78 +208,24 @@ function DatePickerField({
   );
 }
 
-function DateInput({ className, ...props }: ComponentProps<typeof SDKDateInput>) {
-  const size = useContext(SizeContext);
-  const { containerRef, highlightStyle } = useSlidingHighlight({
-    itemSelector: '[data-slot="date-input-segment"]:not([data-type="literal"])',
-  });
+type DatePickerInputProps = Omit<ComponentProps<typeof SDKDatePickerInput>, 'size'>;
 
-  return (
-    <div ref={containerRef} className="relative isolate inline-flex min-w-0">
-      <span
-        aria-hidden="true"
-        data-slot="date-input-highlight"
-        className={cn(slidingHighlightClass, 'z-10')}
-        style={highlightStyle}
-      />
-      <SDKDateInput
-        {...props}
-        className={partClass(
-          cn(
-            segmentedInputClasses,
-            '[&_[data-slot=date-input-segment]]:select-none [&_[data-slot=date-input-segment]:focus]:bg-transparent',
-            segmentedInputSize[size],
-          ),
-          className,
-        )}
-      />
-    </div>
-  );
-}
-
-type TimeInputProps = ComponentProps<typeof SDKTimeInput>;
-
-function TimeInput({ className, ...props }: TimeInputProps) {
-  const rootSize = useContext(SizeContext);
-  return (
-    <SDKTimeInput
-      {...props}
-      className={partClass(cn(segmentedInputClasses, segmentedInputSize[rootSize]), className)}
-    />
-  );
-}
-
-type DatePickerInputProps = Omit<ComponentProps<typeof SDKDatePickerInput>, 'size'> & {
-  size?: DatePickerSize | number;
-};
-
-function DatePickerInput({ size, className, ...props }: DatePickerInputProps) {
-  const rootSize = useContext(SizeContext);
-  const visualSize = typeof size === 'string' ? size : rootSize;
+function DatePickerInput({ className, ...props }: DatePickerInputProps) {
+  const visualSize = useContext(SizeContext);
   return (
     <SDKDatePickerInput
       {...props}
-      size={typeof size === 'number' ? size : undefined}
-      className={partClass(
-        cn(
-          'w-full min-w-0 rounded-lg border border-input bg-card px-3 text-foreground shadow-sm transition-[border-color,box-shadow,filter] duration-200 disabled:opacity-50',
-          focusRing,
-          segmentedInputSize[visualSize],
-        ),
-        className,
-      )}
+      className={partClass(inputVariants({ size: visualSize }), className)}
     />
   );
 }
 
 type DatePickerTriggerProps = ComponentProps<typeof SDKDatePickerTrigger> & {
   variant?: ButtonProps['variant'];
-  size?: ButtonProps['size'];
 };
 
 function DatePickerTrigger({
   variant = 'secondary',
-  size,
   className,
   children,
   ...props
@@ -374,13 +234,13 @@ function DatePickerTrigger({
   return (
     <SDKDatePickerTrigger
       {...props}
-      data-size={size ?? contextSize}
+      data-size={contextSize}
       data-variant={variant}
       className={partClass(
         cn(
           buttonVariants({
             variant,
-            size: size ?? contextSize,
+            size: children == null ? iconSizes[contextSize] : contextSize,
           }),
           'shrink-0',
         ),
@@ -392,9 +252,7 @@ function DatePickerTrigger({
   );
 }
 
-type DatePickerContentProps = ComponentProps<typeof SDKDatePickerContent> & {
-  size?: DatePickerSize;
-};
+type DatePickerContentProps = ComponentProps<typeof SDKDatePickerContent>;
 
 function DatePickerContent({
   className,
@@ -402,7 +260,6 @@ function DatePickerContent({
   anchor,
   align = 'start',
   sideOffset = 6,
-  size,
   ...props
 }: DatePickerContentProps) {
   const rootSize = useContext(SizeContext);
@@ -413,7 +270,7 @@ function DatePickerContent({
       {...props}
       anchor={anchor === undefined ? fieldAnchor : anchor}
       align={align}
-      data-size={size ?? rootSize}
+      data-size={rootSize}
       sideOffset={sideOffset}
       className={partClass(
         cn(
@@ -421,7 +278,7 @@ function DatePickerContent({
           'data-[presentation=popover]:transition-[opacity,scale,filter] data-[presentation=popover]:duration-200 data-[presentation=popover]:ease-out data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=popover]:data-ending-style:opacity-0 motion-safe:data-[presentation=popover]:data-starting-style:scale-95 motion-safe:data-[presentation=popover]:data-starting-style:blur-[3px] motion-safe:data-[presentation=popover]:data-ending-style:scale-[0.98] motion-safe:data-[presentation=popover]:data-ending-style:blur-[3px] motion-reduce:data-[presentation=popover]:transition-none',
           'data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:border-x-0 data-[presentation=sheet]:border-b-0 data-[presentation=sheet]:pb-[max(var(--surface-padding,1rem),env(safe-area-inset-bottom))]',
           surfacePadding,
-          sizeStyles({ size: size ?? rootSize }),
+          sizeStyles({ size: rootSize }),
         ),
         className,
       )}
@@ -788,7 +645,6 @@ export {
   CalendarYearSelect,
   createDatePickerController,
 } from '@ui-sdk/react/date-picker';
-export { createTimeInputController, TimeInputSegment } from '@ui-sdk/react/time-input';
 
 export {
   CalendarDay,
@@ -797,7 +653,6 @@ export {
   CalendarNext,
   CalendarPrevious,
   CalendarWeekday,
-  DateInput,
   DatePicker,
   DatePickerCalendar,
   DatePickerClear,
@@ -816,5 +671,4 @@ export {
   DatePickerTitle,
   DatePickerTrigger,
   DatePickerViewport,
-  TimeInput,
 };

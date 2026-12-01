@@ -20,7 +20,7 @@ function AlertDialogDemo({ size = 'md' }: { size?: StandardControlSize }) {
         Delete project
       </AlertDialogTrigger>
       <AlertDialogBackdrop />
-      <AlertDialogContent size={size}>
+      <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Delete the project?</AlertDialogTitle>
           <AlertDialogDescription>

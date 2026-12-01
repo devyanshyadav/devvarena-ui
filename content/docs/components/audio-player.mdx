@@ -29,7 +29,7 @@ An audio player lets people listen, pause, skip to a different point, and adjust
 | Area | Purpose |
 | --- | --- |
 | `AudioPlayer.src` | Required audio URL. Changing it resets track progress. |
-| `AudioPlayer.size` | `xs`, `sm`, `md` (default), or `lg`. Scales surface padding, typography, spacing, and waveform height. |
+| `AudioPlayer.unstyled` | Remove only the root surface styling while keeping all hooks and audio state active. |
 | `AudioPlayer.audioProps / mediaRef` | Pass native audio attributes and receive the underlying audio element. The root ref points to the section. |
 | `AudioPlayer.unstyled` | Removes the root surface styling so you can compose your own layout. Default false. |
 | `defaultVolume / defaultPlaybackRate` | Initial volume and speed. Both default to 1 and persist when the source changes. |

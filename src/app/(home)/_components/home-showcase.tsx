@@ -11,7 +11,7 @@ import {
 import { AccordionHorizontalDemo } from '@/components/library/accordion/examples/horizontal-demo';
 import { AccordionNestedDemo } from '@/components/library/accordion/examples/nested-demo';
 import { AccountMenuExpandingDemo } from '@/components/library/account-menu/examples/expanding-demo';
-import { AlertStripeDemo } from '@/components/library/alert/examples/stripe-demo';
+import { AlertDemo } from '@/components/library/alert/examples/demo';
 import { AudioPlayerRecordDemo } from '@/components/library/audio-player/examples/record-demo';
 import { AudioVisualizerMicrophoneDemo } from '@/components/library/audio-visualizer/examples/microphone-demo';
 import { BadgeDemo } from '@/components/library/badge/examples/demo';
@@ -25,7 +25,7 @@ import { CommandNestedPagesDemo } from '@/components/library/command/examples/ne
 import { DatePickerTimeDemo } from '@/components/library/date-picker/examples/time-demo';
 import { DeviceAccessDemo } from '@/components/library/device-access/examples/demo';
 import { EnergySliderDemo } from '@/components/library/energy-slider/examples/demo';
-import { FileUploadSingleDemo } from '@/components/library/file-upload/examples/variants';
+import { FileInputDropzoneDemo } from '@/components/library/file-input/examples/dropzone-demo';
 import { InputFormDemo } from '@/components/library/input/examples/form-demo';
 import { InputGroupDemo } from '@/components/library/input-group/examples/demo';
 import { NotificationInboxDemo } from '@/components/library/notification-inbox/examples/demo';
@@ -84,7 +84,7 @@ const tiles = [
     slug: 'alert',
     content: (
       <div className="w-full">
-        <AlertStripeDemo />
+        <AlertDemo />
       </div>
     ),
   },
@@ -199,10 +199,10 @@ const tiles = [
   },
   {
     label: 'Portfolio upload',
-    slug: 'file-upload',
+    slug: 'file-input',
     content: (
       <div className="w-full [zoom:0.68]">
-        <FileUploadSingleDemo />
+        <FileInputDropzoneDemo />
       </div>
     ),
   },

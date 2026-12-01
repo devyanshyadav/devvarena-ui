@@ -1133,7 +1133,7 @@ describe('field input native and label contracts', () => {
     const { Label } = await import('../src/components/library/label');
     const html = render(
       <>
-        <Label htmlFor="team" variant="wave" waveDelay={999}>
+        <Label htmlFor="team" variant="wave">
           Team 👩‍💻
         </Label>
         <Input id="team" value="Studio" readOnly />
@@ -2312,7 +2312,7 @@ describe('notice alert composition', () => {
   test('compact stripe supports title-only content and a bare optional icon', async () => {
     const { Alert, AlertIcon, AlertContent, AlertTitle } = await parts();
     const html = render(
-      <Alert tone="warning" variant="stripe" size="sm" dir="rtl">
+      <Alert tone="warning" variant="stripe" dir="rtl">
         <AlertIcon />
         <AlertContent>
           <AlertTitle>Check this action carefully.</AlertTitle>
@@ -2809,7 +2809,7 @@ describe('sized UI SDK parts', () => {
     );
     const html = render(
       <Collapsible variant="card" defaultOpen>
-        <CollapsibleTrigger size="sm">Delivery</CollapsibleTrigger>
+        <CollapsibleTrigger>Delivery</CollapsibleTrigger>
         <CollapsiblePanel>Ships tomorrow</CollapsiblePanel>
       </Collapsible>,
     );
@@ -2921,7 +2921,7 @@ describe('Field, Combobox, Command, and Drawer', () => {
     const html = render(
       <Drawer open side="end">
         <DrawerTrigger>Filters</DrawerTrigger>
-        <DrawerContent size="sm">
+        <DrawerContent>
           <DrawerTitle>Project filters</DrawerTitle>
           <DrawerDescription>Filter by status.</DrawerDescription>
           <DrawerClose>Done</DrawerClose>

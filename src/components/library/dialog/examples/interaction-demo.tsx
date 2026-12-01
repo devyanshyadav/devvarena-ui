@@ -53,7 +53,7 @@ function DialogNestedDemo() {
             <DialogTrigger variant="outline" size="sm">
               Open preview
             </DialogTrigger>
-            <DialogContent size="xs">
+            <DialogContent className="max-w-sm">
               <DialogHeader>
                 <DialogTitle>Publication preview</DialogTitle>
                 <DialogDescription>
@@ -150,7 +150,7 @@ function DialogFromMenuDemo() {
         </DropdownMenuContent>
       </DropdownMenu>
       <Dialog controller={controller}>
-        <DialogContent size="sm">
+        <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>File details</DialogTitle>
             <DialogDescription>Quarterly report · PDF · 288 KB</DialogDescription>
@@ -174,7 +174,7 @@ function DialogNonModalDemo() {
     <div className="flex flex-wrap justify-center gap-2">
       <Dialog modal={false}>
         <DialogTrigger variant="outline">Open notes</DialogTrigger>
-        <DialogContent size="xs">
+        <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle>Workspace notes</DialogTitle>
             <DialogDescription>

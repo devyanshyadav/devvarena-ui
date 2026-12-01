@@ -48,7 +48,7 @@ function AlertActionsDemo() {
               {pending ? 'Syncing…' : 'Retry sync'}
             </Button>
           </form>
-          <Button variant="ghost" size="sm" render={<a href="/docs/components/file-upload" />}>
+          <Button variant="ghost" size="sm" render={<a href="/docs/components/file-input" />}>
             Learn more
           </Button>
         </AlertActions>

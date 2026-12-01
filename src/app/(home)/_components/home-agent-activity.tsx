@@ -191,7 +191,7 @@ export function HomeAgentActivity({
           : 'Controlling theme picker';
 
   return (
-    <Popover size="sm" onOpenChange={(open) => open && readControls()}>
+    <Popover onOpenChange={(open) => open && readControls()}>
       <PopoverTrigger
         variant="outline"
         size="sm"

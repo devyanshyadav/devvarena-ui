@@ -576,7 +576,7 @@ function SelectDescription({
 const SelectValueIcon = SDKSelectValueIcon;
 
 function SelectInput({
-  render = <Input variant="outline" containerProps={{ className: 'p-2 shrink-0' }} />,
+  render = <Input variant="outline" className="p-2 shrink-0" />,
   ...props
 }: ComponentProps<typeof SDKSelectInput>) {
   return <SDKSelectInput {...props} render={render} />;

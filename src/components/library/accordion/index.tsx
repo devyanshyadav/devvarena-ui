@@ -17,7 +17,6 @@ import {
   AccordionTrigger as SDKAccordionTrigger,
 } from '@ui-sdk/react/accordion';
 import { mergeProps } from '@ui-sdk/react/primitive';
-import { cva } from 'class-variance-authority';
 import { ChevronDown } from 'lucide-react';
 import {
   type ComponentProps,
@@ -34,7 +33,6 @@ import {
   controlMinHeights,
   controlTextSizes,
   partClass,
-  type StandardControlSize,
   slidingHighlight,
   surfaceBodyPadding,
   surfacePadding,
@@ -68,63 +66,28 @@ const variants = {
   ),
 } as const;
 
-const accordionSizeSurface = cva('', {
-  variants: {
-    size: {
-      xs: '[--surface-padding:1.125rem]',
-      sm: '[--surface-padding:1.25rem]',
-      md: '[--surface-padding:1.5rem]',
-      lg: '[--surface-padding:2rem]',
-    } satisfies Record<StandardControlSize, string>,
-  },
-  defaultVariants: { size: 'md' },
-});
-
-const accordionTrigger = cva(
-  `group/accordion-trigger flex w-full cursor-pointer touch-manipulation items-center justify-between gap-2 ${concentricRadius} px-4 py-1 text-start font-medium whitespace-normal text-foreground outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring/40 data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-disabled:focus-visible:bg-primary/10 motion-reduce:transition-none`,
-  {
-    variants: {
-      size: {
-        xs: [controlMinHeights.xs, controlTextSizes.xs, 'px-2.5'],
-        sm: [controlMinHeights.sm, controlTextSizes.sm, 'px-3'],
-        md: [controlMinHeights.md, controlTextSizes.md],
-        lg: [controlMinHeights.lg, controlTextSizes.lg, 'px-6'],
-      },
-    },
-    defaultVariants: { size: 'md' },
-  },
-);
-
-const leadingIconSizes = {
-  xs: 'size-5 [&>svg]:size-3',
-  sm: 'size-6 [&>svg]:size-3.5',
-  md: 'size-7 [&>svg]:size-4',
-  lg: 'size-8 [&>svg]:size-4.5',
-} as const satisfies Record<StandardControlSize, string>;
+const accordionTrigger = `group/accordion-trigger flex w-full cursor-pointer touch-manipulation items-center justify-between gap-2 ${concentricRadius} ${controlMinHeights.md} ${controlTextSizes.md} px-4 py-1 text-start font-medium whitespace-normal text-foreground outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring/40 data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-disabled:focus-visible:bg-primary/10 motion-reduce:transition-none`;
 
 type AccordionVariant = keyof typeof variants;
 type AccordionOrientation = 'horizontal' | 'vertical';
 
 const AccordionContext = createContext<{
   orientation: AccordionOrientation;
-  size: StandardControlSize;
   variant: AccordionVariant;
   slidingHighlight: boolean;
-}>({ orientation: 'vertical', size: 'md', variant: 'flush', slidingHighlight: true });
+}>({ orientation: 'vertical', variant: 'flush', slidingHighlight: true });
 
 const defaultChevron = <ChevronDown />;
 
 type AccordionProps<T extends string = string> = ComponentProps<typeof SDKAccordion<T>> & {
   variant?: AccordionVariant;
   orientation?: AccordionOrientation;
-  size?: StandardControlSize;
   slidingHighlight?: boolean;
 };
 
 function Accordion<T extends string = string>({
   variant = 'flush',
   orientation = 'vertical',
-  size = 'md',
   slidingHighlight: enableHighlight = true,
   className,
   children,
@@ -133,8 +96,8 @@ function Accordion<T extends string = string>({
 }: AccordionProps<T>) {
   const horizontal = orientation === 'horizontal';
   const context = useMemo(
-    () => ({ orientation, size, variant, slidingHighlight: enableHighlight }),
-    [orientation, size, variant, enableHighlight],
+    () => ({ orientation, variant, slidingHighlight: enableHighlight }),
+    [orientation, variant, enableHighlight],
   );
   const highlightId = useId();
   const { containerRef, highlightStyle } = useSlidingHighlight({
@@ -154,10 +117,9 @@ function Accordion<T extends string = string>({
         data-accordion-highlight-root={highlightId}
         data-orientation={orientation}
         data-variant={variant}
-        data-size={size}
         className={partClass(
           'relative isolate w-full min-w-0',
-          controlTextSizes[size],
+          controlTextSizes.md,
           horizontal
             ? cn(
                 'flex h-52 min-h-0 items-stretch',
@@ -166,7 +128,7 @@ function Accordion<T extends string = string>({
                   : variants[variant],
               )
             : variants[variant],
-          accordionSizeSurface({ size }),
+          surfacePadding,
           className,
         )}
       >
@@ -222,34 +184,18 @@ function AccordionItem<T extends string = string>({
 
 type AccordionTriggerProps = ComponentProps<typeof SDKAccordionTrigger> & {
   icon?: ReactNode;
-  leadingIcon?: ReactNode;
-  size?: StandardControlSize;
 };
 
-function AccordionTrigger({
-  icon,
-  leadingIcon,
-  size: sizeProp,
-  className,
-  children,
-  ...props
-}: AccordionTriggerProps) {
-  const {
-    orientation,
-    size: inheritedSize,
-    variant,
-    slidingHighlight: enableHighlight,
-  } = useContext(AccordionContext);
+function AccordionTrigger({ icon, className, children, ...props }: AccordionTriggerProps) {
+  const { orientation, variant, slidingHighlight: enableHighlight } = useContext(AccordionContext);
   const horizontal = orientation === 'horizontal';
-  const size = sizeProp ?? inheritedSize;
   const trailingIcon = icon === undefined && !horizontal ? defaultChevron : icon;
   return (
     <SDKAccordionTrigger
       {...props}
-      data-size={size}
       data-variant={variant}
       className={partClass(
-        accordionTrigger({ size }),
+        accordionTrigger,
         !enableHighlight && 'not-data-disabled:hover:bg-accent/60 focus-visible:bg-accent/60',
         horizontal
           ? 'h-full min-w-[var(--accordion-rail-width,2.5rem)] flex-col justify-start px-1 py-3 text-center data-open:focus-visible:bg-primary/10 [&>span:first-child]:flex-none'
@@ -259,21 +205,8 @@ function AccordionTrigger({
     >
       {(state) => (
         <>
-          <span className="flex min-w-0 flex-1 items-center gap-3">
-            {leadingIcon != null && (
-              <span
-                aria-hidden="true"
-                className={cn(
-                  '-my-1 inline-grid shrink-0 place-items-center rounded-lg bg-primary/10 text-primary',
-                  leadingIconSizes[size],
-                )}
-              >
-                {leadingIcon}
-              </span>
-            )}
-            <span className="min-w-0 wrap-anywhere">
-              {typeof children === 'function' ? children(state) : children}
-            </span>
+          <span className="min-w-0 flex-1 wrap-anywhere">
+            {typeof children === 'function' ? children(state) : children}
           </span>
           {trailingIcon != null && (
             <span
@@ -294,12 +227,11 @@ function AccordionPanel({
   children,
   ...props
 }: ComponentProps<typeof SDKAccordionPanel>) {
-  const { orientation, size, variant } = useContext(AccordionContext);
+  const { orientation, variant } = useContext(AccordionContext);
   const horizontal = orientation === 'horizontal';
   return (
     <SDKAccordionPanel
       {...props}
-      data-size={size}
       data-variant={variant}
       className={partClass(
         horizontal

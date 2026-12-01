@@ -1,0 +1,42 @@
+---
+title: File Input
+description: Choose, drop, or paste files, validate them, and submit them with a form.
+---
+
+import { ComponentSetup } from '@/components/docs/component-setup';
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { FileInputDemo } from '@/components/library/file-input/examples/demo';
+import { FileInputDropzoneDemo } from '@/components/library/file-input/examples/dropzone-demo';
+
+<ExamplePreview name="File Input" installation={<ComponentSetup name="file-input" />} examples={[
+  { id: 'default', title: 'Default', description: 'File input composed inside a Card with header, dropzone, and footer trigger.', preview: <FileInputDemo />, code: <ExampleSource file="src/components/library/file-input/examples/demo.tsx" /> },
+  { id: 'dropzone', title: 'Dropzone', description: 'Standalone drag-and-drop and paste zone with browse trigger.', preview: <FileInputDropzoneDemo />, code: <ExampleSource file="src/components/library/file-input/examples/dropzone-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+A file input holds files someone chooses, drops, or pastes, validates them against `accept`, `maxSize`, and `maxFiles`, and submits them with a form.
+
+## Parts & Composition
+
+Compose `FileInput` with `FileInputDropzone`, `FileInputTrigger`, and `FileInputList` containing `FileInputItem` and `FileInputItemRemove`.
+
+## API & Props
+
+| Part / Prop | Details |
+| --- | --- |
+| `FileInput` | Root (`variant`: `plain` \| `card`, plus SDK props `multiple`, `accept`, `maxSize`, `maxFiles`, `value`, `defaultValue`, `onValueChange`, `onReject`, `controller`). |
+| `FileInputTrigger` | Opens the system file picker (`variant`, `size` via `buttonVariants`). |
+| `FileInputDropzone` | Drag-and-drop and paste target. |
+| `FileInputList` | Renders `FileInputItem` once for each selected file. |
+| `FileInputItem` | File row (`({ file, index }) => ReactNode`). |
+| `FileInputItemRemove` | Removes its item's file (`variant`, `size` via `buttonVariants`, defaults to `ghost` / `icon-xs`). |
+
+## Styling & Tokens
+
+Uses `surfacePadding`, `concentricRadius`, `focusRing`, and `buttonVariants`.
+
+</div>
+</ExamplePreview>

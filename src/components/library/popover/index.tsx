@@ -15,7 +15,6 @@ import {
   PopoverTrigger as SDKPopoverTrigger,
 } from '@ui-sdk/react/popover';
 import { mergeProps } from '@ui-sdk/react/primitive';
-import { cva } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import { type ComponentProps, createContext, type ReactNode, useContext, useMemo } from 'react';
 import { Button, type ButtonProps, buttonVariants } from '@/components/library/button';
@@ -26,52 +25,35 @@ import {
   concentricRadius,
   controlTextSizes,
   partClass,
-  type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
   surfaceBodyPadding,
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
-  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 type PopoverProps = PopoverOptions & {
   children?: ReactNode;
-  size?: StandardControlSize;
 };
 
 const SharedPopoverContext = createContext(false);
-const PopoverSizeContext = createContext<StandardControlSize>('md');
 
-const popoverContentBase = cva(
-  [
-    'not-prose relative isolate flex min-h-0 max-w-[min(var(--available-width,100vw),calc(100vw-1.5rem))] max-h-(--available-height) flex-col rounded-lg border border-border bg-popover text-popover-foreground outline-none shadow-sm origin-(--transform-origin) [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]',
-    surfacePadding,
-    'data-[presentation=popover]:transition-[opacity,scale,filter] data-[presentation=popover]:duration-200 data-[presentation=popover]:ease-out data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=popover]:data-ending-style:opacity-0 motion-safe:data-[presentation=popover]:data-starting-style:scale-95 motion-safe:data-[presentation=popover]:data-starting-style:blur-[3px] motion-safe:data-[presentation=popover]:data-ending-style:scale-[0.98] motion-safe:data-[presentation=popover]:data-ending-style:blur-[3px] motion-reduce:data-[presentation=popover]:transition-none',
-  ],
-  {
-    variants: {
-      size: {
-        xs: [`w-64 ${surfacePaddings.xs}`, controlTextSizes.xs],
-        sm: [`w-72 ${surfacePaddings.sm}`, controlTextSizes.sm],
-        md: ['w-80', controlTextSizes.md],
-        lg: [`w-96 ${surfacePaddings.lg}`, controlTextSizes.lg],
-      },
-    },
-  },
+const popoverContentBase = cn(
+  'not-prose relative isolate flex min-h-0 w-80 max-w-[min(var(--available-width,100vw),calc(100vw-1.5rem))] max-h-(--available-height) flex-col rounded-lg border border-border bg-popover text-popover-foreground outline-none shadow-sm origin-(--transform-origin) [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]',
+  surfacePadding,
+  controlTextSizes.md,
+  'data-[presentation=popover]:transition-[opacity,scale,filter] data-[presentation=popover]:duration-200 data-[presentation=popover]:ease-out data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=popover]:data-ending-style:opacity-0 motion-safe:data-[presentation=popover]:data-starting-style:scale-95 motion-safe:data-[presentation=popover]:data-starting-style:blur-[3px] motion-safe:data-[presentation=popover]:data-ending-style:scale-[0.98] motion-safe:data-[presentation=popover]:data-ending-style:blur-[3px] motion-reduce:data-[presentation=popover]:transition-none',
 );
 
 const popoverActionClasses = `group/popover-action relative flex w-full min-w-0 items-center justify-start gap-3 ${concentricRadius} px-3 text-start text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground group-data-sliding-highlight/popover-list:hover:bg-transparent group-data-sliding-highlight/popover-list:focus-visible:bg-transparent [@media(pointer:coarse)]:min-h-11 disabled:pointer-events-none disabled:opacity-45 data-disabled:pointer-events-none data-disabled:opacity-45 motion-reduce:transition-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4`;
 
-function Popover({ presentation = 'auto', size = 'md', controller, ...props }: PopoverProps) {
+function Popover({ presentation = 'auto', controller, ...props }: PopoverProps) {
   return (
-    <PopoverSizeContext value={size}>
-      <SharedPopoverContext value={controller != null}>
-        <SDKPopover {...props} controller={controller} presentation={presentation} />
-      </SharedPopoverContext>
-    </PopoverSizeContext>
+    <SharedPopoverContext value={controller != null}>
+      <SDKPopover {...props} controller={controller} presentation={presentation} />
+    </SharedPopoverContext>
   );
 }
 
@@ -80,22 +62,24 @@ type PopoverTriggerProps = ComponentProps<typeof SDKPopoverTrigger> & {
   size?: ButtonProps['size'];
 };
 
-function PopoverTrigger({ variant = 'secondary', size, className, ...props }: PopoverTriggerProps) {
-  const contextSize = useContext(PopoverSizeContext);
-  const triggerSize = size ?? contextSize;
+function PopoverTrigger({
+  variant = 'secondary',
+  size = 'md',
+  className,
+  ...props
+}: PopoverTriggerProps) {
   return (
     <SDKPopoverTrigger
       {...props}
-      data-size={triggerSize}
+      data-size={size}
       data-variant={variant}
-      className={partClass(buttonVariants({ variant, size: triggerSize }), className)}
+      className={partClass(buttonVariants({ variant, size }), className)}
     />
   );
 }
 
 type PopoverContentProps<Payload = unknown> = ComponentProps<typeof SDKPopoverContent<Payload>> & {
   arrow?: boolean;
-  size?: StandardControlSize;
   mobileTitle?: ReactNode;
   mobileCloseLabel?: string;
 };
@@ -106,7 +90,6 @@ function PopoverContent<Payload = unknown>({
   align = 'center',
   collisionPadding = 12,
   arrow = false,
-  size,
   mobileTitle,
   mobileCloseLabel = 'Close popover',
   className,
@@ -114,8 +97,6 @@ function PopoverContent<Payload = unknown>({
   ...props
 }: PopoverContentProps<Payload>) {
   const shared = useContext(SharedPopoverContext);
-  const contextSize = useContext(PopoverSizeContext);
-  const contentSize = size ?? contextSize;
   return (
     <SDKPopoverContent
       {...props}
@@ -123,10 +104,9 @@ function PopoverContent<Payload = unknown>({
       sideOffset={sideOffset}
       align={align}
       collisionPadding={collisionPadding}
-      data-size={contentSize}
       className={partClass(
         cn(
-          popoverContentBase({ size: contentSize }),
+          popoverContentBase,
           'data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:overflow-y-auto data-[presentation=sheet]:overscroll-contain data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:border-x-0 data-[presentation=sheet]:border-b-0 data-[presentation=sheet]:pb-[max(var(--surface-padding,1rem),env(safe-area-inset-bottom))] [--sheet-backdrop:rgb(0_0_0/0.4)]',
           shared &&
             'motion-safe:data-[presentation=popover]:data-open:not-data-starting-style:transition-[left,top,opacity,scale,filter]',

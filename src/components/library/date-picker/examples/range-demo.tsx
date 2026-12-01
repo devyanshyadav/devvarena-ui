@@ -57,12 +57,7 @@ function DatePickerRangeDemo() {
       className="w-full max-w-md"
     >
       <DatePickerField triggerLabel="Open range calendar" />
-      <DatePickerContent
-        align="center"
-        size="sm"
-        aria-labelledby={titleId}
-        aria-describedby={descriptionId}
-      >
+      <DatePickerContent align="center" aria-labelledby={titleId} aria-describedby={descriptionId}>
         <DatePickerHeader>
           <DatePickerTitle id={titleId}>
             <DvCalendar aria-hidden="true" className="size-4 text-muted-foreground" />
@@ -84,8 +79,8 @@ function DatePickerRangeDemo() {
         </DatePickerLayout>
         <DatePickerFooter>
           <div className="grid min-w-0 flex-1 grid-cols-2 gap-2">
-            <DatePickerInput size="sm" aria-label="Start date" placeholder="dd/mm/yyyy" />
-            <DatePickerInput size="sm" end aria-label="End date" placeholder="dd/mm/yyyy" />
+            <DatePickerInput aria-label="Start date" placeholder="dd/mm/yyyy" />
+            <DatePickerInput end aria-label="End date" placeholder="dd/mm/yyyy" />
           </div>
           <DatePickerClear size="sm" variant="ghost">
             Clear

@@ -1,13 +1,16 @@
 'use client';
 
+import { TimeInput } from '@ui-sdk/react/time-input';
+import { Calendar } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
 import {
   DatePicker,
   DatePickerContent,
-  DatePickerField,
-  TimeInput,
+  DatePickerInput,
+  DatePickerTrigger,
 } from '@/components/library/date-picker';
+import { InputGroup, InputGroupItem } from '@/components/library/input-group';
 
 function DatePickerTimeDemo() {
   const [summary, setSummary] = useState('');
@@ -23,19 +26,26 @@ function DatePickerTimeDemo() {
       }}
     >
       <DatePicker name="date" defaultValue="2026-11-16" required>
-        <DatePickerField
-          startLabel="Meeting date"
-          triggerLabel="Open meeting calendar"
-          timeInput={
+        <InputGroup className="w-fit max-w-full">
+          <InputGroupItem>
+            <DatePickerInput aria-label="Meeting date" className="rounded-e-none border-e-0" />
+          </InputGroupItem>
+          <InputGroupItem>
             <TimeInput
               aria-label="Meeting time"
               name="time"
               defaultValue="09:30"
               hourCycle={12}
               required
+              className="flex h-10 items-center border border-e-0 border-input bg-card px-3 text-sm"
             />
-          }
-        />
+          </InputGroupItem>
+          <InputGroupItem>
+            <DatePickerTrigger aria-label="Open meeting calendar" variant="secondary">
+              <Calendar aria-hidden="true" />
+            </DatePickerTrigger>
+          </InputGroupItem>
+        </InputGroup>
         <DatePickerContent />
       </DatePicker>
       <div className="flex gap-2">

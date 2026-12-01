@@ -13,7 +13,6 @@ export function BadgeAppearanceDemo() {
                 key={status}
                 status={status}
                 variant={variant}
-                animated={status === 'progress'}
               />
             ))}
           </div>

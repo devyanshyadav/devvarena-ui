@@ -20,7 +20,7 @@ function DialogSizesDemo() {
 
   return (
     <ExampleSizeLayout label="Dialog size" size={size} onSizeChange={setSize}>
-      <Dialog size={fullscreen ? 'fullscreen' : size}>
+      <Dialog fullscreen={fullscreen}>
         <div className="flex flex-wrap justify-center gap-2">
           <DialogTrigger size={size} onClick={() => setFullscreen(false)}>
             Open preview

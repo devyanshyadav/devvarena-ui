@@ -12,13 +12,11 @@ import { PopoverDraftComposerDemo } from '@/components/library/popover/examples/
 import { PopoverAnchorDemo, PopoverEditorDemo } from '@/components/library/popover/examples/interaction-demo';
 import { PopoverPlacementDemo } from '@/components/library/popover/examples/placement-demo';
 import { PopoverProfileCardDemo } from '@/components/library/popover/examples/profile-card';
-import { PopoverSizesDemo } from '@/components/library/popover/examples/sizes';
 import { PopoverSupportDemo } from '@/components/library/popover/examples/support-demo';
 import { PopoverTeamRolesDemo } from '@/components/library/popover/examples/team-roles';
 
 <ExamplePreview name="Popover" installation={<ComponentSetup name="popover" />} examples={[
   { id: 'default', title: 'Default', description: 'Short help copy and a documentation link; click or keyboard.', preview: <PopoverDemo />, code: <ExampleSource file="src/components/library/popover/examples/demo.tsx" /> },
-  { id: 'sizes', title: 'Sizes', description: 'Compare trigger size, panel width, and the insets around each region.', preview: <PopoverSizesDemo />, code: <ExampleSource file="src/components/library/popover/examples/sizes.tsx" /> },
   { id: 'actions', title: 'Actions', description: 'Action list with sliding highlight; selection closes the panel.', preview: <PopoverActionsDemo />, code: <ExampleSource file="src/components/library/popover/examples/actions-demo.tsx" /> },
   { id: 'assistant', title: 'Prompt Chips', description: 'Compact prompt chips with local sample replies.', preview: <PopoverAssistantDemo />, code: <ExampleSource file="src/components/library/popover/examples/assistant-demo.tsx" /> },
   { id: 'support', title: 'Help Panel', description: 'Arrowless panel with header, body, and guide links.', preview: <PopoverSupportDemo />, code: <ExampleSource file="src/components/library/popover/examples/support-demo.tsx" /> },
@@ -43,9 +41,9 @@ Put `PopoverTrigger` and `PopoverContent` inside `Popover`. Use header, body, an
 
 | Part / Prop | Purpose |
 | --- | --- |
-| `Popover` | Root provider (`open`, `defaultOpen`, `onOpenChange`, `controller`, `modal`, hover delays, `dismissible`, `onDismissAttempt`, `onPayloadChange`, `size`: `xs` \| `sm` \| `md` \| `lg` (default `md`, inherited by trigger and content), `presentation`: `auto` \| `popover` \| `sheet`) |
-| `PopoverTrigger` | Button trigger styled via `buttonVariants({ variant, size })` (defaults to `variant="secondary"`, inherits `size` from `Popover`) |
-| `PopoverContent` | Top-layer popup/sheet (`size`: inherits `Popover` `size`, scales width, inherited text, and region insets, `arrow` default `false`, `mobileTitle`, `mobileCloseLabel`, `side`, `sideOffset`, `align`, `alignOffset`, `collisionPadding`, `initialFocus`, `finalFocus`, `anchor`, `container`, `keepMounted`) |
+| `Popover` | Root provider (`open`, `defaultOpen`, `onOpenChange`, `controller`, `modal`, hover delays, `dismissible`, `onDismissAttempt`, `onPayloadChange`, `presentation`: `auto` \| `popover` \| `sheet`) |
+| `PopoverTrigger` | Button trigger styled via `buttonVariants({ variant, size })` (defaults to `variant="secondary"`, `size="md"`) |
+| `PopoverContent` | Top-layer popup/sheet (`arrow` default `false`, `mobileTitle`, `mobileCloseLabel`, `side`, `sideOffset`, `align`, `alignOffset`, `collisionPadding`, `initialFocus`, `finalFocus`, `anchor`, `container`, `keepMounted`) |
 | `PopoverHeader`, `PopoverTitle`, `PopoverDescription`, `PopoverBody`, `PopoverFooter`, `PopoverClose` | Structured header (`separator` default `false`), accessible name/description, scrollable body, footer (`separator` default `true`), and dismiss button |
 | `PopoverArrow` | Curved pointer SVG (pass `arrow` on `PopoverContent` or compose manually; automatically hidden in `sheet` presentation) |
 | `PopoverList`, `PopoverAction`, `PopoverShortcut` | Action list with `slidingHighlight` (default `true`), native button rows, and keycap hints |

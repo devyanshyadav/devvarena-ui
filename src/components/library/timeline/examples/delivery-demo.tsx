@@ -27,7 +27,7 @@ export function TimelineDeliveryDemo() {
           </TimelineSurfaceTitle>
           <TimelineSurfaceDescription>Shipment ST–2048 · Expected today</TimelineSurfaceDescription>
         </div>
-        <Badge status="progress" size="sm" animated>
+        <Badge status="progress" size="sm">
           In transit
         </Badge>
       </TimelineHeader>

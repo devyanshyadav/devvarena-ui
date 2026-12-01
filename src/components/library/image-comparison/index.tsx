@@ -1,39 +1,24 @@
 'use client';
 
 import { Slider, SliderControl, SliderThumb, SliderTrack } from '@ui-sdk/react/slider';
-import { cva } from 'class-variance-authority';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { ComponentProps, CSSProperties, PointerEvent, ReactNode } from 'react';
-import { partClass, type StandardControlSize } from '@/lib/devvarena-ui';
+import { partClass } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
-const imageComparisonSizes = cva(
-  'group/comparison w-full min-w-0 rounded-lg border border-border bg-muted text-foreground shadow-sm data-disabled:opacity-50',
-  {
-    variants: {
-      size: {
-        xs: 'max-w-xs',
-        sm: 'max-w-sm',
-        md: 'max-w-xl',
-        lg: 'max-w-3xl',
-      } satisfies Record<StandardControlSize, string>,
-    },
-  },
-);
+const imageComparisonBase =
+  'group/comparison w-full max-w-xl min-w-0 rounded-lg border border-border bg-muted text-foreground shadow-sm data-disabled:opacity-50';
 
 type ImageComparisonProps = Omit<
   ComponentProps<typeof Slider<number>>,
   'min' | 'max' | 'orientation' | 'minStepsBetweenThumbs'
-> & {
-  size?: StandardControlSize;
-};
+>;
 
 function formatComparison(value: number) {
   return `${value} percent before, ${100 - value} percent after`;
 }
 
 function ImageComparison({
-  size,
   className,
   style,
   defaultValue = 50,
@@ -48,8 +33,7 @@ function ImageComparison({
       max={100}
       orientation="horizontal"
       format={format}
-      data-size={size}
-      className={partClass(imageComparisonSizes({ size }), className)}
+      className={partClass(imageComparisonBase, className)}
       style={(state) =>
         ({
           '--comparison-position': `${state.value}%`,

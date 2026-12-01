@@ -1,23 +1,9 @@
-import { cva } from 'class-variance-authority';
 import { ChevronDown } from 'lucide-react';
 import type { ComponentProps, CSSProperties } from 'react';
-import type { StandardControlSize } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
-const walletCardSizes = cva(
-  'group/wallet relative isolate m-0 grid max-w-full has-[[data-slot=wallet-card-stack]]:grid-rows-[var(--wallet-stack-height)_auto] text-foreground [--wallet-stack-height:4.25rem] has-[[data-slot=wallet-card-account]]:[--wallet-stack-height:5.75rem] has-[[data-slot=wallet-card-account]:nth-child(2)]:[--wallet-stack-height:8.25rem]',
-  {
-    variants: {
-      size: {
-        xs: 'w-60',
-        sm: 'w-64',
-        md: 'w-72',
-        lg: 'w-80',
-      } satisfies Record<StandardControlSize, string>,
-    },
-    defaultVariants: { size: 'md' },
-  },
-);
+const walletCardBase =
+  'group/wallet relative isolate m-0 grid w-72 max-w-full has-[[data-slot=wallet-card-stack]]:grid-rows-[var(--wallet-stack-height)_auto] text-foreground [--wallet-stack-height:4.25rem] has-[[data-slot=wallet-card-account]]:[--wallet-stack-height:5.75rem] has-[[data-slot=wallet-card-account]:nth-child(2)]:[--wallet-stack-height:8.25rem]';
 
 const leatherGrain = `url("data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".24 .32" numOctaves="4" stitchTiles="stitch" result="noise"/><feDiffuseLighting in="noise" lighting-color="white" surfaceScale="1.8" diffuseConstant=".75"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting></filter><path fill="#808080" filter="url(#grain)" d="M0 0h160v160H0z"/></svg>',
@@ -28,7 +14,6 @@ const pocketLipMask = `url("data:image/svg+xml,${encodeURIComponent(
 )}"), linear-gradient(#000, #000)`;
 
 type WalletCardProps = ComponentProps<'figure'> & {
-  size?: StandardControlSize;
   motion?: 'auto' | 'none';
   material?: 'leather' | 'flat';
   variant?: 'solid' | 'outline';
@@ -36,7 +21,6 @@ type WalletCardProps = ComponentProps<'figure'> & {
 
 /** Native display composition; root settings flow through CSS, not React context. */
 function WalletCard({
-  size = 'md',
   motion = 'auto',
   material = 'leather',
   variant = 'solid',
@@ -48,7 +32,6 @@ function WalletCard({
     <figure
       {...props}
       data-slot="wallet-card"
-      data-size={size}
       data-variant={variant}
       data-motion={motion}
       data-material={material}
@@ -72,7 +55,7 @@ function WalletCard({
           ...style,
         } as CSSProperties
       }
-      className={cn(walletCardSizes({ size }), className)}
+      className={cn(walletCardBase, className)}
     />
   );
 }

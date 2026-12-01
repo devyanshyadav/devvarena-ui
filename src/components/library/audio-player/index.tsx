@@ -7,7 +7,6 @@ import {
   SliderThumb,
   SliderTrack,
 } from '@ui-sdk/react/slider';
-import { cva } from 'class-variance-authority';
 import {
   ChevronDown,
   ChevronUp,
@@ -60,11 +59,9 @@ import {
   concentricRadius,
   controlTextSizes,
   focusRing,
-  type StandardControlSize,
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
-  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -84,20 +81,7 @@ import {
   seekBounds,
 } from './engine';
 
-const audioPlayerSizes = cva(
-  `flex w-full min-w-0 flex-col rounded-lg border border-border bg-card text-card-foreground shadow-sm ${surfacePadding}`,
-  {
-    variants: {
-      size: {
-        xs: `${controlTextSizes.xs} gap-3 ${surfacePaddings.xs} [--audio-waveform-height:1.75rem]`,
-        sm: `${controlTextSizes.sm} gap-4 ${surfacePaddings.sm} [--audio-waveform-height:2.25rem]`,
-        md: `${controlTextSizes.md} gap-6 ${surfacePaddings.md} [--audio-waveform-height:2.75rem]`,
-        lg: `${controlTextSizes.lg} gap-7 ${surfacePaddings.lg} [--audio-waveform-height:3.25rem]`,
-      } satisfies Record<StandardControlSize, string>,
-    },
-    defaultVariants: { size: 'md' },
-  },
-);
+const audioPlayerSurface = `flex w-full min-w-0 flex-col gap-6 rounded-lg border border-border bg-card text-card-foreground shadow-sm ${surfacePadding} ${controlTextSizes.md} [--audio-waveform-height:2.75rem]`;
 
 type AudioContextValue = MediaState & {
   src: string;
@@ -143,7 +127,6 @@ function useAudioPlayerProgress() {
 
 type AudioPlayerProps = ComponentProps<'section'> & {
   src: string;
-  size?: StandardControlSize;
   /** Remove only the root surface styling; compose any UI with the public hooks. */
   unstyled?: boolean;
   defaultVolume?: number;
@@ -154,7 +137,6 @@ type AudioPlayerProps = ComponentProps<'section'> & {
 
 function AudioPlayer({
   src,
-  size = 'md',
   audioProps,
   mediaRef,
   unstyled = false,
@@ -458,9 +440,8 @@ function AudioPlayer({
             <section
               {...props}
               data-slot="audio-player"
-              data-size={size}
               data-state={status}
-              className={cn(!unstyled && audioPlayerSizes({ size }), className)}
+              className={cn(!unstyled && audioPlayerSurface, className)}
             >
               <audio
                 {...audioProps}

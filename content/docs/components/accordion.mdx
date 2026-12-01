@@ -40,11 +40,11 @@ An accordion groups related content into sections people can open and close. Use
 
 | Part | Options |
 | --- | --- |
-| Root appearance | `size` accepts `xs`, `sm`, `md` (default), and `lg`. `variant` accepts `flush`, `outline`, `pill`, and `grouped`. `orientation` accepts `vertical` (default) and `horizontal`. `slidingHighlight` defaults to `true` (`false` falls back to `hover:bg-accent/60`). |
+| Root appearance | `variant` accepts `flush`, `outline`, `pill`, and `grouped`. `orientation` accepts `vertical` (default) and `horizontal`. `slidingHighlight` defaults to `true` (`false` falls back to `hover:bg-accent/60`). |
 | Root expansion | Use `defaultValue` for the initial open items or `value` with `onValueChange(values, details)` for controlled state. Both values are arrays, including in single-item mode. Set `multiple` for independent sections or `collapsible={false}` to keep a single section open. |
 | Root lifecycle | `disabled`, `keepMounted`, `hiddenUntilFound`, `controller`, and `debug` are forwarded to UI SDK. |
 | Item | `value` identifies the section. `disabled` prevents toggling. `onOpenChange(open, details)` runs before the root callback and supports `details.cancel()`. `onOpenChangeComplete(open)` runs after the transition. |
-| Trigger | `size` overrides the root size. `leadingIcon` adds a size-matched icon tile. `icon` replaces the trailing chevron, and `icon={null}` hides it. `disabled` applies to this trigger. |
+| Trigger | `icon` replaces the trailing chevron, and `icon={null}` hides it. `disabled` applies to this trigger. |
 | Panel | `keepMounted` and `hiddenUntilFound` override the corresponding root settings. Horizontal panels include `scroll-fade` and thin scrollbars. |
 | Rendering | UI SDK parts accept `render` and state-based `className`. Set the element and pass content as children of the wrapper part to retain its layout. |
 
@@ -52,7 +52,7 @@ Create a controller with `createAccordionController()` for programmatic opening,
 
 ## Theming, Layout & Responsiveness
 
-Accordion uses the library’s semantic theme colors, radius, `Separator`, and shared surface spacing (`--surface-padding` scales with `size` so trigger and panel text align across all four variants and sizes). Use `data-size`, `data-variant`, `data-orientation`, and the SDK’s `data-slot` attributes for styling overrides. The root fills its container and long trigger text wraps. Horizontal mode uses numbered or icon rails with scrollable panels and exposes `--accordion-rail-width` for adjustments.
+Accordion uses the library’s semantic theme colors, radius, `Separator`, and shared surface spacing (`surfacePadding` so trigger and panel text align across all four variants). Use `data-variant`, `data-orientation`, and the SDK’s `data-slot` attributes for styling overrides. The root fills its container and long trigger text wraps. Horizontal mode uses numbered or icon rails with scrollable panels and exposes `--accordion-rail-width` for adjustments.
 
 ## Motion & Accessibility
 

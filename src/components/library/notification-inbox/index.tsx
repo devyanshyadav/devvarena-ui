@@ -22,12 +22,10 @@ import {
   controlHeights,
   controlTextSizes,
   partClass,
-  type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
-  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -48,19 +46,6 @@ const inboxItemVariants = cva(`relative grid min-w-0 grid-rows-[1fr] gap-3 ${con
   },
   defaultVariants: { size: 'md' },
 });
-
-const inboxSurfaceSizes = cva(null, {
-  variants: {
-    size: {
-      xs: `max-w-xs ${surfacePaddings.xs}`,
-      sm: `max-w-sm ${surfacePaddings.sm}`,
-      md: 'max-w-md',
-      lg: `max-w-lg ${surfacePaddings.lg}`,
-    } satisfies Record<StandardControlSize, string>,
-  },
-});
-
-const InboxSizeContext = createContext<StandardControlSize>('md');
 
 const CARET_ICON = (
   <ChevronLeft
@@ -84,23 +69,19 @@ function SwipeActions({
 }
 const SwipeListScope = createContext(false);
 
-type NotificationInboxProps = ComponentProps<'section'> & { size?: StandardControlSize };
+type NotificationInboxProps = ComponentProps<'section'>;
 
-function NotificationInbox({ size = 'md', className, ...props }: NotificationInboxProps) {
+function NotificationInbox({ className, ...props }: NotificationInboxProps) {
   return (
-    <InboxSizeContext value={size}>
-      <section
-        {...props}
-        data-slot="notification-inbox"
-        data-size={size}
-        className={cn(
-          'relative isolate flex w-full min-w-0 flex-col rounded-lg border border-border bg-popover text-card-foreground shadow-sm',
-          surfacePadding,
-          inboxSurfaceSizes({ size }),
-          className,
-        )}
-      />
-    </InboxSizeContext>
+    <section
+      {...props}
+      data-slot="notification-inbox"
+      className={cn(
+        'relative isolate flex w-full max-w-md min-w-0 flex-col rounded-lg border border-border bg-popover text-card-foreground shadow-sm',
+        surfacePadding,
+        className,
+      )}
+    />
   );
 }
 
@@ -110,7 +91,7 @@ function NotificationInboxHeader({
   children,
   ...props
 }: ComponentProps<'div'> & { separator?: boolean }) {
-  const size = useContext(InboxSizeContext);
+  const size = 'md' as const;
   return (
     <div
       {...props}
@@ -130,7 +111,7 @@ function NotificationInboxHeader({
 }
 
 function NotificationInboxTitle({ className, ...props }: ComponentProps<'h2'>) {
-  const size = useContext(InboxSizeContext);
+  const size = 'md' as const;
   return (
     <h2
       {...props}
@@ -156,7 +137,7 @@ function NotificationInboxItem({
   actionsLabel?: string;
 }) {
   const hasSwipe = Boolean(swipeActions);
-  const size = useContext(InboxSizeContext);
+  const size = 'md' as const;
   return (
     <li
       {...props}
@@ -185,7 +166,7 @@ function NotificationInboxItem({
 }
 
 function NotificationInboxAvatar({ className, ...props }: ComponentProps<'span'>) {
-  const size = useContext(InboxSizeContext);
+  const size = 'md' as const;
   return (
     <span
       {...props}
@@ -232,7 +213,7 @@ function NotificationInboxActions({ className, ...props }: ComponentProps<'div'>
 }
 
 function NotificationInboxEmpty({ className, ...props }: ComponentProps<'div'>) {
-  const size = useContext(InboxSizeContext);
+  const size = 'md' as const;
   return (
     <div
       {...props}
@@ -253,7 +234,7 @@ function NotificationInboxFooter({
   children,
   ...props
 }: ComponentProps<'div'> & { separator?: boolean }) {
-  const size = useContext(InboxSizeContext);
+  const size = 'md' as const;
   return (
     <div
       {...props}
@@ -278,12 +259,12 @@ function NotificationInboxTabs<Value extends string>({ className, ...props }: Ta
 }
 
 function NotificationInboxViewport({ className, ...props }: ComponentProps<typeof TabsViewport>) {
-  const size = useContext(InboxSizeContext);
+  const size = 'md' as const;
   return <TabsViewport {...props} data-size={size} className={cn('min-h-0 min-w-0', className)} />;
 }
 
 function NotificationInboxTabList({ className, ...props }: Omit<TabsListProps, 'variant'>) {
-  const size = useContext(InboxSizeContext);
+  const size = 'md' as const;
   return (
     <TabsList
       {...props}

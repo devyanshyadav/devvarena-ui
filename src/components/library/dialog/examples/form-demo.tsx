@@ -82,7 +82,6 @@ function DialogFormDemo() {
                 id={`${fieldId}-1`}
                 name="token_label"
                 placeholder="e.g. GitHub Actions CI"
-                description="A recognisable identifier for your team's access audit logs."
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
@@ -94,7 +93,6 @@ function DialogFormDemo() {
                 id={`${fieldId}-2`}
                 name="expiry"
                 placeholder="90 days (recommended)"
-                description="Tokens automatically revoke after the configured window."
                 value={expiry}
                 onChange={(event) => setExpiry(event.target.value)}
               />

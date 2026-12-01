@@ -71,7 +71,6 @@ function PopoverDraftComposerDemo() {
         </Select>
 
         <Popover
-          size="sm"
           open={open}
           modal={modal}
           dismissible={!hasDraft}

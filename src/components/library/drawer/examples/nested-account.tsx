@@ -95,7 +95,7 @@ function DrawerNestedAccountDemo() {
                 Change password
               </DrawerTrigger>
               <DrawerBackdrop />
-              <DrawerContent size="sm">
+              <DrawerContent className="max-w-sm">
                 <DrawerHandle aria-label="Drag password drawer" />
                 <DrawerHeader separator>
                   <DrawerTitle>Change password</DrawerTitle>

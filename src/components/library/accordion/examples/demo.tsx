@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import {
   Accordion,
   AccordionHeader,
@@ -9,8 +8,6 @@ import {
   AccordionTrigger,
 } from '@/components/library/accordion';
 import { DvClock, DvGlobe, DvPackage } from '@/components/library/dv-icons';
-import { ExampleSizeLayout } from '@/components/preview/example-size-picker';
-import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 const faqs = [
   {
@@ -37,27 +34,27 @@ const faqs = [
 ] as const;
 
 function AccordionDemo() {
-  const [size, setSize] = useState<StandardControlSize>('md');
-
   return (
-    <ExampleSizeLayout label="Accordion size" size={size} onSizeChange={setSize}>
-      <Accordion
-        aria-label="Shipping and returns"
-        size={size}
-        variant="outline"
-        defaultValue={['delivery']}
-        className="max-w-lg"
-      >
-        {faqs.map(({ value, icon: Icon, question, answer }) => (
-          <AccordionItem key={value} value={value}>
-            <AccordionHeader>
-              <AccordionTrigger leadingIcon={<Icon />}>{question}</AccordionTrigger>
-            </AccordionHeader>
-            <AccordionPanel>{answer}</AccordionPanel>
-          </AccordionItem>
-        ))}
-      </Accordion>
-    </ExampleSizeLayout>
+    <Accordion
+      aria-label="Shipping and returns"
+      variant="outline"
+      defaultValue={['delivery']}
+      className="max-w-lg"
+    >
+      {faqs.map(({ value, icon: Icon, question, answer }) => (
+        <AccordionItem key={value} value={value}>
+          <AccordionHeader>
+            <AccordionTrigger>
+              <span className="flex items-center gap-3">
+                <Icon className="size-4 shrink-0 text-muted-foreground" />
+                <span>{question}</span>
+              </span>
+            </AccordionTrigger>
+          </AccordionHeader>
+          <AccordionPanel>{answer}</AccordionPanel>
+        </AccordionItem>
+      ))}
+    </Accordion>
   );
 }
 

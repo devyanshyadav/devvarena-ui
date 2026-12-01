@@ -9,11 +9,8 @@ import { ListDemo } from '@/components/library/list/examples/demo';
 import { ListInteractiveDemo } from '@/components/library/list/examples/interactive-demo';
 import { ListVariantsDemo } from '@/components/library/list/examples/variants-demo';
 
-import { ListSizesDemo } from '@/components/library/list/examples/sizes';
-
 <ExamplePreview name="List" installation={<ComponentSetup name="list" />} examples={[
   { id: 'default', title: 'Default', description: 'Card-styled infrastructure list with media icons, status badges, Separator dividers, and footer.', preview: <ListDemo />, code: <ExampleSource file="src/components/library/list/examples/demo.tsx" /> },
-  { id: 'sizes', title: 'Sizes', description: 'Resize the same list surface and its inset.', preview: <ListSizesDemo />, code: <ExampleSource file="src/components/library/list/examples/sizes.tsx" /> },
   { id: 'variants', title: 'Variants & Empty State', description: 'Inset metadata surface and empty-state composition.', preview: <ListVariantsDemo />, code: <ExampleSource file="src/components/library/list/examples/variants-demo.tsx" /> },
   { id: 'interactive', title: 'Interactive & Highlight', description: 'Keyboard-accessible action rows with sliding pointer/focus highlight and section separators.', preview: <ListInteractiveDemo />, code: <ExampleSource file="src/components/library/list/examples/interactive-demo.tsx" /> },
 ]}>
@@ -45,7 +42,7 @@ A list groups related items into easy-to-scan rows. Each row can include a label
 
 ## API & Props
 
-Use `size` (`xs`, `sm`, `md` or `lg`) on card and inset lists to scale width and region insets. Plain lists fill the parent width.
+Use `variant` (`card`, `inset`, or `plain`) to style the list surface. `card` and `inset` default to `max-w-lg`; plain lists fill the parent width.
 
 | Part | Prop | Type / Default | Purpose |
 | --- | --- | --- | --- |

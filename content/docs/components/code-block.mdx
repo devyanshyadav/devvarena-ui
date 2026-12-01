@@ -46,7 +46,7 @@ A code block displays source code in a readable format. It can show a filename, 
 
 | Prop | Purpose |
 | --- | --- |
-| `CodeBlock.size` | `xs`, `sm`, `md` (default), or `lg`. Scales header, disclosure, and code typography. |
+| `CodeBlock` | Root `<figure>` surface with `surfacePadding` and border/card styling. |
 | `CodeBlockContent.code / language` | Source string and Shiki language (`text` skips highlighter). |
 | `CodeBlockContent.themes` | `{ light, dark }` Shiki theme names. |
 | `CodeBlockContent.lineNumbers / startLine / highlightedLines` | Line gutter display and highlighted line numbers. |
@@ -81,7 +81,7 @@ Install this component using the command in the **Install** tab. Read this Info 
 
 Use CodeBlockContent for displayed source and the header parts for file labels or copy actions. Pass the same source to the renderer and copy button. Keep editing, language selection, or execution in separate controls.
 
-Pass `language` and `code` to `CodeBlockContent` (and the same `code` string to `CodeBlockCopyButton`), set `size` (`xs` | `sm` | `md` | `lg`) on `CodeBlock`, and only enable `animate` when morphing between code steps so `@shikijs/magic-move` stays lazy-loaded. Use `CodeBlockDisclosure` (backed by `Collapsible`) for optional code output.
+Pass `language` and `code` to `CodeBlockContent` (and the same `code` string to `CodeBlockCopyButton`), and only enable `animate` when morphing between code steps so `@shikijs/magic-move` stays lazy-loaded. Use `CodeBlockDisclosure` (backed by `Collapsible`) for optional code output.
 
 Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options.
 

@@ -9,7 +9,6 @@ import {
   TimelineTime as SDKTimelineTime,
   TimelineTitle as SDKTimelineTitle,
 } from '@ui-sdk/react/timeline';
-import { cva } from 'class-variance-authority';
 import { ChevronDown } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { Button } from '@/components/library/button';
@@ -17,43 +16,26 @@ import { Separator } from '@/components/library/separator';
 import {
   focusRing,
   partClass,
-  type StandardControlSize,
   surfaceBodyPadding,
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
-  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
-const timelineSurfaceSizes = cva(
-  'flex min-w-0 w-full flex-col gap-2 rounded-lg border border-border bg-card text-card-foreground shadow-sm [--timeline-marker:2rem] [--timeline-gap:0.75rem] [--timeline-row-gap:1.5rem] [--timeline-icon:1rem] [--timeline-text:0.875rem] [--timeline-card-padding:0.75rem] md:[--timeline-card-padding:1rem]',
-  {
-    variants: {
-      size: {
-        xs: `${surfacePaddings.xs}`,
-        sm: `${surfacePaddings.sm}`,
-        md: '',
-        lg: `${surfacePaddings.lg}`,
-      } satisfies Record<StandardControlSize, string>,
-    },
-    defaultVariants: { size: 'md' },
-  },
-);
+const timelineSurfaceClass =
+  'flex min-w-0 w-full flex-col gap-2 rounded-lg border border-border bg-card text-card-foreground shadow-sm [--timeline-marker:2rem] [--timeline-gap:0.75rem] [--timeline-row-gap:1.5rem] [--timeline-icon:1rem] [--timeline-text:0.875rem] [--timeline-card-padding:0.75rem] md:[--timeline-card-padding:1rem]';
 
-type TimelineSurfaceProps = ComponentProps<'section'> & {
-  size?: StandardControlSize;
-};
+type TimelineSurfaceProps = ComponentProps<'section'>;
 
 /** A display surface; event data, grouping, fetching and actions stay consumer-owned. */
-function TimelineSurface({ className, size = 'md', ...props }: TimelineSurfaceProps) {
+function TimelineSurface({ className, ...props }: TimelineSurfaceProps) {
   return (
     <section
       {...props}
       data-slot="timeline-surface"
-      data-size={size}
-      className={cn(surfacePadding, timelineSurfaceSizes({ size }), className)}
+      className={cn(surfacePadding, timelineSurfaceClass, className)}
     />
   );
 }

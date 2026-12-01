@@ -76,20 +76,17 @@ function TokenInput({
 }
 
 type TokenInputEditorProps = ComponentProps<typeof SDKTokenInputEditor> &
-  VariantProps<typeof tokenInputEditorVariants> & {
+  Omit<VariantProps<typeof tokenInputEditorVariants>, 'size'> & {
     variant?: keyof typeof textFieldSurfaces;
-    size?: StandardControlSize;
   };
 
 function TokenInputEditor({
   variant = 'filled',
-  size,
   className,
   placeholder,
   ...props
 }: TokenInputEditorProps) {
-  const contextSize = useContext(TokenInputSizeContext);
-  const resolvedSize = size ?? contextSize;
+  const resolvedSize = useContext(TokenInputSizeContext);
 
   return (
     <SDKTokenInputEditor

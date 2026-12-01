@@ -17,7 +17,6 @@ export function InputDemo() {
           autoComplete="name"
           placeholder="Alex Morgan"
           icon={<DvUser />}
-          description="The name your teammates will see."
         />
       </div>
       <div className="relative grid w-full min-w-0 gap-2">

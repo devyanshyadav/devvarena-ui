@@ -48,7 +48,7 @@ function CommandDialogPaletteDemo() {
           <span className="flex-1 text-start font-normal">Search workspace…</span>
           <DialogShortcut className="ms-auto inline-flex min-h-6 min-w-6 items-center justify-center rounded-lg border border-border/60 bg-muted/60 px-1.5 font-sans text-xs text-muted-foreground" />
         </DialogTrigger>
-        <DialogContent size="md" showClose={false}>
+        <DialogContent showClose={false}>
           <DialogTitle className="sr-only">Workspace command palette</DialogTitle>
           <DialogBody className="p-2">
             <Command

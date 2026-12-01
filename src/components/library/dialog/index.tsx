@@ -22,7 +22,6 @@ import {
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
-  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -38,25 +37,22 @@ type DialogAnimation =
   | 'none';
 
 type DialogConfig = {
-  size: DialogSize;
+  fullscreen: boolean;
   animation: DialogAnimation;
 };
 
 const DialogConfigContext = createContext<DialogConfig>({
-  size: 'md',
+  fullscreen: false,
   animation: 'scale',
 });
 
 const dialogPopupVariants = cva(
-  'group/dialog not-prose relative isolate flex w-full flex-col rounded-lg border border-border bg-background text-foreground shadow-sm outline-none origin-center data-starting-style:will-change-[opacity,transform,filter] data-ending-style:will-change-[opacity,transform,filter] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:rounded-t-[inherit] before:bg-linear-to-r before:from-transparent before:via-white/25 before:to-transparent dark:before:via-white/12',
+  'group/dialog not-prose relative isolate flex w-full max-w-lg flex-col rounded-lg border border-border bg-background text-foreground shadow-sm outline-none origin-center data-starting-style:will-change-[opacity,transform,filter] data-ending-style:will-change-[opacity,transform,filter] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:rounded-t-[inherit] before:bg-linear-to-r before:from-transparent before:via-white/25 before:to-transparent dark:before:via-white/12',
   {
     variants: {
-      size: {
-        xs: `max-w-sm ${surfacePaddings.xs}`,
-        sm: `max-w-md ${surfacePaddings.sm}`,
-        md: 'max-w-lg',
-        lg: `max-w-2xl ${surfacePaddings.lg}`,
-        fullscreen: `max-w-none w-screen h-[100dvh] rounded-none border-0 p-1 md:p-2 ${surfacePaddings.xs} md:[--surface-padding:2rem] before:hidden`,
+      fullscreen: {
+        true: 'max-w-none w-screen h-[100dvh] rounded-none border-0 p-1 md:p-2 [--surface-padding:1.3rem] md:[--surface-padding:2rem] before:hidden',
+        false: '',
       },
       animation: {
         scale:
@@ -73,7 +69,7 @@ const dialogPopupVariants = cva(
       },
     },
     defaultVariants: {
-      size: 'md',
+      fullscreen: false,
       animation: 'scale',
     },
   },
@@ -81,17 +77,17 @@ const dialogPopupVariants = cva(
 
 type DialogProps = DialogOptions & {
   children?: ReactNode;
-  size?: DialogSize;
+  fullscreen?: boolean;
   animation?: DialogAnimation;
 };
 
 function Dialog({
-  size = 'md',
+  fullscreen = false,
   animation = 'scale',
   presentation = 'dialog',
   ...props
 }: DialogProps) {
-  const config = useMemo(() => ({ size, animation }), [size, animation]);
+  const config = useMemo(() => ({ fullscreen, animation }), [fullscreen, animation]);
   return (
     <DialogConfigContext value={config}>
       <SDKDialog {...props} presentation={presentation} />
@@ -117,7 +113,7 @@ function DialogBackdrop({ className, ...props }: ComponentProps<typeof SDKDialog
 }
 
 type DialogContentProps<Payload = unknown> = ComponentProps<typeof SDKDialogContent<Payload>> & {
-  size?: DialogSize;
+  fullscreen?: boolean;
   animation?: DialogAnimation;
   showClose?: boolean;
   closeLabel?: string;
@@ -126,33 +122,33 @@ type DialogContentProps<Payload = unknown> = ComponentProps<typeof SDKDialogCont
 function DialogContent<Payload = unknown>({
   showClose = true,
   closeLabel = 'Close dialog',
-  size,
+  fullscreen,
   animation,
   className,
   children,
   ...props
 }: DialogContentProps<Payload>) {
   const config = useContext(DialogConfigContext);
-  const effectiveSize = size ?? config.size;
+  const effectiveFullscreen = fullscreen ?? config.fullscreen;
   const effectiveAnimation = animation ?? config.animation;
   return (
     <SDKDialogContent
       {...props}
       data-show-close={showClose ? '' : undefined}
-      data-size={effectiveSize}
+      data-fullscreen={effectiveFullscreen ? '' : undefined}
       data-animation={effectiveAnimation}
       className={(state) =>
         cn(
           surfacePadding,
           dialogPopupVariants({
-            size: effectiveSize,
+            fullscreen: effectiveFullscreen,
             animation: state.presentation === 'sheet' ? 'none' : effectiveAnimation,
           }),
           '[--sheet-backdrop:rgb(0_0_0/0.6)]',
           'data-[presentation=dialog]:fixed data-[presentation=dialog]:inset-0 data-[presentation=dialog]:m-auto data-[presentation=dialog]:overflow-y-auto',
           state.modal === true &&
             'data-[presentation=dialog]:backdrop:bg-black/60 data-[presentation=dialog]:backdrop:backdrop-blur-xs',
-          effectiveSize !== 'fullscreen' &&
+          !effectiveFullscreen &&
             'data-[presentation=dialog]:h-fit data-[presentation=dialog]:w-[calc(100%-2rem)] data-[presentation=dialog]:max-h-[calc(var(--visual-viewport-height,100dvh)-2rem)]',
           'data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:overflow-y-auto data-[presentation=sheet]:overscroll-contain data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:border-x-0 data-[presentation=sheet]:border-b-0 data-[presentation=sheet]:pb-[max(0.25rem,env(safe-area-inset-bottom))]',
           typeof className === 'function' ? className(state) : className,
@@ -204,7 +200,7 @@ function DialogTitle({ className, ...props }: ComponentProps<typeof SDKDialogTit
       {...props}
       data-slot="dialog-title"
       className={partClass(
-        'm-0 text-xl font-semibold leading-[1.25] tracking-tight text-foreground text-balance group-data-[size=sm]/dialog:text-lg',
+        'm-0 text-xl font-semibold leading-[1.25] tracking-tight text-foreground text-balance',
         className,
       )}
     />

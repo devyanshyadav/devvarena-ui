@@ -765,7 +765,7 @@ export function PreviewAgentButton({
                                         }
                                         aria-label={`Search choices for ${label ?? ref}`}
                                         placeholder="Search choices"
-                                        containerProps={{ className: 'min-w-0 flex-1' }}
+                                        className="min-w-0 flex-1"
                                       />
                                       <Button
                                         type="submit"

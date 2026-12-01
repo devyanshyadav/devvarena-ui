@@ -8,12 +8,10 @@ import { ExampleSource } from '@/components/preview/example-source';
 import { CollapsibleDemo } from '@/components/library/collapsible/examples/demo';
 import { CollapsibleChevronDemo } from '@/components/library/collapsible/examples/chevron';
 import { CollapsibleControlledDemo } from '@/components/library/collapsible/examples/controlled';
-import { CollapsibleSizesDemo } from '@/components/library/collapsible/examples/sizes';
 import { CollapsibleStatesDemo } from '@/components/library/collapsible/examples/states';
 
 <ExamplePreview name="Collapsible" installation={<ComponentSetup name="collapsible" />} examples={[
   { id: 'demo', title: 'Order details', description: 'Open and close a single section with the full trigger.', preview: <CollapsibleDemo />, code: <ExampleSource file="src/components/library/collapsible/examples/demo.tsx" /> },
-  { id: 'sizes', title: 'Sizes', description: 'Four control densities from xs to lg.', preview: <CollapsibleSizesDemo />, code: <ExampleSource file="src/components/library/collapsible/examples/sizes.tsx" /> },
   { id: 'chevron', title: 'Chevron only', description: 'Keep the heading static and open the panel from its chevron.', preview: <CollapsibleChevronDemo />, code: <ExampleSource file="src/components/library/collapsible/examples/chevron.tsx" /> },
   { id: 'controlled', title: 'Controlled and persistent', description: 'Control visibility and keep a draft mounted while the panel is closed.', preview: <CollapsibleControlledDemo />, code: <ExampleSource file="src/components/library/collapsible/examples/controlled.tsx" /> },
   { id: 'states', title: 'Find in page and disabled', description: 'Reveal an answer with browser Find, or show an unavailable disclosure.', preview: <CollapsibleStatesDemo />, code: <ExampleSource file="src/components/library/collapsible/examples/states.tsx" /> },
@@ -43,8 +41,8 @@ Place the trigger and panel inside the same root. The trigger can fill the row o
 | `onOpenChangeComplete` | Runs after the opening or closing transition completes. |
 | `disabled` | Prevents user activation. The trigger remains focusable and announces its disabled state. |
 | `controller` | Use `createCollapsibleController()` to open, close, toggle, or focus from app code. |
-| `Collapsible.variant / size` | Root surface `plain` or `card`. Sizes are `xs`, `sm`, `md` (default), and `lg`. |
-| `CollapsibleTrigger.size` | Overrides the size inherited from the root. |
+| `Collapsible.variant` | Root surface `plain` or `card`. |
+| `CollapsibleTrigger` | Optional `icon` prop; renders as a square icon-only trigger when `children` is omitted. |
 | `CollapsibleTrigger.icon / iconOnly` | Replace or hide the default chevron, or use a compact icon-only trigger. |
 | `CollapsiblePanel.keepMounted` | Preserve the content and its local state while closed. |
 | `CollapsiblePanel.hiddenUntilFound` | Allow supported browsers to find and reveal closed content. |
@@ -57,7 +55,7 @@ Use `defaultOpen` for local disclosure state, or pass `open` and update it from 
 
 Plain disclosures inherit the surrounding surface. The card variant uses card, border, and foreground theme tokens. Parts expose SDK open, closed, and disabled state attributes.
 
-The full trigger fills the available width and can wrap. The icon-only trigger uses the same shared size scale in a square.
+The full trigger fills the available width and can wrap. The icon-only trigger renders as a square control.
 
 ## Motion & Accessibility
 

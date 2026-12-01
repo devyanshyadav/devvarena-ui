@@ -13,12 +13,10 @@ import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
   concentricRadius,
   partClass,
-  type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
   surfaceFooterRadius,
   surfaceHeaderRadius,
   surfacePadding,
-  surfacePaddings,
   surfaceRegionInset,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -27,40 +25,32 @@ const listVariants = cva('group/list relative isolate flex w-full min-w-0 flex-c
   variants: {
     variant: {
       card: cn(
-        'gap-3.5 rounded-lg border border-border bg-card text-card-foreground shadow-sm',
+        'max-w-lg gap-3.5 rounded-lg border border-border bg-card text-card-foreground shadow-sm',
         surfacePadding,
       ),
-      inset: `gap-3 rounded-lg border border-border/70 bg-muted/35 p-1 md:p-1.5 md:[--concentric-inset:0.375rem] text-foreground ${surfacePaddings.xs} md:${surfacePaddings.sm}`,
-      plain: `gap-3 p-0 text-foreground ${surfacePaddings.xs}`,
-    },
-    size: {
-      xs: `max-w-xs ${surfacePaddings.xs}`,
-      sm: `max-w-sm ${surfacePaddings.sm}`,
-      md: 'max-w-lg',
-      lg: `max-w-2xl ${surfacePaddings.lg}`,
+      inset:
+        'max-w-lg gap-3 rounded-lg border border-border/70 bg-muted/35 p-1 md:p-1.5 md:[--concentric-inset:0.375rem] text-foreground [--surface-padding:1.3rem] md:[--surface-padding:1.35rem]',
+      plain: 'gap-3 p-0 text-foreground [--surface-padding:1.3rem]',
     },
   },
   defaultVariants: {
     variant: 'card',
-    size: 'md',
   },
 });
 
-type ListProps = ComponentProps<'section'> &
-  Omit<VariantProps<typeof listVariants>, 'size'> & { size?: StandardControlSize };
+type ListProps = ComponentProps<'section'> & VariantProps<typeof listVariants>;
 
 /**
  * Compound list surface with aligned header/footer regions, shared `Separator`
  * row dividers, and zero-rerender sliding highlight via `useSlidingHighlight`.
  */
-function List({ variant = 'card', size = 'md', className, ...props }: ListProps) {
+function List({ variant = 'card', className, ...props }: ListProps) {
   return (
     <section
       {...props}
       data-slot="list"
       data-variant={variant}
-      data-size={size}
-      className={cn(listVariants({ variant, size: variant === 'plain' ? null : size }), className)}
+      className={cn(listVariants({ variant }), className)}
     />
   );
 }

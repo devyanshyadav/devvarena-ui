@@ -1,26 +1,11 @@
-import { cva } from 'class-variance-authority';
 import JsBarcode from 'jsbarcode';
 import type { ComponentProps, CSSProperties } from 'react';
-import { controlTextSizes, type StandardControlSize } from '@/lib/devvarena-ui';
+import { controlTextSizes } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
-const ticketCardSizes = cva(
-  'group/ticket isolate w-full min-w-0 text-card-foreground drop-shadow-sm [--ticket-paper-grain:var(--ticket-paper-grain-light)] dark:[--ticket-paper-grain:var(--ticket-paper-grain-dark)]',
-  {
-    variants: {
-      size: {
-        xs: `max-w-xs ${controlTextSizes.xs}`,
-        sm: `max-w-xs ${controlTextSizes.sm}`,
-        md: `max-w-sm ${controlTextSizes.md}`,
-        lg: `max-w-md ${controlTextSizes.lg}`,
-      } satisfies Record<StandardControlSize, string>,
-    },
-    defaultVariants: { size: 'md' },
-  },
-);
+const ticketCardBase = `group/ticket isolate w-full max-w-sm min-w-0 ${controlTextSizes.md} text-card-foreground drop-shadow-sm [--ticket-paper-grain:var(--ticket-paper-grain-light)] dark:[--ticket-paper-grain:var(--ticket-paper-grain-dark)]`;
 
 type TicketCardProps = ComponentProps<'article'> & {
-  size?: StandardControlSize;
   texture?: 'paper' | 'none';
 };
 
@@ -37,18 +22,11 @@ const lightPaperGrain = createPaperGrain(0.18);
 const darkPaperGrain = createPaperGrain(0.09);
 
 /** Native, server-compatible root. Compose the receipt content directly. */
-function TicketCard({
-  size = 'md',
-  texture = 'paper',
-  className,
-  style,
-  ...props
-}: TicketCardProps) {
+function TicketCard({ texture = 'paper', className, style, ...props }: TicketCardProps) {
   return (
     <article
       {...props}
       data-slot="ticket-card"
-      data-size={size}
       data-texture={texture}
       style={
         {
@@ -57,7 +35,7 @@ function TicketCard({
           ...style,
         } as CSSProperties
       }
-      className={cn(ticketCardSizes({ size }), className)}
+      className={cn(ticketCardBase, className)}
     />
   );
 }

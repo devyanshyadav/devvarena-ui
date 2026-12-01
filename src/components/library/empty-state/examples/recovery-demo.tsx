@@ -69,7 +69,7 @@ export function EmptyStateRecoveryDemo() {
             {pending ? (
               <p className="m-0 text-xs text-muted-foreground">Checking your connection…</p>
             ) : result.error ? (
-              <Alert tone="error" variant="soft" size="sm" role="presentation">
+              <Alert tone="error" variant="soft" compact role="presentation">
                 <AlertIcon />
                 <AlertContent>
                   <AlertTitle>{result.error}</AlertTitle>
