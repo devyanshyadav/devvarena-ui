@@ -43,6 +43,7 @@ import {
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
 } from '@/lib/devvarena-ui';
+import { cn } from '@/lib/utils';
 
 const ComboboxSizeContext = createContext<StandardControlSize>('md');
 
@@ -136,24 +137,45 @@ function ComboboxSeparator({ className, ...props }: ComponentProps<typeof SDKCom
 }
 
 type ComboboxInputProps = Omit<ComponentProps<typeof SDKComboboxInput>, 'size'> &
-  Pick<InputProps, 'size' | 'variant'>;
+  Pick<InputProps, 'size' | 'variant' | 'icon' | 'iconPosition'>;
 
 function ComboboxInput({
   size: sizeProp,
   variant = 'filled',
+  icon,
+  iconPosition = 'start',
   className,
   ...props
 }: ComboboxInputProps) {
   const inheritedSize = useContext(ComboboxSizeContext);
   const inputSize = sizeProp ?? inheritedSize;
 
-  return (
+  const inputElement = (
     <SDKComboboxInput
       {...props}
+      data-icon-position={icon ? iconPosition : undefined}
       data-size={inputSize}
       data-variant={variant}
       className={partClass(inputVariants({ size: inputSize, variant }), className)}
     />
+  );
+
+  if (!icon) return inputElement;
+
+  return (
+    <div className="group/input relative w-full min-w-0">
+      {inputElement}
+      <span
+        aria-hidden="true"
+        data-icon-position={iconPosition}
+        className={cn(
+          'pointer-events-none absolute top-1/2 inline-flex size-4 -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors duration-200 data-[icon-position=start]:start-3 data-[icon-position=end]:end-3 group-has-[input:focus]/input:text-primary motion-reduce:transition-none [&>svg]:size-full',
+          props.disabled && 'opacity-50',
+        )}
+      >
+        {icon}
+      </span>
+    </div>
   );
 }
 

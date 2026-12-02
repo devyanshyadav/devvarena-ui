@@ -3,27 +3,21 @@
 import { Textarea as SDKTextarea } from '@ui-sdk/react/textarea';
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps, ReactNode } from 'react';
+import { textFieldSurfaces } from '@/components/library/input';
 import {
   controlMinHeights,
   controlTextSizes,
   focusRing,
-  getTextFieldIconPadding,
   partClass,
   type StandardControlSize,
-  textFieldLayout,
-  textFieldSurfaces,
-  textFieldUnderlineMotion,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const textareaVariants = cva(
-  `block w-full min-w-0 rounded-lg border py-2 shadow-sm [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] transition-[border-color,background-color,box-shadow,filter] duration-200 ${focusRing} disabled:cursor-not-allowed disabled:opacity-50 read-only:cursor-default motion-reduce:transition-none`,
+  `block w-full min-w-0 rounded-lg border py-2 shadow-sm [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] transition-[border-color,background-color,box-shadow,filter] duration-200 ${focusRing} data-[icon-position=start]:ps-9 data-[icon-position=end]:pe-9 disabled:cursor-not-allowed disabled:opacity-50 read-only:cursor-default motion-reduce:transition-none`,
   {
     variants: {
-      variant: {
-        ...textFieldSurfaces,
-        underline: `${textFieldSurfaces.underline} ${textFieldUnderlineMotion}`,
-      },
+      variant: textFieldSurfaces,
       size: {
         xs: `${controlMinHeights.xs} px-2 ${controlTextSizes.xs}`,
         sm: `${controlMinHeights.sm} px-2.5 ${controlTextSizes.sm}`,
@@ -63,9 +57,7 @@ function Textarea({
   ...props
 }: TextareaProps) {
   const invalid = Boolean(props['aria-invalid']) && props['aria-invalid'] !== 'false';
-  const underline = variant === 'underline';
   const resolvedSize: TextareaSize = size ?? 'md';
-  const paddingForIcon = icon ? getTextFieldIconPadding(iconPosition, underline) : undefined;
   return (
     <TextareaControlShell
       data-variant={variant}
@@ -85,23 +77,15 @@ function Textarea({
         className={partClass(
           textareaVariants({ variant, size: resolvedSize }),
           autoResize ? 'resize-none' : 'resize-y',
-          paddingForIcon,
           className,
         )}
       />
       {icon && (
         <span
           aria-hidden="true"
+          data-icon-position={iconPosition}
           className={cn(
-            'pointer-events-none absolute top-2.5 inline-flex items-center justify-center text-muted-foreground transition-colors duration-200 group-has-[textarea:focus]/field:text-primary group-data-invalid/field:text-destructive motion-reduce:transition-none [&>svg]:size-full',
-            textFieldLayout.icon,
-            iconPosition === 'start'
-              ? underline
-                ? 'start-0'
-                : textFieldLayout.iconStart
-              : underline
-                ? 'end-0'
-                : textFieldLayout.iconEnd,
+            'pointer-events-none absolute top-2.5 inline-flex size-4 items-center justify-center text-muted-foreground transition-colors duration-200 data-[icon-position=start]:start-3 data-[icon-position=end]:end-3 group-has-[textarea:focus]/field:text-primary group-data-invalid/field:text-destructive motion-reduce:transition-none [&>svg]:size-full',
             props.disabled && 'opacity-50',
           )}
         >

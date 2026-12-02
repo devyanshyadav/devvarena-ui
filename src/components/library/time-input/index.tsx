@@ -1,47 +1,35 @@
 'use client';
 
 import { TimeInput as SDKTimeInput } from '@ui-sdk/react/time-input';
-import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
+import { type InputProps, inputVariants } from '@/components/library/input';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
-import {
-  controlHeights,
-  controlTextSizes,
-  focusRing,
-  partClass,
-  type StandardControlSize,
-  slidingHighlight,
-  textFieldSurfaces,
-} from '@/lib/devvarena-ui';
+import { partClass, slidingHighlight } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
-const timeInputVariants = cva(
-  `inline-flex min-w-0 items-center rounded-lg border shadow-sm transition-[border-color,background-color,box-shadow,filter] duration-200 motion-reduce:transition-none ${focusRing} [&_[data-slot=time-input-segment]]:rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] [&_[data-slot=time-input-segment]]:text-center [&_[data-slot=time-input-segment]]:outline-none [&_[data-slot=time-input-segment]]:select-none [&_[data-slot=time-input-segment]:focus]:bg-accent [&_[data-slot=time-input-segment]:focus]:text-accent-foreground [&_[data-slot=time-input-segment]:focus-visible]:bg-transparent [&_[data-slot=time-input-segment]]:selection:bg-accent [&_[data-slot=time-input-segment]]:selection:text-accent-foreground [&_[data-type=literal]]:text-muted-foreground [&_[data-empty]]:text-muted-foreground`,
-  {
-    variants: {
-      variant: textFieldSurfaces,
-      size: {
-        xs: `${controlHeights.xs} px-2 ${controlTextSizes.xs}`,
-        sm: `${controlHeights.sm} px-2.5 ${controlTextSizes.sm}`,
-        md: `${controlHeights.md} px-3 ${controlTextSizes.md}`,
-        lg: `${controlHeights.lg} px-4 ${controlTextSizes.lg}`,
-      } satisfies Record<StandardControlSize, string>,
-    },
-    defaultVariants: { variant: 'filled', size: 'md' },
-  },
-);
+const timeInputClass =
+  'inline-flex w-auto items-center [&_[data-slot=time-input-segment]]:outline-none [&_[data-slot=time-input-segment]]:select-none [&_[data-type=literal]]:text-muted-foreground [&_[data-empty]]:text-muted-foreground';
 
 type TimeInputProps = Omit<ComponentProps<typeof SDKTimeInput>, 'size'> &
-  VariantProps<typeof timeInputVariants>;
+  Pick<InputProps, 'size' | 'variant' | 'icon' | 'iconPosition'>;
 
-function TimeInput({ variant = 'filled', size = 'md', className, ...props }: TimeInputProps) {
+function TimeInput({
+  variant = 'filled',
+  size = 'md',
+  icon,
+  iconPosition = 'start',
+  className,
+  ...props
+}: TimeInputProps) {
+  const resolvedVariant = variant ?? 'filled';
+  const resolvedSize = size ?? 'md';
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector:
       '[data-slot="time-input"]:not([data-disabled]) [data-slot="time-input-segment"]:not([data-type="literal"])',
   });
 
   return (
-    <div ref={containerRef} className="relative isolate inline-flex min-w-0">
+    <div ref={containerRef} className="group/input relative isolate inline-flex min-w-0">
       <span
         aria-hidden="true"
         data-slot="time-input-highlight"
@@ -50,10 +38,27 @@ function TimeInput({ variant = 'filled', size = 'md', className, ...props }: Tim
       />
       <SDKTimeInput
         {...props}
-        data-variant={variant}
-        data-size={size}
-        className={partClass(timeInputVariants({ variant, size }), className)}
+        data-icon-position={icon ? iconPosition : undefined}
+        data-variant={resolvedVariant}
+        data-size={resolvedSize}
+        className={partClass(
+          inputVariants({ variant: resolvedVariant, size: resolvedSize }),
+          timeInputClass,
+          className,
+        )}
       />
+      {icon && (
+        <span
+          aria-hidden="true"
+          data-icon-position={iconPosition}
+          className={cn(
+            'pointer-events-none absolute top-1/2 z-10 inline-flex size-4 -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors duration-200 data-[icon-position=start]:start-3 data-[icon-position=end]:end-3 group-focus-within/input:text-primary motion-reduce:transition-none [&>svg]:size-full',
+            props.disabled && 'opacity-50',
+          )}
+        >
+          {icon}
+        </span>
+      )}
     </div>
   );
 }
@@ -70,4 +75,4 @@ export type {
 } from '@ui-sdk/react/time-input';
 export { createTimeInputController, TimeInputSegment } from '@ui-sdk/react/time-input';
 export type { TimeInputProps };
-export { TimeInput, timeInputVariants };
+export { TimeInput };

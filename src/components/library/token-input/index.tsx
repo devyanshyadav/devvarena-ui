@@ -12,38 +12,14 @@ import {
   toLabel,
   toText,
 } from '@ui-sdk/react/token-input';
-import { cva } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import { type ComponentProps, createContext, type ReactNode, useContext } from 'react';
 import { type BadgeProps, badgeVariants } from '@/components/library/badge';
-import type { InputProps } from '@/components/library/input';
-import {
-  controlMinHeights,
-  controlTextSizes,
-  focusRing,
-  partClass,
-  type StandardControlSize,
-  textFieldSurfaces,
-  textFieldUnderlineMotion,
-} from '@/lib/devvarena-ui';
+import { type InputProps, inputVariants } from '@/components/library/input';
+import { focusRing, partClass, type StandardControlSize } from '@/lib/devvarena-ui';
 
 type Token = SDKToken & { icon?: ReactNode };
 type TokenInputValue = (string | Token)[];
-
-const tokenInputEditorVariants = cva(
-  `block h-auto w-full min-w-0 whitespace-pre-wrap wrap-anywhere rounded-lg border shadow-sm transition-[border-color,background-color,box-shadow,filter] duration-200 ${focusRing} data-empty:before:pointer-events-none data-empty:before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)] motion-reduce:transition-none`,
-  {
-    variants: {
-      size: {
-        xs: `${controlMinHeights.xs} px-2 py-1 ${controlTextSizes.xs}`,
-        sm: `${controlMinHeights.sm} px-2.5 py-1.5 ${controlTextSizes.sm}`,
-        md: `${controlMinHeights.md} px-3 py-2 ${controlTextSizes.md}`,
-        lg: `${controlMinHeights.lg} px-4 py-2.5 ${controlTextSizes.lg}`,
-      },
-    },
-    defaultVariants: { size: 'md' },
-  },
-);
 
 const TokenInputSizeContext = createContext<StandardControlSize>('md');
 
@@ -97,9 +73,8 @@ function TokenInputEditor({
       data-variant={resolvedVariant}
       data-size={resolvedSize}
       className={partClass(
-        tokenInputEditorVariants({ size: resolvedSize }),
-        textFieldSurfaces[resolvedVariant],
-        resolvedVariant === 'underline' && textFieldUnderlineMotion,
+        inputVariants({ size: resolvedSize, variant: resolvedVariant }),
+        'block h-auto whitespace-pre-wrap wrap-anywhere data-empty:before:pointer-events-none data-empty:before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)]',
         className,
       )}
     />

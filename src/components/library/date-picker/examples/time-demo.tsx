@@ -1,6 +1,5 @@
 'use client';
 
-import { TimeInput } from '@ui-sdk/react/time-input';
 import { Calendar } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
@@ -11,6 +10,7 @@ import {
   DatePickerTrigger,
 } from '@/components/library/date-picker';
 import { InputGroup, InputGroupItem } from '@/components/library/input-group';
+import { TimeInput } from '@/components/library/time-input';
 
 function DatePickerTimeDemo() {
   const [summary, setSummary] = useState('');

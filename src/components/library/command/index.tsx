@@ -25,11 +25,9 @@ import {
   concentricRadius,
   controlMinHeights,
   controlTextSizes,
-  getTextFieldIconPadding,
   partClass,
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
-  textFieldLayout,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
@@ -96,8 +94,6 @@ function CommandInput({
 }: CommandInputProps) {
   const inheritedSize = useContext(CommandSizeContext);
   const inputSize = sizeProp ?? inheritedSize;
-  const underline = variant === 'underline';
-  const paddingForIcon = icon ? getTextFieldIconPadding(iconPosition, underline) : undefined;
 
   const inputElement = (
     <SDKCommandInput
@@ -107,7 +103,7 @@ function CommandInput({
       placeholder={placeholder ?? ' '}
       data-size={inputSize}
       data-variant={variant}
-      className={partClass(inputVariants({ size: inputSize, variant }), paddingForIcon, className)}
+      className={partClass(inputVariants({ size: inputSize, variant }), className)}
     />
   );
 
@@ -126,16 +122,9 @@ function CommandInput({
       {icon && (
         <span
           aria-hidden="true"
+          data-icon-position={iconPosition}
           className={cn(
-            'pointer-events-none absolute top-1/2 inline-flex -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors duration-200 group-has-[input:focus]/field:text-primary motion-reduce:transition-none [&>svg]:size-full',
-            textFieldLayout.icon,
-            iconPosition === 'start'
-              ? underline
-                ? 'start-0'
-                : textFieldLayout.iconStart
-              : underline
-                ? 'end-0'
-                : textFieldLayout.iconEnd,
+            'pointer-events-none absolute top-1/2 inline-flex size-4 -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors duration-200 data-[icon-position=start]:start-3 data-[icon-position=end]:end-3 group-has-[input:focus]/field:text-primary motion-reduce:transition-none [&>svg]:size-full',
             props.disabled && 'opacity-50',
           )}
         >

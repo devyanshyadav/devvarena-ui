@@ -66,12 +66,14 @@
       "description": "UI SDK time entry with localized segments and shared Date Picker styling.",
       "files": [
         "src/components/library/time-input/index.tsx",
+        "src/components/library/input/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.3",
-        "class-variance-authority@^0.7.1"
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
       ]
     },
     {
@@ -363,6 +365,7 @@
       "files": [
         "src/components/library/token-input/index.tsx",
         "src/components/library/badge/index.tsx",
+        "src/components/library/input/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
@@ -424,11 +427,13 @@
       "description": "Multiline UI SDK text field with Input variants, labels, and automatic resizing.",
       "files": [
         "src/components/library/textarea/index.tsx",
+        "src/components/library/input/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.3",
-        "class-variance-authority@^0.7.1"
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
       ]
     },
     {
@@ -710,10 +715,13 @@
       "description": "Give form controls a consistent label, description, and error message.",
       "files": [
         "src/components/library/field/index.tsx",
+        "src/components/library/input/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.3"
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
       ]
     },
     {
@@ -853,6 +861,7 @@
       "description": "Caret-anchored suggestions for mentions, commands, and custom text triggers.",
       "files": [
         "src/components/library/trigger-menu/index.tsx",
+        "src/components/library/input/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/components/library/textarea/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
@@ -860,7 +869,8 @@
       ],
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.3",
-        "class-variance-authority@^0.7.1"
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
       ]
     },
     {
@@ -907,6 +917,21 @@
         "@ui-sdk/react@0.1.0-beta.3",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "date-input",
+      "description": "Type a date one part at a time in the user's locale order.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ],
+      "files": [
+        "src/components/library/date-input/index.tsx",
+        "src/components/library/input/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/devvarena-ui.ts"
       ]
     }
   ]

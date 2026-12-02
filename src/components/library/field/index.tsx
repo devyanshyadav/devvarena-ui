@@ -11,7 +11,8 @@ import {
   FieldSet as SDKFieldSet,
 } from '@ui-sdk/react/field';
 import type { ComponentProps } from 'react';
-import { focusRing, partClass, textFieldSurfaces } from '@/lib/devvarena-ui';
+import { textFieldSurfaces } from '@/components/library/input';
+import { focusRing, partClass } from '@/lib/devvarena-ui';
 
 function FieldControl({ className, ...props }: ComponentProps<typeof SDKFieldControl>) {
   return (

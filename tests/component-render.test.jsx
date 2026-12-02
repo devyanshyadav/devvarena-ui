@@ -43,7 +43,7 @@ import {
   FileInputItem,
   FileInputList,
   FileInputTrigger,
-} from '../src/components/library/file-upload';
+} from '../src/components/library/file-input';
 import { Input } from '../src/components/library/input';
 import { InputGroup, InputGroupItem, InputGroupText } from '../src/components/library/input-group';
 import {

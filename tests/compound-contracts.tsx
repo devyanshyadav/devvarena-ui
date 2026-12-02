@@ -257,7 +257,6 @@ import { Input } from '../src/components/library/input';
 import { Label } from '../src/components/library/label';
 
 const inputRef = createRef<HTMLInputElement>();
-const inputContainerRef = createRef<HTMLDivElement>();
 export function InputContract() {
   return (
     <div className="relative grid w-full min-w-0 gap-2">

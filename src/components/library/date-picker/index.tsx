@@ -383,7 +383,7 @@ function DatePickerViewport({ className, ...props }: ComponentProps<'div'>) {
       {...props}
       data-slot="date-picker-calendar"
       className={cn(
-        'min-h-0 min-w-0 overflow-auto overscroll-contain scroll-fade scroll-fade-3 px-px',
+        'min-h-0 min-w-0 overflow-auto overscroll-contain scroll-fade scroll-fade-3 px-px pt-1.5',
         className,
       )}
     />

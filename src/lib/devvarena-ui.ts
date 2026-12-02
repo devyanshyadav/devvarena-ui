@@ -90,36 +90,3 @@ export const focusRing =
 /** Shared sliding highlight indicator base (pointer-safe, concentric inner radius inside rounded-lg containers, 200ms transition). */
 export const slidingHighlight =
   'pointer-events-none -z-10 border border-transparent bg-clip-padding rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] bg-primary/10 [clip-path:inset(0px_round_max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem))))] transition-[transform,width,height,opacity] duration-200 ease-out motion-reduce:transition-none';
-
-export const textFieldSurfaces = {
-  filled: 'border-input bg-card text-card-foreground',
-  outline: 'border-input bg-transparent text-foreground dark:bg-transparent',
-  ghost: 'border-transparent bg-muted text-foreground shadow-none',
-  underline:
-    'rounded-none border-0 border-b-2 border-input bg-transparent px-0 text-foreground shadow-none focus-visible:border-ring focus-visible:ring-0 aria-invalid:ring-0 data-invalid:ring-0 dark:bg-transparent',
-} as const;
-
-export const textFieldUnderlineMotion =
-  'border-transparent! bg-origin-border bg-bottom bg-no-repeat [--underline-color:var(--primary)] [background-image:linear-gradient(var(--underline-color),var(--underline-color)),linear-gradient(var(--input),var(--input))] [background-size:0%_2px,100%_2px] focus:[background-size:100%_2px,100%_2px] aria-invalid:[--underline-color:var(--destructive)] data-invalid:[--underline-color:var(--destructive)] transition-[border-color,background-color,box-shadow,filter,background-size] duration-200 motion-reduce:transition-none';
-
-/** Generic balanced icon & floating-label layout tokens shared across all text-field sizes. */
-export const textFieldLayout = {
-  icon: 'size-4',
-  iconStart: 'start-3',
-  iconEnd: 'end-3',
-  padStart: 'ps-9',
-  padEnd: 'pe-9',
-  underlinePadStart: 'ps-7',
-  underlinePadEnd: 'pe-7',
-  floatingStart: 'start-2.5',
-  floatingWithIcon: 'start-8',
-  floatingUnderlineIcon: 'start-6',
-} as const;
-
-/** Resolves start/end padding for a text field when a leading or trailing icon is present. */
-export function getTextFieldIconPadding(iconPosition: 'start' | 'end', underline: boolean): string {
-  if (iconPosition === 'start') {
-    return underline ? textFieldLayout.underlinePadStart : textFieldLayout.padStart;
-  }
-  return underline ? textFieldLayout.underlinePadEnd : textFieldLayout.padEnd;
-}

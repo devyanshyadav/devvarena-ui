@@ -10,9 +10,11 @@ import { TimeInputDemo } from '@/components/library/time-input/examples/demo';
 import { TimeInputFormatsDemo } from '@/components/library/time-input/examples/formats';
 import { TimeInputFormDemo } from '@/components/library/time-input/examples/form';
 import { TimeInputSegmentsDemo } from '@/components/library/time-input/examples/segments';
+import { TimeInputVariantsDemo } from '@/components/library/time-input/examples/variants';
 
 <ExamplePreview name="Time Input" installation={<ComponentSetup name="time-input" />} examples={[
   { id: 'demo', title: 'Default', description: 'A meeting time with an associated label and segmented editing.', preview: <TimeInputDemo />, code: <ExampleSource file="src/components/library/time-input/examples/demo.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Compare filled, outline, ghost, and underline text field surfaces.', preview: <TimeInputVariantsDemo />, code: <ExampleSource file="src/components/library/time-input/examples/variants.tsx" /> },
   { id: 'sizes', title: 'Sizes', description: 'Change the size of a live segmented time input.', preview: <TimeInputSizesDemo />, code: <ExampleSource file="src/components/library/time-input/examples/sizes.tsx" /> },
   { id: 'formats', title: 'Clock formats and sizes', description: 'Compare 12-hour and 24-hour display, and add seconds.', preview: <TimeInputFormatsDemo />, code: <ExampleSource file="src/components/library/time-input/examples/formats.tsx" /> },
   { id: 'form', title: 'Form and time limits', description: 'Enter a required time within opening hours and submit it.', preview: <TimeInputFormDemo />, code: <ExampleSource file="src/components/library/time-input/examples/form.tsx" /> },

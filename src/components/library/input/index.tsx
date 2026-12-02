@@ -16,23 +16,24 @@ import {
   controlHeights,
   controlTextSizes,
   focusRing,
-  getTextFieldIconPadding,
   partClass,
   type StandardControlSize,
-  textFieldLayout,
-  textFieldSurfaces,
-  textFieldUnderlineMotion,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
+const textFieldSurfaces = {
+  filled: 'border-input bg-card text-card-foreground',
+  outline: 'border-input bg-transparent text-foreground dark:bg-transparent',
+  ghost: 'border-transparent bg-muted text-foreground shadow-none',
+  underline:
+    'rounded-none border-0 border-b-2 border-transparent! bg-transparent bg-origin-border bg-bottom bg-no-repeat px-0 text-foreground shadow-none [--underline-color:var(--primary)] [background-image:linear-gradient(var(--underline-color),var(--underline-color)),linear-gradient(var(--input),var(--input))] [background-size:0%_2px,100%_2px] focus:[background-size:100%_2px,100%_2px] focus-within:[background-size:100%_2px,100%_2px] focus-visible:border-ring data-[variant=underline]:ring-0! aria-invalid:[--underline-color:var(--destructive)] data-invalid:[--underline-color:var(--destructive)] transition-[border-color,background-color,box-shadow,filter,background-size] duration-200 motion-reduce:transition-none dark:bg-transparent',
+} as const;
+
 const inputVariants = cva(
-  `w-full min-w-0 rounded-lg border py-2 shadow-sm transition-[border-color,background-color,box-shadow,filter] duration-200 ${focusRing} disabled:cursor-not-allowed disabled:opacity-50 read-only:cursor-default motion-reduce:transition-none`,
+  `w-full min-w-0 rounded-lg border py-2 shadow-sm transition-[border-color,background-color,box-shadow,filter] duration-200 ${focusRing} data-[icon-position=start]:ps-9 data-[icon-position=end]:pe-9 disabled:cursor-not-allowed disabled:opacity-50 read-only:cursor-default motion-reduce:transition-none`,
   {
     variants: {
-      variant: {
-        ...textFieldSurfaces,
-        underline: `${textFieldSurfaces.underline} ${textFieldUnderlineMotion}`,
-      },
+      variant: textFieldSurfaces,
       size: {
         xs: `${controlHeights.xs} px-2 ${controlTextSizes.xs}`,
         sm: `${controlHeights.sm} px-2.5 ${controlTextSizes.sm}`,
@@ -71,9 +72,7 @@ function Input({
   ...props
 }: InputProps) {
   const invalid = Boolean(props['aria-invalid']) && props['aria-invalid'] !== 'false';
-  const underline = variant === 'underline';
   const resolvedSize: InputSize = size ?? 'md';
-  const paddingForIcon = icon ? getTextFieldIconPadding(iconPosition, underline) : undefined;
   return (
     <InputControlShell
       data-variant={variant}
@@ -91,7 +90,6 @@ function Input({
         className={(state) =>
           cn(
             inputVariants({ variant, size: resolvedSize }),
-            paddingForIcon,
             typeof className === 'function' ? className(state) : className,
           )
         }
@@ -99,16 +97,9 @@ function Input({
       {icon && (
         <span
           aria-hidden="true"
+          data-icon-position={iconPosition}
           className={cn(
-            'pointer-events-none absolute top-1/2 inline-flex -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors duration-200 group-has-[input:focus]/input:text-primary group-data-invalid/input:text-destructive motion-reduce:transition-none [&>svg]:size-full',
-            textFieldLayout.icon,
-            iconPosition === 'start'
-              ? underline
-                ? 'start-0'
-                : textFieldLayout.iconStart
-              : underline
-                ? 'end-0'
-                : textFieldLayout.iconEnd,
+            'pointer-events-none absolute top-1/2 inline-flex size-4 -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors duration-200 data-[icon-position=start]:start-3 data-[icon-position=end]:end-3 group-has-[input:focus]/input:text-primary group-data-invalid/input:text-destructive motion-reduce:transition-none [&>svg]:size-full',
             props.disabled && 'opacity-50',
           )}
         >
@@ -153,4 +144,5 @@ export {
   type InputState,
   type InputValueChangeReason,
   inputVariants,
+  textFieldSurfaces,
 };

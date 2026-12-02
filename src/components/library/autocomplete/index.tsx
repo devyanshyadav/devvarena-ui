@@ -51,25 +51,46 @@ const toggleIcon = (
 const clearIcon = <X aria-hidden="true" />;
 
 type AutocompleteInputProps = Omit<ComponentProps<typeof SDKAutocompleteInput>, 'size'> &
-  Pick<InputProps, 'size' | 'variant'>;
+  Pick<InputProps, 'size' | 'variant' | 'icon' | 'iconPosition'>;
 
 function AutocompleteInput({
   size: sizeProp,
   variant = 'filled',
+  icon,
+  iconPosition = 'start',
   placeholder,
   className,
   ...props
 }: AutocompleteInputProps) {
   const inheritedSize = useContext(AutocompleteSizeContext);
   const size = sizeProp ?? inheritedSize;
-  return (
+  const inputElement = (
     <SDKAutocompleteInput
       {...props}
+      data-icon-position={icon ? iconPosition : undefined}
       placeholder={placeholder || ' '}
       data-size={size}
       data-variant={variant}
       className={partClass(inputVariants({ size, variant }), className)}
     />
+  );
+
+  if (!icon) return inputElement;
+
+  return (
+    <div className="group/input relative w-full min-w-0">
+      {inputElement}
+      <span
+        aria-hidden="true"
+        data-icon-position={iconPosition}
+        className={cn(
+          'pointer-events-none absolute top-1/2 inline-flex size-4 -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors duration-200 data-[icon-position=start]:start-3 data-[icon-position=end]:end-3 group-has-[input:focus]/input:text-primary motion-reduce:transition-none [&>svg]:size-full',
+          props.disabled && 'opacity-50',
+        )}
+      >
+        {icon}
+      </span>
+    </div>
   );
 }
 

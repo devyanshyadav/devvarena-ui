@@ -1,0 +1,48 @@
+---
+title: Date Input
+description: Type a date one part at a time in the user's locale order.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { DateInputDemo } from '@/components/library/date-input/examples/demo';
+import { DateInputVariantsDemo } from '@/components/library/date-input/examples/variants';
+
+<ExamplePreview name="Date Input" installation={<ComponentSetup name="date-input" />} examples={[
+  { id: 'default', title: 'Default', description: 'Segmented date input with size picker and ISO value output.', preview: <DateInputDemo />, code: <ExampleSource file="src/components/library/date-input/examples/demo.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Compare filled, outline, ghost, and underline text field surfaces.', preview: <DateInputVariantsDemo />, code: <ExampleSource file="src/components/library/date-input/examples/variants.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Type a date one segment at a time (month, day, year in locale order) with keyboard stepping, paste support, and ISO `YYYY-MM-DD` values.
+
+## Parts & Composition
+
+Render `DateInput` inside a field with a `Label`. `DateInput` renders its `DateInputSegment` children automatically; pass custom children only to customize individual segments.
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `DateInput` | Segmented date control (`size`: `xs` \| `sm` \| `md` \| `lg`, `variant`: `filled` \| `outline` \| `ghost` \| `underline`, `value`, `defaultValue`, `onValueChange`, `min`, `max`, `locale`, `disabled`, `readOnly`, `required`, `name`, `form`, `controller`) |
+| `DateInputSegment` | Individual editable or literal segment |
+| `createDateInputController()` | Programmatic controller (`getValue()`, `setValue()`, `clear()`, `focus()`) |
+
+## Theming, Layout & Responsiveness
+
+Uses `controlHeights`, `controlTextSizes`, `textFieldSurfaces`, `focusRing`, and `useSlidingHighlight` from `@/lib/devvarena-ui`.
+
+## Motion & Accessibility
+
+Respects `motion-reduce:transition-none` on segment focus and highlight transitions. Associates with `Label` via `htmlFor` / `id`.
+
+## Guidance for Coding Agents
+
+Install Date Input using the command in the **Install** tab and import `DateInput` from `@/components/library/date-input`. Consult the [UI SDK Date Input docs](https://ui-sdk.dev/docs/react/components/date-input) for inherited locale, min/max, and controller APIs.
+
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
+</div>
+</ExamplePreview>
