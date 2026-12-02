@@ -113,8 +113,8 @@ const indicatorVariantClasses: Record<
   ),
   underline: cn(
     'rounded-none border-0 bg-transparent shadow-none after:absolute after:rounded-full after:bg-primary',
-    'data-[orientation=horizontal]:after:inset-x-2 data-[orientation=horizontal]:after:bottom-0 data-[orientation=horizontal]:after:h-0.5',
-    'data-[orientation=vertical]:after:inset-y-2 data-[orientation=vertical]:after:end-0 data-[orientation=vertical]:after:w-0.5',
+    'data-[orientation=horizontal]:after:inset-x-2 data-[orientation=horizontal]:after:-bottom-0.5 data-[orientation=horizontal]:after:h-0.5',
+    'data-[orientation=vertical]:after:inset-y-2 data-[orientation=vertical]:after:-end-0.5 data-[orientation=vertical]:after:w-0.5',
   ),
   outline: buttonSurfaces.outline,
 };
@@ -192,7 +192,7 @@ function TabsList({
               className={cn(
                 slidingHighlightClass,
                 variant === 'connected' &&
-                  '[clip-path:none] group-data-[orientation=horizontal]/tabs-list:rounded-b-none group-data-[orientation=vertical]/tabs-list:rounded-r-none',
+                '[clip-path:none] group-data-[orientation=horizontal]/tabs-list:rounded-b-none group-data-[orientation=vertical]/tabs-list:rounded-r-none',
               )}
             />
             {typeof children === 'function' ? children(state) : children}

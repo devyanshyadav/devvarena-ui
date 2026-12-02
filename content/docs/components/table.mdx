@@ -1,0 +1,55 @@
+---
+title: Table
+description: Responsive, server-compatible data table with card and plain surfaces.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { TableDemo } from '@/components/library/table/examples/demo';
+import { TableFeaturesDemo } from '@/components/library/table/examples/features-demo';
+import { TableInteractiveDemo } from '@/components/library/table/examples/interactive-demo';
+import { TableStickyDemo } from '@/components/library/table/examples/sticky-demo';
+import { TableVariantsDemo } from '@/components/library/table/examples/variants';
+
+<ExamplePreview name="Table" installation={<ComponentSetup name="table" />} examples={[
+  { id: 'default', title: 'Default', description: 'Invoices table with header, status badges, footer total, and caption.', preview: <TableDemo />, code: <ExampleSource file="src/components/library/table/examples/demo.tsx" /> },
+  { id: 'variants', title: 'Variants & Sizes', description: 'Compare card and plain surfaces across xs, sm, md, and lg densities.', preview: <TableVariantsDemo />, code: <ExampleSource file="src/components/library/table/examples/variants.tsx" /> },
+  { id: 'interactive', title: 'Selection, Sorting & Pagination', description: 'Row checkboxes with select-all indeterminate state, sortable columns, and pagination.', preview: <TableInteractiveDemo />, code: <ExampleSource file="src/components/library/table/examples/interactive-demo.tsx" /> },
+  { id: 'sticky', title: 'Sticky Header & Columns', description: 'Pin the header vertically and freeze start/end columns horizontally.', preview: <TableStickyDemo />, code: <ExampleSource file="src/components/library/table/examples/sticky-demo.tsx" /> },
+  { id: 'features', title: 'Striped, Bordered, Interactive & Empty', description: 'Alternating row stripes, vertical cell borders, clickable rows, sort direction, and empty state.', preview: <TableFeaturesDemo />, code: <ExampleSource file="src/components/library/table/examples/features-demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Display structured tabular data with semantic HTML (`<table>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>`, `<td>`, `<caption>`) and horizontal scroll-edge fades.
+
+## Parts & Composition
+
+Compose `Table` with `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, and `TableCaption`. `Table` is server-compatible (no `'use client'`).
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `Table` | Root `<table>` inside a `scroll-fade-x` container (`variant`: `card` \| `plain`, `size`: `xs` \| `sm` \| `md` \| `lg`, `containerProps`) |
+| `TableHeader`, `TableBody`, `TableFooter` | Semantic `<thead>`, `<tbody>`, and `<tfoot>` wrappers |
+| `TableRow` | `<tr>` with hover highlight and `data-state="selected"` styling |
+| `TableHead`, `TableCell`, `TableCaption` | `<th>`, `<td>`, and `<caption>` with logical `text-start` alignment |
+
+## Theming, Layout & Responsiveness
+
+Uses `bg-card`, `border-border`, `bg-muted/50`, `bg-accent/50`, and `controlTextSizes` from `@/lib/devvarena-ui`. Horizontal overflow scrolls smoothly with `scroll-fade-x` and `overscroll-x-contain`.
+
+## Motion & Accessibility
+
+Preserves native table semantics and `motion-reduce:transition-none` on row hover transitions.
+
+## Guidance for Coding Agents
+
+Install Table using the command in the **Install** tab and import its named parts from `@/components/library/table`. Use `Table` directly in Server Components when no client-side sorting/selection state is needed.
+
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
+</div>
+</ExamplePreview>

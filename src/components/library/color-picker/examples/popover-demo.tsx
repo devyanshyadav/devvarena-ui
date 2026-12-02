@@ -22,6 +22,7 @@ export function ColorPickerPopoverDemo() {
 
   return (
     <ColorPicker
+      size="sm"
       aria-label="Accent color"
       value={value}
       onValueChange={setValue}
@@ -30,8 +31,8 @@ export function ColorPickerPopoverDemo() {
       <InputGroup className="w-40 mx-auto" size="sm" aria-label="Accent color and copy action">
         <InputGroupItem>
           <Popover>
-            <PopoverTrigger size="icon-md">
-              <ColorPickerSwatch className={'rounded-r-none'} />
+            <PopoverTrigger size="icon-sm">
+              <ColorPickerSwatch className="rounded-r-none" />
             </PopoverTrigger>
             <PopoverContent align="start" className="w-72">
               <div className="grid gap-3">
