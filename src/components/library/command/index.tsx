@@ -82,16 +82,13 @@ function Command({ size = 'md', className, ...props }: CommandProps) {
 }
 
 type CommandInputProps = Omit<ComponentProps<typeof SDKCommandInput>, 'size'> &
-  Pick<InputProps, 'size' | 'variant' | 'icon' | 'iconPosition'> & {
-    containerProps?: Omit<ComponentProps<'div'>, 'children'>;
-  };
+  Pick<InputProps, 'size' | 'variant' | 'icon' | 'iconPosition'>;
 
 function CommandInput({
   size: sizeProp,
   variant = 'filled',
   icon,
   iconPosition = 'start',
-  containerProps,
   id,
   placeholder,
   className,
@@ -114,44 +111,37 @@ function CommandInput({
     />
   );
 
-  if (!icon && !containerProps) {
+  if (!icon) {
     return inputElement;
   }
 
   return (
     <div
-      {...containerProps}
-      data-slot="command-input-container"
-      data-disabled={props.disabled ? '' : undefined}
-      className={cn('w-full min-w-0', containerProps?.className)}
+      data-slot="command-input-control"
+      data-variant={variant}
+      data-size={inputSize}
+      className="group/field relative w-full min-w-0"
     >
-      <div
-        data-slot="command-input-control"
-        data-variant={variant}
-        data-size={inputSize}
-        className={'group/field relative'}
-      >
-        {inputElement}
-        {icon && (
-          <span
-            aria-hidden="true"
-            className={cn(
-              'pointer-events-none absolute top-1/2 inline-flex -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors duration-200 group-has-[input:focus]/field:text-primary motion-reduce:transition-none [&>svg]:size-full',
-              textFieldLayout.icon,
-              iconPosition === 'start'
-                ? underline
-                  ? 'start-0'
-                  : textFieldLayout.iconStart
-                : underline
-                  ? 'end-0'
-                  : textFieldLayout.iconEnd,
-              props.disabled && 'opacity-50',
-            )}
-          >
-            {icon}
-          </span>
-        )}
-      </div>
+      {inputElement}
+      {icon && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            'pointer-events-none absolute top-1/2 inline-flex -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors duration-200 group-has-[input:focus]/field:text-primary motion-reduce:transition-none [&>svg]:size-full',
+            textFieldLayout.icon,
+            iconPosition === 'start'
+              ? underline
+                ? 'start-0'
+                : textFieldLayout.iconStart
+              : underline
+                ? 'end-0'
+                : textFieldLayout.iconEnd,
+            props.disabled && 'opacity-50',
+          )}
+        >
+          {icon}
+        </span>
+      )}
     </div>
   );
 }
