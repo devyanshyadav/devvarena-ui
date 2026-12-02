@@ -68,5 +68,7 @@ When the displayed label changes, `ValueTransition` animates text updates and re
 
 When adding a compact status or category label, read this Info reference and import `Badge` from `@/components/library/badge`. Choose an existing semantic `status`, use `children` for application-specific text, and select `soft`, `outline`, or `solid` only when a different surface treatment is needed. Use the shared `xs`, `sm`, `md`, and `lg` size scale (`md` by default); use `icon` and `iconPosition` for a custom decorative icon. Use `render` for a navigational or actionable root and preserve its native semantics. Avoid one-off status keys or colors when the existing status tokens express the meaning. Reserve `aria-live` for updates people need announced, and keep the label meaningful without its icon. This library provides Badge as a styled wrapper rather than an SDK Badge part; for inherited UI SDK render behavior, consult the upstream [Rendering](https://ui-sdk.dev/docs/react/rendering) and [Parts and Composition](https://ui-sdk.dev/docs/react/parts-and-composition) references before extending it. Start with the closest Preview example on this page, then check those SDK references for advanced rendering behavior.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 </div>
 </ExamplePreview>

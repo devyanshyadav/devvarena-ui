@@ -53,6 +53,8 @@ Default name “Image comparison”—override per instance. Value text describe
 
 Use the command in the **Install** tab, then read this Info page before composing the component.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Use both images with matching dimensions and framing so the divider reveals a meaningful comparison. Supply alternate text and label the slider. Keep value changes in the SDK callback and let CSS handle the reveal.
 
 Provide meaningful `alt` text on both `ImageComparisonBefore` and `ImageComparisonAfter` images, and use `format` on `ImageComparison` for custom `aria-valuetext`. Set `onValueCommit` and `format` on the root.

@@ -39,7 +39,7 @@ A textarea lets people write and edit several lines of text, such as a message, 
 | `rows / autoResize` | Sets the initial visible rows, default 3. Enable `autoResize` to follow the text height. |
 | `value / defaultValue / onValueChange` | Controlled string, initial string, and SDK change callback. |
 | `submitShortcut / onSubmit` | Use `enter` or `mod+enter` to submit through the callback or the associated form. |
-| `className / ref / containerProps` | Style or reference the field. Use `containerProps` for outer layout (`textarea-container` defaults to `w-full min-w-0`). |
+| `className / ref` | Style or reference the `<textarea>` element directly. |
 | `render / controller` | Customize rendering or use `createInputController()` to read, set, clear, or focus the field. |
 
 Native textarea props such as `name`, `form`, `required`, `readOnly`, `disabled`, and `maxLength` pass through.
@@ -61,6 +61,8 @@ Pass a visible label or give the field an accessible name. The description is ad
 ## Guidance for Coding Agents
 
 Install Textarea using the command in the **Install** tab and read this Info page and the upstream [UI SDK Textarea reference](https://ui-sdk.dev/docs/react/components/textarea) before implementing. Use Textarea for multiline entry and start from the closest Preview example. Name the field for form submission and choose controlled or uncontrolled state according to the app’s needs. For a growing composer, enable `autoResize`, set a maximum height, and use `mod+enter` so Enter still adds a line.
+
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
 
 Use `Label` for visible text or compose Textarea with the UI SDK `Field` parts when the form needs shared validation. Use the API table for component options and consult the upstream reference for inherited native props, callbacks, controller behavior, rendering, and keyboard shortcuts.
 

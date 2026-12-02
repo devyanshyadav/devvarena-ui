@@ -79,6 +79,8 @@ Focusable code viewport; copy polite live region. Line highlights need caption w
 
 Install this component using the command in the **Install** tab. Read this Info page before implementing.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Use CodeBlockContent for displayed source and the header parts for file labels or copy actions. Pass the same source to the renderer and copy button. Keep editing, language selection, or execution in separate controls.
 
 Pass `language` and `code` to `CodeBlockContent` (and the same `code` string to `CodeBlockCopyButton`), and only enable `animate` when morphing between code steps so `@shikijs/magic-move` stays lazy-loaded. Use `CodeBlockDisclosure` (backed by `Collapsible`) for optional code output.

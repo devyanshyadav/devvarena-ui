@@ -52,6 +52,8 @@ Media decorative by default. Title carries state; add a live region outside for 
 
 Use the empty-state parts for a clear title, supporting text, and an optional next action. Supply the app’s real empty or error state and keep retry or navigation in a named control.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Keep `EmptyStateMedia` decorative (`aria-hidden`) and use `EmptyStateTitle` + `EmptyStateDescription` for clear, actionable copy; wrap dynamic search empty states in a polite live region if needed. Leave focus in its current location when the empty state appears.
 
 Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options.

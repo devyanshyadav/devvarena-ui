@@ -47,6 +47,8 @@ Use radio groups with visible labels. Associate the card with its title via `ari
 
 Use the Card and List recipe as the layout, then connect the controls to the application's settings state. Keep draft and saved values separate and make save, reset, and error states clear. Keep theme and accent selections controlled so Cancel and Reset restore them with the other fields.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Associate the settings card with its heading via `aria-labelledby`, and pair every `Switch` or `Select` row with a visible label. Place interaction handlers on the controls inside each row.
 
 Install the component parts listed below and start from the closest **Preview → Usage** example. Use this Info page for the composition and controlled draft pattern. For inherited selection, keyboard, and value behavior, consult the [UI SDK Radio](https://ui-sdk.dev/docs/react/components/radio), [UI SDK Select](https://ui-sdk.dev/docs/react/components/select), and [UI SDK Switch](https://ui-sdk.dev/docs/react/components/switch) references before extending their behavior.

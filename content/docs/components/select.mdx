@@ -100,6 +100,8 @@ Trigger and item heights follow `controlHeights` (`xs` `28px`, `sm` `32px`, `md`
 
 Install Select with the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Use matching option values across the root, trigger value, and items. Choose scalar or array state based on multiple mode, and provide labels or item data so the closed trigger can resolve the selection. Keep search and list parts in the documented tree.
 
 Keep `items` in sync with custom `SelectItem` children so `SelectValue` and typeahead work before the popup opens; place `SelectList` inside `SelectContent` when combining a fixed `SelectInput` search bar with a scrollable list. Set presentation on `Select` and associate any external description with the trigger using `aria-describedby`.

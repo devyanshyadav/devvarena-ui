@@ -81,6 +81,8 @@ Follows the WAI-ARIA radio group pattern (`Tab` enters the checked star or first
 
 Install using the command in the **Install** tab. Read this Info page before implementing.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Set the scale and permitted step at the root. Give the group a label and provide meaningful value text when a bare number is unclear. Use readOnly to display an average and keep review submission separate.
 
 Put exactly one `<RatingItem />` inside `<Rating>`; use `step={0.5}` for half stars and `readOnly` for static averages. Choose controlled `value` or an initial `defaultValue` and supply an accessible name.

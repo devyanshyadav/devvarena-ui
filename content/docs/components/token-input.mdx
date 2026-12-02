@@ -53,7 +53,7 @@ A token input lets people write text and insert distinct items, such as mentions
 
 `TriggerMenu` also supports filtered or asynchronous item sources, groups, empty/loading states, command arguments, and controlled state. See the upstream reference for its full API. Native attributes, event handlers, refs, and rendering props pass through on their corresponding SDK parts. `className` on `TokenInputEditor` styles the editable region; `className` on `TriggerMenuContent` styles the popup.
 
-Compose the editor with `Label`. Set `variant` and optional `waveDelay` on `Label`.
+Compose the editor with `Label`. Set `variant` on `Label`.
 
 ## Theming, Layout & Responsiveness
 
@@ -70,6 +70,8 @@ Give the editor an accessible name with `aria-label` or a UI SDK `Field` and `Fi
 ## Guidance for Coding Agents
 
 Install `@ui-sdk/react` and `@ui-sdk/core` if they are not already dependencies. Read this Info page and the upstream [UI SDK Token Input reference](https://ui-sdk.dev/docs/react/components/token-input) and [Trigger Menu reference](https://ui-sdk.dev/docs/react/components/trigger-menu) before implementing advanced behavior. Build on the SDK `TokenInput` → `TokenInputEditor` composition, add `TriggerMenu` only for suggestions, and use the library's wrapped parts for the themed editor, chips, popup, and menu items.
+
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
 
 Represent content as ordered strings and token objects with stable `type` and `value` fields. Choose controlled state only when the app must own each update; otherwise use `defaultValue`. Use `renderToken` for custom chip markup, preserving `TokenInputToken` and `TokenInputTokenRemove` when the built-in selection and removal behavior is desired. Use `getTokenIcon` for a simple icon lookup in the default renderer. Keep filtering data, persistence, permissions, and submission effects in the application.
 

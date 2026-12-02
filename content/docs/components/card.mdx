@@ -84,6 +84,8 @@ Repeatable cards: `aria-label` on the card or on primary actions. Name icon-only
 
 Install Card using the command on the **Install** tab. Read this Info page before implementing.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Compose the Card regions you need and omit the others. Choose the title heading level for the surrounding document. Keep actions in the header or footer and use the shared surface spacing before adding custom padding or dividers.
 
 Put primary actions or links in `CardActions` or `CardFooter`, and use `CardHeader` / `CardFooter` for consistent `surfaceHeaderRadius` / `surfaceFooterRadius` insets. Keep the card as a content surface when it contains interactive controls.

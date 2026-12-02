@@ -48,6 +48,8 @@ Card is labeled via title/description ids. Error text uses `role="alert"` on the
 
 Copy the recipe and wire streams, permissions, and errors to your app. Request media only when the user explicitly activates a named control. Release streams when they are replaced or no longer needed.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Label the card via `aria-labelledby` and surface permission errors in a `Alert` or `role="alert"` helper line.
 
 Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Switch](https://ui-sdk.dev/docs/react/components/switch).

@@ -88,6 +88,8 @@ Follows the WAI-ARIA spinbutton pattern (`ArrowUp`/`ArrowDown` step, `PageUp`/`P
 
 Install using the command in the **Install** tab. Read this Info page before implementing.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Set bounds, step, locale, and formatting at the root. Compose the control, increment, and decrement parts and use the grouped layout option for button placement. Handle interim edits and committed values through their respective callbacks.
 
 Place `NumberInputControl` and optional step buttons inside `NumberInputGroup`, and use `format` / `locale` for currency, units, or percentages. Keep `value` numeric or `null` and format it with the component props.

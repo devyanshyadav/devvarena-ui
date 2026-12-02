@@ -50,6 +50,8 @@ Invite form stacks on phone; inline on tablet+. Row enter: blur-fade (`@starting
 
 Copy the recipe as a Card and List composition and wire invite, role, and remove actions to the app. Name row actions for the member and enforce permissions on the server. Keep pending, error, and empty states meaningful.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Label the card with `aria-labelledby` and give per-row remove/role controls person-specific `aria-label`s. Show each member’s name or email alongside the avatar.
 
 Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Input](https://ui-sdk.dev/docs/react/components/input), [UI SDK Select](https://ui-sdk.dev/docs/react/components/select), [UI SDK Menu](https://ui-sdk.dev/docs/react/components/menu).

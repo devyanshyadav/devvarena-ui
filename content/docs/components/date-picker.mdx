@@ -73,6 +73,8 @@ Segmented date/time fields support arrow-key stepping and numeric entry; `DatePi
 
 Install Date Picker using the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Choose single or range mode first and match the value shape. Use DatePickerField for the joined date entry and calendar trigger, then compose content regions as needed. Set locale and constraints at the root and keep timezone conversion or business validation in the app.
 
 Pass ISO date strings (`YYYY-MM-DD`) or `[start, end]` tuples for range mode.

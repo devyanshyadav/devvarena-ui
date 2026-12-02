@@ -53,6 +53,8 @@ Not a splitter or focus target. Meaningful boundaries need `decorative={false}` 
 
 Install using the command in the **Install** tab. Read this Info page before implementing.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Use the library Separator for visual division and choose the correct orientation. Keep interactive names and keyboard behavior on neighboring controls. Preserve the surrounding list or heading semantics when inserting the divider.
 
 Pass `orientation="vertical"` inside flex rows (with `self-center` when the row doesn't stretch), and set `decorative={false}` when the divider marks a semantic section boundary.

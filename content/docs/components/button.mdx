@@ -87,6 +87,8 @@ Icon-only sizes need visible text nearby or `aria-label`. Prefer **`icon-xs`** w
 
 Install Button using the command on the **Install** tab. Read this Info page before implementing.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Use Button as the action primitive and pick a semantic variant and size. Return a Promise from asynchronous handlers to use the SDK’s pending behavior. For navigation, render an anchor or router link with its normal link semantics.
 
 Use `primary` for primary CTA, `secondary` or `outline` for secondary actions, `ghost` for toolbar/inline icon actions (`icon-xs` / `icon-sm`), `destructive` for irreversible confirms, `destructive-soft` for inline danger triggers, and `link` for inline text navigation. Return a Promise from `onClick` for async actions so UI SDK handles `data-pending`, `aria-busy`, focus retention, and double-press prevention automatically. Use `render={<Link href="..." />}` or `render={<a href="..." />}` for links, and `data-show="idle"` / `data-show="pending"` when swapping icons inside pending buttons. Use the shared size and focus styles. Keep the action label stable while the request is pending.

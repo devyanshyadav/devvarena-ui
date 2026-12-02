@@ -87,6 +87,8 @@ Use `PopoverTitle` and `PopoverDescription` inside `PopoverContent` to supply `a
 
 Install Popover with the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Use Popover for short, anchored content or controls. Compose the header, body, footer, and close parts as needed. Set responsive presentation on the root and leave placement, dismissal, and focus to the primitive.
 
 Set `presentation` on the root and `size` on the trigger or content, and pass `mobileTitle` on `PopoverContent` so touch-sheet users see a clear title and close button. Pass `variant` and `size` directly to the trigger and close parts so each action has one interactive element.

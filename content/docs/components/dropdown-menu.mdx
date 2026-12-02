@@ -83,6 +83,8 @@ Uses WAI-ARIA `menu` / `menuitem` / `menuitemcheckbox` / `menuitemradio` semanti
 
 Install Dropdown Menu using the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Use the library menu parts for commands and use the checkbox and radio parts for persistent selection. Put submenu triggers inside the parent menu and keep nested menu state in the SDK. Set presentation on the root and use render to preserve link semantics.
 
 Set `size` on `DropdownMenu` to size its rows and trigger together; pass `inset` on labels and plain items when aligned alongside items with `DropdownMenuItemIcon`. Set `presentation` on the root. For an initially open data menu, supply item children.

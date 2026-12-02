@@ -40,7 +40,7 @@ Place `TriggerMenuInput`, `TriggerMenuStatus`, and `TriggerMenuContent` inside `
 | `TriggerMenuContent` | Accepts native SDK placement, collision, anchor, and container options. |
 | `TriggerMenuItem` | `value`, `label`, `keywords`, `disabled`, `onSelect`, and optional decorative `icon`. |
 
-Compose the editor with `Label`. Set `variant` and optional `waveDelay` on `Label`.
+Compose the editor with `Label`. Set `variant` on `Label`.
 
 ## Theming, Layout & Responsiveness
 
@@ -53,6 +53,8 @@ Give the editor an accessible name and place `TriggerMenuStatus` outside the pop
 ## Guidance for Coding Agents
 
 Install the `trigger-menu` registry item and review the examples before choosing a composition. Use typed trigger data for simple suggestions and explicit content with a list for the themed popup. Use the SDK callbacks for application effects and its loader abort signal when fetching remote matches. Read this Info tab and the upstream UI SDK Trigger Menu docs before configuring custom editors, async inserts, or controller methods.
+
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
 
 </div>
 </ExamplePreview>

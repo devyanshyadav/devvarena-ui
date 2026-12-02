@@ -70,6 +70,8 @@ The SDK manages pointer, touch, keyboard, and focus interaction. The area and sl
 
 Install the component through the Install tab. Read this Info reference and the installed `@ui-sdk/react/docs/components/color-picker.md` documentation before implementing advanced features or inherited options. Import the public parts from `@/components/library/color-picker`. Keep color state on the SDK root and compose only the controls the interface needs. Use `defaultValue` for an uncontrolled picker or `value` with `onValueChange` for a controlled picker. Name the root, sliders, inputs, eyedropper, and preset list. Use Input `variant` and `size` on text and channel inputs and Button `variant` and `size` on the eyedropper; use `htmlSize` only for native character width. Keep application actions, optional tooltips, and layout in usage code. Use the SDK's `space`, `format`, channel, and gamut props rather than adding parallel state or custom color parsing.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 </div>
 </ExamplePreview>
 

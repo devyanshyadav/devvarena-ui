@@ -78,6 +78,8 @@ Uses shadcn semantic tokens (`input`, `secondary`, `foreground`, `muted-foregrou
 
 Install using the command in the **Install** tab. Read this Info page before implementing.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Set the code length and pattern, then compose indexed slots in order. Keep the code as a string and verify it in the app. Set success or invalid feedback only after verification, and keep codes out of logs.
 
 Render `OTPInputSlot` with zero-based `index` from `0` to `maxLength - 1`.

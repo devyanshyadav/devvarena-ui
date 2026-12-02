@@ -82,6 +82,8 @@ Give each `TabsList` an `aria-label` or `aria-labelledby`. Arrow keys move focus
 
 Install Tabs with the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing. Use matching values on each tab and panel. Set orientation and activation at the root, and choose the visual variant on TabsList. Let the SDK handle keyboard focus and selection, including when you replace an element through render.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Use `TabsTabIcon` + `TabsTabLabel` in `compact` lists so inactive labels remain accessible to screen readers. Give the tab list an accessible name.
 
 Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Tabs](https://ui-sdk.dev/docs/react/components/tabs).

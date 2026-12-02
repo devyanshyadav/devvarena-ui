@@ -65,6 +65,8 @@ Centered dialogs support built-in animation presets and respect `prefers-reduced
 
 Install Dialog using the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
 
+Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+
 Compose a named title and optional description with the trigger and content. Choose a modal dialog, a non-modal dialog, or an alert dialog according to the interaction. Keep submit and dismissal separate and rely on SDK focus behavior.
 
 Use `showClose={false}` on `DialogContent` when providing custom close actions in `DialogFooter`.
