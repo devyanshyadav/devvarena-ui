@@ -12,10 +12,11 @@ import {
   toLabel,
   toText,
 } from '@ui-sdk/react/token-input';
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import { type ComponentProps, createContext, type ReactNode, useContext } from 'react';
 import { type BadgeProps, badgeVariants } from '@/components/library/badge';
+import type { InputProps } from '@/components/library/input';
 import {
   controlMinHeights,
   controlTextSizes,
@@ -75,29 +76,30 @@ function TokenInput({
   );
 }
 
-type TokenInputEditorProps = ComponentProps<typeof SDKTokenInputEditor> &
-  Omit<VariantProps<typeof tokenInputEditorVariants>, 'size'> & {
-    variant?: keyof typeof textFieldSurfaces;
-  };
+type TokenInputEditorProps = Omit<ComponentProps<typeof SDKTokenInputEditor>, 'size'> &
+  Pick<InputProps, 'size' | 'variant'>;
 
 function TokenInputEditor({
+  size: sizeProp,
   variant = 'filled',
   className,
   placeholder,
   ...props
 }: TokenInputEditorProps) {
-  const resolvedSize = useContext(TokenInputSizeContext);
+  const inheritedSize = useContext(TokenInputSizeContext);
+  const resolvedSize = sizeProp ?? inheritedSize;
+  const resolvedVariant = variant ?? 'filled';
 
   return (
     <SDKTokenInputEditor
       {...props}
       placeholder={placeholder}
-      data-variant={variant}
+      data-variant={resolvedVariant}
       data-size={resolvedSize}
       className={partClass(
         tokenInputEditorVariants({ size: resolvedSize }),
-        textFieldSurfaces[variant],
-        variant === 'underline' && textFieldUnderlineMotion,
+        textFieldSurfaces[resolvedVariant],
+        resolvedVariant === 'underline' && textFieldUnderlineMotion,
         className,
       )}
     />

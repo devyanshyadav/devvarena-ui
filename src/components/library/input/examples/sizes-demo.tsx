@@ -13,45 +13,25 @@ export function InputSizesDemo() {
         <Label htmlFor={`${fieldId}-1`} variant="floating">
           {'Extra small'}
         </Label>
-        <Input
-          id={`${fieldId}-1`}
-          size="xs"
-          name="xsName"
-          icon={<DvUser />}
-        />
+        <Input id={`${fieldId}-1`} size="xs" name="xsName" icon={<DvUser />} />
       </div>
       <div className="relative grid w-full min-w-0 gap-2">
         <Label htmlFor={`${fieldId}-2`} variant="floating">
           {'Small'}
         </Label>
-        <Input
-          id={`${fieldId}-2`}
-          size="sm"
-          name="smallName"
-          icon={<DvUser />}
-        />
+        <Input id={`${fieldId}-2`} size="sm" name="smallName" icon={<DvUser />} />
       </div>
       <div className="relative grid w-full min-w-0 gap-2">
         <Label htmlFor={`${fieldId}-3`} variant="floating">
           {'Default'}
         </Label>
-        <Input
-          id={`${fieldId}-3`}
-          size="md"
-          name="defaultName"
-          icon={<DvUser />}
-        />
+        <Input id={`${fieldId}-3`} size="md" name="defaultName" icon={<DvUser />} />
       </div>
       <div className="relative grid w-full min-w-0 gap-2">
         <Label htmlFor={`${fieldId}-4`} variant="wave">
           {'Large'}
         </Label>
-        <Input
-          id={`${fieldId}-4`}
-          size="lg"
-          name="largeName"
-          icon={<DvUser />}
-        />
+        <Input id={`${fieldId}-4`} size="lg" name="largeName" icon={<DvUser />} />
       </div>
     </div>
   );

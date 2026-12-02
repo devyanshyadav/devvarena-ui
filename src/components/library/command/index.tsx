@@ -16,8 +16,8 @@ import {
   CommandStatus as SDKCommandStatus,
 } from '@ui-sdk/react/command';
 import { cva } from 'class-variance-authority';
-import { type ComponentProps, createContext, type ReactNode, useContext } from 'react';
-import { inputVariants } from '@/components/library/input';
+import { type ComponentProps, createContext, useContext } from 'react';
+import { type InputProps, inputVariants } from '@/components/library/input';
 import { Separator } from '@/components/library/separator';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
@@ -30,7 +30,6 @@ import {
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
   textFieldLayout,
-  type textFieldSurfaces,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
@@ -73,29 +72,23 @@ function Command({ size = 'md', className, ...props }: CommandProps) {
       <SDKCommand
         {...props}
         data-size={size}
-        className={partClass('flex min-h-0 min-w-0 flex-col gap-2', className)}
+        className={partClass(
+          'flex min-h-0 min-w-0 flex-col gap-2 [&>[data-slot=command-empty]:empty]:hidden',
+          className,
+        )}
       />
     </CommandSizeContext>
   );
 }
 
-type CommandInputVariant = keyof typeof textFieldSurfaces;
-
-type CommandInputProps = Omit<ComponentProps<typeof SDKCommandInput>, 'size'> & {
-  size?: StandardControlSize;
-  variant?: CommandInputVariant;
-  htmlSize?: number;
-
-  icon?: ReactNode;
-  iconPosition?: 'start' | 'end';
-
-  containerProps?: Omit<ComponentProps<'div'>, 'children'>;
-};
+type CommandInputProps = Omit<ComponentProps<typeof SDKCommandInput>, 'size'> &
+  Pick<InputProps, 'size' | 'variant' | 'icon' | 'iconPosition'> & {
+    containerProps?: Omit<ComponentProps<'div'>, 'children'>;
+  };
 
 function CommandInput({
-  size,
+  size: sizeProp,
   variant = 'filled',
-  htmlSize,
   icon,
   iconPosition = 'start',
   containerProps,
@@ -104,7 +97,8 @@ function CommandInput({
   className,
   ...props
 }: CommandInputProps) {
-  const inputSize = useContext(CommandSizeContext);
+  const inheritedSize = useContext(CommandSizeContext);
+  const inputSize = sizeProp ?? inheritedSize;
   const underline = variant === 'underline';
   const paddingForIcon = icon ? getTextFieldIconPadding(iconPosition, underline) : undefined;
 
@@ -113,7 +107,6 @@ function CommandInput({
       {...props}
       data-icon-position={icon ? iconPosition : undefined}
       id={id}
-      size={htmlSize}
       placeholder={placeholder ?? ' '}
       data-size={inputSize}
       data-variant={variant}
@@ -284,7 +277,6 @@ export {
   CommandGroupLabel,
   CommandInput,
   type CommandInputProps,
-  type CommandInputVariant,
   CommandItem,
   CommandItemIcon,
   CommandItemText,

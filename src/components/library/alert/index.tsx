@@ -13,7 +13,7 @@ import {
   useState,
 } from 'react';
 import { Button, type ButtonProps } from '@/components/library/button';
-import { controlTextSizes, surfacePadding, surfaceRegionInset } from '@/lib/devvarena-ui';
+import { controlTextSizes } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const tones = {
@@ -148,7 +148,7 @@ function Alert({
           if (!event.defaultPrevented)
             setPaused(
               timed &&
-              event.currentTarget.contains(event.currentTarget.ownerDocument.activeElement),
+                event.currentTarget.contains(event.currentTarget.ownerDocument.activeElement),
             );
         }}
         onFocusCapture={(event) => {

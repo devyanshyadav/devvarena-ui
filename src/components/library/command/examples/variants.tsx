@@ -6,7 +6,7 @@ import {
   Command,
   CommandEmpty,
   CommandInput,
-  type CommandInputVariant,
+  type CommandInputProps,
   CommandItem,
   CommandItemIcon,
   CommandItemText,
@@ -15,7 +15,7 @@ import {
 import { DvFolder, DvRocket, DvSearch, DvSettings } from '@/components/library/dv-icons';
 import { Label, type LabelVariant } from '@/components/library/label';
 
-const variants: { value: CommandInputVariant; label: string }[] = [
+const variants: { value: CommandInputProps['variant']; label: string }[] = [
   { value: 'filled', label: 'Filled' },
   { value: 'outline', label: 'Outline' },
   { value: 'ghost', label: 'Ghost' },
@@ -30,7 +30,7 @@ const labelVariants: { value: LabelVariant; label: string }[] = [
 
 function CommandVariantsDemo() {
   const fieldId = useId();
-  const [variant, setVariant] = useState<CommandInputVariant>('outline');
+  const [variant, setVariant] = useState<CommandInputProps['variant']>('outline');
   const [labelVariant, setLabelVariant] = useState<LabelVariant>('floating');
 
   return (

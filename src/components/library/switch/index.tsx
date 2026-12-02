@@ -23,7 +23,7 @@ const switchVariants = cva(
     'rounded-xl p-[1px] border shadow-inner',
     'transition-[scale,background-color,border-color,box-shadow,filter] duration-200',
     'after:absolute after:inset-x-0 after:top-1/2 after:h-[max(100%,44px)] after:-translate-y-1/2 after:content-[""]',
-    'motion-safe:active:not-data-disabled:not-data-readonly:[--switch-stretch:5px]',
+    'motion-safe:active:not-data-disabled:not-data-readonly:[--switch-stretch:3px]',
     'motion-safe:active:not-data-disabled:not-data-readonly:scale-[0.96]',
     `data-checked:bg-primary ${focusRing}`,
     'data-readonly:cursor-default motion-reduce:transition-none',
@@ -31,10 +31,10 @@ const switchVariants = cva(
   {
     variants: {
       size: {
-        xs: `${compactControlHeights.xs} w-10`,
-        sm: `${compactControlHeights.sm} w-[2.7rem]`,
-        md: `${compactControlHeights.md} w-12`,
-        lg: `${compactControlHeights.lg} w-[3.3rem]`,
+        xs: `${compactControlHeights.xs} w-8`,
+        sm: `${compactControlHeights.sm} w-9`,
+        md: `${compactControlHeights.md} w-10`,
+        lg: `${compactControlHeights.lg} w-12`,
       },
     },
     defaultVariants: { size: 'md' },

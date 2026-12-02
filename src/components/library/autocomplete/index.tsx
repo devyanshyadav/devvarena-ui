@@ -15,7 +15,7 @@ import { mergeProps } from '@ui-sdk/react/primitive';
 import { ChevronDown, X } from 'lucide-react';
 import { type ComponentProps, createContext, useContext, useMemo } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
-import { inputVariants } from '@/components/library/input';
+import { type InputProps, inputVariants } from '@/components/library/input';
 import { Separator } from '@/components/library/separator';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
@@ -25,7 +25,6 @@ import {
   partClass,
   type StandardControlSize,
   slidingHighlight,
-  type textFieldSurfaces,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
@@ -51,23 +50,21 @@ const toggleIcon = (
 );
 const clearIcon = <X aria-hidden="true" />;
 
-type AutocompleteInputProps = Omit<ComponentProps<typeof SDKAutocompleteInput>, 'size'> & {
-  htmlSize?: number;
-  variant?: keyof typeof textFieldSurfaces;
-};
+type AutocompleteInputProps = Omit<ComponentProps<typeof SDKAutocompleteInput>, 'size'> &
+  Pick<InputProps, 'size' | 'variant'>;
 
 function AutocompleteInput({
+  size: sizeProp,
   variant = 'filled',
-  htmlSize,
   placeholder,
   className,
   ...props
 }: AutocompleteInputProps) {
-  const size = useContext(AutocompleteSizeContext);
+  const inheritedSize = useContext(AutocompleteSizeContext);
+  const size = sizeProp ?? inheritedSize;
   return (
     <SDKAutocompleteInput
       {...props}
-      size={htmlSize}
       placeholder={placeholder || ' '}
       data-size={size}
       data-variant={variant}
@@ -96,10 +93,8 @@ function AutocompleteInputGroup({ className, ...props }: ComponentProps<'div'>) 
   );
 }
 
-type AutocompleteTriggerProps = ComponentProps<typeof SDKAutocompleteTrigger> & {
-  variant?: ButtonProps['variant'];
-  size?: ButtonProps['size'];
-};
+type AutocompleteTriggerProps = ComponentProps<typeof SDKAutocompleteTrigger> &
+  Pick<ButtonProps, 'size' | 'variant'>;
 
 function AutocompleteTrigger({
   children,
@@ -122,10 +117,8 @@ function AutocompleteTrigger({
   );
 }
 
-type AutocompleteClearProps = ComponentProps<typeof SDKAutocompleteClear> & {
-  variant?: ButtonProps['variant'];
-  size?: ButtonProps['size'];
-};
+type AutocompleteClearProps = ComponentProps<typeof SDKAutocompleteClear> &
+  Pick<ButtonProps, 'size' | 'variant'>;
 
 function AutocompleteClear({
   children,

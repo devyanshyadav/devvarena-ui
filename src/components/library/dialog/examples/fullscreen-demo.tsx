@@ -1,6 +1,5 @@
 'use client';
 
-import { Button } from '@/components/library/button';
 import {
   Dialog,
   DialogBody,
@@ -34,8 +33,12 @@ function DialogFullscreenDemo() {
           </div>
         </DialogBody>
         <DialogFooter>
-          <DialogClose size={"md"} variant="ghost">Cancel</DialogClose>
-          <DialogClose size={"md"} variant='primary'>Confirm release</DialogClose>
+          <DialogClose size={'md'} variant="ghost">
+            Cancel
+          </DialogClose>
+          <DialogClose size={'md'} variant="primary">
+            Confirm release
+          </DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>

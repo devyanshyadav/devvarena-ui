@@ -31,7 +31,7 @@ import { Check, ChevronDown, X } from 'lucide-react';
 import { type ComponentProps, createContext, type ReactNode, useContext } from 'react';
 import { type BadgeProps, badgeVariants } from '@/components/library/badge';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
-import { inputVariants } from '@/components/library/input';
+import { type InputProps, inputVariants } from '@/components/library/input';
 import { Separator } from '@/components/library/separator';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import { ValueTransition } from '@/hooks/use-value-transition';
@@ -42,7 +42,6 @@ import {
   partClass,
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
-  type textFieldSurfaces,
 } from '@/lib/devvarena-ui';
 
 const ComboboxSizeContext = createContext<StandardControlSize>('md');
@@ -136,18 +135,21 @@ function ComboboxSeparator({ className, ...props }: ComponentProps<typeof SDKCom
   );
 }
 
-type ComboboxInputProps = Omit<ComponentProps<typeof SDKComboboxInput>, 'size'> & {
-  variant?: keyof typeof textFieldSurfaces;
-  htmlSize?: number;
-};
+type ComboboxInputProps = Omit<ComponentProps<typeof SDKComboboxInput>, 'size'> &
+  Pick<InputProps, 'size' | 'variant'>;
 
-function ComboboxInput({ variant = 'filled', htmlSize, className, ...props }: ComboboxInputProps) {
-  const inputSize = useContext(ComboboxSizeContext);
+function ComboboxInput({
+  size: sizeProp,
+  variant = 'filled',
+  className,
+  ...props
+}: ComboboxInputProps) {
+  const inheritedSize = useContext(ComboboxSizeContext);
+  const inputSize = sizeProp ?? inheritedSize;
 
   return (
     <SDKComboboxInput
       {...props}
-      size={htmlSize}
       data-size={inputSize}
       data-variant={variant}
       className={partClass(inputVariants({ size: inputSize, variant }), className)}

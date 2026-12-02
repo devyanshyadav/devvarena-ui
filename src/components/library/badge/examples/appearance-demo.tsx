@@ -9,11 +9,7 @@ export function BadgeAppearanceDemo() {
           <p className="m-0 text-xs font-medium capitalize text-muted-foreground">{variant}</p>
           <div className="flex flex-wrap gap-2">
             {states.map((status) => (
-              <Badge
-                key={status}
-                status={status}
-                variant={variant}
-              />
+              <Badge key={status} status={status} variant={variant} />
             ))}
           </div>
         </div>

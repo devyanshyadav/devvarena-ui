@@ -10,7 +10,7 @@ import {
 export function ImageComparisonDemo() {
   return (
     <div className="w-full max-w-3xl space-y-3">
-      <ImageComparison className={"mx-auto"} defaultValue={45}>
+      <ImageComparison className={'mx-auto'} defaultValue={45}>
         <ImageComparisonViewport>
           <ImageComparisonAfter label="After">
             <Image

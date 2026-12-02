@@ -31,20 +31,11 @@ export function InputControlledDemo() {
         <Label htmlFor={`${fieldId}-2`} variant="floating">
           {'Organization'}
         </Label>
-        <Input
-          id={`${fieldId}-2`}
-          value="Studio workspace"
-          readOnly
-        />
+        <Input id={`${fieldId}-2`} value="Studio workspace" readOnly />
       </div>
       <div className="relative grid w-full min-w-0 gap-2">
         <Label htmlFor={`${fieldId}-3`}>{'Invitations paused'}</Label>
-        <Input
-          id={`${fieldId}-3`}
-          placeholder="Email address"
-          type="email"
-          disabled
-        />
+        <Input id={`${fieldId}-3`} placeholder="Email address" type="email" disabled />
       </div>
     </div>
   );

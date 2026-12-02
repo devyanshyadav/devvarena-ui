@@ -1,7 +1,7 @@
 'use client';
 
 import { Field, FieldDescription, FieldLabel } from '@ui-sdk/react/field';
-import { Checkbox, CheckboxIndicator } from '@/components/library/checkbox';
+import { Checkbox } from '@/components/library/checkbox';
 
 function CheckboxDemo() {
   return (

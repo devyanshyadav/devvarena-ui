@@ -17,9 +17,7 @@ export function BadgeInteractiveDemo() {
         aria-live="polite"
         aria-atomic="true"
         className={
-          status === 'progress'
-            ? '[&_[data-slot=badge-icon]]:motion-safe:animate-spin'
-            : undefined
+          status === 'progress' ? '[&_[data-slot=badge-icon]]:motion-safe:animate-spin' : undefined
         }
       />
       <div className="flex flex-wrap justify-center gap-2">

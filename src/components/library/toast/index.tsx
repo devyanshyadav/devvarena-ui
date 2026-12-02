@@ -20,12 +20,7 @@ import {
   useContext,
 } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
-import {
-  controlTextSizes,
-  partClass,
-  surfacePadding,
-  surfaceRegionInset,
-} from '@/lib/devvarena-ui';
+import { controlTextSizes, partClass, surfacePadding } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const regionStyles = `group/toast-region mx-4 my-0 w-[calc(100vw-2rem)] max-w-sm data-[align=center]:mx-0 data-[side=top]:mt-[max(1rem,env(safe-area-inset-top))] data-[side=bottom]:mb-[max(1rem,env(safe-area-inset-bottom))] [--toast-gap:0.625rem] [--toast-direction:-1] data-[side=top]:[--toast-direction:1] ${surfacePadding} p-0 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+max(0,var(--toast-count)-1)*var(--toast-gap))] transition-[height] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none`;
@@ -196,7 +191,7 @@ function Toast({ variant: variantProp, compact: compactProp, className, ...props
           toastVariants({ variant }),
           (state) => toastTones[state.type ?? 'default'].className,
           compact ? controlTextSizes.sm : controlTextSizes.md,
-          compact ? "p-3" : cn("p-4"),
+          compact ? 'p-3' : cn('p-4'),
           '[--toast-icon-size:2.5rem] [--toast-glyph-size:1.25rem]',
           className,
         )}
@@ -225,14 +220,14 @@ function ToastIcon({
         plainIcon
           ? 'mt-0.5 size-[var(--toast-glyph-size)] text-[var(--toast-color)]'
           : [
-            'size-[var(--toast-icon-size)] rounded-lg ring-1 ring-border bg-[color-mix(in_oklab,var(--toast-fill)_10%,var(--card))] text-[var(--toast-color)]',
-            'group-data-[variant=outline]/toast:bg-[var(--toast-fill)] group-data-[variant=outline]/toast:text-[var(--toast-ink)] group-data-[variant=accent]/toast:bg-[var(--toast-fill)] group-data-[variant=accent]/toast:text-[var(--toast-ink)]',
-            'group-data-[variant=outline]/toast:ring-[color-mix(in_oklab,var(--toast-fill)_30%,white)] group-data-[variant=accent]/toast:ring-[color-mix(in_oklab,var(--toast-fill)_30%,white)]',
-            'group-data-[variant=outline]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_color-mix(in_oklab,var(--toast-fill)_12%,transparent),0_1px_2px_color-mix(in_oklab,var(--toast-fill)_12%,transparent)] group-data-[variant=accent]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_color-mix(in_oklab,var(--toast-fill)_12%,transparent),0_1px_2px_color-mix(in_oklab,var(--toast-fill)_12%,transparent)]',
-            'dark:group-data-[variant=outline]/toast:ring-[color-mix(in_oklab,var(--toast-fill),black_25%)] dark:group-data-[variant=accent]/toast:ring-[color-mix(in_oklab,var(--toast-fill),black_25%)]',
-            'dark:group-data-[variant=outline]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)] dark:group-data-[variant=accent]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)]',
-            'group-data-[variant=soft]/toast:ring-0 group-data-[variant=soft]/toast:bg-card group-data-[variant=soft]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_color-mix(in_oklab,var(--toast-fill)_10%,transparent)] dark:group-data-[variant=soft]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.12)]',
-          ],
+              'size-[var(--toast-icon-size)] rounded-lg ring-1 ring-border bg-[color-mix(in_oklab,var(--toast-fill)_10%,var(--card))] text-[var(--toast-color)]',
+              'group-data-[variant=outline]/toast:bg-[var(--toast-fill)] group-data-[variant=outline]/toast:text-[var(--toast-ink)] group-data-[variant=accent]/toast:bg-[var(--toast-fill)] group-data-[variant=accent]/toast:text-[var(--toast-ink)]',
+              'group-data-[variant=outline]/toast:ring-[color-mix(in_oklab,var(--toast-fill)_30%,white)] group-data-[variant=accent]/toast:ring-[color-mix(in_oklab,var(--toast-fill)_30%,white)]',
+              'group-data-[variant=outline]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_color-mix(in_oklab,var(--toast-fill)_12%,transparent),0_1px_2px_color-mix(in_oklab,var(--toast-fill)_12%,transparent)] group-data-[variant=accent]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_color-mix(in_oklab,var(--toast-fill)_12%,transparent),0_1px_2px_color-mix(in_oklab,var(--toast-fill)_12%,transparent)]',
+              'dark:group-data-[variant=outline]/toast:ring-[color-mix(in_oklab,var(--toast-fill),black_25%)] dark:group-data-[variant=accent]/toast:ring-[color-mix(in_oklab,var(--toast-fill),black_25%)]',
+              'dark:group-data-[variant=outline]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)] dark:group-data-[variant=accent]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-1px_0_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.12)]',
+              'group-data-[variant=soft]/toast:ring-0 group-data-[variant=soft]/toast:bg-card group-data-[variant=soft]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_color-mix(in_oklab,var(--toast-fill)_10%,transparent)] dark:group-data-[variant=soft]/toast:shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.12)]',
+            ],
         'group-data-[compact]/toast:mt-0.5 group-data-[compact]/toast:size-5 group-data-[compact]/toast:rounded-none group-data-[compact]/toast:bg-transparent! group-data-[compact]/toast:text-[var(--toast-color)]! group-data-[compact]/toast:ring-0! group-data-[compact]/toast:shadow-none! group-data-[compact]/toast:[&>svg]:size-5',
         className,
       )}

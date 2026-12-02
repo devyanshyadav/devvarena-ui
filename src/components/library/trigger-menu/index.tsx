@@ -15,6 +15,7 @@ import {
   TriggerMenuItemIcon,
 } from '@ui-sdk/react/trigger-menu';
 import { type ComponentProps, type ReactNode, useMemo } from 'react';
+import type { InputProps } from '@/components/library/input';
 import { Separator } from '@/components/library/separator';
 import { textareaVariants } from '@/components/library/textarea';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
@@ -22,15 +23,11 @@ import {
   concentricRadius,
   controlTextSizes,
   partClass,
-  type StandardControlSize,
   slidingHighlight,
-  type textFieldSurfaces,
 } from '@/lib/devvarena-ui';
 
-type TriggerMenuInputProps = Omit<ComponentProps<typeof SDKTriggerMenuInput>, 'size'> & {
-  size?: StandardControlSize;
-  variant?: keyof typeof textFieldSurfaces;
-};
+type TriggerMenuInputProps = Omit<ComponentProps<typeof SDKTriggerMenuInput>, 'size'> &
+  Pick<InputProps, 'size' | 'variant'>;
 
 function TriggerMenuInput({
   size = 'md',

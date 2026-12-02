@@ -7,7 +7,6 @@ import {
   FileInputItem,
   FileInputItemRemove,
   FileInputList,
-  FileInputTrigger,
   formatFileSize,
 } from '@/components/library/file-input';
 
@@ -20,7 +19,7 @@ function FileInputDropzoneDemo() {
           <span className="text-sm text-muted-foreground">Drag files anywhere here</span>
         </div>
       </FileInputDropzone>
-      <FileInputList className={" absolute bottom-0 right-0 mx-auto"} aria-label="Selected files">
+      <FileInputList className={' absolute bottom-0 right-0 mx-auto'} aria-label="Selected files">
         <FileInputItem>
           {({ file }) => (
             <>

@@ -50,7 +50,7 @@ function HoverCardContent<Payload = unknown>({
         'not-prose z-50 m-0 w-72 max-w-[min(var(--available-width,100vw),calc(100vw-1rem))] origin-(--transform-origin) rounded-lg border border-border bg-popover p-4 text-sm text-popover-foreground shadow-sm [overflow-wrap:anywhere]',
         'transition-[opacity,scale,filter] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-starting-style:blur-[3px] motion-safe:data-ending-style:scale-[0.98] motion-safe:data-ending-style:blur-[3px] motion-reduce:transition-none',
         shared &&
-        'motion-safe:data-open:not-data-starting-style:transition-[left,top,opacity,scale,filter]',
+          'motion-safe:data-open:not-data-starting-style:transition-[left,top,opacity,scale,filter]',
         className,
       )}
     />
