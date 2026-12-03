@@ -20,7 +20,7 @@ function Card({ className, children, ...props }: CardProps) {
       className={cn(
         'group/card relative isolate flex w-full max-w-sm min-w-0 flex-col',
         surfacePadding,
-        'rounded-lg border border-border bg-card text-card-foreground shadow-sm transition-[box-shadow,border-color] duration-200 motion-reduce:transition-none',
+        'rounded-lg border border-border bg-card text-card-foreground shadow-sm hover:shadow-md transition-[box-shadow,border-color] duration-200 motion-reduce:transition-none',
         className,
       )}
     >
