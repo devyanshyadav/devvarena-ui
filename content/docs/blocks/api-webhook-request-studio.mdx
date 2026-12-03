@@ -1,0 +1,40 @@
+---
+title: API / Webhook Request Studio
+description: Compose HTTP requests, simulate webhook deliveries, and inspect responses in one workspace.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { ApiWebhookRequestStudioDemo } from '@/components/library/api-webhook-request-studio/examples/demo';
+
+<ExamplePreview name="API / Webhook Request Studio" installation={<ComponentSetup name="api-webhook-request-studio" />} examples={[
+  { id: 'default', title: 'Request Studio', description: 'Build a request, run it in the sandbox, and inspect the response.', preview: <ApiWebhookRequestStudioDemo />, code: <ExampleSource file="src/components/library/api-webhook-request-studio/examples/demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Build HTTP requests and try outbound webhook payloads. API mode opens with a live Fake Store API product request. Use API directory to load a product list, individual product, category, or cart request. Selecting an endpoint fills the draft and switches delivery to Live. Send it after reviewing the request. Webhook mode opens in the sandbox. The sandbox simulates responses locally. Live delivery uses browser fetch, so destinations must allow CORS. Webhook mode sends a POST to a destination you supply.
+
+## Parts and composition
+
+The request builder keeps separate API and webhook drafts. Define URL variables as one `NAME=value` pair per line in Variables, then type `{{` in the endpoint to insert a token. Each placeholder substitutes its configured value at send time. The default `{{BASE_URL}}/products` uses `BASE_URL=https://fakestoreapi.com`. The resolved endpoint must be a complete HTTP or HTTPS URL. Enter headers as one `Name: Value` pair per line, and query parameters as one `name=value` pair per line. The response inspector exposes formatted and raw body views, response headers, status, duration, and clipboard copying. Recent runs show only the method, delivery mode, status, and timing.
+
+## API and props
+
+The block renders through `ApiWebhookRequestStudio` with no required props. Webhook signing is optional. When a secret and body are supplied, the studio computes HMAC SHA-256 over the exact UTF-8 body bytes and sends the hex digest as `X-Webhook-Signature: sha256=<digest>`. Use the signature scheme expected by your receiver before integrating a real provider. Live requests time out after 20 seconds, omit browser credentials, and reject redirects. Response previews are capped at 256 KiB.
+
+## Theming, layout, and responsiveness
+
+The builder and inspector sit side by side in wide containers and stack when space is limited. The block inherits theme tokens from the surrounding application.
+
+## Motion and accessibility
+
+The block uses shared controls and keyboard-navigable tabs. The response area announces request progress and failures. A running request can be cancelled.
+
+## Guidance for coding agents
+
+Install the `api-webhook-request-studio` registry block and render its default example first. Use the sandbox to validate the builder and inspector. Keep signing secrets in memory and check the receiver's exact signature contract before adapting the webhook flow. Read this Info tab and consult the upstream `@ui-sdk/react` docs before changing inherited controls or their APIs.
+
+</div>
+</ExamplePreview>

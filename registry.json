@@ -948,6 +948,40 @@
       ]
     },
     {
+      "name": "api-webhook-request-studio",
+      "description": "Compose HTTP requests, simulate webhook deliveries, and inspect responses.",
+      "type": "registry:block",
+      "files": [
+        "src/components/library/api-webhook-request-studio/index.tsx",
+        "src/components/library/api-webhook-request-studio/request.ts",
+        "src/components/library/badge/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/code-block/index.tsx",
+        "src/components/library/dv-illustrations/index.tsx",
+        "src/components/library/empty-state/index.tsx",
+        "src/components/library/input-group/index.tsx",
+        "src/components/library/input/index.tsx",
+        "src/components/library/label/index.tsx",
+        "src/components/library/list/index.tsx",
+        "src/components/library/popover/index.tsx",
+        "src/components/library/progress/index.tsx",
+        "src/components/library/resizable/index.tsx",
+        "src/components/library/select/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/components/library/tabs/index.tsx",
+        "src/components/library/textarea/index.tsx",
+        "src/components/library/token-input/index.tsx",
+        "src/components/library/trigger-menu/index.tsx"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0",
+        "shiki@^4.5.0"
+      ]
+    },
+    {
       "name": "feature-flags-console",
       "description": "Environment-scoped feature flag toggles, percentage rollouts, kill switch, and audit log.",
       "type": "registry:block",

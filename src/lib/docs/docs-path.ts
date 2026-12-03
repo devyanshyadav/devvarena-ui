@@ -1,4 +1,5 @@
 const REGISTRY_DOCS_SECTION = {
+  'api-webhook-request-studio': 'blocks',
   'voice-notes-desk': 'blocks',
   'dv-icons': 'icons',
   'dv-illustrations': 'illustrations',
