@@ -8,7 +8,7 @@ import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function SwitchSizesDemo() {
   const id = useId();
-  const [size, setSize] = useState<StandardControlSize>('sm');
+  const [size, setSize] = useState<StandardControlSize>('md');
 
   return (
     <ExampleSizeLayout label="Switch size" size={size} onSizeChange={setSize}>

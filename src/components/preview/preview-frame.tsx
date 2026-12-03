@@ -91,7 +91,7 @@ export function PreviewFrame({
       max={100}
       value={size}
       onValueChange={handleSizeChange}
-      className="group/preview not-prose min-w-0 rounded-xl  bg-muted dark:bg-muted/70 p-2"
+      className="group/preview not-prose min-w-0 rounded-xl bg-muted p-2"
     >
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <Tabs
@@ -128,7 +128,7 @@ export function PreviewFrame({
           onPointerDownCapture={syncStageWidth}
           onTouchStartCapture={syncStageWidth}
           onFocusCapture={syncStageWidth}
-          className="example-stage relative overflow-hidden rounded-lg bg-background text-foreground ring-1 ring-border group-data-dragging/preview:pointer-events-none group-data-dragging/preview:select-none"
+          className="example-stage relative overflow-hidden rounded-lg dark:bg-background bg-card/55 text-foreground shadow-sm ring-1 ring-border group-data-dragging/preview:pointer-events-none group-data-dragging/preview:select-none"
         >
           <Fragment key={revision}>{children}</Fragment>
           <Button

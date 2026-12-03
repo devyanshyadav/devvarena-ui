@@ -20,10 +20,7 @@ import { DvArrowUpRight, DvBookmark, DvMapPin } from '@/components/library/dv-ic
 function CardDemo() {
   return (
     <Card aria-label="Motion Designer at Linear">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-px start-6 h-0.5 w-10 rounded-full bg-[var(--card-accent,var(--primary))] opacity-60 shadow-[0_1px_3px_color-mix(in_oklab,var(--card-accent,var(--primary))_12%,transparent)]"
-      />
+
       <span
         aria-hidden="true"
         data-slot="card-finish"

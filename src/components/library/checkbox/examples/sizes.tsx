@@ -8,7 +8,7 @@ import type { StandardControlSize } from '@/lib/devvarena-ui';
 
 function CheckboxSizesDemo() {
   const id = useId();
-  const [size, setSize] = useState<StandardControlSize>('sm');
+  const [size, setSize] = useState<StandardControlSize>('md');
 
   return (
     <ExampleSizeLayout label="Checkbox size" size={size} onSizeChange={setSize}>
