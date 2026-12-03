@@ -1,4 +1,4 @@
-import { type ReactNode, useId } from 'react';
+import type { ReactNode } from 'react';
 import { ComponentDocsTabs } from '@/components/docs/component-docs-page';
 import { CodeBlockCopyButton } from '@/components/library/code-block';
 import {
@@ -33,23 +33,17 @@ export type PreviewProps = {
 };
 
 export function ExamplePreview({ name, examples, installation, children }: PreviewProps) {
-  const installId = useId();
   if (!examples.length) throw new Error(`${name} needs at least one preview example.`);
   if (new Set(examples.map((example) => example.id)).size !== examples.length) {
     throw new Error(`${name} preview example IDs must be unique.`);
   }
 
   const slug = name.toLowerCase().trim().replace(/\s+/g, '-');
+  const installId = `install-${slug}`;
   const installCommand = `npx shadcn@latest add ${new URL(`/api/r/${slug}`, siteUrl).toString()}`;
 
-  const previewToc = examples.map(({ id, title }) => ({
-    title,
-    url: `#example-${id}`,
-    depth: 2,
-  }));
-
   return (
-    <ComponentDocsTabs previewToc={previewToc}>
+    <ComponentDocsTabs>
       <TabsPanel id="preview" value="preview" data-doc-view="preview" keepMounted>
         {examples.map((example) => (
           <section key={example.id} aria-labelledby={`example-${example.id}`} className="mb-6">

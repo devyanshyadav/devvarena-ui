@@ -36,8 +36,11 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
           {
             '@type': 'ListItem',
             position: 3,
-            name: 'Components',
-            item: new URL('/docs/components', siteUrl).toString(),
+            name: page.slugs[0] === 'blocks' ? 'Blocks' : 'Components',
+            item: new URL(
+              page.slugs[0] === 'blocks' ? '/docs/blocks' : '/docs/components',
+              siteUrl,
+            ).toString(),
           },
           { '@type': 'ListItem', position: 4, name: page.data.title, item: pageUrl },
         ]

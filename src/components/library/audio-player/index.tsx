@@ -197,15 +197,15 @@ function AudioPlayer({
       const next = reset
         ? initialProgress
         : {
-            time: Number.isFinite(element.currentTime) ? element.currentTime : 0,
-            buffered: readRanges(element.buffered),
-            seekable: readRanges(element.seekable),
-          };
+          time: Number.isFinite(element.currentTime) ? element.currentTime : 0,
+          buffered: readRanges(element.buffered),
+          seekable: readRanges(element.seekable),
+        };
       clock.update(next.time);
       setProgress((previous) =>
         previous.time === next.time &&
-        sameRanges(previous.buffered, next.buffered) &&
-        sameRanges(previous.seekable, next.seekable)
+          sameRanges(previous.buffered, next.buffered) &&
+          sameRanges(previous.seekable, next.seekable)
           ? previous
           : next,
       );
@@ -578,18 +578,18 @@ function AudioPlayerPlay({ children, onClick, disabled, className, ...props }: B
       }}
     >
       {children ?? (
-        <span aria-hidden="true" className="grid size-5 place-items-center">
+        <span aria-hidden="true" className="grid  place-items-center">
           <Play
             data-visible={(!audio.playing && !audio.pending && !audio.buffering) || undefined}
-            className="col-start-1 row-start-1 size-5 scale-75 opacity-0 blur-[3px] transition-[opacity,filter,scale] duration-200 ease-out data-visible:scale-100 data-visible:opacity-100 data-visible:blur-none motion-reduce:transition-none"
+            className="col-start-1 row-start-1  scale-75 opacity-0 blur-[3px] transition-[opacity,filter,scale] duration-200 ease-out data-visible:scale-100 data-visible:opacity-100 data-visible:blur-none motion-reduce:transition-none"
           />
           <Pause
             data-visible={(audio.playing && !audio.pending && !audio.buffering) || undefined}
-            className="col-start-1 row-start-1 size-5 scale-75 opacity-0 blur-[3px] transition-[opacity,filter,scale] duration-200 ease-out data-visible:scale-100 data-visible:opacity-100 data-visible:blur-none motion-reduce:transition-none"
+            className="col-start-1 row-start-1  scale-75 opacity-0 blur-[3px] transition-[opacity,filter,scale] duration-200 ease-out data-visible:scale-100 data-visible:opacity-100 data-visible:blur-none motion-reduce:transition-none"
           />
           <Loader2
             data-visible={audio.pending || audio.buffering || undefined}
-            className="col-start-1 row-start-1 size-5 opacity-0 blur-[3px] transition-[opacity,filter] duration-200 data-visible:opacity-100 data-visible:blur-none data-visible:motion-safe:animate-spin motion-reduce:transition-none"
+            className="col-start-1 row-start-1  opacity-0 blur-[3px] transition-[opacity,filter] duration-200 data-visible:opacity-100 data-visible:blur-none data-visible:motion-safe:animate-spin motion-reduce:transition-none"
           />
         </span>
       )}
@@ -936,8 +936,8 @@ const audioStatusLabels: Record<Exclude<AudioPlayerPlaybackStatus, 'error'>, str
 };
 type AudioPlayerStatusProps = Omit<ComponentProps<'p'>, 'children'> & {
   children?:
-    | ReactNode
-    | ((state: { status: AudioPlayerPlaybackStatus; error: string }) => ReactNode);
+  | ReactNode
+  | ((state: { status: AudioPlayerPlaybackStatus; error: string }) => ReactNode);
 };
 function AudioPlayerStatus({ className, children, ...props }: AudioPlayerStatusProps) {
   const audio = useAudioPlayer();
@@ -1235,14 +1235,14 @@ function AudioPlayerWaveSeek({
       className={
         typeof className === 'function'
           ? (state) =>
-              cn(
-                'h-[var(--audio-waveform-height,4rem)] min-h-10 min-w-0 w-full text-foreground [&[data-playback-smoothing=true]:not([data-dragging])_[data-wave-progress]]:duration-250',
-                className(state),
-              )
-          : cn(
+            cn(
               'h-[var(--audio-waveform-height,4rem)] min-h-10 min-w-0 w-full text-foreground [&[data-playback-smoothing=true]:not([data-dragging])_[data-wave-progress]]:duration-250',
-              className,
+              className(state),
             )
+          : cn(
+            'h-[var(--audio-waveform-height,4rem)] min-h-10 min-w-0 w-full text-foreground [&[data-playback-smoothing=true]:not([data-dragging])_[data-wave-progress]]:duration-250',
+            className,
+          )
       }
       onValueChange={(value, details) => {
         onValueChange?.(value, details);

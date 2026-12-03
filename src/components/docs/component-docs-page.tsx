@@ -14,17 +14,15 @@ import {
 import { Tabs, TabsList, TabsTab } from '@/components/library/tabs';
 import { cn } from '@/lib/utils';
 
-const UpdateComponentToc = createContext<
-  ((view: string, previewToc: TOCItemType[]) => void) | null
->(null);
+const UpdateComponentToc = createContext<((view: string) => void) | null>(null);
 
 const installToc: TOCItemType[] = [{ title: 'Installation', url: '#component-setup', depth: 2 }];
 
 export function ComponentDocsPage({ toc: infoToc, ...props }: DocsPageProps) {
-  const [toc, setToc] = useState<TOCItemType[]>(infoToc ?? []);
+  const [toc, setToc] = useState<TOCItemType[]>([]);
   const updateToc = useCallback(
-    (view: string, previewToc: TOCItemType[]) => {
-      setToc(view === 'preview' ? previewToc : view === 'install' ? installToc : (infoToc ?? []));
+    (view: string) => {
+      setToc(view === 'preview' ? [] : view === 'install' ? installToc : (infoToc ?? []));
     },
     [infoToc],
   );
@@ -37,7 +35,7 @@ export function ComponentDocsPage({ toc: infoToc, ...props }: DocsPageProps) {
         toc={toc}
         className={cn('layout:[--fd-page-width:100%]', props.className)}
         tableOfContent={{
-          enabled: !props.full,
+          enabled: showToc && !props.full,
           style: 'clerk',
           container: { className: 'ps-4 *:min-w-0 layout:[--fd-toc-width:11rem]' },
         }}
@@ -47,19 +45,13 @@ export function ComponentDocsPage({ toc: infoToc, ...props }: DocsPageProps) {
   );
 }
 
-export function ComponentDocsTabs({
-  previewToc,
-  children,
-}: {
-  previewToc: TOCItemType[];
-  children: ReactNode;
-}) {
+export function ComponentDocsTabs({ children }: { children: ReactNode }) {
   const [view, setView] = useState('preview');
   const updateToc = useContext(UpdateComponentToc);
 
   useLayoutEffect(() => {
-    updateToc?.(view, previewToc);
-  }, [previewToc, updateToc, view]);
+    updateToc?.(view);
+  }, [updateToc, view]);
 
   useEffect(() => {
     function selectFromHash() {

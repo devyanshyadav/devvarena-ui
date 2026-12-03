@@ -91,7 +91,7 @@ export function PreviewFrame({
       max={100}
       value={size}
       onValueChange={handleSizeChange}
-      className="group/preview not-prose min-w-0 rounded-xl bg-muted p-2"
+      className="group/preview not-prose min-w-0 rounded-xl max-w-7xl bg-muted p-2"
     >
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <Tabs

@@ -1,0 +1,30 @@
+---
+title: Voice Notes Desk
+description: Record, review, and annotate audio in a local workspace.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { VoiceNotesDeskDemo } from '@/components/library/voice-notes-desk/examples/demo';
+
+<ExamplePreview name="Voice Notes Desk" installation={<ComponentSetup name="voice-notes-desk" />} examples={[
+  { id: 'default', title: 'Voice Notes Desk', description: 'Play the studio handoff or record your own. Pin the playhead to leave a note at that moment.', preview: <VoiceNotesDeskDemo />, code: <ExampleSource file="src/components/library/voice-notes-desk/index.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Capture and review
+
+Start from the sample or select **Record voice note** to request microphone access. Pause to take a break and resume the same note. The timer counts only time spent recording. Stop from either state to save the recording and open it in the player. Use a recording’s sidebar menu to rename it, download the original audio, or delete it after confirmation. Drag the divider or use the arrow keys on its handle to resize the recordings pane. The divider moves left and right on wide layouts and up and down on narrow layouts. Use the sidebar toggle or press Enter on the divider to collapse the recordings to icons on wide layouts or to their heading on narrow layouts. The audio panel shows the live waveform and timer during capture.
+
+## Timestamped notes
+
+Seek to a moment in the recording, then add a note. Select **Pin playhead** to preserve that moment while you continue listening. Type `@` in the editor to insert a teammate’s name, and select an existing timestamp to seek back to it. Mentions are stored as text in the local note.
+
+## Installation and storage
+
+Install the `voice-notes-desk` block and render `VoiceNotesDesk`. Pass `people` for your mention choices and use a distinct `storageKey` for each desk. The optional `sample` takes an audio URL, title, and initial notes. The docs demo uses an included spoken sample.
+
+Microphone access requires HTTPS or localhost and browser permission. The block stores recordings and notes in IndexedDB on this browser and origin. It does not upload recordings or notify mentioned teammates.
+
+</div>
+</ExamplePreview>

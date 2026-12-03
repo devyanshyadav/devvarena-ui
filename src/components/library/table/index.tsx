@@ -160,7 +160,7 @@ function TableRow({
       className={cn(
         'border-b border-border transition-colors duration-250 animate-in fade-in-0 slide-in-from-bottom-1 data-[state=selected]:bg-accent/50 motion-reduce:animate-none motion-reduce:transition-none',
         interactive &&
-          'cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring',
+        'cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring',
         className,
       )}
     />
@@ -245,7 +245,7 @@ function TableEmpty({
         className={cn('py-10 text-center text-sm text-muted-foreground', className)}
       >
         <div className="flex flex-col items-center justify-center gap-2">
-          <DvTray className="size-12 text-muted-foreground/60" />
+          <DvTray className="size-26 text-muted-foreground/60" />
           <div>{children ?? 'No results.'}</div>
         </div>
       </td>

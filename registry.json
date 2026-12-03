@@ -938,13 +938,69 @@
       "name": "table",
       "description": "Responsive, server-compatible data table with card and plain surfaces.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.3",
         "class-variance-authority@^0.7.1"
       ],
       "files": [
         "src/components/library/table/index.tsx",
-        "src/components/library/separator/index.tsx",
+        "src/components/library/dv-illustrations/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
+      ]
+    },
+    {
+      "name": "feature-flags-console",
+      "description": "Environment-scoped feature flag toggles, percentage rollouts, kill switch, and audit log.",
+      "type": "registry:block",
+      "files": [
+        "src/components/library/feature-flags-console/index.tsx",
+        "src/components/library/badge/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/dialog/index.tsx",
+        "src/components/library/input/index.tsx",
+        "src/components/library/select/index.tsx",
+        "src/components/library/slider/index.tsx",
+        "src/components/library/switch/index.tsx",
+        "src/components/library/table/index.tsx"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "voice-notes-desk",
+      "description": "Record, play back, and annotate voice notes in a local browser workspace.",
+      "type": "registry:block",
+      "files": [
+        "src/components/library/voice-notes-desk/index.tsx",
+        "src/components/library/voice-notes-desk/storage.ts",
+        "src/components/library/voice-notes-desk/use-voice-recorder.ts",
+        "src/components/library/alert-dialog/index.tsx",
+        "src/components/library/audio-player/index.tsx",
+        "src/components/library/audio-visualizer/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/dialog/index.tsx",
+        "src/components/library/dropdown-menu/index.tsx",
+        "src/components/library/dv-icons/index.tsx",
+        "src/components/library/input/index.tsx",
+        "src/components/library/label/index.tsx",
+        "src/components/library/resizable/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/components/library/timeline/index.tsx",
+        "src/components/library/token-input/index.tsx",
+        "src/components/library/trigger-menu/index.tsx",
+        "src/hooks/use-device-access.ts",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/hooks/use-value-transition.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
       ]
     }
   ]
