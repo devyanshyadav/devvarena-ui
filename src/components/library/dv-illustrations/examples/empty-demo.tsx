@@ -20,7 +20,7 @@ export function DvIllustrationsEmptyDemo() {
         variant="outline"
         size="sm"
         className="mt-5"
-        render={<a href="/docs/components/notification-inbox" />}
+        render={<a href="/docs/blocks/notification-inbox" />}
       >
         View inbox component
       </Button>

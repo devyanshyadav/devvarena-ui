@@ -6,6 +6,10 @@ import { getComponentIcon } from '@/lib/docs/component-icons';
 import { baseOptions } from '@/lib/docs/layout.shared';
 import { source } from '@/lib/docs/source';
 
+function isBlocksUrl(url?: string) {
+  return url === '/docs/blocks' || url?.startsWith('/docs/blocks/');
+}
+
 function iconForUrl(url?: string) {
   if (!url) return undefined;
   const slug =
@@ -21,12 +25,13 @@ function iconForUrl(url?: string) {
 function attachIcons(nodes: Node[]): Node[] {
   return nodes.map((node) => {
     if (node.type === 'page') {
+      if (isBlocksUrl(node.url)) return { ...node, icon: undefined };
       return node.icon ? node : { ...node, icon: iconForUrl(node.url) };
     }
     if (node.type === 'folder') {
       const folder: Folder = {
         ...node,
-        icon: node.icon ?? iconForUrl(node.index?.url),
+        icon: isBlocksUrl(node.index?.url) ? undefined : (node.icon ?? iconForUrl(node.index?.url)),
         children: attachIcons(node.children),
       };
       return folder;

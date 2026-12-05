@@ -192,7 +192,7 @@ function TabsList({
               className={cn(
                 slidingHighlightClass,
                 variant === 'connected' &&
-                '[clip-path:none] group-data-[orientation=horizontal]/tabs-list:rounded-b-none group-data-[orientation=vertical]/tabs-list:rounded-r-none',
+                  '[clip-path:none] group-data-[orientation=horizontal]/tabs-list:rounded-b-none group-data-[orientation=vertical]/tabs-list:rounded-r-none',
               )}
             />
             {typeof children === 'function' ? children(state) : children}

@@ -25,8 +25,8 @@ const statusMap = {
 
 function TableDemo() {
   return (
-    <div className='w-full'>
-      <Table striped className='w-full'>
+    <div className="w-full">
+      <Table striped className="w-full">
         <TableHeader>
           <TableRow>
             <TableHead>Invoice</TableHead>

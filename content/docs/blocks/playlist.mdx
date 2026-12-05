@@ -1,0 +1,13 @@
+---
+title: Playlist
+description: Browse waveform previews and play tracks with a shared transport.
+registry: false
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { AudioPlayerPlaylistDemo } from '@/components/library/audio-player/examples/playlist-demo';
+
+<ExamplePreview name="Playlist" installation={<ComponentSetup name="audio-player" />} examples={[
+  { id: 'default', title: 'Playlist', description: 'Browse waveform previews and play tracks with a shared transport.', preview: <AudioPlayerPlaylistDemo />, code: <ExampleSource file="src/components/library/audio-player/examples/playlist-demo.tsx" /> },
+]} />

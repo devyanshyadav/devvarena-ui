@@ -742,9 +742,9 @@ function FeatureFlagsConsole() {
           {filtered.length === 0
             ? '0 flags'
             : `Showing ${(currentPage - 1) * PAGE_SIZE + 1}–${Math.min(
-              currentPage * PAGE_SIZE,
-              filtered.length,
-            )} of ${filtered.length} flags`}
+                currentPage * PAGE_SIZE,
+                filtered.length,
+              )} of ${filtered.length} flags`}
         </p>
         <Pagination
           size="sm"

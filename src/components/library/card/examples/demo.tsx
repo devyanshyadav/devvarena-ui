@@ -20,7 +20,6 @@ import { DvArrowUpRight, DvBookmark, DvMapPin } from '@/components/library/dv-ic
 function CardDemo() {
   return (
     <Card aria-label="Motion Designer at Linear">
-
       <span
         aria-hidden="true"
         data-slot="card-finish"

@@ -1,14 +1,18 @@
-const REGISTRY_DOCS_SECTION = {
-  'api-webhook-request-studio': 'blocks',
-  'voice-notes-desk': 'blocks',
-  'dv-icons': 'icons',
-  'dv-illustrations': 'illustrations',
-} as const satisfies Record<string, 'blocks' | 'icons' | 'illustrations'>;
+import registry from '../../../registry.json';
+
+const blockNames = new Set(
+  registry.items.filter((item) => item.type === 'registry:block').map((item) => item.name),
+);
+
+const assetSections = new Map([
+  ['dv-icons', 'icons'],
+  ['dv-illustrations', 'illustrations'],
+]);
 
 export const docsShowcaseRoots = new Set(['components', 'blocks', 'icons', 'illustrations']);
 
 export function getRegistryDocsSlugs(name: string): string[] {
-  const section = REGISTRY_DOCS_SECTION[name as keyof typeof REGISTRY_DOCS_SECTION] ?? 'components';
+  const section = blockNames.has(name) ? 'blocks' : (assetSections.get(name) ?? 'components');
   return [section, name];
 }
 

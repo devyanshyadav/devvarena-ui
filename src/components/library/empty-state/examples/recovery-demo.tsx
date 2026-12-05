@@ -60,7 +60,7 @@ export function EmptyStateRecoveryDemo() {
             </form>
           ) : (
             <EmptyStateActions>
-              <Button render={<a href="/docs/components/team-access" />}>
+              <Button render={<a href="/docs/blocks/team-access" />}>
                 Back to workspace guide
               </Button>
             </EmptyStateActions>

@@ -28,6 +28,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
   const PageLayout = isComponent ? ComponentDocsPage : DocsPage;
   const pageUrl = new URL(page.url, siteUrl).toString();
+  const category = page.slugs[0] ?? 'components';
   const breadcrumbItems = [
     { '@type': 'ListItem', position: 1, name: appName, item: siteUrl.origin },
     { '@type': 'ListItem', position: 2, name: 'Docs', item: new URL('/docs', siteUrl).toString() },
@@ -36,11 +37,8 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
           {
             '@type': 'ListItem',
             position: 3,
-            name: page.slugs[0] === 'blocks' ? 'Blocks' : 'Components',
-            item: new URL(
-              page.slugs[0] === 'blocks' ? '/docs/blocks' : '/docs/components',
-              siteUrl,
-            ).toString(),
+            name: category.charAt(0).toUpperCase() + category.slice(1),
+            item: new URL(`/docs/${category}`, siteUrl).toString(),
           },
           { '@type': 'ListItem', position: 4, name: page.data.title, item: pageUrl },
         ]

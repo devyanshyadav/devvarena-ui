@@ -963,10 +963,7 @@ describe('tabs render contracts (not browser keyboard tests)', () => {
     const { Tabs, TabsList, TabsTab, TabsPanel } = await import('../src/components/library/tabs');
     const html = render(
       <Tabs defaultValue="one" orientation="vertical" id="settings-tabs">
-        <TabsList
-          aria-label="Settings"
-          className={(state) => `consumer-${state.orientation}`}
-        >
+        <TabsList aria-label="Settings" className={(state) => `consumer-${state.orientation}`}>
           <TabsTab value="one" className={(state) => (state.selected ? 'consumer-selected' : '')}>
             One
           </TabsTab>

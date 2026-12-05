@@ -17,9 +17,11 @@ import {
   SelectValue,
 } from '@/components/library/select';
 
+const monthFormatter = new Intl.DateTimeFormat('fr-FR', { month: 'long' });
+
 const months = Array.from({ length: 12 }, (_, index) => ({
   value: String(index + 1).padStart(2, '0'),
-  label: new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(new Date(2001, index, 1)),
+  label: monthFormatter.format(new Date(2001, index, 1)),
 }));
 
 const years = Array.from({ length: 2026 - 1920 + 1 }, (_, index) => String(1920 + index));

@@ -6,13 +6,11 @@ description: Native audio playback with composable controls, seeking, volume and
 import { ExamplePreview } from '@/components/preview/example-preview';
 import { ExampleSource } from '@/components/preview/example-source';
 import { AudioPlayerPartsDemo } from '@/components/library/audio-player/examples/parts-demo';
-import { AudioPlayerPlaylistDemo } from '@/components/library/audio-player/examples/playlist-demo';
 import { AudioPlayerRecordDemo } from '@/components/library/audio-player/examples/record-demo';
 
 <ExamplePreview name="Audio Player" installation={<ComponentSetup name="audio-player" />} examples={[
   { id: 'default', title: 'Default', description: 'Capsule player, disc rotation toggle, and a four-track queue.', preview: <AudioPlayerRecordDemo />, code: <ExampleSource file="src/components/library/audio-player/examples/record-demo.tsx" /> },
   { id: 'parts', title: 'Parts', description: 'Labeled parts wired to one `<audio>` element, no composed layout.', preview: <AudioPlayerPartsDemo />, code: <ExampleSource file="src/components/library/audio-player/examples/parts-demo.tsx" /> },
-  { id: 'playlist', title: 'Playlist', description: 'Wave rows, one active track, fixed bottom transport.', preview: <AudioPlayerPlaylistDemo />, code: <ExampleSource file="src/components/library/audio-player/examples/playlist-demo.tsx" /> },
 ]}>
 <div className="component-detail">
 

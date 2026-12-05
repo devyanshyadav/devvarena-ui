@@ -3,10 +3,8 @@
   "pages": [
     "index",
     "accordion",
-    "account-menu",
     "alert",
     "alert-dialog",
-    "appearance-settings",
     "audio-player",
     "audio-visualizer",
     "autocomplete",
@@ -22,7 +20,6 @@
     "command",
     "date-input",
     "date-picker",
-    "device-access",
     "dialog",
     "drawer",
     "dropdown-menu",
@@ -38,7 +35,6 @@
     "list",
     "menubar",
     "meter",
-    "notification-inbox",
     "number-input",
     "otp-input",
     "pagination",
@@ -53,7 +49,6 @@
     "switch",
     "table",
     "tabs",
-    "team-access",
     "textarea",
     "ticket-card",
     "time-input",
@@ -63,7 +58,6 @@
     "token-input",
     "tooltip",
     "tree",
-    "trigger-menu",
-    "wallet-card"
+    "trigger-menu"
   ]
 }

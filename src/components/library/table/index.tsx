@@ -160,7 +160,7 @@ function TableRow({
       className={cn(
         'border-b border-border transition-colors duration-250 animate-in fade-in-0 slide-in-from-bottom-1 data-[state=selected]:bg-accent/50 motion-reduce:animate-none motion-reduce:transition-none',
         interactive &&
-        'cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring',
+          'cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring',
         className,
       )}
     />

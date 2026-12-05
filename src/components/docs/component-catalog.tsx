@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getComponentIcon } from '@/lib/docs/component-icons';
 import { getRegistryDocsSlugs, registryDocsHref } from '@/lib/docs/docs-path';
+import { source } from '@/lib/docs/source';
 import { getRegistryCatalog } from '@/lib/registry/registry';
 
 const bevelIconBox =
@@ -8,15 +9,31 @@ const bevelIconBox =
 
 type CatalogItem = ReturnType<typeof getRegistryCatalog>['items'][number];
 
-function CatalogGrid({ items }: { items: CatalogItem[] }) {
+type CatalogCard = {
+  title: string;
+  description?: string;
+  href: string;
+  iconName?: string;
+};
+
+function toRegistryCards(items: CatalogItem[]): CatalogCard[] {
+  return items.map((item) => ({
+    title: item.title,
+    description: item.description,
+    href: registryDocsHref(item.name),
+    iconName: item.name,
+  }));
+}
+
+function CatalogGrid({ items }: { items: CatalogCard[] }) {
   return (
     <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-3">
       {items.map((item) => {
-        const Icon = getComponentIcon(item.name);
+        const Icon = item.iconName ? getComponentIcon(item.iconName) : undefined;
         return (
           <Link
-            key={item.name}
-            href={registryDocsHref(item.name)}
+            key={item.href}
+            href={item.href}
             className="not-prose flex min-w-0 items-start gap-3.5 rounded-xl border bg-fd-card p-4 text-fd-card-foreground shadow-sm transition-colors hover:bg-fd-accent/80"
           >
             {Icon && (
@@ -37,45 +54,29 @@ function CatalogGrid({ items }: { items: CatalogItem[] }) {
   );
 }
 
-const byTitle = (a: CatalogItem, b: CatalogItem) => a.title.localeCompare(b.title);
-
 export function ComponentCatalog() {
-  const items = getRegistryCatalog().items;
-  const components: CatalogItem[] = [];
-  const hooks: CatalogItem[] = [];
-  const assets: CatalogItem[] = [];
+  const components = getRegistryCatalog()
+    .items.filter(
+      (item) =>
+        getRegistryDocsSlugs(item.name)[0] === 'components' &&
+        item.type !== 'registry:hook' &&
+        !item.name.startsWith('use-'),
+    )
+    .sort((a, b) => a.title.localeCompare(b.title));
 
-  for (const item of items) {
-    if (getRegistryDocsSlugs(item.name)[0] !== 'components') {
-      assets.push(item);
-    } else if (item.type === 'registry:hook' || item.name.startsWith('use-')) {
-      hooks.push(item);
-    } else {
-      components.push(item);
-    }
-  }
+  return <CatalogGrid items={toRegistryCards(components)} />;
+}
 
-  components.sort(byTitle);
-  hooks.sort(byTitle);
-  assets.sort(byTitle);
+export function BlockCatalog() {
+  const blocks = source
+    .getPages()
+    .filter((page) => page.slugs.length === 2 && page.slugs[0] === 'blocks')
+    .map((page) => ({
+      title: page.data.title,
+      description: page.data.description,
+      href: page.url,
+    }))
+    .sort((a, b) => a.title.localeCompare(b.title));
 
-  return (
-    <div className="space-y-8">
-      <CatalogGrid items={components} />
-
-      {hooks.length > 0 && (
-        <section>
-          <h2 id="hooks">Hooks</h2>
-          <CatalogGrid items={hooks} />
-        </section>
-      )}
-
-      {assets.length > 0 && (
-        <section>
-          <h2 id="icons-and-illustrations">Icons &amp; Illustrations</h2>
-          <CatalogGrid items={assets} />
-        </section>
-      )}
-    </div>
-  );
+  return <CatalogGrid items={blocks} />;
 }

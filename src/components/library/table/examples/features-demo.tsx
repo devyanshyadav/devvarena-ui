@@ -29,7 +29,7 @@ function TableFeaturesDemo() {
           {empty ? 'Show rows' : 'Show empty state'}
         </Button>
       </div>
-      <Table striped bordered className='w-full'>
+      <Table striped bordered className="w-full">
         <TableHeader>
           <TableRow>
             <TableHead sortDirection="asc">Project</TableHead>

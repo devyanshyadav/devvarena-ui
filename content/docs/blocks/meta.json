@@ -1,4 +1,17 @@
 {
   "title": "Blocks",
-  "pages": ["index", "voice-notes-desk", "feature-flags-console", "api-webhook-request-studio"]
+  "pages": [
+    "voice-notes-desk",
+    "feature-flags-console",
+    "api-webhook-request-studio",
+    "bookshelf-showcase",
+    "appearance-settings",
+    "device-access",
+    "team-access",
+    "notification-inbox",
+    "account-menu",
+    "wallet-card",
+    "activity-filter",
+    "playlist"
+  ]
 }

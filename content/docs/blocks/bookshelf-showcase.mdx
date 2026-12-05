@@ -1,0 +1,40 @@
+---
+title: Bookshelf Showcase
+description: Horizontal accordion of book spines that expands to reveal each cover.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { BookshelfShowcaseDemo } from '@/components/library/bookshelf-showcase/examples/demo';
+
+<ExamplePreview name="Bookshelf Showcase" installation={<ComponentSetup name="bookshelf-showcase" />} examples={[
+  { id: 'default', title: 'Bookshelf Showcase', description: 'Select any book spine to smoothly expand its 3D cover.', preview: <BookshelfShowcaseDemo />, code: <ExampleSource file="src/components/library/bookshelf-showcase/examples/demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Browse a collection of books by opening a spine to reveal its cover and caption.
+
+## Parts and composition
+
+Each book uses a UI SDK Accordion item. The trigger contains the 3D cover and spine, and the panel shows the caption.
+
+## API and props
+
+`BookshelfShowcase` accepts `books`, `defaultOpenId`, and `className`. Give each book a unique, stable ID. Books added after mount appear at the end, and retained books keep their existing order.
+
+## Theming, layout, and responsiveness
+
+Use theme-token classes for each book’s `tone`. On narrow screens, swipe across the spines to scroll the shelf.
+
+## Motion and accessibility
+
+Click or tap a spine to open its cover. Drag the grip above a book to reorder it. With a keyboard, Enter opens a book, Space picks it up, Left and Right move it, and Space or Enter drops it. Escape cancels. Animations respect reduced-motion preferences.
+
+## Guidance for coding agents
+
+Install the `bookshelf-showcase` block and start with the default example. Use the Info tab for the public props and consult the upstream `@ui-sdk/react` Accordion documentation before changing trigger or panel behavior.
+
+</div>
+</ExamplePreview>

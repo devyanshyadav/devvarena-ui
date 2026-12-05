@@ -18,6 +18,7 @@ import {
   createContext,
   type ReactNode,
   useContext,
+  useMemo,
 } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
 import { controlTextSizes, partClass, surfacePadding } from '@/lib/devvarena-ui';
@@ -129,13 +130,10 @@ function ToastRegion({
   children,
   ...props
 }: ToastRegionProps) {
+  const appearance = useMemo(() => ({ variant, compact }), [variant, compact]);
+
   return (
-    <ToastAppearanceContext value={{ variant, compact }}>
-      {progress && (
-        <style>
-          {'@keyframes toast-progress{from{transform:scaleX(1)}to{transform:scaleX(0)}}'}
-        </style>
-      )}
+    <ToastAppearanceContext value={appearance}>
       {progress && <style>{toastProgressKeyframes}</style>}
       <SDKToastRegion
         {...props}
@@ -181,8 +179,10 @@ function Toast({ variant: variantProp, compact: compactProp, className, ...props
   const variant = variantProp ?? inherited.variant;
   const compact = compactProp ?? inherited.compact;
 
+  const appearance = useMemo(() => ({ variant, compact }), [variant, compact]);
+
   return (
-    <ToastAppearanceContext value={{ variant, compact }}>
+    <ToastAppearanceContext value={appearance}>
       <SDKToast
         {...props}
         data-variant={variant}

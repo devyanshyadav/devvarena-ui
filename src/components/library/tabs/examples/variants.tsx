@@ -77,7 +77,7 @@ function TabsVariantsDemo() {
         <span className="text-xs font-medium text-muted-foreground">Connected</span>
         <Tabs
           defaultValue="projects"
-          className="w-full gap-0 overflow-hidden rounded-xl border border-border"
+          className="w-full gap-0 overflow-hidden rounded-lg border border-border"
         >
           <TabsList
             variant="connected"

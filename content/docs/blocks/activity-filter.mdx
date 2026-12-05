@@ -1,0 +1,13 @@
+---
+title: Activity Filter
+description: Filter a timeline of mixed activity by event type.
+registry: false
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { TimelineCompanyDemo } from '@/components/library/timeline/examples/company-demo';
+
+<ExamplePreview name="Activity Filter" installation={<ComponentSetup name="timeline" />} examples={[
+  { id: 'default', title: 'Activity Filter', description: 'Filter a timeline of mixed activity by event type.', preview: <TimelineCompanyDemo />, code: <ExampleSource file="src/components/library/timeline/examples/company-demo.tsx" /> },
+]} />
