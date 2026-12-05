@@ -67,6 +67,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   return (
     <PageLayout
       key={page.url}
+      {...(isComponent ? { showComponentToc: category === 'components' } : {})}
       toc={toc}
       full={page.data.full}
       tableOfContent={{ style: 'clerk' }}

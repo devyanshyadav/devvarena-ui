@@ -43,7 +43,9 @@ export function ExamplePreview({ name, examples, installation, children }: Previ
   const installCommand = `npx shadcn@latest add ${new URL(`/api/r/${slug}`, siteUrl).toString()}`;
 
   return (
-    <ComponentDocsTabs>
+    <ComponentDocsTabs
+      previewToc={examples.map(({ id, title }) => ({ title, url: `#example-${id}`, depth: 2 }))}
+    >
       <TabsPanel id="preview" value="preview" data-doc-view="preview" keepMounted>
         {examples.map((example) => (
           <section key={example.id} aria-labelledby={`example-${example.id}`} className="mb-6">
