@@ -1,0 +1,58 @@
+---
+title: Pie Chart
+description: Show part-to-whole proportions with pie, donut, labeled, and multi-ring charts.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { PieChartDemo } from '@/components/library/pie-chart/examples/demo';
+import { PieChartDonutDemo } from '@/components/library/pie-chart/examples/donut';
+import { PieChartLabelsDemo } from '@/components/library/pie-chart/examples/labels';
+import { PieChartStackedDemo } from '@/components/library/pie-chart/examples/stacked';
+import { PieChartCustomTooltipDemo } from '@/components/library/pie-chart/examples/custom-tooltip';
+import { PieChartCustomGradientsDemo } from '@/components/library/pie-chart/examples/custom-gradients';
+
+<ExamplePreview name="Pie Chart" installation={<ComponentSetup name="pie-chart" />} examples={[
+  { id: 'default', title: 'Simple pie', description: 'Compare browser share with interactive legend filtering.', preview: <PieChartDemo />, code: <ExampleSource file="src/components/library/pie-chart/examples/demo.tsx" /> },
+  { id: 'donut', title: 'Donut with center metric', description: 'Display a primary summary figure inside a donut ring.', preview: <PieChartDonutDemo />, code: <ExampleSource file="src/components/library/pie-chart/examples/donut.tsx" /> },
+  { id: 'labels', title: 'Slice labels', description: 'Render formatted category and percentage labels directly on slices.', preview: <PieChartLabelsDemo />, code: <ExampleSource file="src/components/library/pie-chart/examples/labels.tsx" /> },
+  { id: 'stacked', title: 'Concentric rings', description: 'Compose multiple Pie layers to compare desktop and mobile share.', preview: <PieChartStackedDemo />, code: <ExampleSource file="src/components/library/pie-chart/examples/stacked.tsx" /> },
+  { id: 'custom-tooltip', title: 'Custom tooltip', description: 'Provide a custom tooltip card reading colors and labels from useChart().', preview: <PieChartCustomTooltipDemo />, code: <ExampleSource file="src/components/library/pie-chart/examples/custom-tooltip.tsx" /> },
+  { id: 'custom-gradients', title: 'Custom gradients', description: 'Style donut slices with theme-derived SVG linear gradients.', preview: <PieChartCustomGradientsDemo />, code: <ExampleSource file="src/components/library/pie-chart/examples/custom-gradients.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Show part-to-whole proportions across categories using pie, donut, labeled, or concentric multi-ring layouts built on the shared chart primitives.
+
+## Parts & Composition
+
+- `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, and `ChartLegendContent` (from `@/components/library/chart`): Provide shared theme color resolution, interactive legend filtering, and accessible tooltips.
+- `PieChart` (from `@/components/library/pie-chart`): Renders the Recharts `PieChart` root with accessibility labels and empty-state fallback.
+- `Pie` (from `@/components/library/pie-chart`): Renders slices mapped by `nameKey` to `ChartConfig`, supporting `pie` and `donut` variants, custom radii, padding angles, and legend-click dimming.
+- `PieCenterLabel` (from `@/components/library/pie-chart`): Renders a centered primary value and secondary subtitle inside a donut chart.
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `ChartContainer` (`config`, `formatValue`, `className`) | Maps slice `nameKey` values to labels and CSS colors (auto-cycling `--chart-1` to `--chart-5` when omitted). |
+| `PieChart` (`label`, `data`, `margin`) | Sets the accessible `aria-label`, optional empty-data check, and chart margins. |
+| `Pie` (`data`, `dataKey`, `nameKey`, `variant`) | Binds slice rows, numeric field, category key, and `pie` (default) or `donut` preset. |
+| `PieCenterLabel` (`value`, `label`) | Displays a centered metric and caption inside a donut hole. |
+
+## Theming, Layout & Responsiveness
+
+`ChartContainer` fills its container width (`w-full min-w-0`) with a default `h-72` height overridable via `className`. Slice separators use `var(--background)` and slice colors automatically adapt across light, dark, and custom themes.
+
+## Motion & Accessibility
+
+Enables Recharts' keyboard accessibility layer (`accessibilityLayer`) and `aria-label`. Empty `data` displays a `role="status"` status message. Legend toggles support `aria-pressed` and dim non-selected slices smoothly.
+
+## Guidance for Coding Agents
+
+Install the `pie-chart` registry item (which depends on `chart`) and start from the closest Preview example. Wrap `PieChart` in `ChartContainer`, key `ChartConfig` by the slice `nameKey` values, and compose `ChartTooltip`, `ChartLegend`, `Pie`, and optional `PieCenterLabel` declaratively. Consult both this Info tab and the upstream Recharts `PieChart` / `Pie` docs for advanced radius or start/end angle configurations.
+
+</div>
+</ExamplePreview>

@@ -175,13 +175,15 @@ function Bar({
   fill,
   radius,
   maxBarSize = 48,
-  isAnimationActive = false,
+  isAnimationActive = true,
+  animationDuration = 450,
+  animationEasing = 'ease-out',
   stackId,
   showValues,
   children,
   ...props
 }: CustomBarProps) {
-  const { config, activeKey } = useChart();
+  const { config, activeKey, fillFor } = useChart();
   const { orientation, mode, showValues: ctxShowValues, formatValue } = useBarChart();
   const item = config[dataKey];
   const stacked = mode !== 'grouped';
@@ -191,7 +193,7 @@ function Bar({
   const resolvedFill =
     typeof fill === 'object' && fill !== null
       ? { color: item?.resolvedColor, ...fill }
-      : (fill ?? `var(--color-${dataKey})`);
+      : (fill ?? fillFor(dataKey));
 
   return (
     <RechartsBar
@@ -202,6 +204,8 @@ function Bar({
       radius={radius ?? (stacked ? 0 : barRadius)}
       maxBarSize={maxBarSize}
       isAnimationActive={isAnimationActive}
+      animationDuration={animationDuration}
+      animationEasing={animationEasing}
       stackId={stackId ?? (stacked ? 'stack' : undefined)}
       {...props}
     >

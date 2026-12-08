@@ -34,6 +34,17 @@
       ]
     },
     {
+      "name": "pie-chart",
+      "description": "Responsive Recharts pie and donut charts with interactive legends and center metrics.",
+      "files": [
+        "src/components/library/pie-chart/index.tsx",
+        "src/components/library/chart/index.tsx"
+      ],
+      "dependencies": [
+        "recharts@^3.11.3"
+      ]
+    },
+    {
       "name": "input-group",
       "description": "Join fields, autocomplete, and buttons in one control row.",
       "files": [

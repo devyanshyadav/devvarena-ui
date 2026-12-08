@@ -5,7 +5,9 @@ import {
   type ComponentType,
   createContext,
   type ReactNode,
+  useCallback,
   useContext,
+  useId,
   useMemo,
   useState,
 } from 'react';
@@ -27,11 +29,15 @@ type ResolvedChartConfigItem = ChartConfigItem & {
   resolvedColor: string;
 };
 
+type ChartSurface = 'gradient' | 'solid';
+
 type ChartContextValue = {
   config: Record<string, ResolvedChartConfigItem>;
   activeKey: string | null;
   onSelectKey: (key: string) => void;
   formatValue: (value: number) => string;
+  surface: ChartSurface;
+  fillFor: (key: string, fallbackColor?: string) => string;
 };
 
 const ChartContext = createContext<ChartContextValue | null>(null);
@@ -46,6 +52,7 @@ function useChart() {
 
 type ChartContainerProps = Omit<ComponentProps<'div'>, 'children'> & {
   config: ChartConfig;
+  surface?: ChartSurface;
   formatValue?: (value: number) => string;
   hasData?: boolean;
   children: ComponentProps<typeof ResponsiveContainer>['children'];
@@ -70,7 +77,7 @@ const chartPercentFormatter = new Intl.NumberFormat(undefined, {
 });
 
 const chartSeriesColors = [1, 2, 3, 4, 5].map(
-  (index) => `oklch(from var(--chart-${index}) calc(l - 0.055) calc(c * 1.35) h)`,
+  (index) => `oklch(from var(--chart-${index}) calc(l - 0.025) calc(c * 1.12) h)`,
 );
 
 const chartAxisStyle = {
@@ -109,18 +116,25 @@ function ChartCursor({
   );
 }
 
-function SeriesSwatch({ color }: { color: string }) {
+function SeriesSwatch({ color, gradient = false }: { color: string; gradient?: boolean }) {
   return (
     <span
       aria-hidden="true"
       className="size-2.5 shrink-0 rounded-xs"
-      style={{ backgroundColor: color }}
+      style={
+        gradient
+          ? {
+              backgroundImage: `linear-gradient(180deg, oklch(from ${color} calc(l + 0.22) calc(c * 1.05) h) 0%, oklch(from ${color} calc(l + 0.08) calc(c * 1.2) h) 22%, oklch(from ${color} l calc(c * 1.3) h) 60%, oklch(from ${color} calc(l - 0.09) calc(c * 1.25) h) 100%)`,
+            }
+          : { backgroundColor: color }
+      }
     />
   );
 }
 
 function ChartContainer({
   config,
+  surface = 'gradient',
   formatValue = chartNumberFormatter.format,
   hasData = true,
   className,
@@ -129,6 +143,8 @@ function ChartContainer({
   ...props
 }: ChartContainerProps) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const rawId = useId();
+  const chartId = rawId.replace(/:/g, '');
 
   const resolvedConfig = useMemo(() => {
     const out: Record<string, ResolvedChartConfigItem> = {};
@@ -154,14 +170,26 @@ function ChartContainer({
     disabled: !hasData,
   });
 
+  const fillFor = useCallback(
+    (key: string, fallbackColor?: string) => {
+      if (surface === 'gradient' && key in resolvedConfig) {
+        return `url(#${chartId}-grad-${key})`;
+      }
+      return key in resolvedConfig ? `var(--color-${key})` : (fallbackColor ?? 'var(--chart-1)');
+    },
+    [surface, resolvedConfig, chartId],
+  );
+
   const contextValue = useMemo<ChartContextValue>(
     () => ({
       config: resolvedConfig,
       activeKey,
       onSelectKey: (key) => setSelectedKey((current) => (current === key ? null : key)),
       formatValue,
+      surface,
+      fillFor,
     }),
-    [resolvedConfig, activeKey, formatValue],
+    [resolvedConfig, activeKey, formatValue, surface, fillFor],
   );
 
   const colorVars = useMemo(() => {
@@ -177,13 +205,41 @@ function ChartContainer({
       <div
         ref={containerRef}
         data-slot="chart-container"
+        data-surface={surface}
         style={{ ...colorVars, ...style }}
         className={cn(
-          'relative isolate h-72 w-full min-w-0 text-xs text-foreground [&_.recharts-surface]:focus:outline-none [&_.recharts-surface:focus-visible_.recharts-cartesian-axis-tick-value]:font-semibold',
+          'relative isolate h-72 w-full min-w-0 text-xs text-foreground [&_.recharts-sector]:focus:outline-none [&_.recharts-surface]:focus:outline-none [&_.recharts-surface:focus-visible_.recharts-cartesian-axis-tick-value]:font-semibold',
           className,
         )}
         {...props}
       >
+        {surface === 'gradient' && (
+          <svg aria-hidden="true" className="pointer-events-none absolute size-0 overflow-hidden">
+            <defs>
+              {Object.entries(resolvedConfig).map(([key, item]) => (
+                <linearGradient key={key} id={`${chartId}-grad-${key}`} x1="0" y1="0" x2="0" y2="1">
+                  <stop
+                    offset="0%"
+                    stopColor={`oklch(from ${item.resolvedColor} calc(l + 0.22) calc(c * 1.05) h)`}
+                  />
+                  <stop
+                    offset="22%"
+                    stopColor={`oklch(from ${item.resolvedColor} calc(l + 0.08) calc(c * 1.2) h)`}
+                  />
+                  <stop
+                    offset="60%"
+                    stopColor={`oklch(from ${item.resolvedColor} l calc(c * 1.3) h)`}
+                  />
+                  <stop
+                    offset="100%"
+                    stopColor={`oklch(from ${item.resolvedColor} calc(l - 0.09) calc(c * 1.25) h)`}
+                  />
+                </linearGradient>
+              ))}
+            </defs>
+          </svg>
+        )}
+
         {hasData && (
           <span
             aria-hidden="true"
@@ -192,6 +248,7 @@ function ChartContainer({
             style={highlightStyle}
           />
         )}
+
         {hasData ? (
           <ResponsiveContainer width="100%" height="100%" minWidth={0}>
             {children}
@@ -209,11 +266,19 @@ function ChartContainer({
   );
 }
 
-function ChartTooltip({ content, ...props }: ComponentProps<typeof Tooltip>) {
+function ChartTooltip({
+  content,
+  isAnimationActive = true,
+  animationDuration = 180,
+  animationEasing = 'ease-out',
+  ...props
+}: ComponentProps<typeof Tooltip>) {
   return (
     <Tooltip
       cursor={<ChartCursor />}
-      isAnimationActive={false}
+      isAnimationActive={isAnimationActive}
+      animationDuration={animationDuration}
+      animationEasing={animationEasing}
       content={content ?? ((tooltipProps) => <ChartTooltipContent {...tooltipProps} />)}
       {...props}
     />
@@ -228,7 +293,7 @@ function ChartTooltipContent({
   hideLabel = false,
   className,
 }: ChartTooltipContentProps) {
-  const { config, formatValue: ctxFormatValue } = useChart();
+  const { config, formatValue: ctxFormatValue, surface } = useChart();
   const format = formatValue ?? ctxFormatValue;
 
   if (!active || !payload?.length) return null;
@@ -246,11 +311,12 @@ function ChartTooltipContent({
       <ul className="m-0 grid list-none gap-1 p-0">
         {payload.map(({ dataKey, name, value, color }) => {
           if (typeof dataKey !== 'string' || typeof value !== 'number') return null;
-          const itemConfig = config[dataKey];
+          const configKey = typeof name === 'string' && name in config ? name : dataKey;
+          const itemConfig = config[configKey];
           const swatchColor = itemConfig?.resolvedColor ?? color ?? 'var(--muted-foreground)';
           return (
-            <li key={dataKey} className="flex items-center gap-2">
-              <SeriesSwatch color={swatchColor} />
+            <li key={configKey} className="flex items-center gap-2">
+              <SeriesSwatch color={swatchColor} gradient={surface === 'gradient'} />
               <span>{itemConfig?.label ?? name ?? dataKey}</span>
               <span className="ms-auto ps-2 font-medium tabular-nums">{format(value)}</span>
             </li>
@@ -273,7 +339,7 @@ function ChartLegend({ content, ...props }: ComponentProps<typeof Legend>) {
 }
 
 function ChartLegendContent({ className }: ChartLegendContentProps) {
-  const { config, activeKey, onSelectKey } = useChart();
+  const { config, activeKey, onSelectKey, surface } = useChart();
   const items = Object.entries(config).map(([dataKey, item]) => ({
     dataKey,
     label: item.label ?? dataKey,
@@ -300,12 +366,12 @@ function ChartLegendContent({ className }: ChartLegendContentProps) {
               className="gap-2 text-muted-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground"
               onClick={() => onSelectKey(dataKey)}
             >
-              <SeriesSwatch color={color} />
+              <SeriesSwatch color={color} gradient={surface === 'gradient'} />
               {label}
             </Button>
           ) : (
             <span className="inline-flex items-center gap-2 text-muted-foreground">
-              <SeriesSwatch color={color} />
+              <SeriesSwatch color={color} gradient={surface === 'gradient'} />
               {label}
             </span>
           )}
@@ -324,6 +390,7 @@ export {
   ChartLegend,
   ChartLegendContent,
   type ChartLegendContentProps,
+  type ChartSurface,
   ChartTooltip,
   ChartTooltipContent,
   type ChartTooltipContentProps,
