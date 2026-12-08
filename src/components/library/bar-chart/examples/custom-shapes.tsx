@@ -1,7 +1,13 @@
 'use client';
 
 import { type BarShapeProps, Rectangle } from 'recharts';
-import { BarChart } from '@/components/library/bar-chart';
+import { Bar, BarChart } from '@/components/library/bar-chart';
+import {
+  type ChartConfig,
+  ChartContainer,
+  ChartLegend,
+  ChartTooltip,
+} from '@/components/library/chart';
 
 const data = [
   { week: 'Week 1', planned: 20, completed: 18 },
@@ -14,31 +20,21 @@ function CapsuleBar(props: BarShapeProps) {
   return <Rectangle {...props} radius={Math.min(props.width, Math.abs(props.height)) / 2} />;
 }
 
-// function ChamferedBar({ x, y, width, height, fill, fillOpacity }: BarShapeProps) {
-//   const cut = Math.min(width / 3, Math.abs(height) / 2, 8);
-//   const edge = Math.sign(height) * cut;
-
-//   return (
-//     <path
-//       d={`M ${x} ${y + edge} L ${x + cut} ${y} H ${x + width - cut} L ${x + width} ${y + edge} V ${y + height} H ${x} Z`}
-//       fill={fill}
-//       fillOpacity={fillOpacity}
-//     />
-//   );
-// }
+const chartConfig = {
+  planned: { label: 'Planned' },
+  completed: { label: 'Completed' },
+} satisfies ChartConfig;
 
 function BarChartCustomShapesDemo() {
   return (
-    <BarChart
-      label="Planned and completed tasks"
-      categoryKey="week"
-      data={data}
-      className="max-w-2xl"
-      series={[
-        { dataKey: 'planned', label: 'Planned', shape: CapsuleBar },
-        { dataKey: 'completed', label: 'Completed', shape: CapsuleBar },
-      ]}
-    />
+    <ChartContainer config={chartConfig} className="max-w-2xl">
+      <BarChart data={data} categoryKey="week" label="Planned and completed tasks">
+        <ChartTooltip />
+        <ChartLegend />
+        <Bar dataKey="planned" shape={CapsuleBar} />
+        <Bar dataKey="completed" shape={CapsuleBar} />
+      </BarChart>
+    </ChartContainer>
   );
 }
 

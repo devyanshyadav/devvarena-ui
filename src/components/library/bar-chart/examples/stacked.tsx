@@ -1,6 +1,12 @@
 'use client';
 
-import { BarChart } from '@/components/library/bar-chart';
+import { Bar, BarChart, BarStack } from '@/components/library/bar-chart';
+import {
+  type ChartConfig,
+  ChartContainer,
+  ChartLegend,
+  ChartTooltip,
+} from '@/components/library/chart';
 
 const data = [
   { category: 'Mon', low: 13, medium: 7, high: 3 },
@@ -9,20 +15,25 @@ const data = [
   { category: 'Thu', low: 21, medium: 7, high: 4 },
 ];
 
+const chartConfig = {
+  low: { label: 'Low' },
+  medium: { label: 'Medium' },
+  high: { label: 'High' },
+} satisfies ChartConfig;
+
 function BarChartStackedDemo() {
   return (
-    <BarChart
-      label="Tickets by priority"
-      categoryKey="category"
-      data={data}
-      className="max-w-2xl"
-      mode="stacked"
-      series={[
-        { dataKey: 'low', label: 'Low' },
-        { dataKey: 'medium', label: 'Medium' },
-        { dataKey: 'high', label: 'High' },
-      ]}
-    />
+    <ChartContainer config={chartConfig} className="max-w-2xl">
+      <BarChart data={data} categoryKey="category" label="Tickets by priority" mode="stacked">
+        <ChartTooltip />
+        <ChartLegend />
+        <BarStack>
+          <Bar dataKey="low" />
+          <Bar dataKey="medium" />
+          <Bar dataKey="high" />
+        </BarStack>
+      </BarChart>
+    </ChartContainer>
   );
 }
 

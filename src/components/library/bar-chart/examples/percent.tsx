@@ -1,6 +1,12 @@
 'use client';
 
-import { BarChart } from '@/components/library/bar-chart';
+import { Bar, BarChart, BarStack } from '@/components/library/bar-chart';
+import {
+  type ChartConfig,
+  ChartContainer,
+  ChartLegend,
+  ChartTooltip,
+} from '@/components/library/chart';
 
 const data = [
   { category: 'Jan', mobile: 64, desktop: 31, tablet: 5 },
@@ -9,20 +15,25 @@ const data = [
   { category: 'Apr', mobile: 109, desktop: 44, tablet: 8 },
 ];
 
+const chartConfig = {
+  mobile: { label: 'Mobile' },
+  desktop: { label: 'Desktop' },
+  tablet: { label: 'Tablet' },
+} satisfies ChartConfig;
+
 function BarChartPercentDemo() {
   return (
-    <BarChart
-      label="Traffic by device"
-      categoryKey="category"
-      data={data}
-      className="max-w-2xl"
-      mode="percent"
-      series={[
-        { dataKey: 'mobile', label: 'Mobile' },
-        { dataKey: 'desktop', label: 'Desktop' },
-        { dataKey: 'tablet', label: 'Tablet' },
-      ]}
-    />
+    <ChartContainer config={chartConfig} className="max-w-2xl">
+      <BarChart data={data} categoryKey="category" label="Traffic by device" mode="percent">
+        <ChartTooltip />
+        <ChartLegend />
+        <BarStack>
+          <Bar dataKey="mobile" />
+          <Bar dataKey="desktop" />
+          <Bar dataKey="tablet" />
+        </BarStack>
+      </BarChart>
+    </ChartContainer>
   );
 }
 

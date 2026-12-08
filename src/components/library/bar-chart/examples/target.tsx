@@ -1,7 +1,13 @@
 'use client';
 
 import { ReferenceLine } from 'recharts';
-import { BarChart } from '@/components/library/bar-chart';
+import { Bar, BarChart } from '@/components/library/bar-chart';
+import {
+  type ChartConfig,
+  ChartContainer,
+  ChartLegend,
+  ChartTooltip,
+} from '@/components/library/chart';
 
 const data = [
   { category: 'Jan', revenue: 8 },
@@ -12,19 +18,25 @@ const data = [
   { category: 'Jun', revenue: 16 },
 ];
 
+const chartConfig = {
+  revenue: { label: 'Revenue' },
+} satisfies ChartConfig;
+
 function BarChartTargetDemo() {
   return (
-    <BarChart
-      label="Revenue against a $12,000 target"
-      categoryKey="category"
-      data={data}
-      className="max-w-2xl"
+    <ChartContainer
+      config={chartConfig}
       formatValue={(value) => `$${value}k`}
-      series={[{ dataKey: 'revenue', label: 'Revenue' }]}
+      className="max-w-2xl"
     >
-      <ReferenceLine y={12} stroke="var(--muted-foreground)" strokeDasharray="5 4" />
-      <ReferenceLine x="Apr" stroke="var(--muted-foreground)" strokeDasharray="5 4" />
-    </BarChart>
+      <BarChart data={data} categoryKey="category" label="Revenue against a $12,000 target">
+        <ChartTooltip />
+        <ChartLegend />
+        <ReferenceLine y={12} stroke="var(--muted-foreground)" strokeDasharray="5 4" />
+        <ReferenceLine x="Apr" stroke="var(--muted-foreground)" strokeDasharray="5 4" />
+        <Bar dataKey="revenue" />
+      </BarChart>
+    </ChartContainer>
   );
 }
 

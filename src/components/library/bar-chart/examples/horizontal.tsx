@@ -1,6 +1,12 @@
 'use client';
 
-import { BarChart } from '@/components/library/bar-chart';
+import { Bar, BarChart } from '@/components/library/bar-chart';
+import {
+  type ChartConfig,
+  ChartContainer,
+  ChartLegend,
+  ChartTooltip,
+} from '@/components/library/chart';
 
 const data = [
   { category: 'Platform', issues: 46 },
@@ -9,17 +15,25 @@ const data = [
   { category: 'Billing', issues: 18 },
 ];
 
+const chartConfig = {
+  issues: { label: 'Issues' },
+} satisfies ChartConfig;
+
 function BarChartHorizontalDemo() {
   return (
-    <BarChart
-      label="Issues by team"
-      categoryKey="category"
-      data={data}
-      className="max-w-2xl"
-      orientation="horizontal"
-      showValues
-      series={[{ dataKey: 'issues', label: 'Issues' }]}
-    />
+    <ChartContainer config={chartConfig} className="max-w-2xl">
+      <BarChart
+        data={data}
+        categoryKey="category"
+        label="Issues by team"
+        orientation="horizontal"
+        showValues
+      >
+        <ChartTooltip />
+        <ChartLegend />
+        <Bar dataKey="issues" />
+      </BarChart>
+    </ChartContainer>
   );
 }
 

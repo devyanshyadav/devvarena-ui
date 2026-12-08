@@ -1,6 +1,12 @@
 'use client';
 
-import { BarChart } from '@/components/library/bar-chart';
+import { Bar, BarChart, BarStack } from '@/components/library/bar-chart';
+import {
+  type ChartConfig,
+  ChartContainer,
+  ChartLegend,
+  ChartTooltip,
+} from '@/components/library/chart';
 
 const data = [
   { team: 'Platform', open: 14, inProgress: 12, resolved: 20 },
@@ -9,21 +15,31 @@ const data = [
   { team: 'Billing', open: 4, inProgress: 5, resolved: 9 },
 ];
 
+const chartConfig = {
+  open: { label: 'Open' },
+  inProgress: { label: 'In progress' },
+  resolved: { label: 'Resolved' },
+} satisfies ChartConfig;
+
 function BarChartHorizontalStackedDemo() {
   return (
-    <BarChart
-      label="Issue status by team"
-      categoryKey="team"
-      data={data}
-      className="max-w-2xl"
-      orientation="horizontal"
-      mode="stacked"
-      series={[
-        { dataKey: 'open', label: 'Open' },
-        { dataKey: 'inProgress', label: 'In progress' },
-        { dataKey: 'resolved', label: 'Resolved' },
-      ]}
-    />
+    <ChartContainer config={chartConfig} className="max-w-2xl">
+      <BarChart
+        data={data}
+        categoryKey="team"
+        label="Issue status by team"
+        orientation="horizontal"
+        mode="stacked"
+      >
+        <ChartTooltip />
+        <ChartLegend />
+        <BarStack>
+          <Bar dataKey="open" />
+          <Bar dataKey="inProgress" />
+          <Bar dataKey="resolved" />
+        </BarStack>
+      </BarChart>
+    </ChartContainer>
   );
 }
 

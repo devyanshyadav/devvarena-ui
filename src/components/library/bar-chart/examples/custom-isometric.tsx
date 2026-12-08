@@ -1,7 +1,8 @@
 'use client';
 
 import type { BarShapeProps } from 'recharts';
-import { BarChart } from '@/components/library/bar-chart';
+import { Bar, BarChart } from '@/components/library/bar-chart';
+import { type ChartConfig, ChartContainer, ChartTooltip } from '@/components/library/chart';
 
 type ReturnRow = {
   asset: string;
@@ -41,27 +42,22 @@ function IsometricPrismBar({ x, y, width, height, fillOpacity, payload }: BarSha
 
   return (
     <g fillOpacity={fillOpacity} stroke={stroke} strokeWidth={1.25} strokeLinejoin="round">
-      {/* Left body face */}
       <polygon
         points={`${left},${topY + capBand} ${cx},${topY + depth + capBand} ${cx},${bottomY} ${left},${bottomY - depth}`}
         fill="var(--card)"
       />
-      {/* Right shaded body face */}
       <polygon
         points={`${cx},${topY + depth + capBand} ${right},${topY + capBand} ${right},${bottomY - depth} ${cx},${bottomY}`}
         fill="var(--muted)"
       />
-      {/* Beveled cap left band */}
       <polygon
         points={`${left},${topY} ${cx},${topY + depth} ${cx},${topY + depth + capBand} ${left},${topY + capBand}`}
         fill={capLeft}
       />
-      {/* Beveled cap right band */}
       <polygon
         points={`${cx},${topY + depth} ${right},${topY} ${right},${topY + capBand} ${cx},${topY + depth + capBand}`}
         fill={capRight}
       />
-      {/* Isometric diamond top cap */}
       <polygon
         points={`${cx},${topY - depth} ${right},${topY} ${cx},${topY + depth} ${left},${topY}`}
         fill={capTop}
@@ -70,25 +66,22 @@ function IsometricPrismBar({ x, y, width, height, fillOpacity, payload }: BarSha
   );
 }
 
+const chartConfig = {
+  returnRate: { label: 'Return', color: 'var(--chart-1)' },
+} satisfies ChartConfig;
+
 function BarChartCustomIsometricDemo() {
   return (
-    <BarChart
-      label="Annualized return comparison"
-      categoryKey="asset"
-      data={data}
-      showValues
-      showLegend={false}
+    <ChartContainer
+      config={chartConfig}
       formatValue={(value) => `${value.toFixed(1)}%`}
       className="h-80 max-w-2xl"
-      series={[
-        {
-          dataKey: 'returnRate',
-          label: 'Return',
-          color: 'var(--chart-1)',
-          shape: IsometricPrismBar,
-        },
-      ]}
-    />
+    >
+      <BarChart data={data} categoryKey="asset" label="Annualized return comparison" showValues>
+        <ChartTooltip />
+        <Bar dataKey="returnRate" shape={IsometricPrismBar} />
+      </BarChart>
+    </ChartContainer>
   );
 }
 

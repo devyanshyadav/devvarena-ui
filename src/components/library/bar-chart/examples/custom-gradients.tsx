@@ -1,7 +1,13 @@
 'use client';
 
 import { linearGradient } from 'recharts';
-import { BarChart } from '@/components/library/bar-chart';
+import { Bar, BarChart } from '@/components/library/bar-chart';
+import {
+  type ChartConfig,
+  ChartContainer,
+  ChartLegend,
+  ChartTooltip,
+} from '@/components/library/chart';
 
 const data = [
   { month: 'Jan', actual: 58, forecast: 64 },
@@ -39,26 +45,21 @@ function revenueGradient(color: string) {
 const actualFill = revenueGradient(actualColor);
 const forecastFill = revenueGradient(forecastColor);
 
+const chartConfig = {
+  actual: { label: 'Actual', color: actualColor },
+  forecast: { label: 'Forecast', color: forecastColor },
+} satisfies ChartConfig;
+
 function BarChartCustomGradientsDemo() {
   return (
-    <BarChart
-      label="Actual and forecast revenue"
-      categoryKey="month"
-      data={data}
-      className="max-w-2xl"
-      series={[
-        {
-          dataKey: 'actual',
-          label: 'Actual',
-          fill: { color: actualColor, definition: actualFill },
-        },
-        {
-          dataKey: 'forecast',
-          label: 'Forecast',
-          fill: { color: forecastColor, definition: forecastFill },
-        },
-      ]}
-    />
+    <ChartContainer config={chartConfig} className="max-w-2xl">
+      <BarChart data={data} categoryKey="month" label="Actual and forecast revenue">
+        <ChartTooltip />
+        <ChartLegend />
+        <Bar dataKey="actual" fill={{ color: actualColor, definition: actualFill }} />
+        <Bar dataKey="forecast" fill={{ color: forecastColor, definition: forecastFill }} />
+      </BarChart>
+    </ChartContainer>
   );
 }
 

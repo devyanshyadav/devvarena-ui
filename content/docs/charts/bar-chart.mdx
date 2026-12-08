@@ -16,6 +16,8 @@ import { BarChartTargetDemo } from '@/components/library/bar-chart/examples/targ
 import { BarChartCustomGradientsDemo } from '@/components/library/bar-chart/examples/custom-gradients';
 import { BarChartCustomShapesDemo } from '@/components/library/bar-chart/examples/custom-shapes';
 import { BarChartCustomIsometricDemo } from '@/components/library/bar-chart/examples/custom-isometric';
+import { BarChartCustomTooltipDemo } from '@/components/library/bar-chart/examples/custom-tooltip';
+import { BarChartCustomLabelsDemo } from '@/components/library/bar-chart/examples/custom-labels';
 import { BarChartCustomPatternDemo } from '@/components/library/bar-chart/examples/custom-pattern';
 
 <ExamplePreview name="Bar Chart" installation={<ComponentSetup name="bar-chart" />} examples={[
@@ -31,42 +33,45 @@ import { BarChartCustomPatternDemo } from '@/components/library/bar-chart/exampl
   { id: 'custom-shapes', title: 'Custom shapes', description: 'Compare chamfered and capsule bars in one chart.', preview: <BarChartCustomShapesDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/custom-shapes.tsx" /> },
   { id: 'custom-pattern', title: 'Pattern and reference band', description: 'Distinguish actual values with hatching and show a target range.', preview: <BarChartCustomPatternDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/custom-pattern.tsx" /> },
   { id: 'custom-isometric', title: 'Isometric 3D bars', description: 'Render 3D isometric prism columns with a highlighted cap.', preview: <BarChartCustomIsometricDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/custom-isometric.tsx" /> },
+  { id: 'custom-tooltip', title: 'Custom tooltip', description: 'Provide a custom tooltip card with share percentages and a total summary.', preview: <BarChartCustomTooltipDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/custom-tooltip.tsx" /> },
+  { id: 'custom-labels', title: 'Custom labels & ticks', description: 'Render custom pill value callouts and multi-line axis ticks.', preview: <BarChartCustomLabelsDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/custom-labels.tsx" /> },
 
 ]}>
 <div className="component-detail">
 
 ## Purpose
 
-Compare numeric values across categories. Use groups to compare series directly, stacks to compare totals and their breakdowns, or percent stacks to compare proportions.
+Compare numeric values across categories using grouped, stacked, diverging, horizontal, or percentage bars built on universal chart primitives.
 
 ## Parts & Composition
 
-`BarChart` composes Recharts axes, grid, bars, tooltip, and optional legend inside a responsive container. Pass native Recharts parts such as `ReferenceLine` and `ReferenceArea` as children. Use a series’s `fill` for an SVG gradient or pattern definition and `shape` for a custom bar renderer. Compose directly with Recharts for independent axes or combined chart types.
+- `ChartContainer` (from `@/components/library/chart`): Owns `ChartConfig`, `--color-<key>` CSS variables, interactive legend state, sliding category highlight, and responsive sizing (`h-72` default).
+- `ChartTooltip` & `ChartTooltipContent` (from `@/components/library/chart`): Renders accessible hover/keyboard tooltips using theme tokens, or accepts any custom `content` renderer reading `useChart()`.
+- `ChartLegend` & `ChartLegendContent` (from `@/components/library/chart`): Renders interactive `Button` legend toggles that highlight one series and dim the others.
+- `BarChart` (from `@/components/library/bar-chart`): Renders the Recharts `BarChart`, `CartesianGrid`, `XAxis`, and `YAxis`, and provides orientation, stacking mode, and formatting context.
+- `Bar` & `BarStack` (from `@/components/library/bar-chart`): Compose one or more `<Bar dataKey="..." />` series directly inside `BarChart`. Use `BarStack` to group bars into rounded stacks or pass distinct `stackId` props for multiple independent stacks. Native Recharts children such as `ReferenceLine`, `ReferenceArea`, and `LabelList` compose directly inside `BarChart` or `Bar`.
 
 ## API & Props
 
-| Prop | Purpose |
+| Part / Prop | Purpose |
 | --- | --- |
-| `data`, `categoryKey`, `series` | Supply rows, the category field, and one or more numeric fields. Each series has a `dataKey`, a `label`, and optional `color`, `fill`, and `shape` values. |
-| `label` | Names the chart for assistive technology. |
-| `orientation` | Choose `vertical` (default) or `horizontal` bars. |
-| `mode` | Choose `grouped` (default), `stacked`, or `percent`. Stacked mode separates positive and negative values around zero. Percent mode expects nonnegative values. |
-| `formatValue` | Formats axis ticks, tooltip values, and bar labels. In percent mode the axis shows percentages and the tooltip shows original values. |
-| `showLegend`, `showValues` | Show a series legend or labels on unstacked bars. The legend is visible by default. Pass `showLegend={false}` to hide it. Selecting a legend item highlights that series and dims the others. Select it again to restore all series. Tooltips use the same series color indicators. |
-| `referenceValue` | Draws a dashed reference line on the numeric axis. In percent mode, use a fraction from 0 to 1. |
-| `className` | Controls the chart container. The default height is `h-64`. |
+| `ChartContainer` (`config`, `formatValue`, `hasData`, `className`) | Maps series keys to labels and CSS colors (auto-cycling `--chart-1` to `--chart-5` when omitted) and provides `useChart()` context. |
+| `BarChart` (`data`, `categoryKey`, `label`) | Supplies row data, the category field, and the accessible `aria-label`. |
+| `BarChart` (`orientation`, `mode`) | Choose `vertical` (default) or `horizontal`, and `grouped` (default), `stacked`, or `percent`. |
+| `BarChart` (`showValues`, `showGrid`, `margin`, `xAxisProps`, `yAxisProps`) | Toggle unstacked value labels, toggle grid lines, or customize margins and axis props without duplicating axes. |
+| `Bar` (`dataKey`, `fill`, `shape`, `stackId`, `showValues`) | Binds a numeric data key to `--color-<dataKey>`, supports custom SVG gradient/pattern `fill` definitions, custom `shape` renderers, per-bar `LabelList` children, and independent `stackId` groups. |
 
 ## Theming, Layout & Responsiveness
 
-The chart fills its container width and uses the container's height. Series cycle through `--chart-1` to `--chart-5`. The grid and tooltip use the same theme tokens as the rest of the interface.
+`ChartContainer` fills its container width (`w-full min-w-0`) with a default `h-72` height overridable via `className`. Series default to semantic `--chart-1` through `--chart-5` tokens, while grid, axes, and tooltips adapt automatically to light, dark, and custom themes.
 
 ## Motion & Accessibility
 
-The plot enables Recharts' keyboard accessibility layer and uses the supplied chart label. Empty data displays a text status. A borderless highlight slides between active categories and respects reduced motion. Bars render without entrance animation so charts remain steady during resize.
+The plot enables Recharts' keyboard accessibility layer (`accessibilityLayer`) and `aria-label`. Empty `data` renders a `role="status"` empty state. A borderless sliding highlight tracks active categories and respects `prefers-reduced-motion`, while bar opacity transitions use `motion-safe:`.
 
 ## Guidance for Coding Agents
 
-Install the `bar-chart` registry item and start with the closest Preview example. Recharts requires a compatible `react-is` peer dependency. Keep categories and series keys aligned with the actual data. Consult this Info tab, the upstream Recharts Bar Chart and Bar docs, and the relevant upstream `@ui-sdk/react` docs when composing the chart with interactive controls.
+Install the `bar-chart` registry item (which pulls in the universal `chart` primitive) and start from the closest Preview example. Always wrap `BarChart` in `ChartContainer` with a `ChartConfig`, compose `ChartTooltip`, `ChartLegend`, and `Bar` children declaratively, and customize axes via `xAxisProps` / `yAxisProps` rather than rendering duplicate `XAxis` / `YAxis` elements. Consult both this Info tab and the upstream Recharts `BarChart` / `Bar` docs when combining reference lines, custom shapes, or multiple stacks.
 
 </div>
 </ExamplePreview>

@@ -1,6 +1,12 @@
 'use client';
 
-import { BarChart } from '@/components/library/bar-chart';
+import { Bar, BarChart } from '@/components/library/bar-chart';
+import {
+  type ChartConfig,
+  ChartContainer,
+  ChartLegend,
+  ChartTooltip,
+} from '@/components/library/chart';
 
 const data = [
   { category: 'Jan', online: 52, retail: 31 },
@@ -9,18 +15,21 @@ const data = [
   { category: 'Apr', online: 82, retail: 49 },
 ];
 
+const chartConfig = {
+  online: { label: 'Online' },
+  retail: { label: 'Retail' },
+} satisfies ChartConfig;
+
 function BarChartGroupedDemo() {
   return (
-    <BarChart
-      label="Orders by channel"
-      categoryKey="category"
-      data={data}
-      className="max-w-2xl"
-      series={[
-        { dataKey: 'online', label: 'Online' },
-        { dataKey: 'retail', label: 'Retail' },
-      ]}
-    />
+    <ChartContainer config={chartConfig} className="max-w-2xl">
+      <BarChart data={data} categoryKey="category" label="Orders by channel">
+        <ChartTooltip />
+        <ChartLegend />
+        <Bar dataKey="online" />
+        <Bar dataKey="retail" />
+      </BarChart>
+    </ChartContainer>
   );
 }
 

@@ -1,6 +1,13 @@
 'use client';
 
-import { BarChart } from '@/components/library/bar-chart';
+import { ReferenceLine } from 'recharts';
+import { Bar, BarChart, BarStack } from '@/components/library/bar-chart';
+import {
+  type ChartConfig,
+  ChartContainer,
+  ChartLegend,
+  ChartTooltip,
+} from '@/components/library/chart';
 
 const data = [
   { category: 'Jan', online: 18, retail: -8 },
@@ -9,20 +16,24 @@ const data = [
   { category: 'Apr', online: -5, retail: 16 },
 ];
 
+const chartConfig = {
+  online: { label: 'Online' },
+  retail: { label: 'Retail' },
+} satisfies ChartConfig;
+
 function BarChartDivergingDemo() {
   return (
-    <BarChart
-      label="Net change by channel"
-      categoryKey="category"
-      data={data}
-      className="max-w-2xl"
-      mode="stacked"
-      referenceValue={0}
-      series={[
-        { dataKey: 'online', label: 'Online' },
-        { dataKey: 'retail', label: 'Retail' },
-      ]}
-    />
+    <ChartContainer config={chartConfig} className="max-w-2xl">
+      <BarChart data={data} categoryKey="category" label="Net change by channel" mode="stacked">
+        <ChartTooltip />
+        <ChartLegend />
+        <ReferenceLine y={0} stroke="var(--muted-foreground)" strokeDasharray="5 4" />
+        <BarStack>
+          <Bar dataKey="online" />
+          <Bar dataKey="retail" />
+        </BarStack>
+      </BarChart>
+    </ChartContainer>
   );
 }
 
