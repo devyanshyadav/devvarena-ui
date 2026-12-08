@@ -43,76 +43,76 @@ function CopyAgentGuidance({ markdown, agentPrompt }: { markdown: string; agentP
                   href={`https://chatgpt.com/?${new URLSearchParams({ prompt: agentPrompt, hints: 'search' })}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                />
+                >
+                  <Image
+                    width={16}
+                    height={16}
+                    src="/brand-icons/openai.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="size-4 shrink-0 object-contain dark:invert"
+                  />
+                  Open in ChatGPT
+                </a>
               }
-            >
-              <Image
-                width={16}
-                height={16}
-                src="/brand-icons/openai.svg"
-                alt=""
-                aria-hidden="true"
-                className="size-4 shrink-0 object-contain dark:invert"
-              />
-              Open in ChatGPT
-            </DropdownMenuItem>
+            />
             <DropdownMenuItem
               render={
                 <a
                   href={`https://claude.ai/new?${new URLSearchParams({ q: agentPrompt })}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                />
+                >
+                  <Image
+                    width={16}
+                    height={16}
+                    src="/agent-icons/claude.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="size-4 shrink-0 object-contain"
+                  />
+                  Open in Claude
+                </a>
               }
-            >
-              <Image
-                width={16}
-                height={16}
-                src="/agent-icons/claude.png"
-                alt=""
-                aria-hidden="true"
-                className="size-4 shrink-0 object-contain "
-              />
-              Open in Claude
-            </DropdownMenuItem>
+            />
             <DropdownMenuItem
               render={
                 <a
                   href={`https://cursor.com/link/prompt?${new URLSearchParams({ text: agentPrompt })}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                />
+                >
+                  <Image
+                    width={16}
+                    height={16}
+                    src="/agent-icons/cursor.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="size-4 shrink-0 object-contain"
+                  />
+                  Open in Cursor
+                </a>
               }
-            >
-              <Image
-                width={16}
-                height={16}
-                src="/agent-icons/cursor.png"
-                alt=""
-                aria-hidden="true"
-                className="size-4 shrink-0 object-contain "
-              />
-              Open in Cursor
-            </DropdownMenuItem>
+            />
             <DropdownMenuItem
               render={
                 <a
                   href={`https://v0.app?${new URLSearchParams({ q: agentPrompt })}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                />
+                >
+                  <Image
+                    width={16}
+                    height={16}
+                    src="/brand-icons/v0.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="size-4 shrink-0 object-contain dark:invert"
+                  />
+                  Open in v0
+                </a>
               }
-            >
-              <Image
-                width={16}
-                height={16}
-                src="/brand-icons/v0.svg"
-                alt=""
-                aria-hidden="true"
-                className="size-4 shrink-0 object-contain dark:invert"
-              />
-              Open in v0
-            </DropdownMenuItem>
+            />
             <Clipboard value={markdown} className="block w-full">
               <ClipboardTrigger render={<DropdownMenuItem />} variant="ghost">
                 <Image

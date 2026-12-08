@@ -95,7 +95,7 @@ function Line({
   strokeOpacity,
   dot = false,
   activeDot = { r: 5, strokeWidth: 2, stroke: 'var(--background)' },
-  isAnimationActive = true,
+  isAnimationActive = 'auto',
   animationDuration = 450,
   animationEasing = 'ease-out',
   ...props

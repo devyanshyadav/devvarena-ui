@@ -139,7 +139,7 @@ function Area({
   fillOpacity,
   strokeOpacity,
   stackId,
-  isAnimationActive = true,
+  isAnimationActive = 'auto',
   animationDuration = 450,
   animationEasing = 'ease-out',
   ...props

@@ -175,7 +175,7 @@ function Bar({
   fill,
   radius,
   maxBarSize = 48,
-  isAnimationActive = true,
+  isAnimationActive = 'auto',
   animationDuration = 450,
   animationEasing = 'ease-out',
   stackId,

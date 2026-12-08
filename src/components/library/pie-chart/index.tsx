@@ -62,7 +62,7 @@ function Pie({
   cornerRadius = 4,
   stroke = 'var(--background)',
   strokeWidth = 2,
-  isAnimationActive = true,
+  isAnimationActive = 'auto',
   animationDuration = 450,
   animationEasing = 'ease-out',
   children,

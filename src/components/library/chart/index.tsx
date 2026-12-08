@@ -288,7 +288,7 @@ function ChartContainer({
 
 function ChartTooltip({
   content,
-  isAnimationActive = true,
+  isAnimationActive = 'auto',
   animationDuration = 180,
   animationEasing = 'ease-out',
   ...props
