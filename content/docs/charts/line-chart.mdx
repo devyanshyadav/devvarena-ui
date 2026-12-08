@@ -1,0 +1,57 @@
+---
+title: Line Chart
+description: Track trends, comparisons, and targets over time with smooth, multi-series, dotted, and step line charts.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { LineChartDemo } from '@/components/library/line-chart/examples/demo';
+import { LineChartMultipleDemo } from '@/components/library/line-chart/examples/multiple';
+import { LineChartDotsDemo } from '@/components/library/line-chart/examples/dots';
+import { LineChartStepDemo } from '@/components/library/line-chart/examples/step';
+import { LineChartCustomTooltipDemo } from '@/components/library/line-chart/examples/custom-tooltip';
+
+<ExamplePreview name="Line Chart" installation={<ComponentSetup name="line-chart" />} examples={[
+  { id: 'default', title: 'Monthly signups', description: 'Plot a single continuous trend with a smooth monotone curve.', preview: <LineChartDemo />, code: <ExampleSource file="src/components/library/line-chart/examples/demo.tsx" /> },
+  { id: 'multiple', title: 'Multiple lines', description: 'Compare desktop and mobile sessions with interactive legend highlighting.', preview: <LineChartMultipleDemo />, code: <ExampleSource file="src/components/library/line-chart/examples/multiple.tsx" /> },
+  { id: 'dots', title: 'Data point dots', description: 'Highlight individual observations along the line.', preview: <LineChartDotsDemo />, code: <ExampleSource file="src/components/library/line-chart/examples/dots.tsx" /> },
+  { id: 'step', title: 'Step & target line', description: 'Use step interpolation with a dashed SLA reference line.', preview: <LineChartStepDemo />, code: <ExampleSource file="src/components/library/line-chart/examples/step.tsx" /> },
+  { id: 'custom-tooltip', title: 'Custom tooltip & dashed forecast', description: 'Pair a dashed comparison series with a custom tooltip card.', preview: <LineChartCustomTooltipDemo />, code: <ExampleSource file="src/components/library/line-chart/examples/custom-tooltip.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Track continuous trends, compare multiple series over time, and highlight targets using the shared chart primitives.
+
+## Parts & Composition
+
+- `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, and `ChartLegendContent` (from `@/components/library/chart`): Provide shared theme color resolution, interactive legend highlighting, a vertical guide at the active category, and accessible tooltips.
+- `LineChart` (from `@/components/library/line-chart`): Renders the Recharts `LineChart`, `CartesianGrid`, `XAxis`, and `YAxis`, with empty-data fallback and axis/grid customization.
+- `Line` (from `@/components/library/line-chart`): Binds a numeric `dataKey` to `ChartConfig`, dims non-selected lines on legend click, and supports curve types, dots, and dashed strokes.
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `ChartContainer` (`config`, `surface`, `formatValue`, `className`) | Maps series keys to labels and CSS colors (auto-cycling `--chart-1` to `--chart-5` when omitted) and selects `bevel` (default) or `plain` stroke styling. |
+| `LineChart` (`data`, `categoryKey`, `label`) | Supplies rows, category field, and accessible `aria-label`. |
+| `LineChart` (`showGrid`, `margin`, `xAxisProps`, `yAxisProps`) | Controls grid visibility, margins, and axis overrides without duplicating axes. |
+| `Line` (`dataKey`, `type`, `stroke`, `strokeDasharray`, `dot`) | Configures the data key, curve interpolation (`monotone`, `linear`, `step`), stroke styling, and point markers. |
+
+Set `ChartContainer.formatValue` to share formatting between the numeric axis and the default tooltip. Use `LineChart.formatValue` to override the chart’s numeric formatting independently of the tooltip.
+
+## Theming, Layout & Responsiveness
+
+`ChartContainer` fills its container width (`w-full min-w-0`) with a default `h-72` height overridable via `className`. Series default to semantic `--chart-1` through `--chart-5` tokens and adapt automatically across light, dark, and custom themes.
+
+## Motion & Accessibility
+
+Enables Recharts' keyboard accessibility layer (`accessibilityLayer`) and `aria-label`. Empty `data` displays a `role="status"` status message. Legend buttons expose `aria-pressed` and dim other series. Set `isAnimationActive="auto"` on each `Line` to follow the user’s reduced-motion preference.
+
+## Guidance for Coding Agents
+
+Install the `line-chart` registry item, which includes the shared chart files. Start from the closest Preview example. Wrap `LineChart` in `ChartContainer`, compose `ChartTooltip`, `ChartLegend`, and `Line` children declaratively, and customize axes via `xAxisProps` / `yAxisProps` rather than adding duplicate `XAxis` / `YAxis` elements. Consult both this Info tab and the upstream Recharts `LineChart` / `Line` docs for advanced curve or reference-line compositions.
+
+</div>
+</ExamplePreview>

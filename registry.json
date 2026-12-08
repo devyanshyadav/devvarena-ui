@@ -45,6 +45,28 @@
       ]
     },
     {
+      "name": "area-chart",
+      "description": "Responsive Recharts area charts with stacked, percent, and step layouts.",
+      "files": [
+        "src/components/library/area-chart/index.tsx",
+        "src/components/library/chart/index.tsx"
+      ],
+      "dependencies": [
+        "recharts@^3.11.3"
+      ]
+    },
+    {
+      "name": "line-chart",
+      "description": "Responsive Recharts line charts with multi-series, dots, and step layouts.",
+      "files": [
+        "src/components/library/line-chart/index.tsx",
+        "src/components/library/chart/index.tsx"
+      ],
+      "dependencies": [
+        "recharts@^3.11.3"
+      ]
+    },
+    {
       "name": "input-group",
       "description": "Join fields, autocomplete, and buttons in one control row.",
       "files": [

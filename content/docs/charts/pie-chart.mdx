@@ -13,7 +13,7 @@ import { PieChartCustomTooltipDemo } from '@/components/library/pie-chart/exampl
 import { PieChartCustomGradientsDemo } from '@/components/library/pie-chart/examples/custom-gradients';
 
 <ExamplePreview name="Pie Chart" installation={<ComponentSetup name="pie-chart" />} examples={[
-  { id: 'default', title: 'Simple pie', description: 'Compare browser share with interactive legend filtering.', preview: <PieChartDemo />, code: <ExampleSource file="src/components/library/pie-chart/examples/demo.tsx" /> },
+  { id: 'default', title: 'Simple pie', description: 'Compare browser share with interactive legend highlighting.', preview: <PieChartDemo />, code: <ExampleSource file="src/components/library/pie-chart/examples/demo.tsx" /> },
   { id: 'donut', title: 'Donut with center metric', description: 'Display a primary summary figure inside a donut ring.', preview: <PieChartDonutDemo />, code: <ExampleSource file="src/components/library/pie-chart/examples/donut.tsx" /> },
   { id: 'labels', title: 'Slice labels', description: 'Render formatted category and percentage labels directly on slices.', preview: <PieChartLabelsDemo />, code: <ExampleSource file="src/components/library/pie-chart/examples/labels.tsx" /> },
   { id: 'stacked', title: 'Concentric rings', description: 'Compose multiple Pie layers to compare desktop and mobile share.', preview: <PieChartStackedDemo />, code: <ExampleSource file="src/components/library/pie-chart/examples/stacked.tsx" /> },
@@ -28,7 +28,7 @@ Show part-to-whole proportions across categories using pie, donut, labeled, or c
 
 ## Parts & Composition
 
-- `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, and `ChartLegendContent` (from `@/components/library/chart`): Provide shared theme color resolution, interactive legend filtering, and accessible tooltips.
+- `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, and `ChartLegendContent` (from `@/components/library/chart`): Provide shared theme color resolution, interactive legend highlighting, and accessible tooltips.
 - `PieChart` (from `@/components/library/pie-chart`): Renders the Recharts `PieChart` root with accessibility labels and empty-state fallback.
 - `Pie` (from `@/components/library/pie-chart`): Renders slices mapped by `nameKey` to `ChartConfig`, supporting `pie` and `donut` variants, custom radii, padding angles, and legend-click dimming.
 - `PieCenterLabel` (from `@/components/library/pie-chart`): Renders a centered primary value and secondary subtitle inside a donut chart.
@@ -37,7 +37,7 @@ Show part-to-whole proportions across categories using pie, donut, labeled, or c
 
 | Part / Prop | Purpose |
 | --- | --- |
-| `ChartContainer` (`config`, `formatValue`, `className`) | Maps slice `nameKey` values to labels and CSS colors (auto-cycling `--chart-1` to `--chart-5` when omitted). |
+| `ChartContainer` (`config`, `surface`, `formatValue`, `className`) | Maps slice `nameKey` values to labels and CSS colors (auto-cycling `--chart-1` to `--chart-5` when omitted) and selects `bevel` (default) or `plain` fills. |
 | `PieChart` (`label`, `data`, `margin`) | Sets the accessible `aria-label`, optional empty-data check, and chart margins. |
 | `Pie` (`data`, `dataKey`, `nameKey`, `variant`) | Binds slice rows, numeric field, category key, and `pie` (default) or `donut` preset. |
 | `PieCenterLabel` (`value`, `label`) | Displays a centered metric and caption inside a donut hole. |
@@ -52,7 +52,7 @@ Enables Recharts' keyboard accessibility layer (`accessibilityLayer`) and `aria-
 
 ## Guidance for Coding Agents
 
-Install the `pie-chart` registry item (which depends on `chart`) and start from the closest Preview example. Wrap `PieChart` in `ChartContainer`, key `ChartConfig` by the slice `nameKey` values, and compose `ChartTooltip`, `ChartLegend`, `Pie`, and optional `PieCenterLabel` declaratively. Consult both this Info tab and the upstream Recharts `PieChart` / `Pie` docs for advanced radius or start/end angle configurations.
+Install the `pie-chart` registry item, which includes the shared chart files. Start from the closest Preview example. Wrap `PieChart` in `ChartContainer`, key `ChartConfig` by the slice `nameKey` values, and compose `ChartTooltip`, `ChartLegend`, `Pie`, and optional `PieCenterLabel` declaratively. Consult both this Info tab and the upstream Recharts `PieChart` / `Pie` docs for advanced radius or start/end angle configurations.
 
 </div>
 </ExamplePreview>

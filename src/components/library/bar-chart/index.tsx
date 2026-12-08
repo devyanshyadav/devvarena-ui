@@ -226,11 +226,4 @@ function BarStack({ radius = barRadius, ...props }: ComponentProps<typeof Rechar
   return <RechartsBarStack radius={radius} {...props} />;
 }
 
-export {
-  Bar,
-  BarChart,
-  type BarChartProps,
-  BarStack,
-  type CustomBarProps as BarProps,
-  useBarChart,
-};
+export { Bar, BarChart, type BarChartProps, BarStack, type CustomBarProps as BarProps };

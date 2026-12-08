@@ -2,7 +2,6 @@
 
 import {
   type ComponentProps,
-  type ComponentType,
   createContext,
   type ReactNode,
   useCallback,
@@ -20,7 +19,6 @@ import { cn } from '@/lib/utils';
 type ChartConfigItem = {
   label?: ReactNode;
   color?: string;
-  icon?: ComponentType;
 };
 
 type ChartConfig = Record<string, ChartConfigItem>;
@@ -29,7 +27,7 @@ type ResolvedChartConfigItem = ChartConfigItem & {
   resolvedColor: string;
 };
 
-type ChartSurface = 'gradient' | 'solid';
+type ChartSurface = 'bevel' | 'plain';
 
 type ChartContextValue = {
   config: Record<string, ResolvedChartConfigItem>;
@@ -87,20 +85,42 @@ const chartAxisStyle = {
   tickMargin: 8,
 } as const;
 
-// Recharts supplies the active category geometry for both pointer and keyboard navigation.
+// Recharts supplies band geometry on BarChart and `points` on AreaChart/LineChart.
 function ChartCursor({
   x,
   y,
   width,
   height,
+  top,
+  points,
   payloadIndex,
 }: {
   x?: number;
   y?: number;
   width?: number;
   height?: number;
+  top?: number;
+  points?: readonly { x: number; y: number }[];
   payloadIndex?: string | null;
 }) {
+  if (points?.length) {
+    const px = points[0].x;
+    const y1 = top ?? y ?? 0;
+    const y2 = y1 + (height ?? 0);
+    return (
+      <line
+        x1={px}
+        y1={y1}
+        x2={px}
+        y2={y2}
+        stroke="var(--border)"
+        strokeWidth={1}
+        strokeDasharray="3 4"
+        pointerEvents="none"
+      />
+    );
+  }
+
   return (
     <rect
       data-slot="chart-cursor"
@@ -134,7 +154,7 @@ function SeriesSwatch({ color, gradient = false }: { color: string; gradient?: b
 
 function ChartContainer({
   config,
-  surface = 'gradient',
+  surface = 'bevel',
   formatValue = chartNumberFormatter.format,
   hasData = true,
   className,
@@ -172,7 +192,7 @@ function ChartContainer({
 
   const fillFor = useCallback(
     (key: string, fallbackColor?: string) => {
-      if (surface === 'gradient' && key in resolvedConfig) {
+      if (surface === 'bevel' && key in resolvedConfig) {
         return `url(#${chartId}-grad-${key})`;
       }
       return key in resolvedConfig ? `var(--color-${key})` : (fallbackColor ?? 'var(--chart-1)');
@@ -213,7 +233,7 @@ function ChartContainer({
         )}
         {...props}
       >
-        {surface === 'gradient' && (
+        {surface === 'bevel' && (
           <svg aria-hidden="true" className="pointer-events-none absolute size-0 overflow-hidden">
             <defs>
               {Object.entries(resolvedConfig).map(([key, item]) => (
@@ -316,7 +336,7 @@ function ChartTooltipContent({
           const swatchColor = itemConfig?.resolvedColor ?? color ?? 'var(--muted-foreground)';
           return (
             <li key={configKey} className="flex items-center gap-2">
-              <SeriesSwatch color={swatchColor} gradient={surface === 'gradient'} />
+              <SeriesSwatch color={swatchColor} gradient={surface === 'bevel'} />
               <span>{itemConfig?.label ?? name ?? dataKey}</span>
               <span className="ms-auto ps-2 font-medium tabular-nums">{format(value)}</span>
             </li>
@@ -366,12 +386,12 @@ function ChartLegendContent({ className }: ChartLegendContentProps) {
               className="gap-2 text-muted-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground"
               onClick={() => onSelectKey(dataKey)}
             >
-              <SeriesSwatch color={color} gradient={surface === 'gradient'} />
+              <SeriesSwatch color={color} gradient={surface === 'bevel'} />
               {label}
             </Button>
           ) : (
             <span className="inline-flex items-center gap-2 text-muted-foreground">
-              <SeriesSwatch color={color} gradient={surface === 'gradient'} />
+              <SeriesSwatch color={color} gradient={surface === 'bevel'} />
               {label}
             </span>
           )}
@@ -386,7 +406,6 @@ export {
   type ChartConfigItem,
   ChartContainer,
   type ChartContainerProps,
-  ChartCursor,
   ChartLegend,
   ChartLegendContent,
   type ChartLegendContentProps,

@@ -55,11 +55,13 @@ Compare numeric values across categories using grouped, stacked, diverging, hori
 
 | Part / Prop | Purpose |
 | --- | --- |
-| `ChartContainer` (`config`, `formatValue`, `hasData`, `className`) | Maps series keys to labels and CSS colors (auto-cycling `--chart-1` to `--chart-5` when omitted) and provides `useChart()` context. |
+| `ChartContainer` (`config`, `surface`, `formatValue`, `hasData`, `className`) | Maps series keys to labels and CSS colors (auto-cycling `--chart-1` to `--chart-5` when omitted), selects `bevel` (default) or `plain` fills, and provides `useChart()` context. |
 | `BarChart` (`data`, `categoryKey`, `label`) | Supplies row data, the category field, and the accessible `aria-label`. |
 | `BarChart` (`orientation`, `mode`) | Choose `vertical` (default) or `horizontal`, and `grouped` (default), `stacked`, or `percent`. |
 | `BarChart` (`showValues`, `showGrid`, `margin`, `xAxisProps`, `yAxisProps`) | Toggle unstacked value labels, toggle grid lines, or customize margins and axis props without duplicating axes. |
 | `Bar` (`dataKey`, `fill`, `shape`, `stackId`, `showValues`) | Binds a numeric data key to `--color-<dataKey>`, supports custom SVG gradient/pattern `fill` definitions, custom `shape` renderers, per-bar `LabelList` children, and independent `stackId` groups. |
+
+Set `ChartContainer.formatValue` to share formatting between the numeric axis and the default tooltip. Use `BarChart.formatValue` to override the chart’s numeric formatting independently of the tooltip. In percent mode, the default numeric axis shows normalized percentages and the default tooltip shows the original series values.
 
 ## Theming, Layout & Responsiveness
 
@@ -71,7 +73,7 @@ The plot enables Recharts' keyboard accessibility layer (`accessibilityLayer`) a
 
 ## Guidance for Coding Agents
 
-Install the `bar-chart` registry item (which pulls in the universal `chart` primitive) and start from the closest Preview example. Always wrap `BarChart` in `ChartContainer` with a `ChartConfig`, compose `ChartTooltip`, `ChartLegend`, and `Bar` children declaratively, and customize axes via `xAxisProps` / `yAxisProps` rather than rendering duplicate `XAxis` / `YAxis` elements. Consult both this Info tab and the upstream Recharts `BarChart` / `Bar` docs when combining reference lines, custom shapes, or multiple stacks.
+Install the `bar-chart` registry item, which includes the shared chart files. Start from the closest Preview example. Always wrap `BarChart` in `ChartContainer` with a `ChartConfig`, compose `ChartTooltip`, `ChartLegend`, and `Bar` children declaratively, and customize axes via `xAxisProps` / `yAxisProps` rather than rendering duplicate `XAxis` / `YAxis` elements. Consult both this Info tab and the upstream Recharts `BarChart` / `Bar` docs when combining reference lines, custom shapes, or multiple stacks.
 
 </div>
 </ExamplePreview>

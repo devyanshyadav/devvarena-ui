@@ -1,0 +1,57 @@
+---
+title: Area Chart
+description: Visualize trends and cumulative totals over time with smooth, stacked, percent, and step area charts.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { AreaChartDemo } from '@/components/library/area-chart/examples/demo';
+import { AreaChartStackedDemo } from '@/components/library/area-chart/examples/stacked';
+import { AreaChartPercentDemo } from '@/components/library/area-chart/examples/percent';
+import { AreaChartStepDemo } from '@/components/library/area-chart/examples/step';
+import { AreaChartCustomTooltipDemo } from '@/components/library/area-chart/examples/custom-tooltip';
+
+<ExamplePreview name="Area Chart" installation={<ComponentSetup name="area-chart" />} examples={[
+  { id: 'default', title: 'Monthly visitors', description: 'Plot a single continuous trend with an automatic translucent gradient fill.', preview: <AreaChartDemo />, code: <ExampleSource file="src/components/library/area-chart/examples/demo.tsx" /> },
+  { id: 'stacked', title: 'Stacked areas', description: 'Compare cumulative traffic across desktop and mobile.', preview: <AreaChartStackedDemo />, code: <ExampleSource file="src/components/library/area-chart/examples/stacked.tsx" /> },
+  { id: 'percent', title: '100% stacked', description: 'Compare relative share across devices over time.', preview: <AreaChartPercentDemo />, code: <ExampleSource file="src/components/library/area-chart/examples/percent.tsx" /> },
+  { id: 'step', title: 'Step curve', description: 'Use step interpolation for discrete metric changes such as latency.', preview: <AreaChartStepDemo />, code: <ExampleSource file="src/components/library/area-chart/examples/step.tsx" /> },
+  { id: 'custom-tooltip', title: 'Custom tooltip', description: 'Provide a custom tooltip card reading series colors and labels from useChart().', preview: <AreaChartCustomTooltipDemo />, code: <ExampleSource file="src/components/library/area-chart/examples/custom-tooltip.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Visualize continuous trends, cumulative totals, and proportional changes over ordered categories using the shared chart primitives.
+
+## Parts & Composition
+
+- `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, and `ChartLegendContent` (from `@/components/library/chart`): Provide shared theme color resolution, `bevel` or `plain` surface styling, interactive legend highlighting, and accessible tooltips.
+- `AreaChart` (from `@/components/library/area-chart`): Renders the Recharts `AreaChart`, `CartesianGrid`, `XAxis`, and `YAxis`, and handles `default`, `stacked`, and `percent` modes.
+- `Area` (from `@/components/library/area-chart`): Binds a numeric `dataKey` to `ChartConfig`, applies a translucent fill and a gradient stroke by default (`surface="bevel"`), and dims non-selected series when a legend item is toggled.
+
+## API & Props
+
+| Part / Prop | Purpose |
+| --- | --- |
+| `ChartContainer` (`config`, `surface`, `formatValue`, `className`) | Maps series keys to labels and CSS colors and controls `bevel` (default) or `plain` surface fills. |
+| `AreaChart` (`data`, `categoryKey`, `label`, `mode`) | Supplies rows, category field, accessible `aria-label`, and `default`, `stacked`, or `percent` mode. |
+| `AreaChart` (`showGrid`, `margin`, `xAxisProps`, `yAxisProps`) | Controls grid visibility, chart margins, and axis overrides without duplicating axes. |
+| `Area` (`dataKey`, `type`, `stroke`, `fill`, `stackId`) | Configures the data key, curve interpolation (`monotone`, `linear`, `step`, etc.), custom stroke/fill, and independent stack groups. |
+
+Set `ChartContainer.formatValue` to share formatting between the numeric axis and the default tooltip. Use `AreaChart.formatValue` to override the chart’s numeric formatting independently of the tooltip. In percent mode, the default numeric axis shows normalized percentages and the default tooltip shows the original series values.
+
+## Theming, Layout & Responsiveness
+
+`ChartContainer` fills its container width (`w-full min-w-0`) with a default `h-72` height overridable via `className`. Series default to semantic `--chart-1` through `--chart-5` tokens and adapt automatically across light, dark, and custom themes.
+
+## Motion & Accessibility
+
+Enables Recharts' keyboard accessibility layer (`accessibilityLayer`) and `aria-label`. Empty `data` displays a `role="status"` status message. Legend buttons expose `aria-pressed` and dim other series. Set `isAnimationActive="auto"` on each `Area` to follow the user’s reduced-motion preference.
+
+## Guidance for Coding Agents
+
+Install the `area-chart` registry item, which includes the shared chart files. Start from the closest Preview example. Wrap `AreaChart` in `ChartContainer`, compose `ChartTooltip`, `ChartLegend`, and `Area` children declaratively, and customize axes via `xAxisProps` / `yAxisProps` rather than adding duplicate `XAxis` / `YAxis` elements. Consult both this Info tab and the upstream Recharts `AreaChart` / `Area` docs for advanced curve or reference-line compositions.
+
+</div>
+</ExamplePreview>
