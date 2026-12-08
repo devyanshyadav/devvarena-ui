@@ -67,10 +67,10 @@ export function ComponentCatalog() {
   return <CatalogGrid items={toRegistryCards(components)} />;
 }
 
-export function BlockCatalog() {
-  const blocks = source
+function DocsCatalog({ section }: { section: 'blocks' | 'charts' }) {
+  const pages = source
     .getPages()
-    .filter((page) => page.slugs.length === 2 && page.slugs[0] === 'blocks')
+    .filter((page) => page.slugs.length === 2 && page.slugs[0] === section)
     .map((page) => ({
       title: page.data.title,
       description: page.data.description,
@@ -78,5 +78,13 @@ export function BlockCatalog() {
     }))
     .sort((a, b) => a.title.localeCompare(b.title));
 
-  return <CatalogGrid items={blocks} />;
+  return pages.length > 0 ? <CatalogGrid items={pages} /> : null;
+}
+
+export function BlockCatalog() {
+  return <DocsCatalog section="blocks" />;
+}
+
+export function ChartCatalog() {
+  return <DocsCatalog section="charts" />;
 }

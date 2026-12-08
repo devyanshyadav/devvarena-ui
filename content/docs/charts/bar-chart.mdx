@@ -1,0 +1,72 @@
+---
+title: Bar Chart
+description: Compare values across categories with grouped, stacked, percentage, and horizontal bars.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { BarChartDemo } from '@/components/library/bar-chart/examples/demo';
+import { BarChartGroupedDemo } from '@/components/library/bar-chart/examples/grouped';
+import { BarChartStackedDemo } from '@/components/library/bar-chart/examples/stacked';
+import { BarChartPercentDemo } from '@/components/library/bar-chart/examples/percent';
+import { BarChartHorizontalDemo } from '@/components/library/bar-chart/examples/horizontal';
+import { BarChartHorizontalStackedDemo } from '@/components/library/bar-chart/examples/horizontal-stacked';
+import { BarChartDivergingDemo } from '@/components/library/bar-chart/examples/diverging';
+import { BarChartTargetDemo } from '@/components/library/bar-chart/examples/target';
+import { BarChartCustomGradientsDemo } from '@/components/library/bar-chart/examples/custom-gradients';
+import { BarChartCustomShapesDemo } from '@/components/library/bar-chart/examples/custom-shapes';
+import { BarChartCustomIsometricDemo } from '@/components/library/bar-chart/examples/custom-isometric';
+import { BarChartCustomPatternDemo } from '@/components/library/bar-chart/examples/custom-pattern';
+
+<ExamplePreview name="Bar Chart" installation={<ComponentSetup name="bar-chart" />} examples={[
+  { id: 'default', title: 'Monthly orders', description: 'Compare counts across six months with a single series.', preview: <BarChartDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/demo.tsx" /> },
+  { id: 'grouped', title: 'Grouped bars', description: 'Compare online and retail orders side by side.', preview: <BarChartGroupedDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/grouped.tsx" /> },
+  { id: 'stacked', title: 'Stacked bars', description: 'See the total ticket volume and its breakdown by priority.', preview: <BarChartStackedDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/stacked.tsx" /> },
+  { id: 'percent', title: '100% stacked', description: 'Compare traffic share by device across months with different totals.', preview: <BarChartPercentDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/percent.tsx" /> },
+  { id: 'horizontal', title: 'Horizontal bars', description: 'Rank teams by issue count and show values beside the bars.', preview: <BarChartHorizontalDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/horizontal.tsx" /> },
+  { id: 'horizontal-stacked', title: 'Horizontal stacked bars', description: 'Compare each team’s total issues and see the breakdown by status.', preview: <BarChartHorizontalStackedDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/horizontal-stacked.tsx" /> },
+  { id: 'diverging', title: 'Diverging stacks', description: 'Show positive and negative changes on either side of zero.', preview: <BarChartDivergingDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/diverging.tsx" /> },
+  { id: 'target', title: 'Custom reference lines', description: 'Mark a revenue target and the month it was reached using Recharts reference lines.', preview: <BarChartTargetDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/target.tsx" /> },
+  { id: 'custom-gradients', title: 'Custom gradients', description: 'Compare actual and forecast values with bold, opaque gradients.', preview: <BarChartCustomGradientsDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/custom-gradients.tsx" /> },
+  { id: 'custom-shapes', title: 'Custom shapes', description: 'Compare chamfered and capsule bars in one chart.', preview: <BarChartCustomShapesDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/custom-shapes.tsx" /> },
+  { id: 'custom-pattern', title: 'Pattern and reference band', description: 'Distinguish actual values with hatching and show a target range.', preview: <BarChartCustomPatternDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/custom-pattern.tsx" /> },
+  { id: 'custom-isometric', title: 'Isometric 3D bars', description: 'Render 3D isometric prism columns with a highlighted cap.', preview: <BarChartCustomIsometricDemo />, code: <ExampleSource file="src/components/library/bar-chart/examples/custom-isometric.tsx" /> },
+
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Compare numeric values across categories. Use groups to compare series directly, stacks to compare totals and their breakdowns, or percent stacks to compare proportions.
+
+## Parts & Composition
+
+`BarChart` composes Recharts axes, grid, bars, tooltip, and optional legend inside a responsive container. Pass native Recharts parts such as `ReferenceLine` and `ReferenceArea` as children. Use a series’s `fill` for an SVG gradient or pattern definition and `shape` for a custom bar renderer. Compose directly with Recharts for independent axes or combined chart types.
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `data`, `categoryKey`, `series` | Supply rows, the category field, and one or more numeric fields. Each series has a `dataKey`, a `label`, and optional `color`, `fill`, and `shape` values. |
+| `label` | Names the chart for assistive technology. |
+| `orientation` | Choose `vertical` (default) or `horizontal` bars. |
+| `mode` | Choose `grouped` (default), `stacked`, or `percent`. Stacked mode separates positive and negative values around zero. Percent mode expects nonnegative values. |
+| `formatValue` | Formats axis ticks, tooltip values, and bar labels. In percent mode the axis shows percentages and the tooltip shows original values. |
+| `showLegend`, `showValues` | Show a series legend or labels on unstacked bars. The legend is visible by default. Pass `showLegend={false}` to hide it. Selecting a legend item highlights that series and dims the others. Select it again to restore all series. Tooltips use the same series color indicators. |
+| `referenceValue` | Draws a dashed reference line on the numeric axis. In percent mode, use a fraction from 0 to 1. |
+| `className` | Controls the chart container. The default height is `h-64`. |
+
+## Theming, Layout & Responsiveness
+
+The chart fills its container width and uses the container's height. Series cycle through `--chart-1` to `--chart-5`. The grid and tooltip use the same theme tokens as the rest of the interface.
+
+## Motion & Accessibility
+
+The plot enables Recharts' keyboard accessibility layer and uses the supplied chart label. Empty data displays a text status. A borderless highlight slides between active categories and respects reduced motion. Bars render without entrance animation so charts remain steady during resize.
+
+## Guidance for Coding Agents
+
+Install the `bar-chart` registry item and start with the closest Preview example. Recharts requires a compatible `react-is` peer dependency. Keep categories and series keys aligned with the actual data. Consult this Info tab, the upstream Recharts Bar Chart and Bar docs, and the relevant upstream `@ui-sdk/react` docs when composing the chart with interactive controls.
+
+</div>
+</ExamplePreview>

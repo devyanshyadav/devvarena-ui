@@ -1,4 +1,5 @@
 import registry from '../../../registry.json';
+import { source } from './source';
 
 const blockNames = new Set(
   registry.items.filter((item) => item.type === 'registry:block').map((item) => item.name),
@@ -9,10 +10,18 @@ const assetSections = new Map([
   ['dv-illustrations', 'illustrations'],
 ]);
 
-export const docsShowcaseRoots = new Set(['components', 'blocks', 'icons', 'illustrations']);
+export const docsShowcaseRoots = new Set([
+  'components',
+  'blocks',
+  'charts',
+  'icons',
+  'illustrations',
+]);
 
 export function getRegistryDocsSlugs(name: string): string[] {
-  const section = blockNames.has(name) ? 'blocks' : (assetSections.get(name) ?? 'components');
+  if (blockNames.has(name)) return ['blocks', name];
+  if (source.getPage(['charts', name])) return ['charts', name];
+  const section = assetSections.get(name) ?? 'components';
   return [section, name];
 }
 
