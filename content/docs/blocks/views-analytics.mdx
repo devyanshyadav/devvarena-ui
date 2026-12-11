@@ -1,0 +1,28 @@
+---
+title: Views Analytics
+description: Compare view totals across day, week, and month ranges with an interactive area chart.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { ViewsAnalyticsDemo } from '@/components/library/views-analytics/examples/demo';
+
+<ExamplePreview name="Views Analytics" installation={<ComponentSetup name="views-analytics" />} examples={[
+  { id: 'default', title: 'Views Analytics', description: 'Switch time ranges to compare views and inspect individual counts.', preview: <ViewsAnalyticsDemo />, code: <ExampleSource file="src/components/library/views-analytics/examples/demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Data and time ranges
+
+Pass `data` with `day`, `week`, and `month` entries. Each entry contains ordered `points` with a display `label` and a `views` count, plus the `previousTotal` for an equivalent comparison period. The demo uses sample data. Connect your own analytics source by passing its aggregated counts.
+
+## Totals and comparisons
+
+The headline sums the selected range. The comparison shows the percentage change from the previous total when that total is positive and the range contains points. The dashed reference line marks the arithmetic mean of the displayed counts. Use comparable bucket lengths within each range to make the average meaningful.
+
+## Layout and interaction
+
+The range switcher supports arrow-key navigation and keeps one range selected. The chart supports pointer and keyboard inspection. Set `defaultPeriod` to choose the initial range or pass `className` to adjust the card width.
+
+</div>
+</ExamplePreview>

@@ -36,7 +36,7 @@ Visualize continuous trends, cumulative totals, and proportional changes over or
 | --- | --- |
 | `ChartContainer` (`config`, `surface`, `formatValue`, `className`) | Maps series keys to labels and CSS colors and controls `bevel` (default) or `plain` surface fills. |
 | `AreaChart` (`data`, `categoryKey`, `label`, `mode`) | Supplies rows, category field, accessible `aria-label`, and `default`, `stacked`, or `percent` mode. |
-| `AreaChart` (`showGrid`, `margin`, `xAxisProps`, `yAxisProps`) | Controls grid visibility, chart margins, and axis overrides without duplicating axes. |
+| `AreaChart` (`showGrid`, `margin`, `xAxisProps`, `yAxisProps`) | Controls horizontal grid visibility, chart margins, and axis overrides without duplicating axes. |
 | `Area` (`dataKey`, `type`, `stroke`, `fill`, `stackId`) | Configures the data key, curve interpolation (`monotone`, `linear`, `step`, etc.), custom stroke/fill, and independent stack groups. |
 
 Set `ChartContainer.formatValue` to share formatting between the numeric axis and the default tooltip. Use `AreaChart.formatValue` to override the chart’s numeric formatting independently of the tooltip. In percent mode, the default numeric axis shows normalized percentages and the default tooltip shows the original series values.

@@ -12,6 +12,8 @@
     "account-menu",
     "wallet-card",
     "activity-filter",
-    "playlist"
+    "playlist",
+    "views-analytics",
+    "sales-analytics"
   ]
 }

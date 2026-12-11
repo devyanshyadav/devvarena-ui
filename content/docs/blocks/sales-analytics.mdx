@@ -1,0 +1,24 @@
+---
+title: Sales Analytics
+description: Compare sales and repeat customer performance by channel.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { SalesAnalyticsDemo } from '@/components/library/sales-analytics/examples/demo';
+
+<ExamplePreview name="Sales Analytics" installation={<ComponentSetup name="sales-analytics" />} examples={[
+  { id: 'default', title: 'Sales Analytics', description: 'Compare revenue and customer retention across channels.', preview: <SalesAnalyticsDemo />, code: <ExampleSource file="src/components/library/sales-analytics/examples/demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Data
+
+Provide two metrics, each with a title, formatted total, change from the prior period, channel rows, chart series, and time-bucket data. Use `currency` for monetary values and `percent` for rates. Supply chart colors through the shared `--chart-1` to `--chart-5` theme tokens.
+
+## Composition
+
+Each metric renders in the library Card with a headline, channel breakdown, area chart, tooltip, and interactive legend. The responsive layout places cards side by side when space allows.
+
+</div>
+</ExamplePreview>

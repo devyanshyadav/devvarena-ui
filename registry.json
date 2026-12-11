@@ -1048,6 +1048,44 @@
       ]
     },
     {
+      "name": "sales-analytics",
+      "description": "Compare sales and repeat customer performance by channel.",
+      "type": "registry:block",
+      "files": [
+        "src/components/library/sales-analytics/index.tsx",
+        "src/components/library/area-chart/index.tsx",
+        "src/components/library/badge/index.tsx",
+        "src/components/library/card/index.tsx",
+        "src/components/library/chart/index.tsx"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0",
+        "recharts@^3.11.3"
+      ]
+    },
+    {
+      "name": "views-analytics",
+      "description": "Compare view totals across day, week, and month ranges with an interactive area chart.",
+      "type": "registry:block",
+      "files": [
+        "src/components/library/views-analytics/index.tsx",
+        "src/components/library/area-chart/index.tsx",
+        "src/components/library/badge/index.tsx",
+        "src/components/library/card/index.tsx",
+        "src/components/library/chart/index.tsx",
+        "src/components/library/toggle/index.tsx"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0",
+        "recharts@^3.11.3"
+      ]
+    },
+    {
       "name": "feature-flags-console",
       "description": "Environment-scoped feature flag toggles, percentage rollouts, kill switch, and audit log.",
       "type": "registry:block",
