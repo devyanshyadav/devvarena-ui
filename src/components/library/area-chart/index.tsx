@@ -22,7 +22,6 @@ import {
   chartPercentFormatter,
   useChart,
 } from '@/components/library/chart';
-import { cn } from '@/lib/utils';
 
 type AreaChartMode = 'default' | 'stacked' | 'percent';
 
@@ -99,10 +98,7 @@ function AreaChart<Row extends object>({
         stackOffset={percent ? 'expand' : undefined}
         accessibilityLayer
         aria-label={label}
-        className={cn(
-          'motion-safe:[&_.recharts-area-area]:transition-[fill-opacity] motion-safe:[&_.recharts-area-area]:duration-200 motion-safe:[&_.recharts-area-curve]:transition-[stroke-opacity] motion-safe:[&_.recharts-area-curve]:duration-200',
-          className,
-        )}
+        className={className}
         margin={margin ?? { top: 8, right: 12, bottom: 4, left: 4 }}
       >
         {showGrid && (
@@ -142,9 +138,11 @@ function Area({
   isAnimationActive = 'auto',
   animationDuration = 450,
   animationEasing = 'ease-out',
+  onMouseEnter,
+  onMouseLeave,
   ...props
 }: CustomAreaProps) {
-  const { config, activeKey, surface } = useChart();
+  const { config, activeKey, onHoverKey, surface } = useChart();
   const { mode } = useAreaChart();
   const rawId = useId();
   const cleanId = rawId.replace(/:/g, '');
@@ -193,6 +191,22 @@ function Area({
         isAnimationActive={isAnimationActive}
         animationDuration={animationDuration}
         animationEasing={animationEasing}
+        onMouseEnter={
+          onHoverKey
+            ? (...args) => {
+                onHoverKey(dataKey);
+                onMouseEnter?.(...args);
+              }
+            : onMouseEnter
+        }
+        onMouseLeave={
+          onHoverKey
+            ? (...args) => {
+                onHoverKey(null);
+                onMouseLeave?.(...args);
+              }
+            : onMouseLeave
+        }
         {...props}
       />
     </>

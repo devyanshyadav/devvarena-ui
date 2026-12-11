@@ -17,7 +17,6 @@ import {
   chartPercentFormatter,
   useChart,
 } from '@/components/library/chart';
-import { cn } from '@/lib/utils';
 
 type BarChartOrientation = 'vertical' | 'horizontal';
 type BarChartMode = 'grouped' | 'stacked' | 'percent';
@@ -106,10 +105,7 @@ function BarChart<Row extends object>({
         stackOffset={percent ? 'expand' : stacked ? 'sign' : undefined}
         accessibilityLayer
         aria-label={label}
-        className={cn(
-          'motion-safe:[&_.recharts-bar-rectangle_path]:transition-[fill-opacity] motion-safe:[&_.recharts-bar-rectangle_path]:duration-200 motion-safe:[&_.recharts-bar-rectangle_path]:ease-out',
-          className,
-        )}
+        className={className}
         margin={
           margin ?? {
             top: showValues && !stacked ? 20 : 8,
@@ -181,9 +177,11 @@ function Bar({
   stackId,
   showValues,
   children,
+  onMouseEnter,
+  onMouseLeave,
   ...props
 }: CustomBarProps) {
-  const { config, activeKey, fillFor } = useChart();
+  const { config, activeKey, onHoverKey, fillFor } = useChart();
   const { orientation, mode, showValues: ctxShowValues, formatValue } = useBarChart();
   const item = config[dataKey];
   const stacked = mode !== 'grouped';
@@ -206,6 +204,22 @@ function Bar({
       isAnimationActive={isAnimationActive}
       animationDuration={animationDuration}
       animationEasing={animationEasing}
+      onMouseEnter={
+        onHoverKey
+          ? (...args) => {
+              onHoverKey(dataKey);
+              onMouseEnter?.(...args);
+            }
+          : onMouseEnter
+      }
+      onMouseLeave={
+        onHoverKey
+          ? (...args) => {
+              onHoverKey(null);
+              onMouseLeave?.(...args);
+            }
+          : onMouseLeave
+      }
       stackId={stackId ?? (stacked ? 'stack' : undefined)}
       {...props}
     >

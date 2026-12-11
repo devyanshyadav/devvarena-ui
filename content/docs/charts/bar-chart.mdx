@@ -55,7 +55,7 @@ Compare numeric values across categories using grouped, stacked, diverging, hori
 
 | Part / Prop | Purpose |
 | --- | --- |
-| `ChartContainer` (`config`, `surface`, `formatValue`, `hasData`, `className`) | Maps series keys to labels and CSS colors (auto-cycling `--chart-1` to `--chart-5` when omitted), selects `bevel` (default) or `plain` fills, and provides `useChart()` context. |
+| `ChartContainer` (`config`, `surface`, `highlightOnHover`, `formatValue`, `hasData`, `className`) | Maps series keys to labels and CSS colors (auto-cycling `--chart-1` to `--chart-5` when omitted), selects `bevel` (default) or `plain` fills, and provides `useChart()` context. |
 | `BarChart` (`data`, `categoryKey`, `label`) | Supplies row data, the category field, and the accessible `aria-label`. |
 | `BarChart` (`orientation`, `mode`) | Choose `vertical` (default) or `horizontal`, and `grouped` (default), `stacked`, or `percent`. |
 | `BarChart` (`showValues`, `showGrid`, `margin`, `xAxisProps`, `yAxisProps`) | Toggle unstacked value labels, toggle grid lines, or customize margins and axis props without duplicating axes. |
@@ -68,6 +68,8 @@ Set `ChartContainer.formatValue` to share formatting between the numeric axis an
 `ChartContainer` fills its container width (`w-full min-w-0`) with a default `h-72` height overridable via `className`. Series default to semantic `--chart-1` through `--chart-5` tokens, while grid, axes, and tooltips adapt automatically to light, dark, and custom themes.
 
 ## Motion & Accessibility
+
+`ChartContainer` enables `highlightOnHover` by default. Hovering a chart mark dims the other series or slices. Moving away restores the current legend selection. Set `highlightOnHover={false}` to keep legend selection and tooltips while disabling hover highlighting. Opacity changes transition smoothly when reduced motion is off.
 
 The plot enables Recharts' keyboard accessibility layer (`accessibilityLayer`) and `aria-label`. Empty `data` renders a `role="status"` empty state. A borderless sliding highlight tracks active categories and respects `prefers-reduced-motion`, while bar opacity transitions use `motion-safe:`.
 

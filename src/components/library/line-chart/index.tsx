@@ -10,7 +10,6 @@ import {
   YAxis,
 } from 'recharts';
 import { chartAxisStyle, useChart } from '@/components/library/chart';
-import { cn } from '@/lib/utils';
 
 type LineChartProps<Row extends object> = {
   data: readonly Row[];
@@ -60,10 +59,7 @@ function LineChart<Row extends object>({
       data={data as Record<string, unknown>[]}
       accessibilityLayer
       aria-label={label}
-      className={cn(
-        'motion-safe:[&_.recharts-line-curve]:transition-[stroke-opacity] motion-safe:[&_.recharts-line-curve]:duration-200',
-        className,
-      )}
+      className={className}
       margin={margin ?? { top: 8, right: 12, bottom: 4, left: 4 }}
     >
       {showGrid && <CartesianGrid stroke="var(--border)" strokeDasharray="3 4" vertical={false} />}
@@ -98,9 +94,11 @@ function Line({
   isAnimationActive = 'auto',
   animationDuration = 450,
   animationEasing = 'ease-out',
+  onMouseEnter,
+  onMouseLeave,
   ...props
 }: CustomLineProps) {
-  const { config, activeKey, surface } = useChart();
+  const { config, activeKey, onHoverKey, surface } = useChart();
   const rawId = useId();
   const gradId = `${rawId.replace(/:/g, '')}-line-${dataKey}`;
   const item = config[dataKey];
@@ -130,6 +128,22 @@ function Line({
         isAnimationActive={isAnimationActive}
         animationDuration={animationDuration}
         animationEasing={animationEasing}
+        onMouseEnter={
+          onHoverKey
+            ? (...args) => {
+                onHoverKey(dataKey);
+                onMouseEnter?.(...args);
+              }
+            : onMouseEnter
+        }
+        onMouseLeave={
+          onHoverKey
+            ? (...args) => {
+                onHoverKey(null);
+                onMouseLeave?.(...args);
+              }
+            : onMouseLeave
+        }
         {...props}
       />
     </>

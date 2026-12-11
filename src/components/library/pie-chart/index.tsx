@@ -66,9 +66,11 @@ function Pie({
   animationDuration = 450,
   animationEasing = 'ease-out',
   children,
+  onMouseEnter,
+  onMouseLeave,
   ...props
 }: CustomPieProps) {
-  const { config, activeKey, fillFor } = useChart();
+  const { config, activeKey, onHoverKey, fillFor } = useChart();
   const isDonut = variant === 'donut';
   const resolvedInnerRadius = innerRadius ?? (isDonut ? '56%' : 0);
 
@@ -99,6 +101,22 @@ function Pie({
       isAnimationActive={isAnimationActive}
       animationDuration={animationDuration}
       animationEasing={animationEasing}
+      onMouseEnter={
+        onHoverKey
+          ? (entry, index, event) => {
+              onHoverKey(slices[index]?.key ?? null);
+              onMouseEnter?.(entry, index, event);
+            }
+          : onMouseEnter
+      }
+      onMouseLeave={
+        onHoverKey
+          ? (...args) => {
+              onHoverKey(null);
+              onMouseLeave?.(...args);
+            }
+          : onMouseLeave
+      }
       {...props}
     >
       {slices.map(({ key, fill }) => (

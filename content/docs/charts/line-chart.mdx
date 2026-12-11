@@ -34,7 +34,7 @@ Track continuous trends, compare multiple series over time, and highlight target
 
 | Part / Prop | Purpose |
 | --- | --- |
-| `ChartContainer` (`config`, `surface`, `formatValue`, `className`) | Maps series keys to labels and CSS colors (auto-cycling `--chart-1` to `--chart-5` when omitted) and selects `bevel` (default) or `plain` stroke styling. |
+| `ChartContainer` (`config`, `surface`, `highlightOnHover`, `formatValue`, `className`) | Maps series keys to labels and CSS colors (auto-cycling `--chart-1` to `--chart-5` when omitted) and selects `bevel` (default) or `plain` stroke styling. |
 | `LineChart` (`data`, `categoryKey`, `label`) | Supplies rows, category field, and accessible `aria-label`. |
 | `LineChart` (`showGrid`, `margin`, `xAxisProps`, `yAxisProps`) | Controls grid visibility, margins, and axis overrides without duplicating axes. |
 | `Line` (`dataKey`, `type`, `stroke`, `strokeDasharray`, `dot`) | Configures the data key, curve interpolation (`monotone`, `linear`, `step`), stroke styling, and point markers. |
@@ -46,6 +46,8 @@ Set `ChartContainer.formatValue` to share formatting between the numeric axis an
 `ChartContainer` fills its container width (`w-full min-w-0`) with a default `h-72` height overridable via `className`. Series default to semantic `--chart-1` through `--chart-5` tokens and adapt automatically across light, dark, and custom themes.
 
 ## Motion & Accessibility
+
+`ChartContainer` enables `highlightOnHover` by default. Hovering a chart mark dims the other series or slices. Moving away restores the current legend selection. Set `highlightOnHover={false}` to keep legend selection and tooltips while disabling hover highlighting. Opacity changes transition smoothly when reduced motion is off.
 
 Enables Recharts' keyboard accessibility layer (`accessibilityLayer`) and `aria-label`. Empty `data` displays a `role="status"` status message. Legend buttons expose `aria-pressed` and dim other series. `Line` defaults to `isAnimationActive="auto"`, which follows the user’s reduced-motion preference.
 

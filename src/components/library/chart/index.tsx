@@ -32,6 +32,8 @@ type ChartSurface = 'bevel' | 'plain';
 type ChartContextValue = {
   config: Record<string, ResolvedChartConfigItem>;
   activeKey: string | null;
+  selectedKey: string | null;
+  onHoverKey?: (key: string | null) => void;
   onSelectKey: (key: string) => void;
   formatValue: (value: number) => string;
   surface: ChartSurface;
@@ -53,6 +55,7 @@ type ChartContainerProps = Omit<ComponentProps<'div'>, 'children'> & {
   surface?: ChartSurface;
   formatValue?: (value: number) => string;
   hasData?: boolean;
+  highlightOnHover?: boolean;
   children: ComponentProps<typeof ResponsiveContainer>['children'];
 };
 
@@ -157,12 +160,14 @@ function ChartContainer({
   surface = 'bevel',
   formatValue = chartNumberFormatter.format,
   hasData = true,
+  highlightOnHover = true,
   className,
   style,
   children,
   ...props
 }: ChartContainerProps) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   const rawId = useId();
   const chartId = rawId.replace(/:/g, '');
 
@@ -179,10 +184,8 @@ function ChartContainer({
     return out;
   }, [config]);
 
-  const activeKey =
-    Object.keys(resolvedConfig).length > 1 && selectedKey && selectedKey in resolvedConfig
-      ? selectedKey
-      : null;
+  const selection = selectedKey && Object.hasOwn(resolvedConfig, selectedKey) ? selectedKey : null;
+  const activeKey = hasData ? ((highlightOnHover ? hoveredKey : null) ?? selection) : null;
 
   const { containerRef, highlightStyle } = useSlidingHighlight({
     itemSelector: '[data-slot="chart-cursor"]',
@@ -204,12 +207,23 @@ function ChartContainer({
     () => ({
       config: resolvedConfig,
       activeKey,
+      selectedKey: selection,
+      onHoverKey: highlightOnHover && hasData ? setHoveredKey : undefined,
       onSelectKey: (key) => setSelectedKey((current) => (current === key ? null : key)),
       formatValue,
       surface,
       fillFor,
     }),
-    [resolvedConfig, activeKey, formatValue, surface, fillFor],
+    [
+      resolvedConfig,
+      activeKey,
+      selection,
+      highlightOnHover,
+      hasData,
+      formatValue,
+      surface,
+      fillFor,
+    ],
   );
 
   const colorVars = useMemo(() => {
@@ -229,6 +243,7 @@ function ChartContainer({
         style={{ ...colorVars, ...style }}
         className={cn(
           'relative isolate h-72 w-full min-w-0 text-xs text-foreground [&_.recharts-sector]:focus:outline-none [&_.recharts-surface]:focus:outline-none [&_.recharts-surface:focus-visible_.recharts-cartesian-axis-tick-value]:font-semibold',
+          'motion-safe:[&_:is(.recharts-area-area,.recharts-area-curve,.recharts-bar-rectangle_path,.recharts-line-curve,.recharts-pie-sector_path)]:[transition:fill-opacity_200ms_ease-out,stroke-opacity_200ms_ease-out]',
           className,
         )}
         {...props}
@@ -359,7 +374,7 @@ function ChartLegend({ content, ...props }: ComponentProps<typeof Legend>) {
 }
 
 function ChartLegendContent({ className }: ChartLegendContentProps) {
-  const { config, activeKey, onSelectKey, surface } = useChart();
+  const { config, selectedKey, onSelectKey, surface } = useChart();
   const items = Object.entries(config).map(([dataKey, item]) => ({
     dataKey,
     label: item.label ?? dataKey,
@@ -382,7 +397,7 @@ function ChartLegendContent({ className }: ChartLegendContentProps) {
               type="button"
               variant="ghost"
               size="xs"
-              aria-pressed={activeKey === dataKey}
+              aria-pressed={selectedKey === dataKey}
               className="gap-2 text-muted-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground"
               onClick={() => onSelectKey(dataKey)}
             >

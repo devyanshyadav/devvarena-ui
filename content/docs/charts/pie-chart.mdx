@@ -37,7 +37,7 @@ Show part-to-whole proportions across categories using pie, donut, labeled, or c
 
 | Part / Prop | Purpose |
 | --- | --- |
-| `ChartContainer` (`config`, `surface`, `formatValue`, `className`) | Maps slice `nameKey` values to labels and CSS colors (auto-cycling `--chart-1` to `--chart-5` when omitted) and selects `bevel` (default) or `plain` fills. |
+| `ChartContainer` (`config`, `surface`, `highlightOnHover`, `formatValue`, `className`) | Maps slice `nameKey` values to labels and CSS colors (auto-cycling `--chart-1` to `--chart-5` when omitted) and selects `bevel` (default) or `plain` fills. |
 | `PieChart` (`label`, `data`, `margin`) | Sets the accessible `aria-label`, optional empty-data check, and chart margins. |
 | `Pie` (`data`, `dataKey`, `nameKey`, `variant`) | Binds slice rows, numeric field, category key, and `pie` (default) or `donut` preset. |
 | `PieCenterLabel` (`value`, `label`) | Displays a centered metric and caption inside a donut hole. |
@@ -47,6 +47,8 @@ Show part-to-whole proportions across categories using pie, donut, labeled, or c
 `ChartContainer` fills its container width (`w-full min-w-0`) with a default `h-72` height overridable via `className`. Slice separators use `var(--background)` and slice colors automatically adapt across light, dark, and custom themes.
 
 ## Motion & Accessibility
+
+`ChartContainer` enables `highlightOnHover` by default. Hovering a chart mark dims the other series or slices. Moving away restores the current legend selection. Set `highlightOnHover={false}` to keep legend selection and tooltips while disabling hover highlighting. Opacity changes transition smoothly when reduced motion is off.
 
 Enables Recharts' keyboard accessibility layer (`accessibilityLayer`) and `aria-label`. Empty `data` displays a `role="status"` status message. Legend toggles support `aria-pressed` and dim non-selected slices smoothly.
 
