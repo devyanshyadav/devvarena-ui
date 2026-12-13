@@ -5,6 +5,7 @@ description: Visualize trends and cumulative totals over time with smooth, stack
 
 import { ExamplePreview } from '@/components/preview/example-preview';
 import { ExampleSource } from '@/components/preview/example-source';
+import { AreaChartLiveDemo } from '@/components/library/area-chart/examples/live';
 import { AreaChartDemo } from '@/components/library/area-chart/examples/demo';
 import { AreaChartStackedDemo } from '@/components/library/area-chart/examples/stacked';
 import { AreaChartPercentDemo } from '@/components/library/area-chart/examples/percent';
@@ -13,6 +14,7 @@ import { AreaChartCustomTooltipDemo } from '@/components/library/area-chart/exam
 
 <ExamplePreview name="Area Chart" installation={<ComponentSetup name="area-chart" />} examples={[
   { id: 'default', title: 'Monthly visitors', description: 'Plot a single continuous trend with an automatic translucent gradient fill.', preview: <AreaChartDemo />, code: <ExampleSource file="src/components/library/area-chart/examples/demo.tsx" /> },
+  { id: 'live', title: 'Live request rate', description: 'Watch a simulated sample arrive every second. Pause updates to inspect the latest 24 samples.', preview: <AreaChartLiveDemo />, code: <ExampleSource file="src/components/library/area-chart/examples/live.tsx" /> },
   { id: 'stacked', title: 'Stacked areas', description: 'Compare cumulative traffic across desktop and mobile.', preview: <AreaChartStackedDemo />, code: <ExampleSource file="src/components/library/area-chart/examples/stacked.tsx" /> },
   { id: 'percent', title: '100% stacked', description: 'Compare relative share across devices over time.', preview: <AreaChartPercentDemo />, code: <ExampleSource file="src/components/library/area-chart/examples/percent.tsx" /> },
   { id: 'step', title: 'Step curve', description: 'Use step interpolation for discrete metric changes such as latency.', preview: <AreaChartStepDemo />, code: <ExampleSource file="src/components/library/area-chart/examples/step.tsx" /> },
@@ -40,6 +42,10 @@ Visualize continuous trends, cumulative totals, and proportional changes over or
 | `Area` (`dataKey`, `type`, `stroke`, `fill`, `stackId`) | Configures the data key, curve interpolation (`monotone`, `linear`, `step`, etc.), custom stroke/fill, and independent stack groups. |
 
 Set `ChartContainer.formatValue` to share formatting between the numeric axis and the default tooltip. Use `AreaChart.formatValue` to override the chart’s numeric formatting independently of the tooltip. In percent mode, the default numeric axis shows normalized percentages and the default tooltip shows the original series values.
+
+## Range selection
+
+Place `ChartBrush` inside the chart to zoom into a range. Set `dataKey` to the category field and `overviewKey` to the numeric series shown in the overview. Drag either handle to resize the range, drag the selection to move it, or focus a handle and use the arrow keys. Use `startIndex` and `endIndex` to set the range and `onChange` to read the selected indices. Set `alwaysShowText` to display the endpoint labels beside the handles.
 
 ## Theming, Layout & Responsiveness
 

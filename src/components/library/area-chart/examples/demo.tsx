@@ -2,6 +2,7 @@
 
 import { Area, AreaChart } from '@/components/library/area-chart';
 import {
+  ChartBrush,
   type ChartConfig,
   ChartContainer,
   ChartLegend,
@@ -15,6 +16,12 @@ const data = [
   { month: 'Apr', visitors: 273 },
   { month: 'May', visitors: 349 },
   { month: 'Jun', visitors: 412 },
+  { month: 'Jul', visitors: 372 },
+  { month: 'Aug', visitors: 430 },
+  { month: 'Sep', visitors: 395 },
+  { month: 'Oct', visitors: 462 },
+  { month: 'Nov', visitors: 445 },
+  { month: 'Dec', visitors: 510 },
 ];
 
 const chartConfig = {
@@ -28,6 +35,7 @@ function AreaChartDemo() {
         <ChartTooltip />
         <ChartLegend />
         <Area dataKey="visitors" />
+        <ChartBrush dataKey="month" overviewKey="visitors" ariaLabel="Select visitor date range" />
       </AreaChart>
     </ChartContainer>
   );

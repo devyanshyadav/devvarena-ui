@@ -2,6 +2,7 @@
 
 import { Bar, BarChart } from '@/components/library/bar-chart';
 import {
+  ChartBrush,
   type ChartConfig,
   ChartContainer,
   ChartLegend,
@@ -15,6 +16,12 @@ const data = [
   { category: 'Apr', orders: 132 },
   { category: 'May', orders: 119 },
   { category: 'Jun', orders: 146 },
+  { category: 'Jul', orders: 140 },
+  { category: 'Aug', orders: 178 },
+  { category: 'Sep', orders: 152 },
+  { category: 'Oct', orders: 191 },
+  { category: 'Nov', orders: 169 },
+  { category: 'Dec', orders: 208 },
 ];
 
 const chartConfig = {
@@ -28,6 +35,7 @@ function BarChartDemo() {
         <ChartTooltip />
         <ChartLegend />
         <Bar dataKey="orders" />
+        <ChartBrush dataKey="category" overviewKey="orders" ariaLabel="Select order date range" />
       </BarChart>
     </ChartContainer>
   );

@@ -10,7 +10,13 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { Legend, ResponsiveContainer, Tooltip, type TooltipContentProps } from 'recharts';
+import {
+  Legend,
+  Brush as RechartsBrush,
+  ResponsiveContainer,
+  Tooltip,
+  type TooltipContentProps,
+} from 'recharts';
 import { Button } from '@/components/library/button';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import { slidingHighlight } from '@/lib/devvarena-ui';
@@ -58,6 +64,110 @@ type ChartContainerProps = Omit<ComponentProps<'div'>, 'children'> & {
   highlightOnHover?: boolean;
   children: ComponentProps<typeof ResponsiveContainer>['children'];
 };
+
+type ChartBrushProps = ComponentProps<typeof RechartsBrush> & {
+  overviewKey?: string;
+};
+
+const brushTraveller: NonNullable<ChartBrushProps['traveller']> = ({ x, y, width, height }) => (
+  <g>
+    <rect x={x} y={y} width={width} height={height} fill="transparent" />
+    <rect
+      x={x + (width - 4) / 2}
+      y={y + height / 4}
+      width={4}
+      height={height / 2}
+      rx={2}
+      data-slot="chart-brush-grip"
+      className="fill-muted-foreground"
+    />
+  </g>
+);
+
+// Recharts supplies the full dataset and brush bounds to its overview child.
+function BrushOverview({
+  dataKey,
+  color,
+  data = [],
+  x = 0,
+  y = 0,
+  width = 0,
+  height = 0,
+}: {
+  dataKey: string;
+  color: string;
+  data?: readonly Record<string, unknown>[];
+  x?: number;
+  y?: number;
+  width?: number;
+  height?: number;
+}) {
+  const samples = data.flatMap((row, index) => {
+    const value = row[dataKey];
+    return typeof value === 'number' && Number.isFinite(value) ? [{ index, value }] : [];
+  });
+
+  if (!samples.length || width <= 0 || height <= 0) return null;
+
+  let min = samples[0].value;
+  let max = min;
+  for (const { value } of samples) {
+    min = Math.min(min, value);
+    max = Math.max(max, value);
+  }
+
+  const points = samples.map(({ index, value }) => {
+    const horizontal = data.length > 1 ? index / (data.length - 1) : 0.5;
+    const vertical = max === min ? 0.5 : (max - value) / (max - min);
+    return `${x + 2 + horizontal * Math.max(0, width - 4)},${y + 4 + vertical * Math.max(0, height - 8)}`;
+  });
+
+  return (
+    <polyline
+      pointerEvents="none"
+      points={points.join(' ')}
+      fill="none"
+      stroke={color}
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  );
+}
+
+function ChartBrush({
+  overviewKey,
+  children,
+  className,
+  alwaysShowText = false,
+  ...props
+}: ChartBrushProps) {
+  const { config } = useChart();
+  const color = overviewKey ? config[overviewKey]?.resolvedColor : undefined;
+
+  return (
+    <RechartsBrush
+      height={36}
+      travellerWidth={18}
+      traveller={brushTraveller}
+      alwaysShowText={alwaysShowText}
+      fill="var(--muted)"
+      stroke="var(--muted-foreground)"
+      className={cn(
+        '[&>rect:first-of-type]:[rx:var(--radius-lg)] [&>rect:first-of-type]:stroke-border [&_.recharts-brush-slide]:fill-foreground/8 [&_.recharts-brush-slide]:fill-opacity-100 [&_.recharts-brush-slide]:[rx:var(--radius-sm)]',
+        '[&_.recharts-brush-traveller:hover_[data-slot=chart-brush-grip]]:fill-foreground [&_.recharts-brush-traveller:focus-visible]:outline-none [&_.recharts-brush-traveller:focus-visible_[data-slot=chart-brush-grip]]:fill-ring [&_.recharts-brush-traveller:focus-visible_[data-slot=chart-brush-grip]]:stroke-ring',
+        !alwaysShowText && '[&_.recharts-brush-texts]:hidden',
+        className,
+      )}
+      {...props}
+    >
+      {children ??
+        (overviewKey ? (
+          <BrushOverview dataKey={overviewKey} color={color ?? 'var(--chart-1)'} />
+        ) : undefined)}
+    </RechartsBrush>
+  );
+}
 
 type ChartTooltipContentProps = Partial<
   Pick<TooltipContentProps, 'active' | 'label' | 'payload'>
@@ -147,8 +257,8 @@ function SeriesSwatch({ color, gradient = false }: { color: string; gradient?: b
       style={
         gradient
           ? {
-              backgroundImage: `linear-gradient(180deg, oklch(from ${color} calc(l + 0.22) calc(c * 1.05) h) 0%, oklch(from ${color} calc(l + 0.08) calc(c * 1.2) h) 22%, oklch(from ${color} l calc(c * 1.3) h) 60%, oklch(from ${color} calc(l - 0.09) calc(c * 1.25) h) 100%)`,
-            }
+            backgroundImage: `linear-gradient(180deg, oklch(from ${color} calc(l + 0.22) calc(c * 1.05) h) 0%, oklch(from ${color} calc(l + 0.08) calc(c * 1.2) h) 22%, oklch(from ${color} l calc(c * 1.3) h) 60%, oklch(from ${color} calc(l - 0.09) calc(c * 1.25) h) 100%)`,
+          }
           : { backgroundColor: color }
       }
     />
@@ -417,6 +527,8 @@ function ChartLegendContent({ className }: ChartLegendContentProps) {
 }
 
 export {
+  ChartBrush,
+  type ChartBrushProps,
   type ChartConfig,
   type ChartConfigItem,
   ChartContainer,

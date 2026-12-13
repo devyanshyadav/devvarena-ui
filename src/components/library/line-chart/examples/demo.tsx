@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  ChartBrush,
   type ChartConfig,
   ChartContainer,
   ChartLegend,
@@ -15,6 +16,12 @@ const data = [
   { month: 'Apr', signups: 218 },
   { month: 'May', signups: 254 },
   { month: 'Jun', signups: 296 },
+  { month: 'Jul', signups: 282 },
+  { month: 'Aug', signups: 324 },
+  { month: 'Sep', signups: 306 },
+  { month: 'Oct', signups: 358 },
+  { month: 'Nov', signups: 337 },
+  { month: 'Dec', signups: 381 },
 ];
 
 const chartConfig = {
@@ -28,6 +35,7 @@ function LineChartDemo() {
         <ChartTooltip />
         <ChartLegend />
         <Line dataKey="signups" />
+        <ChartBrush dataKey="month" overviewKey="signups" ariaLabel="Select signup date range" />
       </LineChart>
     </ChartContainer>
   );

@@ -63,6 +63,10 @@ Compare numeric values across categories using grouped, stacked, diverging, hori
 
 Set `ChartContainer.formatValue` to share formatting between the numeric axis and the default tooltip. Use `BarChart.formatValue` to override the chart’s numeric formatting independently of the tooltip. In percent mode, the default numeric axis shows normalized percentages and the default tooltip shows the original series values.
 
+## Range selection
+
+Place `ChartBrush` inside the chart to zoom into a range. Set `dataKey` to the category field and `overviewKey` to the numeric series shown in the overview. Drag either handle to resize the range, drag the selection to move it, or focus a handle and use the arrow keys. Use `startIndex` and `endIndex` to set the range and `onChange` to read the selected indices. Set `alwaysShowText` to display the endpoint labels beside the handles.
+
 ## Theming, Layout & Responsiveness
 
 `ChartContainer` fills its container width (`w-full min-w-0`) with a default `h-72` height overridable via `className`. Series default to semantic `--chart-1` through `--chart-5` tokens, while grid, axes, and tooltips adapt automatically to light, dark, and custom themes.
