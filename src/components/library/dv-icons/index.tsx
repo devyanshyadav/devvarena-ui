@@ -6,7 +6,11 @@ export type DvIconProps = Omit<SVGProps<SVGSVGElement>, 'children'> & {
   label?: string;
 };
 
-function createIcon(name: string, artwork: ReactNode): ComponentType<DvIconProps> {
+function createIcon(
+  name: string,
+  artwork: ReactNode,
+  viewBox = '0 0 24 24',
+): ComponentType<DvIconProps> {
   // biome-ignore lint/correctness/noComponentHookFactories: Each icon is created once at module scope.
   function DvIcon({ size = '1em', strokeWidth = 2, label, ...props }: DvIconProps) {
     const accessibleLabel = label ?? props['aria-label'];
@@ -16,7 +20,7 @@ function createIcon(name: string, artwork: ReactNode): ComponentType<DvIconProps
         xmlns="http://www.w3.org/2000/svg"
         width={size}
         height={size}
-        viewBox="0 0 24 24"
+        viewBox={viewBox}
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
@@ -1655,4 +1659,42 @@ export const DvWaterfall = /*#__PURE__*/ createIcon(
 export const DvInputGroup = /*#__PURE__*/ createIcon(
   'inputgroup',
   <path d="M7.2 6.4c3.2-.3 6.4-.3 9.6 0 2.7.2 3.8 1.2 4 3.9.1 1.1.1 2.3 0 3.4-.2 2.7-1.3 3.7-4 3.9-3.2.3-6.4.3-9.6 0-2.7-.2-3.8-1.2-4-3.9-.1-1.1-.1-2.3 0-3.4.2-2.7 1.3-3.7 4-3.9ZM9.4 6.3v11.4M6.3 12h.01M12.8 9.6v4.8M16 12h1.6" />,
+);
+
+export const DvGoogle = /*#__PURE__*/ createIcon(
+  'google',
+  <g stroke="none">
+    <path
+      fill="#FFC107"
+      d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24s8.955 20 20 20s20-8.955 20-20c0-1.341-.138-2.65-.389-3.917"
+    />
+    <path
+      fill="#FF3D00"
+      d="m6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C16.318 4 9.656 8.337 6.306 14.691"
+    />
+    <path
+      fill="#4CAF50"
+      d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.9 11.9 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44"
+    />
+    <path
+      fill="#1976D2"
+      d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917"
+    />
+  </g>,
+  '0 0 48 48',
+);
+
+export const DvApple = /*#__PURE__*/ createIcon(
+  'apple',
+  <path
+    stroke="none"
+    fill="currentColor"
+    d="M747.4 535.7c-.4-68.2 30.5-119.6 92.9-157.5c-34.9-50-87.7-77.5-157.3-82.8c-65.9-5.2-138 38.4-164.4 38.4c-27.9 0-91.7-36.6-141.9-36.6C273.1 298.8 163 379.8 163 544.6c0 48.7 8.9 99 26.7 150.8c23.8 68.2 109.6 235.3 199.1 232.6c46.8-1.1 79.9-33.2 140.8-33.2c59.1 0 89.7 33.2 141.9 33.2c90.3-1.3 167.9-153.2 190.5-221.6c-121.1-57.1-114.6-167.2-114.6-170.7m-105.1-305c50.7-60.2 46.1-115 44.6-134.7c-44.8 2.6-96.6 30.5-126.1 64.8c-32.5 36.8-51.6 82.3-47.5 133.6c48.4 3.7 92.6-21.2 129-63.7"
+  />,
+  '0 0 1024 1024',
+);
+
+export const DvIconTile = /*#__PURE__*/ createIcon(
+  'icontile',
+  <path d="M7.7 3.4c2.9-.3 5.7-.3 8.6 0 3 .3 4 1.5 4.3 4.3.3 2.9.3 5.7 0 8.6-.3 2.8-1.3 4-4.3 4.3-2.9.3-5.7.3-8.6 0-3-.3-4-1.5-4.3-4.3-.3-2.9-.3-5.7 0-8.6.3-2.8 1.3-4 4.3-4.3ZM12 8.2c.5 1.9 1.9 3.3 3.8 3.8-1.9.5-3.3 1.9-3.8 3.8-.5-1.9-1.9-3.3-3.8-3.8 1.9-.5 3.3-1.9 3.8-3.8Z" />,
 );

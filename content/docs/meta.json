@@ -1,3 +1,12 @@
 {
-  "pages": ["index", "getting-started", "components", "charts", "blocks", "icons", "illustrations"]
+  "pages": [
+    "index",
+    "getting-started",
+    "components",
+    "charts",
+    "blocks",
+    "templates",
+    "icons",
+    "illustrations"
+  ]
 }

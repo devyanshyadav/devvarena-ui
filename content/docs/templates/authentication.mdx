@@ -1,0 +1,40 @@
+---
+title: Authentication
+description: Sign in, create an account, and recover or reset a password in one responsive template.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { AuthenticationDemo } from '@/components/library/authentication/examples/demo';
+
+<ExamplePreview name="Authentication" installation={<ComponentSetup name="authentication" />} examples={[
+  { id: 'default', title: 'Authentication flow', description: 'Try sign-in, registration, or password recovery. Request a reset code and enter 123456 to try the password reset.', preview: <AuthenticationDemo />, code: <ExampleSource file="src/components/library/authentication/examples/demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Guide users through password sign-in, registration, recovery, and reset. Sign-in and registration also accept optional identity providers.
+
+## Parts & Composition
+
+Card and Icon Tile frame the flow. Field, Input, OTP Input, Button, and Separator provide labeled inputs, password visibility, and provider actions.
+
+## API & Props
+
+Provide `onSignIn` and `onSignUp` for email and password, `onForgotPassword` for the recovery email, `onVerifyResetCode` for the email and six-digit code, and `onResetPassword` for the returned reset token and new password. Provider entries accept a label, optional icon, and callback. Callbacks can return promises and reject to display an error.
+
+## Theming, Layout & Responsiveness
+
+The split panel uses theme surfaces and chart accents. On narrow containers the form takes the full width.
+
+## Motion & Accessibility
+
+Inputs use native validation and autocomplete hints. Password reset checks the confirmation, and the form announces success or failure.
+
+## Guidance for Coding Agents
+
+Install the template and connect the callbacks to your authentication service. Have `onVerifyResetCode` validate and consume the code on the server and return a short-lived reset token. The password form opens after verification. Validate and consume that token on the server during `onResetPassword`. The preview uses 123456 as its sample code. Return the same success response for recovery requests regardless of whether the email is registered. The preview simulates provider actions and recovery without sending email. Consult the Field, Input, and Button Info tabs and their upstream UI SDK references before adapting the form.
+
+</div>
+</ExamplePreview>

@@ -4,6 +4,76 @@
   "homepage": "https://ui.devvarena.com",
   "items": [
     {
+      "name": "authentication",
+      "description": "A responsive authentication flow for sign-in, registration, and password recovery.",
+      "type": "registry:block",
+      "files": [
+        "src/components/library/authentication/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/card/index.tsx",
+        "src/components/library/dv-icons/index.tsx",
+        "src/components/library/field/index.tsx",
+        "src/components/library/icon-tile/index.tsx",
+        "src/components/library/input/index.tsx",
+        "src/components/library/otp-input/index.tsx",
+        "src/components/library/separator/index.tsx"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "icon-tile",
+      "description": "A decorative icon surface with the same bevel and theme colors as Button.",
+      "files": [
+        "src/components/library/icon-tile/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
+      "name": "workspace-onboarding",
+      "description": "Guide a new workspace owner from welcome through contact details and review.",
+      "type": "registry:block",
+      "files": [
+        "src/components/library/workspace-onboarding/index.tsx",
+        "src/components/library/badge/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/card/index.tsx",
+        "src/components/library/clipboard/index.tsx",
+        "src/components/library/field/index.tsx",
+        "src/components/library/icon-tile/index.tsx",
+        "src/components/library/input-group/index.tsx",
+        "src/components/library/input/index.tsx",
+        "src/components/library/label/index.tsx",
+        "src/components/library/progress/index.tsx",
+        "src/components/library/select/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/components/library/switch/index.tsx",
+        "src/components/library/timeline/index.tsx",
+        "src/components/library/token-input/index.tsx",
+        "src/components/library/trigger-menu/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.3",
+        "@ui-sdk/react@0.1.0-beta.3",
+        "canvas-confetti@^1.9.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.61.0"
+      ]
+    },
+    {
       "name": "chart",
       "description": "Universal chart container, tooltip, legend, and cursor primitives for any Recharts visualization.",
       "files": [

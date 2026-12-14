@@ -1,0 +1,40 @@
+---
+title: Icon Tile
+description: A decorative icon surface with the same bevel and theme colors as Button.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { IconTileDemo } from '@/components/library/icon-tile/examples/demo';
+
+<ExamplePreview name="Icon Tile" installation={<ComponentSetup name="icon-tile" />} examples={[
+  { id: 'default', title: 'Surface variants', description: 'Compare the available surfaces using the same icon.', preview: <IconTileDemo />, code: <ExampleSource file="src/components/library/icon-tile/examples/demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Give a decorative icon a consistent surface in headings, step markers, and empty states.
+
+## Parts & Composition
+
+Place one icon inside `IconTile`. Pair it with nearby text that conveys the meaning of the icon.
+
+## API & Props
+
+Use `size` with `xs`, `sm`, `md`, or `lg`. Use `variant` with `primary`, `secondary`, `outline`, `tertiary`, `ghost`, `destructive`, or `destructive-soft`. The defaults are `md` and `secondary`.
+
+## Theming, Layout & Responsiveness
+
+The tile is square and uses the shared control heights. Its surfaces inherit the Button theme tokens, including the raised bevel on primary, secondary, and destructive surfaces.
+
+## Motion & Accessibility
+
+The icon is decorative by default and hidden from assistive technology. Use a labeled icon Button for actions.
+
+## Guidance for Coding Agents
+
+Install the component and start with the preview. Use the size and surface variants documented here. Consult the Button Info tab and upstream UI SDK Button docs for interactive icon controls.
+
+</div>
+</ExamplePreview>

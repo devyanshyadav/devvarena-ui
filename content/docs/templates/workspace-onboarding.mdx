@@ -1,0 +1,40 @@
+---
+title: Workspace Onboarding
+description: Guide a new workspace owner from welcome through contact details and review.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { WorkspaceOnboardingDemo } from '@/components/library/workspace-onboarding/examples/demo';
+
+<ExamplePreview name="Workspace Onboarding" installation={<ComponentSetup name="workspace-onboarding" />} examples={[
+  { id: 'default', title: 'Workspace setup', description: 'Collect owner details, name the workspace, and review the information before finishing.', preview: <WorkspaceOnboardingDemo />, code: <ExampleSource file="src/components/library/workspace-onboarding/examples/demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Collect the contact and workspace details needed to onboard a new owner.
+
+## Parts & Composition
+
+A Card frames the Timeline and form. Segmented Progress shows how many steps are complete. Buttons handle navigation, and Fields associate labels with the inputs.
+
+## API & Props
+
+Pass `onComplete` to receive the owner name, email, and workspace name on the final step. Pass `className` to adjust the outer layout. The preview keeps form values in memory.
+
+## Theming, Layout & Responsiveness
+
+The step navigation sits beside the form when the template has room and becomes a compact three-step row above it in narrower containers. Surfaces and text use theme tokens.
+
+## Motion & Accessibility
+
+The heading receives focus when the step changes. Panels slide in from the direction of travel when reduced motion is off. Native validation prevents advancing with missing values or an invalid email. Back and completed-step navigation preserve entered values.
+
+## Guidance for Coding Agents
+
+Install the template and start from the preview source. Connect `onComplete` to your application's completion flow. Consult the Field, Input, and Button Info tabs and their upstream UI SDK docs when adapting validation or interaction.
+
+</div>
+</ExamplePreview>

@@ -13,12 +13,14 @@ const assetSections = new Map([
 export const docsShowcaseRoots = new Set([
   'components',
   'blocks',
+  'templates',
   'charts',
   'icons',
   'illustrations',
 ]);
 
 export function getRegistryDocsSlugs(name: string): string[] {
+  if (source.getPage(['templates', name])) return ['templates', name];
   if (blockNames.has(name)) return ['blocks', name];
   if (source.getPage(['charts', name])) return ['charts', name];
   const section = assetSections.get(name) ?? 'components';

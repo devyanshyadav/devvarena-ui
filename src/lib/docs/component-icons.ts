@@ -37,6 +37,7 @@ import {
   DvHoverCard,
   type DvIconProps,
   DvIcons,
+  DvIconTile,
   DvIllustrations,
   DvImageComparison,
   DvImageCropper,
@@ -94,6 +95,7 @@ const COMPONENT_ICONS: Record<string, IconComponent> = {
   illustrations: DvIllustrations,
 
   // Components & UI SDK primitive names
+  'icon-tile': DvIconTile,
   waterfall: DvWaterfall,
   resizable: DvResizable,
   preferences: DvPreferences,
