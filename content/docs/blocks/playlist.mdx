@@ -10,4 +10,32 @@ import { AudioPlayerPlaylistDemo } from '@/components/library/audio-player/examp
 
 <ExamplePreview name="Playlist" installation={<ComponentSetup name="audio-player" />} examples={[
   { id: 'default', title: 'Playlist', description: 'Browse waveform previews and play tracks with a shared transport.', preview: <AudioPlayerPlaylistDemo />, code: <ExampleSource file="src/components/library/audio-player/examples/playlist-demo.tsx" /> },
-]} />
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Browse a list of tracks with waveform previews and play the selected track through one shared transport.
+
+## Parts & Composition
+
+The track list supplies the active source to Audio Player. The example composes seek, timing, transport, download, and optional listening controls around that player.
+
+## API & Props
+
+This is a recipe built from Audio Player. The Install tab installs `audio-player`. The example owns the track list, current selection, favorites, and shuffle state. Supply a valid audio URL and display metadata per track, and optionally use precomputed peaks with `AudioPlayerSeek`.
+
+## Theming, Layout & Responsiveness
+
+Use the track list for browsing and let the active transport wrap at narrow widths. Keep track names visible alongside artwork or waveforms.
+
+## Motion & Accessibility
+
+Name waveform seek controls and icon-only actions. Keep track titles in the accessible names of per-track actions, and use the player status for playback feedback.
+
+## Guidance for Coding Agents
+
+Install Audio Player from the **Install** tab and start with **Playlist → Usage**. Read the Audio Player Info tab for source, player state, and waveform options. Consult the installed UI SDK Slider reference before changing inherited seek or volume behavior.
+
+</div>
+</ExamplePreview>

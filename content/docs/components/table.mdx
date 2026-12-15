@@ -1,6 +1,6 @@
 ---
 title: Table
-description: Responsive, server-compatible data table with card and plain surfaces.
+description: Responsive data table with card and plain surfaces, sticky sections, and composable row states.
 ---
 
 import { ExamplePreview } from '@/components/preview/example-preview';
@@ -15,41 +15,49 @@ import { TableVariantsDemo } from '@/components/library/table/examples/variants'
   { id: 'default', title: 'Default', description: 'Invoices table with header, status badges, footer total, and caption.', preview: <TableDemo />, code: <ExampleSource file="src/components/library/table/examples/demo.tsx" /> },
   { id: 'variants', title: 'Variants & Sizes', description: 'Compare card and plain surfaces across xs, sm, md, and lg densities.', preview: <TableVariantsDemo />, code: <ExampleSource file="src/components/library/table/examples/variants.tsx" /> },
   { id: 'interactive', title: 'Selection, Sorting & Pagination', description: 'Row checkboxes with select-all indeterminate state, sortable columns, and pagination.', preview: <TableInteractiveDemo />, code: <ExampleSource file="src/components/library/table/examples/interactive-demo.tsx" /> },
-  { id: 'sticky', title: 'Sticky Header & Columns', description: 'Pin the header vertically and freeze start/end columns horizontally.', preview: <TableStickyDemo />, code: <ExampleSource file="src/components/library/table/examples/sticky-demo.tsx" /> },
+  { id: 'sticky', title: 'Sticky Header & Columns', description: 'Keep deployment headers and totals visible while scrolling, and pin columns to either side.', preview: <TableStickyDemo />, code: <ExampleSource file="src/components/library/table/examples/sticky-demo.tsx" /> },
   { id: 'features', title: 'Striped, Bordered, Interactive & Empty', description: 'Alternating row stripes, vertical cell borders, clickable rows, sort direction, and empty state.', preview: <TableFeaturesDemo />, code: <ExampleSource file="src/components/library/table/examples/features-demo.tsx" /> },
 ]}>
 <div className="component-detail">
 
 ## Purpose
 
-Display structured tabular data with semantic HTML (`<table>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>`, `<td>`, `<caption>`) and horizontal scroll-edge fades.
+Use Table for records that readers need to scan or compare across columns, such as invoices, deployments, and filtered project results. It provides semantic table markup, density and surface options, and a scroll viewport. The consuming app owns the data and decides how to sort, filter, select, and paginate it.
 
 ## Parts & Composition
 
-Compose `Table` with `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, and `TableCaption`. `Table` is server-compatible (no `'use client'`).
+- Place `TableHeader`, `TableBody`, and optional `TableFooter` inside `Table`. Put `TableRow` inside each section and use `TableHead` for header cells and `TableCell` for data cells.
+- Place `TableEmpty` inside `TableBody` alongside the rendered rows. Set its `colSpan` to the visible column count, including selection and action columns.
+- Place `TableCaption` after `Table` as a sibling. It renders a paragraph. Give it an ID and reference that ID with `aria-describedby` on the table when the caption describes the data.
 
 ## API & Props
 
-| Part / Prop | Purpose |
+| Part | Props and behavior |
 | --- | --- |
-| `Table` | Root `<table>` inside a `scroll-fade-x` container (`variant`: `card` \| `plain`, `size`: `xs` \| `sm` \| `md` \| `lg`, `containerProps`) |
-| `TableHeader`, `TableBody`, `TableFooter` | Semantic `<thead>`, `<tbody>`, and `<tfoot>` wrappers |
-| `TableRow` | `<tr>` with hover highlight and `data-state="selected"` styling |
-| `TableHead`, `TableCell`, `TableCaption` | `<th>`, `<td>`, and `<caption>` with logical `text-start` alignment |
+| `Table` | `variant` accepts `card` (default) or `plain`. `size` accepts `xs`, `sm`, `md` (default), or `lg`. `striped` and `bordered` default to `false` and add alternating body stripes or vertical cell dividers. `containerProps` applies to the outer wrapper. Native table props and `className` apply to the table element. |
+| `TableHeader`, `TableFooter` | Set `sticky` to pin the section to the top or bottom of the scroll viewport. Defaults to `false`. |
+| `TableBody` | Renders the body and supplies the shared sliding row highlight. |
+| `TableRow` | `interactive` adds a tab stop and focus styling. Use `data-state="selected"` for selected-row styling. Supply event handlers or native controls for the actual action. |
+| `TableHead` | `sticky` accepts `start` or `end`. `sortDirection` accepts `asc`, `desc`, or `false` and sets the corresponding `aria-sort` when sorted. Sort the records in the app. |
+| `TableCell` | `sticky` accepts `start` or `end`. Supports native cell props such as `colSpan`. |
+| `TableCaption` | Renders a styled paragraph and accepts native paragraph props. |
+| `TableEmpty` | Renders an illustrated empty row when the body has no `TableRow` children in the DOM. `colSpan` applies to the empty cell and `children` replaces the default “No results.” message. |
 
 ## Theming, Layout & Responsiveness
 
-Uses `bg-card`, `border-border`, `bg-muted/50`, `bg-accent/50`, and `controlTextSizes` from `@/lib/devvarena-ui`. Horizontal overflow scrolls smoothly with `scroll-fade-x` and `overscroll-x-contain`.
+The card surface uses theme colors and shared surface padding. The plain surface fits inside an existing card or panel. Size adjusts both text and cell padding.
+
+Set a maximum height on the outer wrapper through `containerProps.className` to enable vertical scrolling and sticky sections. Set a minimum width on the table through `className` when columns need room on narrow screens. The inner viewport handles both scroll directions and applies edge fades. Give a pinned column the same logical side in its header and body cells.
 
 ## Motion & Accessibility
 
-Preserves native table semantics and `motion-reduce:transition-none` on row hover transitions.
+The body highlight slides between rows. Row entry and highlight transitions respect reduced-motion preferences. Use `scope="col"` for column headers and give the table an accessible name with `aria-label` or `aria-labelledby`. For sortable columns, use a button inside the header and set `sortDirection` on the currently sorted header. Give selection checkboxes meaningful labels and expose their checked or mixed state. Use a native button or link inside a cell for row actions so keyboard users can activate them.
 
 ## Guidance for Coding Agents
 
-Install Table using the command in the **Install** tab and import its named parts from `@/components/library/table`. Use `Table` directly in Server Components when no client-side sorting/selection state is needed.
-
-Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+1. Install Table from the **Install** tab and import the named parts from `@/components/library/table`. Table has a client boundary for its highlight, so keep application data fetching in a Server Component when appropriate and pass serializable data to the interactive view.
+2. Read the Info tab and inspect the shipped example source before composing. Start with **Default** for the invoice structure, **Variants & Sizes** for density and surfaces, **Selection, Sorting & Pagination** for app-owned controls, **Sticky Header & Columns** for overflow, and **Striped, Bordered, Interactive & Empty** for row states.
+3. If those examples leave an advanced API question open, check the installed Table source, native React element props, and the upstream UI SDK docs for any accompanying SDK-based controls. Table itself wraps native elements. Compose the installed library parts for controls and use their documented props.
 
 </div>
 </ExamplePreview>

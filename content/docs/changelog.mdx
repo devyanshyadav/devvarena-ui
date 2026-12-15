@@ -1,0 +1,72 @@
+---
+title: Changelog
+description: New components, templates, and changes to the Devvarena UI library.
+---
+
+import { ChangelogEntry, ChangelogLink, ChangelogTimeline } from '@/components/docs/changelog-timeline';
+
+<ChangelogTimeline>
+<ChangelogEntry dateTime="2026-12-14" date="14 Dec 2026">
+
+## Templates and Icon Tile
+
+- Added a [Templates catalog](/docs/templates) with [Authentication](/docs/templates/authentication) and [Workspace Onboarding](/docs/templates/workspace-onboarding). Authentication includes sign-in, sign-up, and password recovery with separate email, code verification, and password reset screens. Workspace Onboarding includes step navigation, progress, and a review screen.
+- Added [Icon Tile](/docs/components/icon-tile) with Button-derived surfaces and expanded the [icon library](/docs/icons/dv-icons) with Google and Apple marks.
+
+</ChangelogEntry>
+
+<ChangelogEntry dateTime="2026-12-13" date="11–13 Dec 2026" related={[
+  { title: 'Chart hover highlighting', description: <>Hover over a series or slice to highlight it. Set <code>{'highlightOnHover={false}'}</code> on <code>ChartContainer</code> to turn this off while keeping tooltips and legend selection.</> },
+  { title: 'Live request rate demo', description: <>The <ChangelogLink href="/docs/charts/area-chart">Area Chart</ChangelogLink> demo shows a live request rate with pause and resume.</> },
+]}>
+
+## Analytics blocks and interactive charts
+
+- Added [Views Analytics](/docs/blocks/views-analytics) with selectable date ranges and [Sales Analytics](/docs/blocks/sales-analytics) with sales and repeat-customer summaries.
+- Added a range brush with a dataset preview to the [Bar](/docs/charts/bar-chart), [Line](/docs/charts/line-chart), and [Area](/docs/charts/area-chart) demos.
+
+</ChangelogEntry>
+
+<ChangelogEntry dateTime="2026-12-08" date="8 Dec 2026" related={[
+  { title: 'Bar Chart examples', description: <>Added custom tooltip and label examples for <ChangelogLink href="/docs/charts/bar-chart">Bar Chart</ChangelogLink>.</> },
+  { title: 'Reduced motion', description: 'Chart animation defaults now respect the user’s reduced-motion preference.' },
+]}>
+
+## Charts arrive
+
+- Added the [Charts catalog](/docs/charts) with Bar, Area, Line, and Pie charts, plus shared tooltips, legends, and theme colors.
+
+</ChangelogEntry>
+
+<ChangelogEntry dateTime="2026-12-05" date="3–5 Dec 2026">
+
+## Workflow blocks
+
+- Added [Voice Notes Desk](/docs/blocks/voice-notes-desk), [Feature Flags Console](/docs/blocks/feature-flags-console), [API / Webhook Request Studio](/docs/blocks/api-webhook-request-studio), and [Bookshelf Showcase](/docs/blocks/bookshelf-showcase) to the Blocks collection.
+- Added an [Activity Filter](/docs/blocks/activity-filter) and [Playlist](/docs/blocks/playlist) to Blocks. Moved [Team Access](/docs/blocks/team-access), [Notification Inbox](/docs/blocks/notification-inbox), [Account Menu](/docs/blocks/account-menu), and other assembled examples into the same catalog.
+- Updated the docs table of contents to follow the selected component preview tab.
+
+</ChangelogEntry>
+
+<ChangelogEntry dateTime="2026-12-02" date="1–2 Dec 2026">
+
+## Table and form updates
+
+- Added [Table](/docs/components/table) and [Date Input](/docs/components/date-input). Updated input variants and introduced [File Input](/docs/components/file-input) in place of the previous file upload component.
+- Added branded social previews for docs pages and expanded component guidance for coding agents.
+- **API change.** Accordion no longer exposes size variants. Command Input no longer accepts `containerProps`.
+
+</ChangelogEntry>
+
+<ChangelogEntry dateTime="2026-11-30" date="28–30 Nov 2026">
+
+## Library launch
+
+- Established the component library, docs, registry, and copyable setup prompt for coding agents.
+- Added [Hover Card](/docs/components/hover-card), [Label](/docs/components/label), [Menubar](/docs/components/menubar), [Resizable](/docs/components/resizable), [Meter](/docs/components/meter), [Clipboard](/docs/components/clipboard), and [Color Picker](/docs/components/color-picker).
+- Added SVG copying to the [icon catalog](/docs/icons/dv-icons) and improved accessible labels for brand icons.
+- Added a gradient fill editor and popover examples to [Color Picker](/docs/components/color-picker). Animated Meter updates and shared track sizing with [Progress](/docs/components/progress).
+- **API change.** Renamed the default icon button size from `icon` to `icon-md`.
+
+</ChangelogEntry>
+</ChangelogTimeline>

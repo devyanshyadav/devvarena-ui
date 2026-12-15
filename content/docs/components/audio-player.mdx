@@ -27,7 +27,6 @@ An audio player lets people listen, pause, skip to a different point, and adjust
 | Area | Purpose |
 | --- | --- |
 | `AudioPlayer.src` | Required audio URL. Changing it resets track progress. |
-| `AudioPlayer.unstyled` | Remove only the root surface styling while keeping all hooks and audio state active. |
 | `AudioPlayer.audioProps / mediaRef` | Pass native audio attributes and receive the underlying audio element. The root ref points to the section. |
 | `AudioPlayer.unstyled` | Removes the root surface styling so you can compose your own layout. Default false. |
 | `defaultVolume / defaultPlaybackRate` | Initial volume and speed. Both default to 1 and persist when the source changes. |
@@ -35,7 +34,12 @@ An audio player lets people listen, pause, skip to a different point, and adjust
 | `formatAudioTime` | Display helper |
 | `AudioPlayerSeek.variant / peaks` | Choose `track` (default), `wave`, or `wave-filled`. Supply normalized peaks from 0 to 1, or let the player analyze the source when access and size permit. |
 | Transcript / captions | Cue list or `AudioPlayerCaptions cues` |
-| Queue, Media Session, sleep, loop segment | See Preview examples; consumer callbacks |
+| Layout | Compose `AudioPlayerHeader`, `AudioPlayerArtwork`, `AudioPlayerTitle`, `AudioPlayerDescription`, `AudioPlayerControls`, and `AudioPlayerFooter` as needed. |
+| Transport | `AudioPlayerPlay`, `AudioPlayerRestart`, `AudioPlayerPrevious`, `AudioPlayerNext`, and `AudioPlayerSkip` provide playback controls. Use `AudioPlayerTime` for elapsed, remaining, or total duration and `AudioPlayerStatus` for playback feedback. |
+| Listening controls | `AudioPlayerMute`, `AudioPlayerVolume`, `AudioPlayerSpeed`, `AudioPlayerVisualizer`, and `AudioPlayerDownload` add optional controls and feedback. |
+| Transcript | Compose `AudioPlayerTranscript` with `AudioPlayerTranscriptCue` using cue start and end times. Use `AudioPlayerCaptions` to show the current cue alongside playback. |
+| Queue | Compose `AudioPlayerQueue` with `AudioPlayerQueueItem`, `AudioPlayerQueueSelect`, `AudioPlayerQueueMove`, and `AudioPlayerQueueRemove`. The app owns track order, current selection, and removal. Wire `AudioPlayerRepeat` and `AudioPlayerShuffle` to the app’s queue policy. See the Playlist block for a full workflow. |
+| Playback integrations | Use `AudioPlayerMediaSession` for system media metadata and controls, `AudioPlayerSleepTimer` for timed playback, and `AudioPlayerLoopSegment` to repeat a bounded interval. |
 
 `src` change resets track progress; volume/rate persist.
 
@@ -58,8 +62,6 @@ Name sliders; status polite live region optional. Transcript cues seek with butt
 ## Guidance for Coding Agents
 
 Install this component using the command in the **Install** tab. Read this Info page before implementing.
-
-Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
 
 Start with the preview closest to your use case and compose the player parts. Supply the audio source and keep custom controls on the public player hooks so playback, time, and queue state stay synchronized. Provide captions or a transcript when available.
 

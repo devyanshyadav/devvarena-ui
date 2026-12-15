@@ -7,6 +7,8 @@ import { ExamplePreview } from '@/components/preview/example-preview';
 import { ExampleSource } from '@/components/preview/example-source';
 import { TicketCardDemo } from '@/components/library/ticket-card/examples/demo';
 
+import { TicketCardTravelDemo } from '@/components/library/ticket-card/examples/travel-demo';
+
 <ExamplePreview name="Ticket Card" installation={<ComponentSetup name="ticket-card" />} examples={[
   {
     id: 'default',
@@ -15,6 +17,7 @@ import { TicketCardDemo } from '@/components/library/ticket-card/examples/demo';
     preview: <TicketCardDemo />,
     code: <ExampleSource file="src/components/library/ticket-card/examples/demo.tsx" />,
   },
+  { id: 'travel', title: 'Boarding pass', description: 'Compose a travel ticket with itinerary details and a barcode stub.', preview: <TicketCardTravelDemo />, code: <ExampleSource file="src/components/library/ticket-card/examples/travel-demo.tsx" /> },
 ]}>
 <div className="component-detail">
 
@@ -30,9 +33,11 @@ Order: **Header** → **Content** → optional **Stub** (barcode, footer). Omit 
 | --- | --- | --- |
 | `TicketCard` | `article` | `texture`; padding on parts via `className` |
 | `TicketCardHeader` | `header` | Optional `mesh` |
-| `TicketCardDetails` / `Detail` / `Label` / `Value` | `dl` grid | `span={2}` on detail |
+| `TicketCardDetails` / `TicketCardDetail` / `TicketCardLabel` / `TicketCardValue` | `dl` grid | `span={2}` on detail |
+| `TicketCardContent` | body | Contains details and payment |
+| `TicketCardIcon`, `TicketCardDescription` | header content | Place alongside the title |
 | `TicketCardPayment` | summary | Consumer content |
-| `TicketCardStub` / `Footer` / `Barcode` | stub region | Optional |
+| `TicketCardStub` / `TicketCardFooter` / `TicketCardBarcode` | stub region | Optional |
 | `TicketBarcode` | Code 128 | `value`, `showValue` |
 
 Link title with `aria-labelledby` or `aria-label`. `TicketCardTitle` `as` sets heading level (default `h3`). Root `title` is the native tooltip.
@@ -60,9 +65,7 @@ Valid Code 128 for `TicketBarcode`, or supply your own graphic in `TicketCardBar
 
 ## Guidance for Coding Agents
 
-Compose the ticket regions and supply real event and access details. Keep the perforation and other visual details in the component. Use named controls for download or reveal actions, and protect sensitive ticket data.
-
-Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+Install Ticket Card from the **Install** tab and import the named parts from `@/components/library/ticket-card`. Read this Info tab and start from the receipt or boarding-pass preview, then supply real event and access details. Keep the perforation and other visual details in the component. Use named controls for download or reveal actions, and protect sensitive ticket data.
 
 Pass a valid Code 128 string to `TicketBarcode` (or supply a custom SVG/image inside `TicketCardBarcode`). Keep payment credentials out of the barcode.
 

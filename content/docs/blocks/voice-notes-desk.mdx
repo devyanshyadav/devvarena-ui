@@ -12,19 +12,33 @@ import { VoiceNotesDeskDemo } from '@/components/library/voice-notes-desk/exampl
 ]}>
 <div className="component-detail">
 
-## Capture and review
+## Purpose
+
+Record, review, and annotate clips in a browser-local workspace.
+
+## Parts & Composition
 
 Start from the sample or select **Record voice note** to request microphone access. Pause to take a break and resume the same note. The timer counts only time spent recording. Stop from either state to save the recording and open it in the player. Use a recording’s sidebar menu to rename it, download the original audio, or delete it after confirmation. Drag the divider or use the arrow keys on its handle to resize the recordings pane. The divider moves left and right on wide layouts and up and down on narrow layouts. Use the sidebar toggle or press Enter on the divider to collapse the recordings to icons on wide layouts or to their heading on narrow layouts. The audio panel shows the live waveform and timer during capture.
 
-## Timestamped notes
+### Timestamped notes
 
 Seek to a moment in the recording, then add a note. Select **Pin playhead** to preserve that moment while you continue listening. Type `@` in the editor to insert a teammate’s name, and select an existing timestamp to seek back to it. Mentions are stored as text in the local note.
 
-## Installation and storage
+## API & Props
 
-Install the `voice-notes-desk` block and render `VoiceNotesDesk`. Pass `people` for your mention choices and use a distinct `storageKey` for each desk. The optional `sample` takes an audio URL, title, and initial notes. The docs demo uses an included spoken sample.
+`VoiceNotesDesk` accepts native section props, `storageKey` (default `"default"`), optional `people` entries with `value` and `label`, and a `sample` with `src`, `title`, and `comments`. Recordings and notes persist in IndexedDB for the current browser and origin. Mentions are saved as text. Microphone capture requires browser permission and a secure context such as HTTPS or localhost.
 
-Microphone access requires HTTPS or localhost and browser permission. The block stores recordings and notes in IndexedDB on this browser and origin. It does not upload recordings or notify mentioned teammates.
+## Theming, Layout & Responsiveness
+
+The recordings pane sits beside the player on wide layouts and above it on narrow layouts. Resizing and collapse are available in both orientations. Collapsing shows an icon rail on wide layouts and a heading on narrow layouts.
+
+## Motion & Accessibility
+
+Use the divider’s arrow keys to resize the pane and Enter to collapse or expand it. Capture provides a visible timer and recording or paused status. Timestamp buttons seek playback to the associated note.
+
+## Guidance for Coding Agents
+
+Install `voice-notes-desk` from the **Install** tab and start with the sample playback and timestamped-note flow in the preview. Use a distinct `storageKey` for each local desk. Keep audio URLs and mention options in the app. For shared recordings or notifications, integrate your own storage and delivery. Read the Audio Player and Resizable Info tabs and consult upstream UI SDK Resizable and Slider docs before changing divider or seek behavior.
 
 </div>
 </ExamplePreview>

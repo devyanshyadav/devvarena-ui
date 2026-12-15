@@ -7,8 +7,14 @@ import { ExamplePreview } from '@/components/preview/example-preview';
 import { ExampleSource } from '@/components/preview/example-source';
 import { ImageComparisonDemo } from '@/components/library/image-comparison/examples/demo';
 
+import { ImageComparisonControlledDemo } from '@/components/library/image-comparison/examples/controlled-demo';
+
+import { ImageComparisonStatesDemo } from '@/components/library/image-comparison/examples/states';
+
 <ExamplePreview name="Image Comparison" installation={<ComponentSetup name="image-comparison" />} examples={[
   { id: 'default', title: 'Default', description: 'Before/after layers, draggable handle, keyboard and touch.', preview: <ImageComparisonDemo />, code: <ExampleSource file="src/components/library/image-comparison/examples/demo.tsx" /> },
+  { id: 'controlled', title: 'Controlled comparison', description: 'Drive the comparison position from application state.', preview: <ImageComparisonControlledDemo />, code: <ExampleSource file="src/components/library/image-comparison/examples/controlled-demo.tsx" /> },
+  { id: 'states', title: 'States', description: 'Compare disabled and read-only interaction states.', preview: <ImageComparisonStatesDemo />, code: <ExampleSource file="src/components/library/image-comparison/examples/states.tsx" /> },
 ]}>
 <div className="component-detail">
 
@@ -52,8 +58,6 @@ Default name “Image comparison”—override per instance. Value text describe
 ## Guidance for Coding Agents
 
 Use the command in the **Install** tab, then read this Info page before composing the component.
-
-Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
 
 Use both images with matching dimensions and framing so the divider reveals a meaningful comparison. Supply alternate text and label the slider. Keep value changes in the SDK callback and let CSS handle the reveal.
 

@@ -99,9 +99,11 @@ Set `aria-label` on each account list when it has items. Trigger labels should s
 
 ## Guidance for Coding Agents
 
+Install `wallet-card` from the **Install** tab and import its named parts from `@/components/library/wallet-card`.
+
 Compose cards within the wallet parts and use the component’s existing layout and motion options. Keep sensitive card details out of previews and provide named controls for any action that reveals, copies, or uses a card.
 
-Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+Read the Info tabs for the controls you are adapting, starting with Button. Consult the corresponding upstream UI SDK references for inherited behavior before changing those controls.
 
 Set `aria-label` on `WalletCardAccounts` and keep trigger labels descriptive; use `motion="none"` to disable stack fan/hover motion when needed. Keep each account name visible.
 

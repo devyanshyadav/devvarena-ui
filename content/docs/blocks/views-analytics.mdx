@@ -12,17 +12,29 @@ import { ViewsAnalyticsDemo } from '@/components/library/views-analytics/example
 ]}>
 <div className="component-detail">
 
-## Data and time ranges
+## Purpose
 
-Pass `data` with `day`, `week`, and `month` entries. Each entry contains ordered `points` with a display `label` and a `views` count, plus the `previousTotal` for an equivalent comparison period. The demo uses sample data. Connect your own analytics source by passing its aggregated counts.
+Compare view totals across day, week, and month and inspect activity within the selected period.
 
-## Totals and comparisons
+## Parts & Composition
 
-The headline sums the selected range. The comparison shows the percentage change from the previous total when that total is positive and the range contains points. The dashed reference line marks the arithmetic mean of the displayed counts. Use comparable bucket lengths within each range to make the average meaningful.
+A Card contains the total, prior-period comparison, range switcher, and Area Chart. The dashed reference line marks the mean of the visible buckets.
 
-## Layout and interaction
+## API & Props
 
-The range switcher supports arrow-key navigation and keeps one range selected. The chart supports pointer and keyboard inspection. Set `defaultPeriod` to choose the initial range or pass `className` to adjust the card width.
+`ViewsAnalytics` accepts `data` with `day`, `week`, and `month` entries. Each contains ordered `points` with `label` and `views`, and a `previousTotal` for the matching prior period. The headline sums the active points. Change appears when the prior total is positive and the range contains points. `defaultPeriod` defaults to `day`. Use `className` to adjust the outer card.
+
+## Theming, Layout & Responsiveness
+
+The header wraps when space is tight and the chart fills the card width. Use consistent bucket lengths within a range for a meaningful average.
+
+## Motion & Accessibility
+
+The range switcher keeps one range selected and supports arrow-key navigation. The chart supports pointer and keyboard inspection.
+
+## Guidance for Coding Agents
+
+Install `views-analytics` from the **Install** tab and check the default preview for the expected data shape. Pass aggregated counts from the same analytics source for current and prior periods. Read the Info tabs for the chart and range controls, then consult upstream UI SDK docs for inherited range-control behavior.
 
 </div>
 </ExamplePreview>

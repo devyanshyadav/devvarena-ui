@@ -22,7 +22,7 @@ A Card frames the Timeline and form. Segmented Progress shows how many steps are
 
 ## API & Props
 
-Pass `onComplete` to receive the owner name, email, and workspace name on the final step. Pass `className` to adjust the outer layout. The preview keeps form values in memory.
+`WorkspaceOnboarding` accepts optional `onComplete(details)` and `className`. The callback receives a `WorkspaceDetails` object with `name`, `email`, `role`, `workspace`, `slug`, `region`, `invites` (Token Input value), `enforceSso`, and `auditLog`. The setup animation is local and form values live in memory. The callback is also called from the completion screen’s workspace action, so make any provisioning it triggers safe to repeat.
 
 ## Theming, Layout & Responsiveness
 
@@ -34,7 +34,7 @@ The heading receives focus when the step changes. Panels slide in from the direc
 
 ## Guidance for Coding Agents
 
-Install the template and start from the preview source. Connect `onComplete` to your application's completion flow. Consult the Field, Input, and Button Info tabs and their upstream UI SDK docs when adapting validation or interaction.
+Install `workspace-onboarding` from the **Install** tab and start from **Workspace setup → Usage**. Connect `onComplete` to your application’s completion flow and validate workspace details on the server before saving or provisioning. Consult the Field, Input, and Button Info tabs and their upstream UI SDK docs when adapting validation or interaction.
 
 </div>
 </ExamplePreview>

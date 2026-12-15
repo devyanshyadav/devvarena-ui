@@ -27,16 +27,26 @@ Compose `FileInput` with `FileInputDropzone`, `FileInputTrigger`, and `FileInput
 
 | Part / Prop | Details |
 | --- | --- |
-| `FileInput` | Root (`variant`: `plain` \| `card`, plus SDK props `multiple`, `accept`, `maxSize`, `maxFiles`, `value`, `defaultValue`, `onValueChange`, `onReject`, `controller`). |
+| `FileInput` | Use `accept` for MIME types or extensions, `minSize` and `maxSize` in bytes, `maxFiles` for the total count, and `validate` for custom checks. Set `multiple` to append files, or `directory` for folder selection. |
 | `FileInputTrigger` | Opens the system file picker (`variant`, `size` via `buttonVariants`). |
-| `FileInputDropzone` | Drag-and-drop and paste target. |
+| `FileInputDropzone` | Drag-and-drop and paste target. Use `target="document"` for page-wide drops and `pasteTarget` to route pastes from another element. |
 | `FileInputList` | Renders `FileInputItem` once for each selected file. |
-| `FileInputItem` | File row (`({ file, index }) => ReactNode`). |
+| `FileInputItem` | Receives the selected `file` from the list. Use its render state to display the file name and size. |
 | `FileInputItemRemove` | Removes its item's file (`variant`, `size` via `buttonVariants`, defaults to `ghost` / `icon-xs`). |
 
-## Styling & Tokens
+Use `defaultValue` for an uncontrolled selection or `value` with `onValueChange` for an app-controlled selection. Read rejected files and their reasons in `onReject`. Give the root a `name` for form submission, set `required` when a file is mandatory, and use `form` when the control sits outside its form. Selection is local until the app submits or uploads the files. Use `createFileInputController` for external controls and `formatFileSize` for readable sizes.
 
-Uses `surfacePadding`, `concentricRadius`, `focusRing`, and `buttonVariants`.
+## Theming, Layout & Responsiveness
+
+The root and dropzone fill the available width. Compose the Card example when the workflow needs a header and footer. For a compact attachment flow, use a standalone trigger with the file list. The dropzone exposes `data-dragging`, `data-drag-accept`, and `data-drag-reject` for feedback.
+
+## Motion & Accessibility
+
+Keep a visible Browse button so keyboard and touch users can open the picker. Include any size or type limits in visible instructions and show rejection reasons after a drop or selection. Override the remove button’s default accessible name with the file name when listing several files. Dropzone shimmer and row transitions respect reduced motion.
+
+## Guidance for Coding Agents
+
+Install File Input from the **Install** tab and import its parts from `@/components/library/file-input`. Read this Info tab, then open **Default** for the Card and form composition or **Dropzone** for a standalone target. Use the root for selection and validation, the list to render file rows, and the application’s form or upload handler for submission. Consult the installed UI SDK `docs/components/file-input.md` for inherited callbacks, paste targets, and controller methods before adding advanced behavior.
 
 </div>
 </ExamplePreview>

@@ -12,13 +12,29 @@ import { FeatureFlagsConsoleDemo } from '@/components/library/feature-flags-cons
 ]}>
 <div className="component-detail">
 
-## Environment & Rollout Controls
+## Purpose
 
-Switch between **Production**, **Staging**, and **Development** to inspect and modify environment-specific flag states. Toggle individual flags with `Switch`, adjust gradual rollout percentages with `Slider`, or use **Kill all** to disable all flags in the active environment.
+Inspect and edit rollout settings for Production, Staging, and Development. Each environment has its own enabled state and rollout percentage.
 
-## Filtering & Audit Log
+## Parts & Composition
 
-Filter flags by name, key, or owner using the search input. Every toggle or kill-switch action is recorded in the **Audit** dialog.
+The console combines search, status tabs, environment controls, flag rows, a detail view, and an audit dialog. Use row selection for bulk actions. **Kill all** disables flags in the active environment.
+
+## API & Props
+
+`FeatureFlagsConsole` takes no props and starts with sample flags and audit entries. Search matches flag name, key, or owner. The console owns creation, edits, pagination, and audit entries in local React state. Reloading restores the sample state.
+
+## Theming, Layout & Responsiveness
+
+The console uses semantic theme surfaces and shared controls. Keep rollout values and action labels readable when toolbars wrap.
+
+## Motion & Accessibility
+
+Switches and sliders expose labeled flag controls. The audit and creation dialogs provide keyboard focus handling. Use the status labels alongside visual flag indicators.
+
+## Guidance for Coding Agents
+
+Install `feature-flags-console` from the **Install** tab. Try the default preview before replacing fixture data. For a connected console, adapt the state and mutations to your feature flag service and enforce permissions and audit logging on the server. Read the Switch, Slider, and Dialog Info tabs and their upstream UI SDK references before changing control behavior.
 
 </div>
 </ExamplePreview>

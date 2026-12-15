@@ -4,6 +4,7 @@ import { createRelativeLink } from 'fumadocs-ui/mdx';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ChangelogLink } from '@/components/docs/changelog-timeline';
 import { ComponentDocsPage } from '@/components/docs/component-docs-page';
 import { CopyAgentGuidance } from '@/components/docs/copy-agent-guidance';
 import { getMDXComponents } from '@/components/docs/mdx';
@@ -124,7 +125,14 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
       </div>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
-        <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
+        <MDX
+          components={getMDXComponents({
+            a:
+              page.slugs.length === 1 && page.slugs[0] === 'changelog'
+                ? ChangelogLink
+                : createRelativeLink(source, page),
+          })}
+        />
       </DocsBody>
     </PageLayout>
   );

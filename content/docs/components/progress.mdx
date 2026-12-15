@@ -39,6 +39,8 @@ Place `ProgressLabel` and `ProgressValue` in `Progress`, followed by `ProgressTr
 | `ProgressTrack.segments` | Number of marks for `segmented`. Defaults to six. |
 | `size` | Adjust track height and text scale from `xs` to `lg`. Defaults to `md`. |
 
+Nest `ProgressIndicator` in the track when composing the indicator explicitly. It follows the root value and uses a sweeping fill in the indeterminate state.
+
 ## Theming, Layout & Responsiveness
 
 The bar fills its container, uses semantic rail and fill colors, and follows text direction.
@@ -50,8 +52,6 @@ The SDK exposes the progressbar role and its range. Give it a visible label or a
 ## Guidance for Coding Agents
 
 Install Progress using the command in the **Install** tab and read this Info page. Pass real task progress from the app. Use a numeric value when the total is known and null while work is unmeasured. Choose a visible label and describe the unit when it matters. Follow the [UI SDK Progress reference](https://ui-sdk.dev/docs/react/components/progress) for inherited options and behavior.
-
-Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
 
 </div>
 </ExamplePreview>

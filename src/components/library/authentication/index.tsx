@@ -231,8 +231,12 @@ function Authentication({
             <span className="wrap-anywhere font-mono text-base">{brand}</span>
           </div>
           <div className="relative grid max-w-xs gap-3">
-            <p className="text-3xl font-semibold tracking-tight">{tagline}</p>
-            <p className="text-sm leading-relaxed text-background/75 dark:text-muted-foreground">{subtitle}</p>
+            <p className="text-3xl font-semibold tracking-tight text-background/85 mix-blend-plus-lighter dark:text-foreground/85">
+              {tagline}
+            </p>
+            <p className="text-sm leading-relaxed text-background/60 mix-blend-plus-lighter dark:text-foreground/60">
+              {subtitle}
+            </p>
           </div>
         </aside>
         <div className="relative flex h-full min-h-0 min-w-0 flex-col overflow-y-auto  p-4 @lg:p-7">

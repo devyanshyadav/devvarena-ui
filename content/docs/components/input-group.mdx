@@ -50,6 +50,8 @@ Use the standalone `input-group` entry. Place one control inside each `InputGrou
 | `data-input-group-control` | Marks the visible surface of a custom or compound control. It receives joined corners, text size, and the minimum height. |
 | `className / ref` | Style or reference either wrapper. Both accept native div props. |
 
+Use `InputGroupText` for a noninteractive prefix or suffix, such as a currency unit. Match its `size` to the adjacent control.
+
 ## Theming, Layout & Responsiveness
 
 Set the row size on the group and put shared labels and help text outside it. The group sizes Input, Autocomplete, Select, Number Input, and segmented date and time surfaces. Multiline controls can grow beyond the row’s minimum height. Set a compound control’s own size when its internal parts need to scale too. The group joins their inside edges and preserves the outer corners in both reading directions. A flexible item can shrink as the available width changes.
@@ -61,8 +63,6 @@ Name each field and action. The group preserves the controls’ tab order and th
 ## Guidance for Coding Agents
 
 Install this component using the command in the **Install** tab, then read this Info page before composing it.
-
-Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
 
 Start from the closest **Preview → Usage** example. Use one item per control, set `grow` on fields that should fill space, and set size at the group for consistent outside dimensions. Use the public APIs of the controls inside the group for their state and interactions.
 

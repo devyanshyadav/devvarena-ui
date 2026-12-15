@@ -10,4 +10,32 @@ import { TimelineCompanyDemo } from '@/components/library/timeline/examples/comp
 
 <ExamplePreview name="Activity Filter" installation={<ComponentSetup name="timeline" />} examples={[
   { id: 'default', title: 'Activity Filter', description: 'Filter a timeline of mixed activity by event type.', preview: <TimelineCompanyDemo />, code: <ExampleSource file="src/components/library/timeline/examples/company-demo.tsx" /> },
-]} />
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Show company updates in chronological order and let readers narrow the feed by event category.
+
+## Parts & Composition
+
+The example renders filtered events as Timeline items. Each entry pairs a marker with its content and timestamp. Branches can group related activity under an event.
+
+## API & Props
+
+This is a recipe built from Timeline. The Install tab installs `timeline`. The example owns the event data and filter state. Supply stable event IDs, event categories, and dates for your own feed.
+
+## Theming, Layout & Responsiveness
+
+Keep event text flexible inside the feed and use the provided Timeline parts for marker and connector alignment. Choose inline or card items based on the content of each event.
+
+## Motion & Accessibility
+
+Use readable category labels and keep dates available as text. The example uses Timeline’s trigger for related updates, which supports keyboard activation.
+
+## Guidance for Coding Agents
+
+Install Timeline from the **Install** tab, then open **Activity Filter → Usage** to copy the composition. Read the Timeline Info tab and the installed UI SDK Timeline reference before changing branch or marker behavior. Keep filtering in the recipe and pass the resulting records into Timeline.
+
+</div>
+</ExamplePreview>

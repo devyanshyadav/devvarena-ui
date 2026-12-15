@@ -78,6 +78,8 @@ Place the label, trigger with its value, and popup content inside `Select`. Use 
 | Invalid | `aria-invalid` / `data-invalid` applies `border-destructive ring-3 ring-destructive/25` on the trigger and `text-destructive` on `SelectLabel` and `SelectDescription invalid`. |
 | Disabled | `data-disabled` sets `opacity-50` and `cursor-not-allowed` on triggers (`opacity-40` and `pointer-events-none` on disabled items). |
 
+Put `SelectValueIcon` in the trigger to show the selected item’s `SelectItemIcon` next to its value without changing the item text used for typeahead.
+
 ## Theming, Layout & Responsiveness
 
 Uses shadcn semantic tokens (`background`, `foreground`, `input`, `ring`, `popover`, `popover-foreground`, `accent`, `accent-foreground`, `muted-foreground`, `destructive`, `border`) across light, dark, and custom themes.
@@ -99,8 +101,6 @@ Trigger and item heights follow `controlHeights` (`xs` `28px`, `sm` `32px`, `md`
 ## Guidance for Coding Agents
 
 Install Select with the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
-
-Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
 
 Use matching option values across the root, trigger value, and items. Choose scalar or array state based on multiple mode, and provide labels or item data so the closed trigger can resolve the selection. Keep search and list parts in the documented tree.
 

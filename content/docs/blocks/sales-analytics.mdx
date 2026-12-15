@@ -12,13 +12,29 @@ import { SalesAnalyticsDemo } from '@/components/library/sales-analytics/example
 ]}>
 <div className="component-detail">
 
-## Data
+## Purpose
 
-Provide two metrics, each with a title, formatted total, change from the prior period, channel rows, chart series, and time-bucket data. Use `currency` for monetary values and `percent` for rates. Supply chart colors through the shared `--chart-1` to `--chart-5` theme tokens.
+Compare two related business metrics, such as total sales and repeat customer rate, with channel breakdowns and time trends.
 
-## Composition
+## Parts & Composition
 
-Each metric renders in the library Card with a headline, channel breakdown, area chart, tooltip, and interactive legend. The responsive layout places cards side by side when space allows.
+Each metric renders in a Card with a headline, period change, channel rows, and an Area Chart with a tooltip and interactive legend.
+
+## API & Props
+
+`SalesAnalytics` accepts a two-item `metrics` tuple and optional `className`. Each metric supplies `title`, numeric `value`, `format`, fractional `change`, channel `rows`, time-bucket `data`, and `series` with stable keys and labels. Match each series key to a numeric field in the chart data. Use USD amounts for `currency` and fractions, such as `0.0544` for 5.44%, for `percent`.
+
+## Theming, Layout & Responsiveness
+
+Cards stack on narrow screens and sit side by side at the medium breakpoint. Chart colors follow the shared chart tokens.
+
+## Motion & Accessibility
+
+Give metrics and series distinct names so readers can identify them in the headings, legend, and tooltip. Keep printed values and change indicators alongside the chart.
+
+## Guidance for Coding Agents
+
+Install `sales-analytics` from the **Install** tab and inspect the default example for the two-metric data shape. Aggregate real metrics upstream using matching time buckets and comparison periods. Read the Card and Area Chart Info tabs for layout and display changes. Consult upstream UI SDK docs for inherited behavior when adding controls.
 
 </div>
 </ExamplePreview>

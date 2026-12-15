@@ -20,6 +20,7 @@ import { DatePickerSizesDemo } from '@/components/library/date-picker/examples/s
   { id: 'range', title: 'Range', description: 'Two months with range presets, editable endpoints, and an Apply footer.', preview: <DatePickerRangeDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/range-demo.tsx" /> },
   { id: 'locale', title: 'Locale', description: 'French input and calendar text with month and year selectors.', preview: <DatePickerLocalizedDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/localized-demo.tsx" /> },
   { id: 'states', title: 'Disabled and Read-only', description: 'Compare an unavailable picker with a date that can be inspected without editing.', preview: <DatePickerStatesDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/states-demo.tsx" /> },
+  { id: 'form', title: 'Booking form', description: 'Compose the picker with native form submission and reset.', preview: <DatePickerFormDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/form-demo.tsx" /> },
 ]}>
 <div className="component-detail">
 
@@ -72,8 +73,6 @@ Segmented date/time fields support arrow-key stepping and numeric entry; `DatePi
 ## Guidance for Coding Agents
 
 Install Date Picker using the command on the **Install** tab. Read this Info page and the linked UI SDK reference before implementing.
-
-Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
 
 Choose single or range mode first and match the value shape. Use DatePickerField for the joined date entry and calendar trigger, then compose content regions as needed. Set locale and constraints at the root and keep timezone conversion or business validation in the app.
 

@@ -57,9 +57,9 @@ Label supplies the name; thumb announces the selected step label. Scale text is 
 
 ## Guidance for Coding Agents
 
-Use the Energy Slider when the value benefits from its visual feedback. Supply meaningful bounds, units, and an accessible name. Use live changes for immediate feedback and commits for expensive work that only needs the settled value.
+Install Energy Slider from the **Install** tab and import the named parts from `@/components/library/energy-slider`.
 
-Always prioritize the installed devvarena-ui component and its named parts; use the UI SDK reference only to explore additional inherited props, APIs, or possibilities specific to this component rather than importing `@ui-sdk/react` directly.
+Use the Energy Slider when the value benefits from its visual feedback. Supply meaningful bounds, units, and an accessible name. Use live changes for immediate feedback and commits for expensive work that only needs the settled value.
 
 Pair `EnergySliderLabel` with `EnergySlider` so the thumb inherits an accessible name, and use `onValueCommit` for final-value side effects. Include `tw-animate-css` when using the particle motion.
 
