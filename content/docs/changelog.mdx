@@ -6,6 +6,19 @@ description: New components, templates, and changes to the Devvarena UI library.
 import { ChangelogEntry, ChangelogLink, ChangelogTimeline } from '@/components/docs/changelog-timeline';
 
 <ChangelogTimeline>
+<ChangelogEntry dateTime="2026-12-15" date="15 Dec 2026" related={[
+  { title: 'Table keyboard navigation', description: <>Move focus across cells with arrow keys, <code>Home</code>, <code>End</code>, and <code>Ctrl/Cmd + Home/End</code>, and press <code>Enter</code> or <code>Space</code> to activate controls or <code>interactive</code> rows.</> },
+  { title: 'Custom Header & Inset Body', description: <>Added a <ChangelogLink href="/docs/components/table">Table</ChangelogLink> example pairing a muted header tray and curved inset body with a shared sliding <ChangelogLink href="/docs/components/popover">Popover</ChangelogLink> for per-column search, sort, and filter.</> },
+  { title: 'Concentric radius tokens', description: <>Unified <code>concentricRadiusVariable</code>, <code>concentricRadius</code>, and <code>slidingHighlight</code> across menus, lists, rails, <ChangelogLink href="/docs/components/input-group">Input Group</ChangelogLink>, <ChangelogLink href="/docs/components/code-block">Code Block</ChangelogLink>, and <ChangelogLink href="/docs/templates/authentication">Authentication</ChangelogLink>.</> },
+]}>
+
+## Table interactions and concentric radii
+
+- Added resizable columns (`resizable`, `defaultWidth`, `minWidth`, `onWidthChange`) to [Table](/docs/components/table), with full-height divider resizing when `bordered` is enabled.
+- Aligned concentric border radii and `slidingHighlight` geometry across overlays, rails, and surfaces so active states and hover highlights match across themes.
+
+</ChangelogEntry>
+
 <ChangelogEntry dateTime="2026-12-14" date="14 Dec 2026">
 
 ## Templates and Icon Tile
