@@ -1,13 +1,15 @@
 ---
 title: Table
-description: Responsive data table with card and plain surfaces, sticky sections, and composable row states.
+description: Responsive data table with card and plain surfaces, sticky sections, resizable columns, and keyboard grid navigation.
 ---
 
 import { ExamplePreview } from '@/components/preview/example-preview';
 import { ExampleSource } from '@/components/preview/example-source';
+import { TableCustomStyledDemo } from '@/components/library/table/examples/custom-styled';
 import { TableDemo } from '@/components/library/table/examples/demo';
 import { TableFeaturesDemo } from '@/components/library/table/examples/features-demo';
 import { TableInteractiveDemo } from '@/components/library/table/examples/interactive-demo';
+import { TableResizableDemo } from '@/components/library/table/examples/resizable';
 import { TableStickyDemo } from '@/components/library/table/examples/sticky-demo';
 import { TableVariantsDemo } from '@/components/library/table/examples/variants';
 
@@ -16,13 +18,15 @@ import { TableVariantsDemo } from '@/components/library/table/examples/variants'
   { id: 'variants', title: 'Variants & Sizes', description: 'Compare card and plain surfaces across xs, sm, md, and lg densities.', preview: <TableVariantsDemo />, code: <ExampleSource file="src/components/library/table/examples/variants.tsx" /> },
   { id: 'interactive', title: 'Selection, Sorting & Pagination', description: 'Row checkboxes with select-all indeterminate state, sortable columns, and pagination.', preview: <TableInteractiveDemo />, code: <ExampleSource file="src/components/library/table/examples/interactive-demo.tsx" /> },
   { id: 'sticky', title: 'Sticky Header & Columns', description: 'Keep deployment headers and totals visible while scrolling, and pin columns to either side.', preview: <TableStickyDemo />, code: <ExampleSource file="src/components/library/table/examples/sticky-demo.tsx" /> },
+  { id: 'resizable', title: 'Resizable Columns', description: 'Drag column edges (header or bordered body dividers) or use arrow keys to resize, and double-click to reset.', preview: <TableResizableDemo />, code: <ExampleSource file="src/components/library/table/examples/resizable.tsx" /> },
   { id: 'features', title: 'Striped, Bordered, Interactive & Empty', description: 'Alternating row stripes, vertical cell borders, clickable rows, sort direction, and empty state.', preview: <TableFeaturesDemo />, code: <ExampleSource file="src/components/library/table/examples/features-demo.tsx" /> },
+  { id: 'custom-styled', title: 'Custom Header & Inset Body', description: 'Muted header tray, rounded inset body card, resizable bordered columns, and a shared sliding Popover for per-column search, sort, and filter.', preview: <TableCustomStyledDemo />, code: <ExampleSource file="src/components/library/table/examples/custom-styled.tsx" /> },
 ]}>
 <div className="component-detail">
 
 ## Purpose
 
-Use Table for records that readers need to scan or compare across columns, such as invoices, deployments, and filtered project results. It provides semantic table markup, density and surface options, and a scroll viewport. The consuming app owns the data and decides how to sort, filter, select, and paginate it.
+Use Table for records that readers need to scan or compare across columns, such as invoices, deployments, and filtered project results. It provides semantic table markup, density and surface options, resizable columns, keyboard grid navigation, and a scroll viewport. The consuming app owns the data and decides how to sort, filter, select, and paginate it.
 
 ## Parts & Composition
 
@@ -34,30 +38,34 @@ Use Table for records that readers need to scan or compare across columns, such 
 
 | Part | Props and behavior |
 | --- | --- |
-| `Table` | `variant` accepts `card` (default) or `plain`. `size` accepts `xs`, `sm`, `md` (default), or `lg`. `striped` and `bordered` default to `false` and add alternating body stripes or vertical cell dividers. `containerProps` applies to the outer wrapper. Native table props and `className` apply to the table element. |
+| `Table` | `variant` accepts `card` (default) or `plain`. `size` accepts `xs`, `sm`, `md` (default), or `lg`. `striped` and `bordered` default to `false` and add alternating body stripes or vertical cell dividers (and enable full-height column resizing along body dividers). `containerProps` applies to the outer wrapper. Native table props and `className` apply to the table element. |
 | `TableHeader`, `TableFooter` | Set `sticky` to pin the section to the top or bottom of the scroll viewport. Defaults to `false`. |
-| `TableBody` | Renders the body and supplies the shared sliding row highlight. |
-| `TableRow` | `interactive` adds a tab stop and focus styling. Use `data-state="selected"` for selected-row styling. Supply event handlers or native controls for the actual action. |
-| `TableHead` | `sticky` accepts `start` or `end`. `sortDirection` accepts `asc`, `desc`, or `false` and sets the corresponding `aria-sort` when sorted. Sort the records in the app. |
+| `TableBody` | Renders the body and supplies the shared sliding row highlight via an internal leading `<tr aria-hidden>` element. |
+| `TableRow` | `interactive` adds a tab stop, pointer cursor, and focus styling (`data-interactive`). Use `data-state="selected"` for selected-row styling. Supply event handlers or native controls for the actual action. |
+| `TableHead` | `sticky` accepts `start` or `end`. `sortDirection` accepts `asc`, `desc`, or `false` and sets the corresponding `aria-sort` when sorted. `resizable` enables a drag and keyboard resize handle with optional `defaultWidth`, `minWidth` (default `80`), and `onWidthChange`. |
 | `TableCell` | `sticky` accepts `start` or `end`. Supports native cell props such as `colSpan`. |
 | `TableCaption` | Renders a styled paragraph and accepts native paragraph props. |
 | `TableEmpty` | Renders an illustrated empty row when the body has no `TableRow` children in the DOM. `colSpan` applies to the empty cell and `children` replaces the default “No results.” message. |
 
 ## Theming, Layout & Responsiveness
 
-The card surface uses theme colors and shared surface padding. The plain surface fits inside an existing card or panel. Size adjusts both text and cell padding.
+The card surface uses theme colors and shared surface padding. The plain surface fits inside an existing card or panel (`containerProps` can style an outer frame, such as a muted header tray with an inset body). Size adjusts both text and cell padding.
 
-Set a maximum height on the outer wrapper through `containerProps.className` to enable vertical scrolling and sticky sections. Set a minimum width on the table through `className` when columns need room on narrow screens. The inner viewport handles both scroll directions and applies edge fades. Give a pinned column the same logical side in its header and body cells.
+Set a maximum height on the outer wrapper through `containerProps.className` to enable vertical scrolling and sticky sections. Set `table-fixed` on `Table` when using `resizable` columns with `defaultWidth` so resized widths apply predictably, and set a minimum width when columns need room on narrow screens. The inner viewport handles both scroll directions and applies edge fades. Give a pinned column the same logical side in its header and body cells.
 
 ## Motion & Accessibility
 
-The body highlight slides between rows. Row entry and highlight transitions respect reduced-motion preferences. Use `scope="col"` for column headers and give the table an accessible name with `aria-label` or `aria-labelledby`. For sortable columns, use a button inside the header and set `sortDirection` on the currently sorted header. Give selection checkboxes meaningful labels and expose their checked or mixed state. Use a native button or link inside a cell for row actions so keyboard users can activate them.
+- **Row highlight & motion:** The body highlight slides between rows. Row entry and highlight transitions respect reduced-motion preferences.
+- **Keyboard grid navigation:** Arrow keys (`ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `Home`, `End`, and `Ctrl/Cmd + Home/End`) move focus across `[data-slot="table-row"]` cells, respecting RTL direction.
+- **Cell activation:** Pressing `Enter` or `Space` on a focused cell activates the first interactive control inside it (button, link, checkbox, switch, or radio), and `Enter` triggers `tr[data-interactive]` row clicks.
+- **Semantics:** Use `scope="col"` for column headers and give the table an accessible name with `aria-label` or `aria-labelledby`. For sortable columns, use a button inside the header and set `sortDirection` on the currently sorted header. Give selection checkboxes meaningful labels and expose their checked or mixed state.
 
 ## Guidance for Coding Agents
 
-1. Install Table from the **Install** tab and import the named parts from `@/components/library/table`. Table has a client boundary for its highlight, so keep application data fetching in a Server Component when appropriate and pass serializable data to the interactive view.
-2. Read the Info tab and inspect the shipped example source before composing. Start with **Default** for the invoice structure, **Variants & Sizes** for density and surfaces, **Selection, Sorting & Pagination** for app-owned controls, **Sticky Header & Columns** for overflow, and **Striped, Bordered, Interactive & Empty** for row states.
-3. If those examples leave an advanced API question open, check the installed Table source, native React element props, and the upstream UI SDK docs for any accompanying SDK-based controls. Table itself wraps native elements. Compose the installed library parts for controls and use their documented props.
+1. Install Table from the **Install** tab and import the named parts from `@/components/library/table`. Table has a client boundary for its highlight and resize interactions, so keep application data fetching in a Server Component when appropriate and pass serializable data to the interactive view.
+2. Read the Info tab and inspect the shipped example source before composing. Start with **Default** for invoice structure, **Variants & Sizes** for density and surfaces, **Selection, Sorting & Pagination** for app-owned controls, **Sticky Header & Columns** for overflow, **Resizable Columns** for drag/keyboard sizing, **Striped, Bordered, Interactive & Empty** for row states, and **Custom Header & Inset Body** for custom container styling with shared column `Popover` menus.
+3. Because `TableBody` renders an internal `<tr aria-hidden>` as its first child for the sliding highlight, target the first data row in CSS with `tr[aria-hidden]+tr` or `[data-slot="table-row"]` rather than `tr:first-child`.
+4. Use `bordered` on `Table` instead of adding manual vertical cell border classes; `bordered` also enables full-height divider hover/drag resizing when paired with `resizable` `TableHead`s.
 
 </div>
 </ExamplePreview>
