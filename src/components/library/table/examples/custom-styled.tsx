@@ -24,6 +24,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/library/table';
+import { concentricRadius } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const workflows = [
@@ -189,7 +190,7 @@ function ColumnMenuContent({
         />
       </div>
       <Separator />
-      <PopoverList className="p-1.5 [--concentric-inset:0.375rem]">
+      <PopoverList className="p-1">
         <PopoverAction
           size="xs"
           className="justify-between px-2 font-normal"
@@ -216,13 +217,16 @@ function ColumnMenuContent({
       {column.filterable && (
         <>
           <Separator />
-          <div className="flex max-h-40 flex-col gap-0.5 overflow-y-auto p-1.5">
+          <div className="flex max-h-40 flex-col gap-0.5 overflow-y-auto p-1">
             <span className="px-2 py-1 text-xs font-medium text-muted-foreground">Filter</span>
             {visibleOptions.length > 0 ? (
               visibleOptions.map((option) => (
                 <label
                   key={option}
-                  className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors hover:bg-accent hover:text-accent-foreground"
+                  className={cn(
+                    concentricRadius,
+                    'flex cursor-pointer items-center gap-2 px-2 py-1.5 text-xs transition-colors hover:bg-accent hover:text-accent-foreground',
+                  )}
                 >
                   <Checkbox
                     size="xs"
@@ -241,7 +245,7 @@ function ColumnMenuContent({
       {hasActiveState && (
         <>
           <Separator />
-          <PopoverList className="p-1.5 [--concentric-inset:0.375rem]">
+          <PopoverList className="p-1">
             <PopoverAction
               size="xs"
               className="gap-2 px-2 font-normal text-muted-foreground"
