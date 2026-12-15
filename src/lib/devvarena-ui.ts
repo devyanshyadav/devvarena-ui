@@ -16,13 +16,15 @@ export const surfacePadding = 'p-1 [--surface-padding:1.5rem] [--concentric-inse
 
 export const surfaceRegionInset = 'p-[calc(var(--surface-padding,1rem)-0.5rem)]';
 
-export const surfaceHeaderRadius = 'rounded-t-[max(0px,calc(var(--radius-lg,0.5rem)-0.25rem))]';
+/** Shared geometry for slots, descendant selectors, and inset masks. */
+export const concentricRadiusVariable =
+  '[--concentric-radius:max(0px,calc(var(--concentric-outer-radius,var(--radius-lg,0.5rem))-var(--concentric-inset,0.25rem)))]';
 
-export const surfaceFooterRadius = 'rounded-b-[max(0px,calc(var(--radius-lg,0.5rem)-0.25rem))]';
+export const surfaceHeaderRadius = `${concentricRadiusVariable} rounded-t-(--concentric-radius)`;
 
-/** Concentric inner radius (`outer - inset`); set `[--concentric-inset:0.125rem]` on `p-0.5` rails (defaults to `0.25rem` for `p-1`). */
-export const concentricRadius =
-  'rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))]';
+export const surfaceFooterRadius = `${concentricRadiusVariable} rounded-b-(--concentric-radius)`;
+
+export const concentricRadius = `${concentricRadiusVariable} rounded-(--concentric-radius)`;
 
 export const surfaceBodyPadding =
   'py-[max(0px,calc(var(--surface-padding,1rem)-1rem))] has-[>[data-slot=list]:not([data-variant=plain])]:p-0 has-[>[data-slot=list-items-container]]:p-0';
@@ -88,5 +90,4 @@ export const focusRing =
   'touch-manipulation outline-none focus-visible:border-ring/30 transition-ring focus-visible:ring-3 focus-visible:ring-ring/15 focus-visible:brightness-[0.97] dark:focus-visible:brightness-[1.15] has-[:focus-visible]:border-ring/30 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/15 has-[:focus-visible]:brightness-[0.97] dark:has-[:focus-visible]:brightness-[1.15] data-active:border-ring/30 data-active:ring-3 data-active:ring-ring/15 data-active:brightness-[0.97] dark:data-active:brightness-[1.15] data-open:border-ring/30 data-open:ring-3 data-open:ring-ring/15 data-open:brightness-[0.97] dark:data-open:brightness-[1.15] data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/25 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/25 has-[[data-invalid]]:border-destructive has-[[data-invalid]]:ring-3 has-[[data-invalid]]:ring-destructive/25 group-aria-invalid/control:border-destructive group-aria-invalid/control:ring-3 group-aria-invalid/control:ring-destructive/25 group-data-invalid/control:border-destructive group-data-invalid/control:ring-3 group-data-invalid/control:ring-destructive/25 group-has-[input[aria-invalid=true]]/control:border-destructive group-has-[input[aria-invalid=true]]/control:ring-3 group-has-[input[aria-invalid=true]]/control:ring-destructive/25 hover:brightness-[0.97] dark:hover:brightness-[1.15]';
 
 /** Shared sliding highlight indicator base (pointer-safe, concentric inner radius inside rounded-lg containers, 200ms transition). */
-export const slidingHighlight =
-  'pointer-events-none -z-10 border border-transparent bg-clip-padding rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] bg-primary/10 [clip-path:inset(0px_round_max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem))))] transition-[transform,width,height,opacity] duration-200 ease-out motion-reduce:transition-none';
+export const slidingHighlight = `pointer-events-none -z-10 border border-transparent bg-clip-padding ${concentricRadius} bg-primary/10 transition-[transform,width,height,opacity] duration-200 ease-out motion-reduce:transition-none`;
