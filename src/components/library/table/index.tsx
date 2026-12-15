@@ -12,15 +12,18 @@ import {
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
-const tableContainerVariants = cva('relative flex w-full min-w-0 flex-col overflow-hidden', {
-  variants: {
-    variant: {
-      card: 'rounded-lg border border-border bg-card text-card-foreground shadow-sm',
-      plain: 'bg-transparent text-foreground',
+const tableContainerVariants = cva(
+  'relative flex w-full min-w-0 flex-col overflow-hidden [--concentric-inset:0px]',
+  {
+    variants: {
+      variant: {
+        card: 'rounded-lg border border-border bg-card text-card-foreground shadow-sm',
+        plain: 'bg-transparent text-foreground',
+      },
     },
+    defaultVariants: { variant: 'card' },
   },
-  defaultVariants: { variant: 'card' },
-});
+);
 
 const tableVariants = cva('w-full caption-bottom border-collapse text-start', {
   variants: {
@@ -608,8 +611,8 @@ export {
   TableEmpty,
   TableFooter,
   TableHead,
-  type TableHeadProps,
   TableHeader,
+  type TableHeadProps,
   type TableProps,
   TableRow,
   tableVariants,

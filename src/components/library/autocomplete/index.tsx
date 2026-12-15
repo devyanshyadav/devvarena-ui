@@ -20,6 +20,7 @@ import { Separator } from '@/components/library/separator';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
   concentricRadius,
+  concentricRadiusVariable,
   controlMinHeights,
   controlTextSizes,
   partClass,
@@ -192,12 +193,12 @@ function AutocompleteContent({
       ref={contentRef}
       sideOffset={sideOffset}
       className={partClass(
-        'not-prose isolate m-0 flex overflow-hidden max-h-[min(18rem,var(--available-height,18rem))] w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) flex-col rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-sm outline-none',
+        `not-prose isolate m-0 flex overflow-hidden max-h-[min(18rem,var(--available-height,18rem))] w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) flex-col rounded-lg border border-border bg-popover p-1 [--concentric-inset:0.25rem] text-popover-foreground shadow-sm outline-none ${concentricRadiusVariable}`,
         'data-[presentation=sheet]:h-[min(24rem,85dvh)] data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:border-x-0 data-[presentation=sheet]:border-b-0 data-[presentation=sheet]:pb-[max(0.25rem,env(safe-area-inset-bottom))] [--sheet-backdrop:rgb(0_0_0/0.4)]',
         'data-[presentation=popover]:transition-[opacity,scale,filter] data-[presentation=popover]:duration-200 data-[presentation=popover]:ease-out data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=popover]:data-ending-style:opacity-0 motion-safe:data-[presentation=popover]:data-starting-style:scale-95 motion-safe:data-[presentation=popover]:data-starting-style:blur-[3px] motion-safe:data-[presentation=popover]:data-ending-style:scale-[0.98] motion-safe:data-[presentation=popover]:data-ending-style:blur-[3px] motion-reduce:data-[presentation=popover]:transition-none',
         '[&_[data-slot=autocomplete-empty]:empty]:hidden [&_[data-slot=autocomplete-empty]:not(:empty)]:px-3 [&_[data-slot=autocomplete-empty]:not(:empty)]:py-2 [&_[data-slot=autocomplete-empty]:not(:empty)]:text-sm [&_[data-slot=autocomplete-empty]:not(:empty)]:text-muted-foreground [&_[data-slot=autocomplete-status]:empty]:hidden [&_[data-slot=autocomplete-status]]:px-3 [&_[data-slot=autocomplete-status]]:text-xs [&_[data-slot=autocomplete-status]]:text-muted-foreground',
         '[&_[data-slot=autocomplete-list]]:scroll-fade [&_[data-slot=autocomplete-list]]:min-h-0 [&_[data-slot=autocomplete-list]]:overflow-y-auto [&_[data-slot=autocomplete-list]]:overscroll-contain [&_[data-slot=autocomplete-list]]:[scrollbar-width:thin] [&_[data-slot=autocomplete-list]]:[scrollbar-color:var(--border)_transparent]',
-        '[&_[data-slot=autocomplete-item]]:flex [&_[data-slot=autocomplete-item]]:cursor-default [&_[data-slot=autocomplete-item]]:items-center [&_[data-slot=autocomplete-item]]:gap-2 [&_[data-slot=autocomplete-item]]:rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] [&_[data-slot=autocomplete-item]]:px-3 [&_[data-slot=autocomplete-item]]:py-1.5 [&_[data-slot=autocomplete-item]]:[overflow-wrap:anywhere]',
+        '[&_[data-slot=autocomplete-item]]:flex [&_[data-slot=autocomplete-item]]:cursor-default [&_[data-slot=autocomplete-item]]:items-center [&_[data-slot=autocomplete-item]]:gap-2 [&_[data-slot=autocomplete-item]]:rounded-(--concentric-radius) [&_[data-slot=autocomplete-item]]:px-3 [&_[data-slot=autocomplete-item]]:py-1.5 [&_[data-slot=autocomplete-item]]:[overflow-wrap:anywhere]',
         itemSizeClasses[size],
         '[&_[data-slot=autocomplete-item][data-highlighted]]:text-accent-foreground [&_[data-slot=autocomplete-item][data-disabled]]:opacity-50',
         '[&_[data-slot=autocomplete-group-label]]:px-3 [&_[data-slot=autocomplete-group-label]]:py-2 [&_[data-slot=autocomplete-group-label]]:text-xs [&_[data-slot=autocomplete-group-label]]:font-medium [&_[data-slot=autocomplete-group-label]]:text-muted-foreground',

@@ -11,6 +11,7 @@ import type { ComponentProps } from 'react';
 import { buttonSurfaces } from '@/components/library/button';
 import {
   compactControlHeights,
+  concentricRadius,
   focusRing,
   partClass,
   type StandardControlSize,
@@ -62,7 +63,8 @@ function SwitchThumb({ className, ...props }: SwitchThumbProps) {
     <SDKSwitchThumb
       {...props}
       className={partClass(
-        'pointer-events-none relative z-10 block h-full w-[calc(60cqi+var(--switch-stretch))] rounded-[max(0px,calc(var(--radius-xl,0.875rem)-2px))] transition-[width,translate,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-checked:translate-x-[calc(40cqi-var(--switch-stretch))] rtl:data-checked:-translate-x-[calc(40cqi-var(--switch-stretch))] motion-reduce:transition-none',
+        concentricRadius,
+        'pointer-events-none relative z-10 block h-full w-[calc(60cqi+var(--switch-stretch))] [--concentric-outer-radius:var(--radius-xl,0.875rem)] [--concentric-inset:2px] transition-[width,translate,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-checked:translate-x-[calc(40cqi-var(--switch-stretch))] rtl:data-checked:-translate-x-[calc(40cqi-var(--switch-stretch))] motion-reduce:transition-none',
         buttonSurfaces.secondary,
         'border-0 shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_rgb(0_0_0/0.12)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1px_0_rgb(0_0_0/0.12)]',
         className,

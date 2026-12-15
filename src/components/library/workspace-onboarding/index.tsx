@@ -59,7 +59,7 @@ import {
   TriggerMenuList,
 } from '@/components/library/trigger-menu';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
-import { slidingHighlight } from '@/lib/devvarena-ui';
+import { concentricRadius, slidingHighlight } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const steps = [
@@ -206,9 +206,12 @@ function WorkspaceOnboarding({ onComplete, className }: WorkspaceOnboardingProps
     setFlow((prev) => ({ ...prev, provisioningStage: 0, direction: 'forward' }));
     [1, 2, 3].forEach((stage, i) => {
       timersRef.current.push(
-        setTimeout(() => {
-          setFlow((prev) => ({ ...prev, provisioningStage: stage }));
-        }, (i + 1) * 420),
+        setTimeout(
+          () => {
+            setFlow((prev) => ({ ...prev, provisioningStage: stage }));
+          },
+          (i + 1) * 420,
+        ),
       );
     });
     timersRef.current.push(
@@ -290,10 +293,13 @@ function WorkspaceOnboarding({ onComplete, className }: WorkspaceOnboardingProps
       <div className="relative z-10 grid h-full min-h-0 flex-1 min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-2 @2xl:grid-cols-[16rem_minmax(0,1fr)] @2xl:grid-rows-none">
         <nav
           aria-label="Onboarding steps"
-          className="grid content-start gap-2 rounded-lg bg-muted/50 p-5 @2xl:gap-6 @2xl:p-5"
+          className={cn(concentricRadius, 'grid content-start gap-2 bg-muted/50 p-5 @2xl:gap-6')}
         >
           <p className="hidden text-sm font-semibold @2xl:block">Workspace setup</p>
-          <div ref={containerRef} className="relative isolate w-full min-w-0">
+          <div
+            ref={containerRef}
+            className="relative isolate w-full min-w-0 [--concentric-inset:0px]"
+          >
             <span aria-hidden="true" className={slidingHighlight} style={highlightStyle} />
             {(['horizontal', 'vertical'] as const).map((orientation) => (
               <Timeline
@@ -345,7 +351,10 @@ function WorkspaceOnboarding({ onComplete, className }: WorkspaceOnboardingProps
                           aria-current={index === step ? 'step' : undefined}
                           aria-label={done ? `${title}, completed` : title}
                           disabled={index > furthest || step < 0 || complete || provisioning}
-                          className="relative h-auto min-h-8 w-full min-w-0 justify-start whitespace-normal px-2 py-1 text-start hover:bg-transparent aria-[current=step]:bg-background @max-2xl:justify-center @max-2xl:px-1 @max-2xl:text-center @max-2xl:text-xs"
+                          className={cn(
+                            concentricRadius,
+                            'relative h-auto min-h-8 w-full min-w-0 justify-start whitespace-normal px-2 py-1 text-start hover:bg-transparent aria-[current=step]:bg-background @max-2xl:justify-center @max-2xl:px-1 @max-2xl:text-center @max-2xl:text-xs',
+                          )}
                           onClick={() => goTo(index)}
                         >
                           <span className="grid min-w-0">
@@ -381,11 +390,11 @@ function WorkspaceOnboarding({ onComplete, className }: WorkspaceOnboardingProps
               className={cn(
                 'grid w-full min-w-0 gap-5',
                 direction &&
-                'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-250 motion-safe:ease-out',
+                  'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-250 motion-safe:ease-out',
                 direction === 'forward' &&
-                'motion-safe:slide-in-from-right-3 rtl:motion-safe:slide-in-from-left-3',
+                  'motion-safe:slide-in-from-right-3 rtl:motion-safe:slide-in-from-left-3',
                 direction === 'back' &&
-                'motion-safe:slide-in-from-left-3 rtl:motion-safe:slide-in-from-right-3',
+                  'motion-safe:slide-in-from-left-3 rtl:motion-safe:slide-in-from-right-3',
               )}
             >
               <header className="grid gap-2">
@@ -654,9 +663,7 @@ function WorkspaceOnboarding({ onComplete, className }: WorkspaceOnboardingProps
                           <Switch
                             id={ssoId}
                             checked={details.enforceSso}
-                            onCheckedChange={(enforceSso) =>
-                              setDetails({ ...details, enforceSso })
-                            }
+                            onCheckedChange={(enforceSso) => setDetails({ ...details, enforceSso })}
                           >
                             <SwitchThumb />
                           </Switch>
@@ -729,7 +736,7 @@ function WorkspaceOnboarding({ onComplete, className }: WorkspaceOnboardingProps
               {!provisioning && complete && (
                 <div className="grid gap-4">
                   <Clipboard value={workspaceUrl} resetAfter={3000} className="block w-full">
-                    <InputGroup size='sm' aria-label="Workspace invite link">
+                    <InputGroup size="sm" aria-label="Workspace invite link">
                       <InputGroupItem grow>
                         <Input
                           aria-label="Workspace URL"
@@ -739,7 +746,7 @@ function WorkspaceOnboarding({ onComplete, className }: WorkspaceOnboardingProps
                         />
                       </InputGroupItem>
                       <InputGroupItem>
-                        <ClipboardTrigger size={"sm"}>
+                        <ClipboardTrigger size={'sm'}>
                           <ClipboardIcon />
                           <ClipboardLabel idle="Copy link" copied="Copied" />
                         </ClipboardTrigger>

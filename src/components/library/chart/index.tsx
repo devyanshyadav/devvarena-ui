@@ -257,8 +257,8 @@ function SeriesSwatch({ color, gradient = false }: { color: string; gradient?: b
       style={
         gradient
           ? {
-            backgroundImage: `linear-gradient(180deg, oklch(from ${color} calc(l + 0.22) calc(c * 1.05) h) 0%, oklch(from ${color} calc(l + 0.08) calc(c * 1.2) h) 22%, oklch(from ${color} l calc(c * 1.3) h) 60%, oklch(from ${color} calc(l - 0.09) calc(c * 1.25) h) 100%)`,
-          }
+              backgroundImage: `linear-gradient(180deg, oklch(from ${color} calc(l + 0.22) calc(c * 1.05) h) 0%, oklch(from ${color} calc(l + 0.08) calc(c * 1.2) h) 22%, oklch(from ${color} l calc(c * 1.3) h) 60%, oklch(from ${color} calc(l - 0.09) calc(c * 1.25) h) 100%)`,
+            }
           : { backgroundColor: color }
       }
     />
@@ -389,7 +389,7 @@ function ChartContainer({
           <span
             aria-hidden="true"
             data-slot="chart-highlight"
-            className={cn(slidingHighlight, 'rounded-sm border-0 bg-muted [clip-path:none]')}
+            className={cn(slidingHighlight, 'rounded-sm border-0 bg-muted')}
             style={highlightStyle}
           />
         )}

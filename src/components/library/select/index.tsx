@@ -50,6 +50,7 @@ import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import { ValueTransition } from '@/hooks/use-value-transition';
 import {
   concentricRadius,
+  concentricRadiusVariable,
   controlMinHeights,
   controlTextSizes,
   focusRing,
@@ -386,8 +387,7 @@ function SelectContent({
     [containerRef, ref],
   );
 
-  const scroller =
-    'group/select-list relative isolate min-h-0 overflow-y-auto overscroll-contain p-1 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] gap-px';
+  const scroller = `group/select-list relative isolate min-h-0 overflow-y-auto overscroll-contain p-1 [--concentric-inset:0.25rem] [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] gap-px ${concentricRadiusVariable}`;
   return (
     <SDKSelectContent
       {...props}
@@ -620,8 +620,8 @@ function SelectList({ className, ...props }: ComponentProps<typeof SDKSelectList
     <SDKSelectList
       {...props}
       className={partClass(
-        'scroll-fade min-h-0 overflow-y-auto overscroll-contain p-1 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] group-data-[presentation=sheet]/select-content:px-2',
-        '[&_[data-slot=select-item]:not([data-size])]:relative [&_[data-slot=select-item]:not([data-size])]:z-10 [&_[data-slot=select-item]:not([data-size])]:rounded-[max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.25rem)))] [&_[data-slot=select-item]:not([data-size])]:px-2.5 [&_[data-slot=select-item]:not([data-size])]:py-2 [&_[data-slot=select-item]:not([data-size])]:text-sm [&_[data-slot=select-item]:not([data-size])[data-selected]]:bg-accent [&_[data-slot=select-item]:not([data-size])[data-selected]]:font-medium [&_[data-slot=select-item]:not([data-size])[data-selected]]:text-accent-foreground [&_[data-slot=select-item]:not([data-size])[data-highlighted]]:text-accent-foreground [&_[data-slot=select-item][data-disabled]]:opacity-40',
+        'scroll-fade min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] group-data-[presentation=sheet]/select-content:px-2',
+        '[&_[data-slot=select-item]:not([data-size])]:relative [&_[data-slot=select-item]:not([data-size])]:z-10 [&_[data-slot=select-item]:not([data-size])]:rounded-(--concentric-radius) [&_[data-slot=select-item]:not([data-size])]:px-2.5 [&_[data-slot=select-item]:not([data-size])]:py-2 [&_[data-slot=select-item]:not([data-size])]:text-sm [&_[data-slot=select-item]:not([data-size])[data-selected]]:bg-accent [&_[data-slot=select-item]:not([data-size])[data-selected]]:font-medium [&_[data-slot=select-item]:not([data-size])[data-selected]]:text-accent-foreground [&_[data-slot=select-item]:not([data-size])[data-highlighted]]:text-accent-foreground [&_[data-slot=select-item][data-disabled]]:opacity-40',
         className,
       )}
     />

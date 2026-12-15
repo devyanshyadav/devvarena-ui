@@ -18,6 +18,7 @@ import {
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
   concentricRadius,
+  concentricRadiusVariable,
   controlHeights,
   controlTextSizes,
   partClass,
@@ -322,7 +323,7 @@ function NotificationInboxSwipeRow({
       {...props}
       value={id}
       className={cn(
-        `group/swipe relative isolate overflow-hidden ${concentricRadius} [touch-action:pan-y]`,
+        `group/swipe relative isolate overflow-hidden ${concentricRadius} [--notification-swipe-radius:var(--concentric-radius)] [touch-action:pan-y]`,
         className,
       )}
     >
@@ -333,7 +334,11 @@ function NotificationInboxSwipeRow({
         role="group"
         id={id}
         aria-label={actionsLabel}
-        className="absolute inset-y-0 end-0 isolate m-0 flex w-40 min-w-0 items-center gap-1 border-0 bg-muted/70 p-1 opacity-0 transition-opacity duration-200 group-has-data-swipe/swipe:opacity-100 group-data-open/swipe:opacity-100 motion-reduce:transition-none"
+        className={cn(
+          concentricRadiusVariable,
+          'absolute inset-y-0 end-0 isolate m-0 flex w-40 min-w-0 items-center gap-1 border-0 bg-muted/70 p-1 opacity-0 transition-opacity duration-200 group-has-data-swipe/swipe:opacity-100 group-data-open/swipe:opacity-100 motion-reduce:transition-none',
+          '[--concentric-inset:0.25rem] [--concentric-outer-radius:var(--notification-swipe-radius)] [&_button]:rounded-(--concentric-radius)',
+        )}
       >
         <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
         <Separator orientation="vertical" className="absolute inset-y-1 start-0" />

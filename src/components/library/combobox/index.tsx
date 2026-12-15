@@ -189,7 +189,7 @@ function ComboboxList({ className, children, ...props }: ComboboxListProps) {
 
   return (
     <div className="scroll-fade min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]">
-      <div ref={containerRef} className="relative isolate">
+      <div ref={containerRef} className="relative isolate [--concentric-inset:0.25rem]">
         <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
         <SDKComboboxList
           {...props}

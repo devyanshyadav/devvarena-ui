@@ -218,7 +218,7 @@ function NumberInputGroup({
             data-slot="number-input-highlight"
             className={cn(
               slidingHighlight,
-              '[clip-path:inset(2px_round_max(0px,calc(var(--radius-lg,0.5rem)-2px)))]',
+              '[--concentric-inset:2px] [clip-path:inset(var(--concentric-inset)_round_var(--concentric-radius))]',
             )}
             style={highlightStyle}
           />

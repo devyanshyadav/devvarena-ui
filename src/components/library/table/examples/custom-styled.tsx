@@ -189,7 +189,7 @@ function ColumnMenuContent({
         />
       </div>
       <Separator />
-      <PopoverList className="p-1.5">
+      <PopoverList className="p-1.5 [--concentric-inset:0.375rem]">
         <PopoverAction
           size="xs"
           className="justify-between px-2 font-normal"
@@ -241,7 +241,7 @@ function ColumnMenuContent({
       {hasActiveState && (
         <>
           <Separator />
-          <PopoverList className="p-1.5">
+          <PopoverList className="p-1.5 [--concentric-inset:0.375rem]">
             <PopoverAction
               size="xs"
               className="gap-2 px-2 font-normal text-muted-foreground"

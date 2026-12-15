@@ -1,13 +1,12 @@
 'use client';
 
-import { ArrowRight, BarChart3, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 import { type FormEvent, type ReactNode, useState } from 'react';
 import { Alert, AlertContent, AlertDescription, AlertIcon } from '@/components/library/alert';
 import { Button } from '@/components/library/button';
 import { Card } from '@/components/library/card';
 import { Checkbox } from '@/components/library/checkbox';
 import { Field, FieldLabel } from '@/components/library/field';
-import { IconTile } from '@/components/library/icon-tile';
 import { Input } from '@/components/library/input';
 import { InputGroup, InputGroupItem } from '@/components/library/input-group';
 import { Label } from '@/components/library/label';
@@ -19,6 +18,7 @@ import {
   OTPInputSlot,
 } from '@/components/library/otp-input';
 import { Separator } from '@/components/library/separator';
+import { concentricRadius } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 type SignInCredentials = { email: string; password: string; remember?: boolean };
@@ -99,7 +99,9 @@ function Authentication({
   const [view, setView] = useState<AuthenticationView>(initialView);
   const [showPassword, setShowPassword] = useState(false);
   const [pending, setPending] = useState(false);
-  const [feedback, setFeedback] = useState<{ tone: 'error' | 'success'; text: string } | null>(null);
+  const [feedback, setFeedback] = useState<{ tone: 'error' | 'success'; text: string } | null>(
+    null,
+  );
   const [recovery, setRecovery] = useState<RecoveryState>(emptyRecovery);
   const [otpController] = useState(createOTPInputController);
 
@@ -129,7 +131,10 @@ function Authentication({
     } catch (err) {
       setFeedback({
         tone: 'error',
-        text: err instanceof Error && err.message ? err.message : 'Something went wrong. Please try again.',
+        text:
+          err instanceof Error && err.message
+            ? err.message
+            : 'Something went wrong. Please try again.',
       });
     } finally {
       setPending(false);
@@ -206,7 +211,12 @@ function Authentication({
   return (
     <Card className={cn('@container mx-auto h-[38rem] max-w-5xl overflow-hidden', className)}>
       <div className="grid h-full min-h-0 flex-1 min-w-0 gap-1 @3xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <aside className="relative hidden min-w-0 overflow-hidden rounded-lg bg-foreground p-8 text-background dark:border dark:border-border/60 dark:bg-background dark:text-foreground @3xl:flex @3xl:flex-col @3xl:justify-between">
+        <aside
+          className={cn(
+            concentricRadius,
+            'relative hidden min-w-0 overflow-hidden bg-foreground p-8 text-background dark:border dark:border-border/60 dark:bg-background dark:text-foreground @3xl:flex @3xl:flex-col @3xl:justify-between',
+          )}
+        >
           <style>{`
             @keyframes fluted-ribs {
               0% { transform: translate3d(0, 0, 0); }
@@ -341,9 +351,7 @@ function Authentication({
                       setRecovery((prev) => ({ ...prev, code, status: null }));
                       setFeedback(null);
                     }}
-                    onValueCommit={() =>
-                      setRecovery((prev) => ({ ...prev, status: 'complete' }))
-                    }
+                    onValueCommit={() => setRecovery((prev) => ({ ...prev, status: 'complete' }))}
                     maxLength={6}
                     pattern="digits"
                     autoComplete="one-time-code"
@@ -389,11 +397,7 @@ function Authentication({
                         disabled={pending}
                         onClick={() => setShowPassword((visible) => !visible)}
                       >
-                        {showPassword ? (
-                          <EyeOff aria-hidden="true" />
-                        ) : (
-                          <Eye aria-hidden="true" />
-                        )}
+                        {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
                       </Button>
                     </InputGroupItem>
                   </InputGroup>
@@ -418,7 +422,7 @@ function Authentication({
               {view === 'sign-in' && (
                 <div className="flex items-center justify-between gap-2">
                   <Label className="inline-flex cursor-pointer items-center gap-2 text-sm font-normal text-muted-foreground">
-                    <Checkbox size='sm' name="remember" disabled={pending} />
+                    <Checkbox size="sm" name="remember" disabled={pending} />
                     Remember me
                   </Label>
                   <Button

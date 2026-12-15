@@ -93,7 +93,7 @@ import {
 } from '@/components/library/trigger-menu';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import { ValueTransition } from '@/hooks/use-value-transition';
-import { slidingHighlight } from '@/lib/devvarena-ui';
+import { concentricRadius, slidingHighlight } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 import { deleteNote, readNotes, type VoiceComment, type VoiceNote, writeNote } from './storage';
 import { useVoiceRecorder } from './use-voice-recorder';
@@ -796,10 +796,7 @@ function VoiceNotesWorkspace({
                         aria-hidden="true"
                         data-slot="recordings-highlight"
                         style={highlightStyle}
-                        className={cn(
-                          slidingHighlight,
-                          'bg-accent text-accent-foreground rounded-lg',
-                        )}
+                        className={cn(slidingHighlight, 'bg-accent text-accent-foreground')}
                       />
                       <ul className="m-0 grid list-none content-start gap-1 p-0">
                         {recordings.map((note) => (
@@ -808,7 +805,8 @@ function VoiceNotesWorkspace({
                             data-highlight-item=""
                             data-selected={note.id === selected?.id ? '' : undefined}
                             className={cn(
-                              'flex min-w-0 items-center rounded-lg data-[selected]:bg-(--voice-desk-tint)',
+                              'flex min-w-0 items-center data-[selected]:bg-(--voice-desk-tint)',
+                              concentricRadius,
                               collapsed && 'mx-auto w-fit',
                             )}
                           >

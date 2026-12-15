@@ -145,7 +145,7 @@ function CommandList({ className, children, ...props }: CommandListProps) {
 
   return (
     <div className="scroll-fade max-h-72 min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]">
-      <div ref={containerRef} className="relative isolate">
+      <div ref={containerRef} className="relative isolate [--concentric-inset:0.25rem]">
         <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
         <SDKCommandList
           {...props}

@@ -104,11 +104,7 @@ function PaginationList({
           <li
             aria-hidden="true"
             style={currentStyle}
-            className={cn(
-              slidingHighlightClass,
-              buttonSurfaces.primary,
-              'rounded-lg border [clip-path:none]',
-            )}
+            className={cn(slidingHighlightClass, buttonSurfaces.primary, 'border')}
           />
           {typeof children === 'function'
             ? children(state)

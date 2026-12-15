@@ -18,7 +18,7 @@ import {
 import { cn } from '@/lib/utils';
 
 type MetricRow = { label: string; value: number; change: number };
-type SeriesPoint = { time: string;[key: string]: string | number };
+type SeriesPoint = { time: string; [key: string]: string | number };
 type AnalyticsMetric = {
   title: string;
   value: number;
@@ -48,7 +48,7 @@ function SalesAnalytics({ metrics, className }: SalesAnalyticsProps) {
 
         return (
           <Card key={metric.title} aria-labelledby={headingId} className="min-w-0 aspect-square">
-            <CardHeader className="flex-wrap bg-accent/50 rounded-lg">
+            <CardHeader className="flex-wrap bg-accent/50">
               <CardHeaderText className="gap-3">
                 <CardTitle as="h3" id={headingId} className="text-base font-medium">
                   {metric.title}

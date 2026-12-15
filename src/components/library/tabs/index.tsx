@@ -29,6 +29,7 @@ import { Separator } from '@/components/library/separator';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
   concentricRadius,
+  concentricRadiusVariable,
   controlHeights,
   controlMinHeights,
   controlTextSizes,
@@ -45,7 +46,8 @@ const tabsListVariants = cva(
   [
     'group/tabs-list relative isolate flex w-fit max-w-full min-w-0 shrink-0 items-stretch gap-0.5',
     'overflow-x-auto overscroll-x-contain rounded-lg border border-border bg-muted p-0.5 text-muted-foreground [--concentric-inset:0.125rem]',
-    '[--tabs-fillet:min(0.75rem,max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.125rem))))]',
+    concentricRadiusVariable,
+    '[--tabs-fillet:min(var(--tabs-fillet-max,0.75rem),var(--concentric-radius))]',
     'data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col data-[orientation=vertical]:overflow-x-visible',
   ],
   {
@@ -62,7 +64,7 @@ const tabsListVariants = cva(
         compact: 'border-transparent bg-transparent shadow-none py-0.5',
       },
       size: {
-        xs: `${controlHeights.xs} [--tabs-fillet:min(0.625rem,max(0px,calc(var(--radius-lg,0.5rem)-var(--concentric-inset,0.125rem))))] [--tabs-px:0.5rem] [--tabs-gap:0.375rem] [--tabs-icon:0.875rem]`,
+        xs: `${controlHeights.xs} [--tabs-fillet-max:0.625rem] [--tabs-px:0.5rem] [--tabs-gap:0.375rem] [--tabs-icon:0.875rem]`,
         sm: `${controlHeights.sm} [--tabs-px:0.625rem] [--tabs-gap:0.5rem] [--tabs-icon:1rem]`,
         md: `${controlHeights.md} [--tabs-px:0.75rem] [--tabs-gap:0.5rem] [--tabs-icon:1rem]`,
         lg: `${controlHeights.lg} [--tabs-px:0.875rem] [--tabs-gap:0.625rem] [--tabs-icon:1.25rem]`,
@@ -192,7 +194,7 @@ function TabsList({
               className={cn(
                 slidingHighlightClass,
                 variant === 'connected' &&
-                  '[clip-path:none] group-data-[orientation=horizontal]/tabs-list:rounded-b-none group-data-[orientation=vertical]/tabs-list:rounded-r-none',
+                  'group-data-[orientation=horizontal]/tabs-list:rounded-b-none group-data-[orientation=vertical]/tabs-list:rounded-e-none',
               )}
             />
             {typeof children === 'function' ? children(state) : children}

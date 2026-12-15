@@ -29,8 +29,8 @@ const listVariants = cva('group/list relative isolate flex w-full min-w-0 flex-c
         surfacePadding,
       ),
       inset:
-        'max-w-lg gap-3 rounded-lg border border-border/70 bg-muted/35 p-1 md:p-1.5 md:[--concentric-inset:0.375rem] text-foreground [--surface-padding:1.3rem] md:[--surface-padding:1.35rem]',
-      plain: 'gap-3 p-0 text-foreground [--surface-padding:1.3rem]',
+        'max-w-lg gap-3 rounded-lg border border-border/70 bg-muted/35 p-1 [--concentric-inset:0.25rem] md:p-1.5 md:[--concentric-inset:0.375rem] text-foreground [--surface-padding:1.3rem] md:[--surface-padding:1.35rem]',
+      plain: 'gap-3 p-0 [--concentric-inset:0px] text-foreground [--surface-padding:1.3rem]',
     },
   },
   defaultVariants: {

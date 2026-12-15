@@ -30,6 +30,7 @@ import { Separator } from '@/components/library/separator';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/library/tooltip';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
+  concentricRadius,
   controlTextSizes,
   slidingHighlight,
   surfaceFooterRadius,
@@ -49,7 +50,7 @@ import {
 
 const noHighlightedLines: readonly number[] = [];
 
-const codeBlockContentClass = `group/code-content m-0 max-h-96 min-w-0 overflow-auto overscroll-contain rounded-lg font-mono outline-none scroll-fade ${controlTextSizes.md} py-4 leading-6`;
+const codeBlockContentClass = `group/code-content m-0 max-h-96 min-w-0 overflow-auto overscroll-contain ${concentricRadius} font-mono outline-none scroll-fade ${controlTextSizes.md} py-4 leading-6`;
 
 const codeBlockHeaderClass = `relative flex min-w-0 flex-wrap items-center gap-2 ${surfaceHeaderRadius} text-muted-foreground ${controlTextSizes.xs} px-3 py-2`;
 
@@ -180,7 +181,7 @@ function CodeBlockLines({ children, wrap }: { children: ReactNode; wrap: boolean
       <span
         aria-hidden="true"
         style={highlightStyle}
-        className={cn(slidingHighlight, 'rounded-none [clip-path:none]')}
+        className={cn(slidingHighlight, 'rounded-none')}
       />
       {children}
     </div>

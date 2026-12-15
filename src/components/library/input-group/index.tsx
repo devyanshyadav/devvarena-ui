@@ -1,6 +1,11 @@
 import { cva } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
-import { controlHeights, controlTextSizes, type StandardControlSize } from '@/lib/devvarena-ui';
+import {
+  concentricRadiusVariable,
+  controlHeights,
+  controlTextSizes,
+  type StandardControlSize,
+} from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const inputGroupSizes = cva('', {
@@ -40,7 +45,8 @@ function InputGroup({ size, orientation = 'horizontal', className, ...props }: I
       data-size={size}
       data-orientation={orientation}
       className={cn(
-        'group/input-group isolate flex min-w-0 items-stretch rounded-lg border border-input bg-card text-card-foreground shadow-sm',
+        'group/input-group isolate flex min-w-0 items-stretch rounded-lg border border-input bg-card text-card-foreground shadow-sm [--concentric-inset:1px]',
+        concentricRadiusVariable,
         orientation === 'horizontal'
           ? [
               'flex-row',
@@ -76,10 +82,10 @@ function InputGroupItem({ grow = false, className, ...props }: InputGroupItemPro
         grow && 'flex-1 [&>*:not([popover]):not([data-slot$=-content])]:w-full',
         '[&_:is(button,a,input,textarea,[data-slot=input],[data-slot=textarea],[data-slot=autocomplete-input],[data-slot=select-trigger],[data-slot=number-input-group],[data-slot=time-input],[data-slot=date-input],[data-slot=date-picker-trigger],[data-slot=input-group-text],[data-input-group-control]):not(:where([data-slot=input-group-item]_:is([popover],[data-slot$=-content])_*))]:border-0',
         '[&_:is(button,a,input,textarea,[data-slot=input],[data-slot=textarea],[data-slot=autocomplete-input],[data-slot=select-trigger],[data-slot=number-input-group],[data-slot=time-input],[data-slot=date-input],[data-slot=date-picker-trigger],[data-slot=input-group-text],[data-input-group-control]):not(:where([data-slot=input-group-item]_:is([popover],[data-slot$=-content])_*))]:shadow-none',
-        '[&_:is(button,a,input,textarea,[data-slot=input],[data-slot=textarea],[data-slot=autocomplete-input],[data-slot=select-trigger],[data-slot=number-input-group],[data-slot=time-input],[data-slot=date-input],[data-slot=date-picker-trigger],[data-slot=input-group-text],[data-input-group-control]):not(:where([data-slot=input-group-item]_:is([popover],[data-slot$=-content])_*))]:rounded-ss-[var(--ig-tl,calc(var(--radius-lg)-1px))]',
-        '[&_:is(button,a,input,textarea,[data-slot=input],[data-slot=textarea],[data-slot=autocomplete-input],[data-slot=select-trigger],[data-slot=number-input-group],[data-slot=time-input],[data-slot=date-input],[data-slot=date-picker-trigger],[data-slot=input-group-text],[data-input-group-control]):not(:where([data-slot=input-group-item]_:is([popover],[data-slot$=-content])_*))]:rounded-se-[var(--ig-tr,calc(var(--radius-lg)-1px))]',
-        '[&_:is(button,a,input,textarea,[data-slot=input],[data-slot=textarea],[data-slot=autocomplete-input],[data-slot=select-trigger],[data-slot=number-input-group],[data-slot=time-input],[data-slot=date-input],[data-slot=date-picker-trigger],[data-slot=input-group-text],[data-input-group-control]):not(:where([data-slot=input-group-item]_:is([popover],[data-slot$=-content])_*))]:rounded-es-[var(--ig-bl,calc(var(--radius-lg)-1px))]',
-        '[&_:is(button,a,input,textarea,[data-slot=input],[data-slot=textarea],[data-slot=autocomplete-input],[data-slot=select-trigger],[data-slot=number-input-group],[data-slot=time-input],[data-slot=date-input],[data-slot=date-picker-trigger],[data-slot=input-group-text],[data-input-group-control]):not(:where([data-slot=input-group-item]_:is([popover],[data-slot$=-content])_*))]:rounded-ee-[var(--ig-br,calc(var(--radius-lg)-1px))]',
+        '[&_:is(button,a,input,textarea,[data-slot=input],[data-slot=textarea],[data-slot=autocomplete-input],[data-slot=select-trigger],[data-slot=number-input-group],[data-slot=time-input],[data-slot=date-input],[data-slot=date-picker-trigger],[data-slot=input-group-text],[data-input-group-control]):not(:where([data-slot=input-group-item]_:is([popover],[data-slot$=-content])_*))]:rounded-ss-[var(--ig-tl,var(--concentric-radius))]',
+        '[&_:is(button,a,input,textarea,[data-slot=input],[data-slot=textarea],[data-slot=autocomplete-input],[data-slot=select-trigger],[data-slot=number-input-group],[data-slot=time-input],[data-slot=date-input],[data-slot=date-picker-trigger],[data-slot=input-group-text],[data-input-group-control]):not(:where([data-slot=input-group-item]_:is([popover],[data-slot$=-content])_*))]:rounded-se-[var(--ig-tr,var(--concentric-radius))]',
+        '[&_:is(button,a,input,textarea,[data-slot=input],[data-slot=textarea],[data-slot=autocomplete-input],[data-slot=select-trigger],[data-slot=number-input-group],[data-slot=time-input],[data-slot=date-input],[data-slot=date-picker-trigger],[data-slot=input-group-text],[data-input-group-control]):not(:where([data-slot=input-group-item]_:is([popover],[data-slot$=-content])_*))]:rounded-es-[var(--ig-bl,var(--concentric-radius))]',
+        '[&_:is(button,a,input,textarea,[data-slot=input],[data-slot=textarea],[data-slot=autocomplete-input],[data-slot=select-trigger],[data-slot=number-input-group],[data-slot=time-input],[data-slot=date-input],[data-slot=date-picker-trigger],[data-slot=input-group-text],[data-input-group-control]):not(:where([data-slot=input-group-item]_:is([popover],[data-slot$=-content])_*))]:rounded-ee-[var(--ig-br,var(--concentric-radius))]',
         className,
       )}
     />

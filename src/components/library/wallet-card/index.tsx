@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react';
 import type { ComponentProps, CSSProperties } from 'react';
+import { concentricRadiusVariable } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const walletCardBase =
@@ -55,7 +56,12 @@ function WalletCard({
           ...style,
         } as CSSProperties
       }
-      className={cn(walletCardBase, className)}
+      className={cn(
+        concentricRadiusVariable,
+        '[--concentric-outer-radius:var(--wallet-radius)] [--concentric-inset:0.2rem]',
+        walletCardBase,
+        className,
+      )}
     />
   );
 }
@@ -67,7 +73,7 @@ function WalletCardStack({ className, ...props }: ComponentProps<'ul'>) {
       {...props}
       data-slot="wallet-card-stack"
       className={cn(
-        'relative mx-2 mt-2 min-w-0 list-none p-0 empty:rounded-t-[max(0px,calc(var(--wallet-radius)-0.2rem))] empty:border empty:border-dashed empty:border-border',
+        'relative mx-2 mt-2 min-w-0 list-none p-0 empty:rounded-t-(--concentric-radius) empty:border empty:border-dashed empty:border-border',
         className,
       )}
     />
@@ -80,7 +86,7 @@ function WalletCardAccount({ className, children, ...props }: ComponentProps<'li
       {...props}
       data-slot="wallet-card-account"
       className={cn(
-        'absolute isolate inset-x-0 flex h-40 min-w-0 items-start gap-2 rounded-[max(0px,calc(var(--wallet-radius)-0.2rem))] border border-border/40 px-3 py-3 text-xs shadow-sm',
+        'absolute isolate inset-x-0 flex h-40 min-w-0 items-start gap-2 rounded-(--concentric-radius) border border-border/40 px-3 py-3 text-xs shadow-sm',
         'first:top-0 first:z-1 first:[--wallet-account-background:var(--primary)] first:[--wallet-account-foreground:var(--primary-foreground)] nth-2:top-10 nth-2:z-2 nth-2:[--wallet-account-background:var(--secondary)] nth-2:[--wallet-account-foreground:var(--secondary-foreground)] bg-[var(--wallet-account-background,var(--primary))] text-[color:var(--wallet-account-foreground,var(--primary-foreground))] [&:nth-child(n+3)]:sr-only [&:nth-child(n+3)]:p-0 [&:nth-child(n+3)]:border-0',
         '[--wallet-card-rise:-0.5rem] [--wallet-card-angle:2deg] first:[--wallet-card-rise:-1.25rem] first:[--wallet-card-angle:-3deg] only:[--wallet-card-rise:-0.5rem] only:[--wallet-card-angle:0deg]',
         'origin-bottom group-data-[motion=auto]/wallet:transition-[transform,translate,rotate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-data-[motion=auto]/wallet:group-hover/wallet:-translate-y-1 motion-safe:group-data-[motion=auto]/wallet:group-has-[details[data-wallet-disclosure][open]]/wallet:translate-y-[var(--wallet-card-rise)] motion-safe:group-data-[motion=auto]/wallet:group-has-[details[data-wallet-disclosure][open]]/wallet:rotate-[var(--wallet-card-angle)] motion-safe:group-data-[motion=auto]/wallet:group-has-[details[data-wallet-disclosure][open]]/wallet:shadow-md motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:rotate-0',
@@ -184,7 +190,7 @@ function WalletCardPocket({ className, children, style, ...props }: ComponentPro
         aria-hidden="true"
         data-slot="wallet-card-stitch"
         className={cn(
-          'pointer-events-none absolute inset-y-2 inset-x-[var(--wallet-stitch-inset)] z-10 rounded-b-[max(0px,calc(var(--wallet-radius)-0.2rem))] border border-t-0 border-dashed border-current',
+          'pointer-events-none absolute inset-y-2 inset-x-[var(--wallet-stitch-inset)] z-10 rounded-b-(--concentric-radius) border border-t-0 border-dashed border-current',
           'opacity-15 group-data-[material=leather]/wallet:opacity-30 group-data-[material=leather]/wallet:[filter:drop-shadow(0_1px_0_rgb(0_0_0/0.3))]',
         )}
       />
