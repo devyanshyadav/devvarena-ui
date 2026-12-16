@@ -286,20 +286,22 @@ const closeIcon = <X aria-hidden="true" />;
 
 function DialogClose({
   children,
-  variant = 'ghost',
-  size = 'icon-xs',
+  variant,
+  size,
   className,
   'aria-label': label,
   ...props
 }: DialogCloseProps) {
   const iconOnly = children == null && props.render == null;
+  const resolvedVariant = variant ?? (iconOnly ? 'ghost' : 'secondary');
+  const resolvedSize = size ?? (iconOnly ? 'icon-xs' : 'md');
   return (
     <SDKDialogClose
       {...props}
-      data-size={size}
-      data-variant={variant}
+      data-size={resolvedSize}
+      data-variant={resolvedVariant}
       aria-label={label ?? (iconOnly ? 'Close dialog' : undefined)}
-      className={partClass(buttonVariants({ variant, size }), className)}
+      className={partClass(buttonVariants({ variant: resolvedVariant, size: resolvedSize }), className)}
     >
       {iconOnly ? closeIcon : children}
     </SDKDialogClose>

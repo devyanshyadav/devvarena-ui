@@ -120,19 +120,22 @@ type AutocompleteTriggerProps = ComponentProps<typeof SDKAutocompleteTrigger> &
 
 function AutocompleteTrigger({
   children,
-  variant = 'ghost',
-  size = 'icon-xs',
+  variant,
+  size,
   className,
-  'aria-label': label = 'Toggle suggestions',
+  'aria-label': label,
   ...props
 }: AutocompleteTriggerProps) {
+  const iconOnly = children == null && props.render == null;
+  const resolvedVariant = variant ?? (iconOnly ? 'ghost' : 'secondary');
+  const resolvedSize = size ?? (iconOnly ? 'icon-xs' : 'xs');
   return (
     <SDKAutocompleteTrigger
       {...props}
-      aria-label={label}
-      data-size={size}
-      data-variant={variant}
-      className={partClass(buttonVariants({ variant, size }), className)}
+      aria-label={label ?? (iconOnly ? 'Toggle suggestions' : undefined)}
+      data-size={resolvedSize}
+      data-variant={resolvedVariant}
+      className={partClass(buttonVariants({ variant: resolvedVariant, size: resolvedSize }), className)}
     >
       {children ?? toggleIcon}
     </SDKAutocompleteTrigger>
@@ -144,19 +147,22 @@ type AutocompleteClearProps = ComponentProps<typeof SDKAutocompleteClear> &
 
 function AutocompleteClear({
   children,
-  variant = 'ghost',
-  size = 'icon-xs',
+  variant,
+  size,
   className,
-  'aria-label': label = 'Clear text',
+  'aria-label': label,
   ...props
 }: AutocompleteClearProps) {
+  const iconOnly = children == null && props.render == null;
+  const resolvedVariant = variant ?? (iconOnly ? 'ghost' : 'secondary');
+  const resolvedSize = size ?? (iconOnly ? 'icon-xs' : 'xs');
   return (
     <SDKAutocompleteClear
       {...props}
-      aria-label={label}
-      data-size={size}
-      data-variant={variant}
-      className={partClass(buttonVariants({ variant, size }), className)}
+      aria-label={label ?? (iconOnly ? 'Clear text' : undefined)}
+      data-size={resolvedSize}
+      data-variant={resolvedVariant}
+      className={partClass(buttonVariants({ variant: resolvedVariant, size: resolvedSize }), className)}
     >
       {children ?? clearIcon}
     </SDKAutocompleteClear>

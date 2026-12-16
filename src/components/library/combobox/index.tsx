@@ -209,18 +209,21 @@ type ComboboxTriggerProps = ComponentProps<typeof SDKComboboxTrigger> &
   Pick<ButtonProps, 'size' | 'variant'>;
 
 function ComboboxTrigger({
-  size = 'icon-sm',
-  variant = 'ghost',
+  size,
+  variant,
   className,
   children,
   ...props
 }: ComboboxTriggerProps) {
+  const iconOnly = children == null && props.render == null;
+  const resolvedSize = size ?? (iconOnly ? 'icon-sm' : 'sm');
+  const resolvedVariant = variant ?? (iconOnly ? 'ghost' : 'secondary');
   return (
     <SDKComboboxTrigger
       {...props}
-      data-size={size}
-      data-variant={variant}
-      className={partClass(buttonVariants({ size, variant }), className)}
+      data-size={resolvedSize}
+      data-variant={resolvedVariant}
+      className={partClass(buttonVariants({ size: resolvedSize, variant: resolvedVariant }), className)}
     >
       {children ?? chevron}
     </SDKComboboxTrigger>
@@ -231,18 +234,21 @@ type ComboboxClearProps = ComponentProps<typeof SDKComboboxClear> &
   Pick<ButtonProps, 'size' | 'variant'>;
 
 function ComboboxClear({
-  size = 'icon-sm',
-  variant = 'ghost',
+  size,
+  variant,
   className,
   children,
   ...props
 }: ComboboxClearProps) {
+  const iconOnly = children == null && props.render == null;
+  const resolvedSize = size ?? (iconOnly ? 'icon-sm' : 'sm');
+  const resolvedVariant = variant ?? (iconOnly ? 'ghost' : 'secondary');
   return (
     <SDKComboboxClear
       {...props}
-      data-size={size}
-      data-variant={variant}
-      className={partClass(buttonVariants({ size, variant }), className)}
+      data-size={resolvedSize}
+      data-variant={resolvedVariant}
+      className={partClass(buttonVariants({ size: resolvedSize, variant: resolvedVariant }), className)}
     >
       {children ?? close}
     </SDKComboboxClear>

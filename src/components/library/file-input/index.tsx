@@ -94,21 +94,24 @@ type FileInputItemRemoveProps = ComponentProps<typeof SDKFileInputItemRemove> & 
 };
 
 function FileInputItemRemove({
-  variant = 'ghost',
-  size = 'icon-xs',
+  variant,
+  size,
   children,
   className,
-  'aria-label': label = 'Remove file',
+  'aria-label': label,
   ...props
 }: FileInputItemRemoveProps) {
+  const iconOnly = children == null && props.render == null;
+  const resolvedVariant = variant ?? (iconOnly ? 'ghost' : 'secondary');
+  const resolvedSize = size ?? (iconOnly ? 'icon-xs' : 'xs');
   return (
     <SDKFileInputItemRemove
       {...props}
-      aria-label={label}
-      data-variant={variant}
-      data-size={size}
+      aria-label={label ?? (iconOnly ? 'Remove file' : undefined)}
+      data-variant={resolvedVariant}
+      data-size={resolvedSize}
       className={partClass(
-        buttonVariants({ variant, size }),
+        buttonVariants({ variant: resolvedVariant, size: resolvedSize }),
         'ms-auto shrink-0 text-muted-foreground hover:text-foreground',
         className,
       )}

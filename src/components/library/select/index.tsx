@@ -583,20 +583,23 @@ type SelectClearProps = ComponentProps<typeof SDKSelectClear> & {
 const clearIcon = <X aria-hidden="true" />;
 
 function SelectClear({
-  variant = 'ghost',
-  size = 'icon-xs',
+  variant,
+  size,
   children,
-  'aria-label': label = children == null ? 'Clear selection' : undefined,
+  'aria-label': label,
   className,
   ...props
 }: SelectClearProps) {
+  const iconOnly = children == null && props.render == null;
+  const resolvedVariant = variant ?? (iconOnly ? 'ghost' : 'secondary');
+  const resolvedSize = size ?? (iconOnly ? 'icon-xs' : 'xs');
   return (
     <SDKSelectClear
       {...props}
-      aria-label={label}
-      data-size={size}
-      data-variant={variant}
-      className={partClass(buttonVariants({ variant, size: size }), className)}
+      aria-label={label ?? (iconOnly ? 'Clear selection' : undefined)}
+      data-size={resolvedSize}
+      data-variant={resolvedVariant}
+      className={partClass(buttonVariants({ variant: resolvedVariant, size: resolvedSize }), className)}
     >
       {children ?? clearIcon}
     </SDKSelectClear>

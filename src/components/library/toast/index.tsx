@@ -274,20 +274,26 @@ function ToastAction({
 }
 
 function ToastClose({
-  variant = 'ghost',
-  size = 'icon-xs',
+  variant,
+  size,
   className,
   children,
   'aria-label': label,
   ...props
 }: ComponentProps<typeof SDKToastClose> & ButtonAppearance) {
+  const iconOnly = children == null && !props.render;
+  const resolvedVariant = variant ?? (iconOnly ? 'ghost' : 'secondary');
+  const resolvedSize = size ?? (iconOnly ? 'icon-xs' : 'xs');
   return (
     <SDKToastClose
       {...props}
-      aria-label={label ?? (children == null && !props.render ? 'Dismiss notification' : undefined)}
-      data-size={size}
-      data-variant={variant}
-      className={partClass(buttonVariants({ variant, size }), className)}
+      aria-label={label ?? (iconOnly ? 'Dismiss notification' : undefined)}
+      data-size={resolvedSize}
+      data-variant={resolvedVariant}
+      className={partClass(
+        buttonVariants({ variant: resolvedVariant, size: resolvedSize }),
+        className,
+      )}
     >
       {children ?? (props.render ? undefined : closeIcon)}
     </SDKToastClose>

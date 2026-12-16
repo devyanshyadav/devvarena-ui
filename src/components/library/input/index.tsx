@@ -117,16 +117,25 @@ type InputClearProps = ComponentProps<typeof SDKInputClear> & {
 
 function InputClear({
   children,
-  variant = 'ghost',
-  size = 'icon-sm',
+  variant,
+  size,
   className,
+  'aria-label': label,
   ...props
 }: InputClearProps) {
+  const iconOnly = children == null && props.render == null;
+  const resolvedVariant = variant ?? (iconOnly ? 'ghost' : 'secondary');
+  const resolvedSize = size ?? (iconOnly ? 'icon-sm' : 'sm');
   return (
     <SDKInputClear
-      aria-label="Clear input"
+      aria-label={label ?? (iconOnly ? 'Clear input' : undefined)}
       {...props}
-      className={partClass(buttonVariants({ variant, size }), className)}
+      data-size={resolvedSize}
+      data-variant={resolvedVariant}
+      className={partClass(
+        buttonVariants({ variant: resolvedVariant, size: resolvedSize }),
+        className,
+      )}
     >
       {children ?? <X aria-hidden="true" />}
     </SDKInputClear>

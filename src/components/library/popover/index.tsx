@@ -139,22 +139,24 @@ const closeIcon = <X aria-hidden="true" />;
 
 function PopoverClose({
   children,
-  variant = 'ghost',
-  size = 'icon-xs',
+  variant,
+  size,
   className,
-  'aria-label': label = children == null ? 'Close popover' : undefined,
+  'aria-label': label,
   ...props
 }: PopoverCloseProps) {
   const isCornerClose = children == null && props.render === undefined;
+  const resolvedVariant = variant ?? (isCornerClose ? 'ghost' : 'secondary');
+  const resolvedSize = size ?? (isCornerClose ? 'icon-xs' : 'md');
   return (
     <SDKPopoverClose
       {...props}
-      aria-label={label}
-      data-size={size}
-      data-variant={variant}
+      aria-label={label ?? (isCornerClose ? 'Close popover' : undefined)}
+      data-size={resolvedSize}
+      data-variant={resolvedVariant}
       className={partClass(
         cn(
-          buttonVariants({ variant, size: size }),
+          buttonVariants({ variant: resolvedVariant, size: resolvedSize }),
           isCornerClose &&
             'absolute end-2.5 top-2.5 z-10 text-muted-foreground hover:text-foreground',
         ),

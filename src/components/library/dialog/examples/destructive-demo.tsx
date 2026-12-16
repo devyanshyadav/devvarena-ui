@@ -70,11 +70,7 @@ function DialogDestructiveDemo() {
         </DialogBody>
 
         <DialogFooter>
-          <DialogClose>
-            <Button type="button" variant="ghost">
-              Keep cluster
-            </Button>
-          </DialogClose>
+          <DialogClose variant="ghost">Keep cluster</DialogClose>
           <Button
             type="button"
             variant="destructive"

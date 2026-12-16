@@ -248,19 +248,22 @@ function AlertClose({
   className,
   children,
   onClick,
-  variant = 'ghost',
-  size = 'icon-xs',
-  'aria-label': label = 'Dismiss notice',
+  variant,
+  size,
+  'aria-label': label,
   ...props
 }: ButtonProps) {
   const { close } = useNotice();
+  const iconOnly = children == null && props.render == null;
+  const resolvedVariant = variant ?? (iconOnly ? 'ghost' : 'secondary');
+  const resolvedSize = size ?? (iconOnly ? 'icon-xs' : 'xs');
   return (
     <Button
       {...props}
       type="button"
-      variant={variant}
-      size={size}
-      aria-label={label}
+      variant={resolvedVariant}
+      size={resolvedSize}
+      aria-label={label ?? (iconOnly ? 'Dismiss notice' : undefined)}
       data-slot="alert-close"
       onClick={(event, details) => {
         const result = onClick?.(event, details);
@@ -268,7 +271,7 @@ function AlertClose({
         return result;
       }}
       className={cn(
-        'absolute end-2.5 top-2.5 z-10 text-muted-foreground hover:text-foreground',
+        iconOnly && 'absolute end-2.5 top-2.5 z-10 text-muted-foreground hover:text-foreground',
         className,
       )}
     >
