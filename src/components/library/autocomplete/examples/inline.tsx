@@ -7,6 +7,8 @@ import {
   AutocompleteContent,
   AutocompleteInput,
   AutocompleteInputGroup,
+  AutocompleteItem,
+  AutocompleteItemText,
   AutocompleteList,
 } from '@/components/library/autocomplete';
 import { Label } from '@/components/library/label';
@@ -27,7 +29,7 @@ function AutocompleteInlineDemo() {
   const labelId = useId();
   return (
     <div className="w-full max-w-sm">
-      <Autocomplete items={cities} filter="startsWith" autoHighlight inlineComplete>
+      <Autocomplete filter="startsWith" autoHighlight inlineComplete>
         <div className="relative grid w-full min-w-0 gap-2">
           <Label htmlFor={labelId} variant="wave">
             Destination
@@ -37,7 +39,13 @@ function AutocompleteInlineDemo() {
           </AutocompleteInputGroup>
         </div>
         <AutocompleteContent>
-          <AutocompleteList />
+          <AutocompleteList>
+            {cities.map((city) => (
+              <AutocompleteItem key={city} value={city}>
+                <AutocompleteItemText />
+              </AutocompleteItem>
+            ))}
+          </AutocompleteList>
         </AutocompleteContent>
       </Autocomplete>
     </div>

@@ -7,6 +7,8 @@ import {
   AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteItemText,
   AutocompleteList,
 } from '@/components/library/autocomplete';
 import { Label } from '@/components/library/label';
@@ -31,8 +33,8 @@ function AutocompleteDemo() {
   const labelId = useId();
   return (
     <div className="w-full max-w-sm">
-      <Autocomplete items={fruits}>
-        <div className=" grid w-full min-w-0 gap-2">
+      <Autocomplete>
+        <div className="grid w-full min-w-0 gap-2">
           <Label variant="wave" htmlFor={labelId}>
             Favorite fruit
           </Label>
@@ -40,7 +42,13 @@ function AutocompleteDemo() {
         </div>
         <AutocompleteContent>
           <AutocompleteEmpty>No matches. You can still keep what you typed.</AutocompleteEmpty>
-          <AutocompleteList />
+          <AutocompleteList>
+            {fruits.map((fruit) => (
+              <AutocompleteItem key={fruit} value={fruit}>
+                <AutocompleteItemText />
+              </AutocompleteItem>
+            ))}
+          </AutocompleteList>
         </AutocompleteContent>
       </Autocomplete>
     </div>

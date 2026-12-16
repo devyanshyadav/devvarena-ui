@@ -7,6 +7,8 @@ import {
   AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteItemText,
   AutocompleteList,
   AutocompleteStatus,
 } from '@/components/library/autocomplete';
@@ -27,7 +29,7 @@ function AutocompleteStatesDemo() {
           <AutocompleteInput id={`${labelId}-1`} />
         </div>
       </Autocomplete>
-      <Autocomplete items={rooms} openOnFocus autoHighlight>
+      <Autocomplete openOnFocus autoHighlight>
         <div className="grid w-full gap-2">
           <Label htmlFor={`${labelId}-2`}>Available rooms</Label>
           <AutocompleteInput id={`${labelId}-2`} placeholder="Search rooms…" />
@@ -35,7 +37,13 @@ function AutocompleteStatesDemo() {
         <AutocompleteContent>
           <AutocompleteStatus />
           <AutocompleteEmpty>No matching rooms.</AutocompleteEmpty>
-          <AutocompleteList />
+          <AutocompleteList>
+            {rooms.map((room) => (
+              <AutocompleteItem key={room.value} value={room.value} disabled={room.disabled}>
+                <AutocompleteItemText />
+              </AutocompleteItem>
+            ))}
+          </AutocompleteList>
         </AutocompleteContent>
       </Autocomplete>
     </div>
