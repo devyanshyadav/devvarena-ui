@@ -45,7 +45,6 @@ export async function ComponentSetup({ name }: { name: string }) {
                     <Separator decorative={false} className="component-install-divider" />
                   ) : null}
                   <ServerCodeBlock
-                    engine="oniguruma"
                     lang={codeLang(file.path)}
                     codeblock={{ title: file.target ?? file.path }}
                     code={file.content}

@@ -1,6 +1,9 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { BrandLogo } from '@/components/docs/brand-logo';
-import { HeaderSearchTrigger } from '@/components/docs/header-search-trigger';
+import {
+  HeaderSearchTrigger,
+  HeaderSearchTriggerCompact,
+} from '@/components/docs/header-search-trigger';
 
 export const githubUrl = 'https://github.com/devyanshyadav/devvarena-ui';
 
@@ -8,10 +11,10 @@ export function baseOptions(): BaseLayoutProps {
   return {
     nav: { title: <BrandLogo /> },
     githubUrl,
-    searchToggle: {
-      components: {
-        sm: <HeaderSearchTrigger compact />,
-        lg: <HeaderSearchTrigger />,
+    slots: {
+      searchTrigger: {
+        sm: HeaderSearchTriggerCompact,
+        full: HeaderSearchTrigger,
       },
     },
     links: [

@@ -42,7 +42,6 @@ export default async function SourcePage({ params }: PageProps<'/source/[name]'>
       </p>
       {item.files.map((file) => (
         <ServerCodeBlock
-          engine="oniguruma"
           key={file.path}
           lang="tsx"
           codeblock={{ title: file.path }}

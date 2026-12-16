@@ -57,4 +57,8 @@ function HeaderSearchTrigger({ compact = false, className }: HeaderSearchTrigger
   );
 }
 
-export { HeaderSearchTrigger, type HeaderSearchTriggerProps };
+function HeaderSearchTriggerCompact({ className }: { className?: string }) {
+  return <HeaderSearchTrigger compact className={className} />;
+}
+
+export { HeaderSearchTrigger, HeaderSearchTriggerCompact, type HeaderSearchTriggerProps };

@@ -19,7 +19,7 @@ export function ComponentInstall({ name }: { name: string }) {
     <Tabs items={Object.keys(commands)} groupId="component-install" persist>
       {Object.entries(commands).map(([manager, command]) => (
         <Tab key={manager} value={manager}>
-          <ServerCodeBlock engine="oniguruma" lang="bash" code={command} />
+          <ServerCodeBlock lang="bash" code={command} />
         </Tab>
       ))}
     </Tabs>

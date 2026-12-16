@@ -11,7 +11,6 @@ const docs = defineDocs({
     async: true,
     mdxOptions: applyMdxPreset({
       rehypeCodeOptions: {
-        engine: 'oniguruma',
         themes: { light: 'github-light', dark: 'github-dark' },
       },
     }),

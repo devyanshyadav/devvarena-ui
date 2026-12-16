@@ -5,5 +5,5 @@ import { readExampleSource } from '@/lib/docs/example-source.mjs';
 
 export async function ExampleSource({ file, region }: { file: string; region?: string }) {
   const code = await readExampleSource({ file, region });
-  return <ServerCodeBlock engine="oniguruma" lang="tsx" code={code} />;
+  return <ServerCodeBlock lang="tsx" code={code} />;
 }
