@@ -114,7 +114,12 @@ function CopyAgentGuidance({ markdown, agentPrompt }: { markdown: string; agentP
               }
             />
             <Clipboard value={markdown} className="block w-full">
-              <ClipboardTrigger render={<DropdownMenuItem />} variant="ghost">
+              <ClipboardTrigger
+                render={<DropdownMenuItem />}
+                variant="ghost"
+                size="sm"
+                className="h-8 w-full justify-start px-2.5 text-xs font-normal"
+              >
                 <Image
                   width={16}
                   height={16}
@@ -127,7 +132,12 @@ function CopyAgentGuidance({ markdown, agentPrompt }: { markdown: string; agentP
               </ClipboardTrigger>
             </Clipboard>
             <Clipboard value={markdown} className="block w-full">
-              <ClipboardTrigger render={<DropdownMenuItem />} variant="ghost">
+              <ClipboardTrigger
+                render={<DropdownMenuItem />}
+                variant="ghost"
+                size="sm"
+                className="h-8 w-full justify-start px-2.5 text-xs font-normal"
+              >
                 <Image
                   width={16}
                   height={16}

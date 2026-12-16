@@ -1,7 +1,8 @@
 import { readFile, stat } from 'node:fs/promises';
 import { builtinModules } from 'node:module';
 import path from 'node:path';
-import ts from 'typescript';
+import { parse } from '@babel/parser';
+import { VISITOR_KEYS } from '@babel/types';
 import { coerceRegistryPath, isAssumedConsumerSrcPath } from './registry-paths.mjs';
 
 export function buildRegistryCatalog(registry) {
@@ -51,28 +52,43 @@ async function resolveImport(base) {
   }
 }
 
-export function collectImportSpecifiers(sourceText) {
-  const source = ts.createSourceFile('file.tsx', sourceText, ts.ScriptTarget.Latest, true);
+export function collectImportSpecifiers(sourceText, filePath = 'file.tsx') {
+  const source = parse(sourceText, {
+    sourceType: 'unambiguous',
+    sourceFilename: filePath,
+    plugins: /\.[jt]sx$/.test(filePath) ? ['typescript', 'jsx'] : ['typescript'],
+    createImportExpressions: true,
+    attachComment: false,
+  });
   const imports = [];
+
   function visit(node) {
-    if (
-      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-      node.moduleSpecifier &&
-      ts.isStringLiteral(node.moduleSpecifier)
-    ) {
-      imports.push(node.moduleSpecifier.text);
+    if (!node) return;
+
+    let specifier;
+    switch (node.type) {
+      case 'ImportDeclaration':
+      case 'ExportNamedDeclaration':
+      case 'ExportAllDeclaration':
+      case 'ImportExpression':
+        specifier = node.source;
+        break;
+      case 'CallExpression':
+        if (node.callee.type === 'Identifier' && node.callee.name === 'require') {
+          specifier = node.arguments[0];
+        }
+        break;
     }
-    if (
-      ts.isCallExpression(node) &&
-      (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
-        node.expression.getText(source) === 'require') &&
-      node.arguments[0] &&
-      ts.isStringLiteral(node.arguments[0])
-    ) {
-      imports.push(node.arguments[0].text);
+
+    if (specifier?.type === 'StringLiteral') imports.push(specifier.value);
+
+    for (const key of VISITOR_KEYS[node.type] ?? []) {
+      const child = node[key];
+      if (Array.isArray(child)) child.forEach(visit);
+      else visit(child);
     }
-    ts.forEachChild(node, visit);
   }
+
   visit(source);
   return imports;
 }
@@ -120,11 +136,11 @@ async function scanItemImports(root, item, { registry, packageJson, validate }) 
   const errors = [];
   const workspacePackages = validate
     ? new Set(
-        Object.keys({
-          ...(packageJson.dependencies ?? {}),
-          ...(packageJson.devDependencies ?? {}),
-        }),
-      )
+      Object.keys({
+        ...(packageJson.dependencies ?? {}),
+        ...(packageJson.devDependencies ?? {}),
+      }),
+    )
     : null;
 
   const importsByFile = await Promise.all(
@@ -134,13 +150,15 @@ async function scanItemImports(root, item, { registry, packageJson, validate }) 
         const absolute = path.resolve(root, filePath);
         const source = await readFile(absolute, 'utf8').catch(() => null);
         const imports = await Promise.all(
-          (source === null ? [] : collectImportSpecifiers(source)).map(async (specifier) => {
-            if (!isSrcAliasImport(specifier)) return { specifier, resolved: null };
-            const base = specifier.startsWith('@/')
-              ? path.join(root, 'src', specifier.slice(2))
-              : path.resolve(path.dirname(absolute), specifier);
-            return { specifier, resolved: await resolveImport(base) };
-          }),
+          (source === null ? [] : collectImportSpecifiers(source, filePath)).map(
+            async (specifier) => {
+              if (!isSrcAliasImport(specifier)) return { specifier, resolved: null };
+              const base = specifier.startsWith('@/')
+                ? path.join(root, 'src', specifier.slice(2))
+                : path.resolve(path.dirname(absolute), specifier);
+              return { specifier, resolved: await resolveImport(base) };
+            },
+          ),
         );
         return { filePath, imports };
       }),

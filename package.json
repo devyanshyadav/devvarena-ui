@@ -49,6 +49,8 @@
     "format": "biome format . --write"
   },
   "dependencies": {
+    "@babel/parser": "7.29.11",
+    "@babel/types": "7.29.11",
     "@base-ui/react": "^1.9.0",
     "@next/third-parties": "^16.5.2",
     "@shikijs/magic-move": "4.6.1",
