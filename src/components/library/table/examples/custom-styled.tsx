@@ -1,12 +1,13 @@
 'use client';
 
 import { ArrowDown, ArrowUp, Check, RotateCcw, Search } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { Badge } from '@/components/library/badge';
 import { Button } from '@/components/library/button';
 import { Checkbox } from '@/components/library/checkbox';
 import { IconTile } from '@/components/library/icon-tile';
 import { Input } from '@/components/library/input';
+import { Label } from '@/components/library/label';
 import {
   createPopoverController,
   Popover,
@@ -169,6 +170,7 @@ function ColumnMenuContent({
   onSortChange,
   onClearColumn,
 }: ColumnMenuContentProps) {
+  const filterGroupId = useId();
   const hasActiveState = Boolean(search || selectedFilters.length > 0 || sortDir);
   const visibleOptions = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -220,22 +222,31 @@ function ColumnMenuContent({
           <div className="flex max-h-40 flex-col gap-0.5 overflow-y-auto p-1">
             <span className="px-2 py-1 text-xs font-medium text-muted-foreground">Filter</span>
             {visibleOptions.length > 0 ? (
-              visibleOptions.map((option) => (
-                <label
-                  key={option}
-                  className={cn(
-                    concentricRadius,
-                    'flex cursor-pointer items-center gap-2 px-2 py-1.5 text-xs transition-colors hover:bg-accent hover:text-accent-foreground',
-                  )}
-                >
-                  <Checkbox
-                    size="xs"
-                    checked={selectedFilters.includes(option)}
-                    onCheckedChange={() => onToggleFilter(option)}
-                  />
-                  <span className="truncate">{option}</span>
-                </label>
-              ))
+              visibleOptions.map((option) => {
+                const optionId = `${filterGroupId}-${option}`;
+                return (
+                  <div
+                    key={option}
+                    className={cn(
+                      concentricRadius,
+                      'flex items-center gap-2 px-2 py-1.5 text-xs transition-colors hover:bg-accent hover:text-accent-foreground',
+                    )}
+                  >
+                    <Checkbox
+                      id={optionId}
+                      size="xs"
+                      checked={selectedFilters.includes(option)}
+                      onCheckedChange={() => onToggleFilter(option)}
+                    />
+                    <Label
+                      htmlFor={optionId}
+                      className="min-w-0 flex-1 cursor-pointer truncate text-xs font-normal"
+                    >
+                      {option}
+                    </Label>
+                  </div>
+                );
+              })
             ) : (
               <span className="px-2 py-1.5 text-xs text-muted-foreground">No matches</span>
             )}

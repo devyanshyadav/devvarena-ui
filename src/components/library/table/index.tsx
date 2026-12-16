@@ -269,6 +269,7 @@ function Table({
           concentricRadius,
         )}
       >
+        {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: Table delegates grid keyboard navigation and bordered divider resizing. */}
         <table
           {...props}
           data-slot="table"
@@ -522,10 +523,13 @@ function TableHead({
     >
       {children}
       {resizable && (
+        // biome-ignore lint/a11y/useSemanticElements: Interactive ARIA splitter requires a focusable div rather than <hr>.
         <div
           role="separator"
           tabIndex={0}
           aria-orientation="vertical"
+          aria-valuemin={minWidth}
+          aria-valuenow={defaultWidth ?? minWidth}
           aria-label="Resize column"
           data-slot="table-resize-handle"
           onPointerDown={handlePointerDown}
