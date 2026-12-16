@@ -16,7 +16,7 @@ const variants: { value: ToastVariant; label: string }[] = [
 function ToastVariantsDemo() {
   const [variant, setVariant] = useState<ToastVariant>('accent');
   const [progress, setProgress] = useState(true);
-  const [compact, setCompact] = useState(false);
+  const [compact, setCompact] = useState(true);
   const [queue] = useState(() => createToaster());
 
   return (

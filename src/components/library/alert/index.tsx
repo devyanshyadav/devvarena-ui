@@ -57,7 +57,7 @@ const alertVariants = cva(
           'bg-[linear-gradient(110deg,color-mix(in_oklab,var(--notice-fill)_12%,var(--card)),var(--card)_55%)] rtl:bg-[linear-gradient(250deg,color-mix(in_oklab,var(--notice-fill)_12%,var(--card)),var(--card)_55%)]',
       },
     },
-    defaultVariants: { variant: 'outline' },
+    defaultVariants: { variant: 'accent' },
   },
 );
 
@@ -86,8 +86,8 @@ type AlertProps = Omit<ComponentProps<'div'>, 'hidden'> &
 /** Inline feedback, not a toast manager. CSS owns motion; the optional timer owns visibility. */
 function Alert({
   tone = 'neutral',
-  variant = 'outline',
-  compact = false,
+  variant = 'accent',
+  compact = true,
   open,
   defaultOpen = true,
   onOpenChange,

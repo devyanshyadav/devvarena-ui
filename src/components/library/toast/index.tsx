@@ -112,7 +112,7 @@ const toastProgressKeyframes =
 
 const ToastAppearanceContext = createContext<{ variant: ToastVariant; compact: boolean }>({
   variant: 'accent',
-  compact: false,
+  compact: true,
 });
 
 type ToastRegionProps = SDKToastRegionProps & {
@@ -124,7 +124,7 @@ type ToastRegionProps = SDKToastRegionProps & {
 
 function ToastRegion({
   variant = 'accent',
-  compact = false,
+  compact = true,
   progress = true,
   className,
   children,

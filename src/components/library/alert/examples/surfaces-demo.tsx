@@ -36,7 +36,7 @@ const variants = [
 
 function AlertSurfacesDemo() {
   const [tone, setTone] = useState<Tone>('success');
-  const [compact, setCompact] = useState(false);
+  const [compact, setCompact] = useState(true);
 
   return (
     <div className="flex w-full max-w-4xl flex-col gap-4">
