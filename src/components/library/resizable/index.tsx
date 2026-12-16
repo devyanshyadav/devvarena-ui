@@ -5,7 +5,6 @@ import {
   ResizableHandle as SDKResizableHandle,
   ResizablePanel as SDKResizablePanel,
 } from '@ui-sdk/react/resizable';
-import { GripVertical } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { Separator } from '@/components/library/separator';
 import { focusRing, partClass } from '@/lib/devvarena-ui';
@@ -19,9 +18,9 @@ type ResizableHandleProps = ComponentProps<typeof SDKResizableHandle> & {
 const handleGrip = (
   <span
     aria-hidden="true"
-    className="pointer-events-none absolute start-1/2 top-1/2 grid -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 h-5 w-3 place-items-center rounded-sm border border-border bg-background text-muted-foreground group-data-[orientation=vertical]/resize-handle:rotate-90 group-data-dragging/resize-handle:border-ring group-data-hovering/resize-handle:text-foreground"
+    className="pointer-events-none absolute start-1/2 top-1/2 flex h-7 w-2 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card shadow-xs transition-[border-color,background-color,box-shadow,transform] duration-150 rtl:translate-x-1/2 group-data-[orientation=vertical]/resize-handle:rotate-90 group-data-hovering/resize-handle:border-primary group-data-hovering/resize-handle:ring-2 group-data-hovering/resize-handle:ring-primary/30 group-data-dragging/resize-handle:scale-y-110 group-data-dragging/resize-handle:border-primary group-data-dragging/resize-handle:ring-2 group-data-dragging/resize-handle:ring-primary/30 group-focus-visible/resize-handle:border-primary group-focus-visible/resize-handle:ring-2 group-focus-visible/resize-handle:ring-primary/30 motion-reduce:transition-none"
   >
-    <GripVertical className="size-3" />
+    <span className="h-3 w-0.5 rounded-full bg-muted-foreground/50 transition-colors duration-150 group-data-hovering/resize-handle:bg-primary group-data-dragging/resize-handle:bg-primary group-focus-visible/resize-handle:bg-primary motion-reduce:transition-none" />
   </span>
 );
 
@@ -57,14 +56,15 @@ function ResizableHandle({
       {...props}
       className={partClass(
         focusRing,
-        'group/resize-handle relative z-10 w-px shrink-0 self-stretch data-[orientation=vertical]:h-px data-[orientation=vertical]:w-auto data-hovering:[--separator-color:color-mix(in_oklab,var(--ring)_70%,transparent)] data-dragging:[--separator-color:var(--ring)]',
-        'transition-colors duration-200 motion-reduce:transition-none',
+        'group/resize-handle relative z-10 w-px shrink-0 self-stretch [--separator-color:color-mix(in_oklab,var(--border)_50%,transparent)] data-[orientation=vertical]:h-px data-[orientation=vertical]:w-auto data-hovering:[--separator-color:var(--primary)] data-dragging:[--separator-color:var(--primary)] focus-visible:[--separator-color:var(--primary)] data-hovering:shadow-[0_0_0_2px_color-mix(in_oklab,var(--primary)_50%,transparent)] data-dragging:shadow-[0_0_0_2px_color-mix(in_oklab,var(--primary)_50%,transparent)] focus-visible:shadow-[0_0_0_2px_color-mix(in_oklab,var(--primary)_50%,transparent)]',
+        'transition-[color,box-shadow] duration-150 motion-reduce:transition-none',
         className,
       )}
     >
       {(state) => (
         <>
           <Separator
+            variant='solid'
             orientation={state.orientation === 'horizontal' ? 'vertical' : 'horizontal'}
             className="absolute inset-0"
           />

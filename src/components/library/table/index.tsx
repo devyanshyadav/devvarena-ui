@@ -37,7 +37,14 @@ const tableVariants = cva('w-full caption-bottom border-collapse text-start', {
       true: '[&_tbody_tr:nth-child(even)]:bg-muted/30',
     },
     bordered: {
-      true: '[&_:is(th,td):not(:last-child)]:border-e [&_:is(th,td):not(:last-child)]:border-border [&_:is(th,td)[data-resize-active]]:border-e-primary',
+      true: [
+        '[&_:is(th,td):not(:last-child)]:border-e [&_:is(th,td):not(:last-child)]:border-border',
+        '[&_:is(th,td)[data-resize-active]]:border-e-primary',
+        '[&_:is(th,td)[data-resize-active]]:[box-shadow:inset_-2px_0_0_color-mix(in_oklab,var(--primary)_30%,transparent)]',
+        '[&_:is(th,td)[data-resize-active]+:is(th,td)]:[box-shadow:inset_2px_0_0_color-mix(in_oklab,var(--primary)_30%,transparent)]',
+        'rtl:[&_:is(th,td)[data-resize-active]]:[box-shadow:inset_2px_0_0_color-mix(in_oklab,var(--primary)_30%,transparent)]',
+        'rtl:[&_:is(th,td)[data-resize-active]+:is(th,td)]:[box-shadow:inset_-2px_0_0_color-mix(in_oklab,var(--primary)_30%,transparent)]',
+      ],
     },
   },
   defaultVariants: { size: 'md', striped: false, bordered: false },
@@ -538,7 +545,7 @@ function TableHead({
         >
           <span
             aria-hidden="true"
-            className="h-[calc(100%-10px)] w-0.5 rounded-full bg-border transition-[height,background-color] duration-150 group-hover/resize:h-full group-hover/resize:bg-primary group-data-dragging/resize:h-full group-data-dragging/resize:bg-primary in-data-bordered:hidden motion-reduce:transition-none"
+            className="h-[calc(100%-10px)] w-0.5 rounded-full bg-border transition-[height,background-color,box-shadow] duration-150 group-hover/resize:ring-2 group-focus-visible/resize:ring-2 group-data-dragging/resize:ring-2 ring-primary/30 group-hover/resize:h-full group-hover/resize:bg-primary group-data-dragging/resize:h-full group-data-dragging/resize:bg-primary in-data-bordered:hidden motion-reduce:transition-none"
           />
         </div>
       )}
