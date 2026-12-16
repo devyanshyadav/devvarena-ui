@@ -6,6 +6,19 @@ description: New components, templates, and changes to the Devvarena UI library.
 import { ChangelogEntry, ChangelogLink, ChangelogTimeline } from '@/components/docs/changelog-timeline';
 
 <ChangelogTimeline>
+<ChangelogEntry dateTime="2026-12-16" date="16 Dec 2026" related={[
+  { title: 'Close & clear button sizing', description: <>Close, clear, and trigger parts (<code>DialogClose</code>, <code>PopoverClose</code>, <code>ToastClose</code>, <code>AlertClose</code>, <code>SelectClear</code>, <code>ComboboxTrigger</code>, <code>ComboboxClear</code>, <code>AutocompleteTrigger</code>, <code>AutocompleteClear</code>, <code>InputClear</code>, and <code>FileInputItemRemove</code>) now default to <code>icon-*</code> only when icon-only, and standard text sizing when labeled.</> },
+  { title: 'Control borders & Autocomplete', description: <>Switched unchecked <ChangelogLink href="/docs/components/checkbox">Checkbox</ChangelogLink>, <ChangelogLink href="/docs/components/radio">Radio</ChangelogLink>, and <ChangelogLink href="/docs/components/switch">Switch</ChangelogLink> borders to neutral <code>border-border</code>, updated <ChangelogLink href="/docs/components/autocomplete">Autocomplete</ChangelogLink> examples to bold matched substrings.</> },
+  { title: 'Registry & docs fixes', description: <>Migrated <code>registry-infer.mjs</code> import scanning to <code>@babel/parser</code> for Turbopack SSR compatibility and aligned agent copy items in the docs header menu.</> },
+]}>
+
+## Surface defaults, Resizable polish, and control refinements
+
+- Updated [Alert](/docs/components/alert) (`variant="accent"`, `compact={true}`) and [Toast](/docs/components/toast) (`compact={true}`) defaults, and refreshed the [Slider](/docs/components/slider) `cell` variant with a `primary` thumb and `primary/15` covered track.
+- Refined [Resizable](/docs/components/resizable) handles with a 50% divider line, `primary/50` active ring, and modern capsule `withHandle` thumb, and added the **Custom Card Layout** example with an adaptive tab rail and collapsible console.
+
+</ChangelogEntry>
+
 <ChangelogEntry dateTime="2026-12-15" date="15 Dec 2026" related={[
   { title: 'Table keyboard navigation', description: <>Move focus across cells with arrow keys, <code>Home</code>, <code>End</code>, and <code>Ctrl/Cmd + Home/End</code>, and press <code>Enter</code> or <code>Space</code> to activate controls or <code>interactive</code> rows.</> },
   { title: 'Custom Header & Inset Body', description: <>Added a <ChangelogLink href="/docs/components/table">Table</ChangelogLink> example pairing a muted header tray and curved inset body with a shared sliding <ChangelogLink href="/docs/components/popover">Popover</ChangelogLink> for per-column search, sort, and filter.</> },
