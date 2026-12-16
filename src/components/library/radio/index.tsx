@@ -82,7 +82,9 @@ function Radio({ className, size: sizeProp, variant = 'bevel', children, ...prop
         !bevel
           ? undefined
           : (state: RadioState) =>
-              state.checked ? buttonSurfaces.primary : `${buttonSurfaces.secondary} border-ring/40`,
+            state.checked
+              ? buttonSurfaces.primary
+              : `${buttonSurfaces.secondary} border-border`,
         className,
       )}
     >

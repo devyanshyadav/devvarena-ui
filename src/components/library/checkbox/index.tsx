@@ -33,7 +33,7 @@ import {
 import { cn } from '@/lib/utils';
 
 function checkboxSurface(checked: boolean) {
-  return checked ? buttonSurfaces.primary : cn(buttonSurfaces.secondary, 'border-ring/40');
+  return checked ? buttonSurfaces.primary : cn(buttonSurfaces.secondary, 'border-border');
 }
 
 function CheckboxMark({ mixed }: { mixed?: boolean }) {
