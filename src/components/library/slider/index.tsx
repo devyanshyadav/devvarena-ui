@@ -77,13 +77,13 @@ const pillIndicator =
   'rounded-s-[inherit] rounded-e-none bg-primary data-[orientation=vertical]:rounded-b-[inherit] data-[orientation=vertical]:rounded-t-none';
 
 const cellIndicator =
-  'rounded-[inherit] bg-foreground/10 transition-colors duration-150 ease-out group-hover/control:bg-foreground/15 data-dragging:bg-foreground/20 group-data-disabled/control:bg-foreground/10 motion-reduce:transition-none';
+  'rounded-[inherit] bg-primary/15 transition-colors duration-150 ease-out group-hover/control:bg-primary/20 data-dragging:bg-primary/25 group-data-disabled/control:bg-primary/10 motion-reduce:transition-none';
 
 const pillThumb =
   'not-data-[orientation=vertical]:h-[calc(100%+0.5rem)] data-[orientation=vertical]:w-[calc(100%+0.25rem)] aspect-square rounded-lg border-2 border-primary bg-background shadow-sm transition-shadow duration-150 has-focus:ring-5 has-focus:ring-primary/30 outline-none motion-reduce:transition-none';
 
 const cellThumb =
-  'flex h-full w-1 items-center justify-center outline-none before:absolute before:inset-y-0 before:-inset-x-3 data-[orientation=vertical]:before:inset-x-0 data-[orientation=vertical]:before:-inset-y-3 after:w-0.5 after:origin-center after:rounded-full after:bg-foreground/35 after:transition-[background-color,scale] after:duration-150 after:ease-[cubic-bezier(0.22,1,0.36,1)] data-[orientation=vertical]:h-1 data-[orientation=vertical]:w-full data-[orientation=vertical]:after:h-0.5 data-[orientation=vertical]:after:w-5 motion-safe:hover:not-data-disabled:not-data-readonly:not-data-dragging:after:scale-x-125 group-hover/control:after:bg-foreground/75 group-focus-within/control:after:bg-foreground motion-safe:data-dragging:after:scale-x-150 motion-safe:data-dragging:after:scale-y-110 data-dragging:after:bg-foreground group-data-disabled/control:after:bg-foreground/35 motion-reduce:after:transition-none';
+  'flex h-full w-1 items-center justify-center outline-none before:absolute before:inset-y-0 before:-inset-x-3 data-[orientation=vertical]:before:inset-x-0 data-[orientation=vertical]:before:-inset-y-3 after:w-0.5 after:origin-center after:rounded-full after:bg-primary/70 after:transition-[background-color,scale] after:duration-150 after:ease-[cubic-bezier(0.22,1,0.36,1)] data-[orientation=vertical]:h-1 data-[orientation=vertical]:w-full data-[orientation=vertical]:after:h-0.5 data-[orientation=vertical]:after:w-5 motion-safe:hover:not-data-disabled:not-data-readonly:not-data-dragging:after:scale-x-125 group-hover/control:after:bg-primary group-focus-within/control:after:bg-primary motion-safe:data-dragging:after:scale-x-150 motion-safe:data-dragging:after:scale-y-110 data-dragging:after:bg-primary group-data-disabled/control:after:bg-primary/35 motion-reduce:after:transition-none';
 
 function SliderControl({ className, ...props }: ComponentProps<typeof SDKSliderControl>) {
   const { pill, size } = useContext(SliderContext);
