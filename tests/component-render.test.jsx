@@ -1076,19 +1076,6 @@ describe('team access composition contracts', () => {
 describe('field input native and label contracts', () => {
   test('preserves native form attributes without forcing validation or autocomplete', async () => {
     const { Input } = await import('../src/components/library/input');
-    const html = render(
-      <Input
-        label="Work email"
-        name="email"
-        type="email"
-        form="invite-form"
-        autoComplete="email"
-        required
-        defaultValue="alex@example.com"
-        size="sm"
-      />,
-    );
-    // Input no longer exposes htmlSize/description/containerProps; native size attribute is passed directly
     const htmlWithSize = render(
       <Input
         name="email"
@@ -1353,8 +1340,6 @@ describe('timeline composition contracts', () => {
   });
   test('forwards native surface props and keeps arbitrary actions and disclosures usable', async () => {
     const {
-      TimelineSurface,
-      TimelineHeader,
       Timeline,
       TimelineItem,
       TimelineConnector,
