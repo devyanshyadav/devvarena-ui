@@ -136,11 +136,11 @@ async function scanItemImports(root, item, { registry, packageJson, validate }) 
   const errors = [];
   const workspacePackages = validate
     ? new Set(
-      Object.keys({
-        ...(packageJson.dependencies ?? {}),
-        ...(packageJson.devDependencies ?? {}),
-      }),
-    )
+        Object.keys({
+          ...(packageJson.dependencies ?? {}),
+          ...(packageJson.devDependencies ?? {}),
+        }),
+      )
     : null;
 
   const importsByFile = await Promise.all(
