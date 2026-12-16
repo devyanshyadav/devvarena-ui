@@ -371,12 +371,8 @@ function TableCustomStyledDemo() {
           {visibleRows.length > 0 ? (
             visibleRows.map((row) => (
               <TableRow key={row.name} className="border-b-0">
-                <TableCell className="truncate font-mono text-xs font-medium">
-                  {row.name}
-                </TableCell>
-                <TableCell className="truncate text-muted-foreground">
-                  {row.description}
-                </TableCell>
+                <TableCell className="truncate font-mono text-xs font-medium">{row.name}</TableCell>
+                <TableCell className="truncate text-muted-foreground">{row.description}</TableCell>
                 <TableCell className="truncate">
                   <Badge size="xs" status={row.typeStatus} icon={null}>
                     {row.type}
@@ -397,20 +393,25 @@ function TableCustomStyledDemo() {
                 </TableCell>
                 <TableCell className="truncate">
                   <div className="flex items-center gap-2">
-                    <IconTile size="xs" variant="secondary" className="shrink-0 rounded-full text-xs">
+                    <IconTile
+                      size="xs"
+                      variant="secondary"
+                      className="shrink-0 rounded-full text-xs"
+                    >
                       {row.initials}
                     </IconTile>
                     <span className="truncate">{row.author}</span>
                   </div>
                 </TableCell>
-                <TableCell className="truncate text-muted-foreground">
-                  {row.updated}
-                </TableCell>
+                <TableCell className="truncate text-muted-foreground">{row.updated}</TableCell>
               </TableRow>
             ))
           ) : (
             <TableRow className="border-b-0">
-              <TableCell colSpan={columns.length} className="py-8 text-center text-muted-foreground">
+              <TableCell
+                colSpan={columns.length}
+                className="py-8 text-center text-muted-foreground"
+              >
                 <div className="flex flex-col items-center gap-2">
                   <span className="text-sm">No matching rows found.</span>
                   <Button variant="outline" size="xs" onClick={resetAll}>

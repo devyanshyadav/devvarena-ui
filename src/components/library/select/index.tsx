@@ -599,7 +599,10 @@ function SelectClear({
       aria-label={label ?? (iconOnly ? 'Clear selection' : undefined)}
       data-size={resolvedSize}
       data-variant={resolvedVariant}
-      className={partClass(buttonVariants({ variant: resolvedVariant, size: resolvedSize }), className)}
+      className={partClass(
+        buttonVariants({ variant: resolvedVariant, size: resolvedSize }),
+        className,
+      )}
     >
       {children ?? clearIcon}
     </SDKSelectClear>

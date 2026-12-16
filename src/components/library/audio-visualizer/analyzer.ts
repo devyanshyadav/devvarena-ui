@@ -194,14 +194,7 @@ function useAudioAnalyzer({
 }
 
 type AudioVisualizerVariant =
-  | 'radial'
-  | 'halo'
-  | 'bars'
-  | 'wave'
-  | 'silk'
-  | 'orb'
-  | 'led'
-  | 'scope';
+  'radial' | 'halo' | 'bars' | 'wave' | 'silk' | 'orb' | 'led' | 'scope';
 type AudioVisualizerTheme = 'classic' | 'acoustic' | 'neon' | 'sunset' | 'progress';
 type VisualizerPalette = {
   name: string;

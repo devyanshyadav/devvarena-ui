@@ -64,7 +64,7 @@ function ResizableHandle({
       {(state) => (
         <>
           <Separator
-            variant='solid'
+            variant="solid"
             orientation={state.orientation === 'horizontal' ? 'vertical' : 'horizontal'}
             className="absolute inset-0"
           />

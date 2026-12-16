@@ -208,13 +208,7 @@ function ComboboxList({ className, children, ...props }: ComboboxListProps) {
 type ComboboxTriggerProps = ComponentProps<typeof SDKComboboxTrigger> &
   Pick<ButtonProps, 'size' | 'variant'>;
 
-function ComboboxTrigger({
-  size,
-  variant,
-  className,
-  children,
-  ...props
-}: ComboboxTriggerProps) {
+function ComboboxTrigger({ size, variant, className, children, ...props }: ComboboxTriggerProps) {
   const iconOnly = children == null && props.render == null;
   const resolvedSize = size ?? (iconOnly ? 'icon-sm' : 'sm');
   const resolvedVariant = variant ?? (iconOnly ? 'ghost' : 'secondary');
@@ -223,7 +217,10 @@ function ComboboxTrigger({
       {...props}
       data-size={resolvedSize}
       data-variant={resolvedVariant}
-      className={partClass(buttonVariants({ size: resolvedSize, variant: resolvedVariant }), className)}
+      className={partClass(
+        buttonVariants({ size: resolvedSize, variant: resolvedVariant }),
+        className,
+      )}
     >
       {children ?? chevron}
     </SDKComboboxTrigger>
@@ -233,13 +230,7 @@ function ComboboxTrigger({
 type ComboboxClearProps = ComponentProps<typeof SDKComboboxClear> &
   Pick<ButtonProps, 'size' | 'variant'>;
 
-function ComboboxClear({
-  size,
-  variant,
-  className,
-  children,
-  ...props
-}: ComboboxClearProps) {
+function ComboboxClear({ size, variant, className, children, ...props }: ComboboxClearProps) {
   const iconOnly = children == null && props.render == null;
   const resolvedSize = size ?? (iconOnly ? 'icon-sm' : 'sm');
   const resolvedVariant = variant ?? (iconOnly ? 'ghost' : 'secondary');
@@ -248,7 +239,10 @@ function ComboboxClear({
       {...props}
       data-size={resolvedSize}
       data-variant={resolvedVariant}
-      className={partClass(buttonVariants({ size: resolvedSize, variant: resolvedVariant }), className)}
+      className={partClass(
+        buttonVariants({ size: resolvedSize, variant: resolvedVariant }),
+        className,
+      )}
     >
       {children ?? close}
     </SDKComboboxClear>

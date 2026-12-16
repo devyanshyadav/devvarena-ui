@@ -32,6 +32,7 @@ bun run component:add my-component --dry-run
 ```
 
 This creates:
+
 - `src/components/library/<name>/index.tsx`
 - `src/components/library/<name>/examples/demo.tsx`
 - `content/docs/components/<name>.mdx`

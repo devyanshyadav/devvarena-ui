@@ -11,10 +11,22 @@ import {
 } from '@/components/library/table';
 
 const rows = [
-  { id: 'INV-1042', customer: 'Acme Corp', plan: 'Enterprise', status: 'success', amount: '$2,400' },
+  {
+    id: 'INV-1042',
+    customer: 'Acme Corp',
+    plan: 'Enterprise',
+    status: 'success',
+    amount: '$2,400',
+  },
   { id: 'INV-1043', customer: 'Northstar Labs', plan: 'Team', status: 'info', amount: '$480' },
   { id: 'INV-1044', customer: 'Orbit Systems', plan: 'Growth', status: 'warning', amount: '$960' },
-  { id: 'INV-1045', customer: 'Linear Studio', plan: 'Enterprise', status: 'success', amount: '$3,100' },
+  {
+    id: 'INV-1045',
+    customer: 'Linear Studio',
+    plan: 'Enterprise',
+    status: 'success',
+    amount: '$3,100',
+  },
 ] as const;
 
 function TableResizableDemo() {

@@ -46,7 +46,7 @@ html {
   scrollbar-gutter: stable;
 }
 
-html>body[data-scroll-locked] {
+html > body[data-scroll-locked] {
   /* biome-ignore lint/complexity/noImportantStyles: Override scroll-lock compensation from portaled overlays. */
   margin-right: 0 !important;
   /* biome-ignore lint/complexity/noImportantStyles: Keep scrollbar gutter stable when dialogs lock scroll. */
@@ -56,61 +56,61 @@ html>body[data-scroll-locked] {
 @custom-variant dark (&:where(.dark, .dark *):not(:where(.dark .light, .dark .light *)));
 
 @custom-variant sm {
-  @media (width >=40rem) {
+  @media (width >= 40rem) {
     &:not(.example-stage *) {
       @slot;
     }
   }
 
-  @container preview (width >=40rem) {
+  @container preview (width >= 40rem) {
     @slot;
   }
 }
 
 @custom-variant md {
-  @media (width >=48rem) {
+  @media (width >= 48rem) {
     &:not(.example-stage *) {
       @slot;
     }
   }
 
-  @container preview (width >=48rem) {
+  @container preview (width >= 48rem) {
     @slot;
   }
 }
 
 @custom-variant lg {
-  @media (width >=64rem) {
+  @media (width >= 64rem) {
     &:not(.example-stage *) {
       @slot;
     }
   }
 
-  @container preview (width >=64rem) {
+  @container preview (width >= 64rem) {
     @slot;
   }
 }
 
 @custom-variant xl {
-  @media (width >=80rem) {
+  @media (width >= 80rem) {
     &:not(.example-stage *) {
       @slot;
     }
   }
 
-  @container preview (width >=80rem) {
+  @container preview (width >= 80rem) {
     @slot;
   }
 }
 
 @custom-variant 2xl {
-  @media (width >=96rem) {
+  @media (width >= 96rem) {
     &:not(.example-stage *) {
       @slot;
     }
   }
 
-  @container preview (width >=96rem) {
+  @container preview (width >= 96rem) {
     @slot;
   }
 }

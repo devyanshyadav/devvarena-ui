@@ -28,13 +28,7 @@ import { cn } from '@/lib/utils';
 
 type DialogSize = StandardControlSize | 'fullscreen';
 type DialogAnimation =
-  | 'scale'
-  | 'slide-up'
-  | 'slide-down'
-  | 'zoom'
-  | 'perspective'
-  | 'fade'
-  | 'none';
+  'scale' | 'slide-up' | 'slide-down' | 'zoom' | 'perspective' | 'fade' | 'none';
 
 type DialogConfig = {
   fullscreen: boolean;
@@ -301,7 +295,10 @@ function DialogClose({
       data-size={resolvedSize}
       data-variant={resolvedVariant}
       aria-label={label ?? (iconOnly ? 'Close dialog' : undefined)}
-      className={partClass(buttonVariants({ variant: resolvedVariant, size: resolvedSize }), className)}
+      className={partClass(
+        buttonVariants({ variant: resolvedVariant, size: resolvedSize }),
+        className,
+      )}
     >
       {iconOnly ? closeIcon : children}
     </SDKDialogClose>

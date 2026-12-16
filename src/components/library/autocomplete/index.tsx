@@ -135,7 +135,10 @@ function AutocompleteTrigger({
       aria-label={label ?? (iconOnly ? 'Toggle suggestions' : undefined)}
       data-size={resolvedSize}
       data-variant={resolvedVariant}
-      className={partClass(buttonVariants({ variant: resolvedVariant, size: resolvedSize }), className)}
+      className={partClass(
+        buttonVariants({ variant: resolvedVariant, size: resolvedSize }),
+        className,
+      )}
     >
       {children ?? toggleIcon}
     </SDKAutocompleteTrigger>
@@ -162,7 +165,10 @@ function AutocompleteClear({
       aria-label={label ?? (iconOnly ? 'Clear text' : undefined)}
       data-size={resolvedSize}
       data-variant={resolvedVariant}
-      className={partClass(buttonVariants({ variant: resolvedVariant, size: resolvedSize }), className)}
+      className={partClass(
+        buttonVariants({ variant: resolvedVariant, size: resolvedSize }),
+        className,
+      )}
     >
       {children ?? clearIcon}
     </SDKAutocompleteClear>

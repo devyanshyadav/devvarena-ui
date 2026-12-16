@@ -2,11 +2,7 @@
 
 import { Terminal } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import {
-  Resizable,
-  ResizableHandle,
-  ResizablePanel,
-} from '@/components/library/resizable';
+import { Resizable, ResizableHandle, ResizablePanel } from '@/components/library/resizable';
 import { Tabs, TabsList, TabsTab, TabsTabLabel } from '@/components/library/tabs';
 import { cn } from '@/lib/utils';
 
