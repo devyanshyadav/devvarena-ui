@@ -1,0 +1,85 @@
+---
+title: Avatar
+description: Displays a user or team image with an automatic fallback while loading or when unavailable.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { AvatarDemo } from '@/components/library/avatar/examples/demo';
+import { AvatarSizesDemo } from '@/components/library/avatar/examples/sizes';
+import { AvatarVariantsDemo } from '@/components/library/avatar/examples/variants';
+import { AvatarStatesDemo } from '@/components/library/avatar/examples/states';
+
+<ExamplePreview name="Avatar" installation={<ComponentSetup name="avatar" />} examples={[
+  { id: 'default', title: 'Default', description: 'Image with initials fallback and a stacked `AvatarGroup` row.', preview: <AvatarDemo />, code: <ExampleSource file="src/components/library/avatar/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Four control-aligned size tiers from `xs` through `lg`, with `md` as the default.', preview: <AvatarSizesDemo />, code: <ExampleSource file="src/components/library/avatar/examples/sizes.tsx" /> },
+  { id: 'variants', title: 'Variants', description: 'Circle and rounded shapes, delayed fallback rendering, and icon fallbacks.', preview: <AvatarVariantsDemo />, code: <ExampleSource file="src/components/library/avatar/examples/variants.tsx" /> },
+  { id: 'states', title: 'States', description: 'Interactive button root via `render`, `onLoadingStatusChange`, and state-aware fallback content.', preview: <AvatarStatesDemo />, code: <ExampleSource file="src/components/library/avatar/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+An avatar represents a person, workspace, or team in compact headers, comment threads, member lists, and account menus. It renders a real image and falls back cleanly to initials or an icon while loading or if the image fails.
+
+## Parts & Composition
+
+- `Avatar` is the root container (`span` by default) that coordinates loading state across its children.
+- `AvatarImage` renders the underlying `img` element and stays hidden until the image finishes loading.
+- `AvatarFallback` renders initials, text, or an icon whenever no loaded image is available, optionally after a `delay`.
+- `AvatarStatus` renders an optional corner presence indicator (`online`, `away`, `busy`, `offline`) that scales automatically with the parent `Avatar` size.
+- `AvatarGroup` stacks multiple `Avatar` elements with overlapping ring separation and a hover/focus spotlight effect.
+
+Every part supports `render` and state-function `className`, `style`, and `children` (on `Avatar` and `AvatarFallback`) from the underlying primitive.
+
+## API & Props
+
+### Avatar
+
+| Prop | Purpose |
+| --- | --- |
+| `variant` | `circle` or `rounded`; defaults to `circle`. |
+| `size` | `xs`, `sm`, `md`, or `lg`; defaults to `md`. |
+| `onLoadingStatusChange` | Called with `(status, details)` when the image loading state changes (`idle`, `loading`, `loaded`, `error`). |
+| `render` | Replaces the root element, such as a `<button type="button">` for an interactive profile trigger. |
+| `className` | Static string or `(state) => string` function merged onto the root. |
+
+### AvatarImage
+
+Accepts all native `img` attributes (`src`, `srcSet`, `alt`, `loading`, `crossOrigin`, `referrerPolicy`) plus `render` and state-function `className`.
+
+### AvatarFallback
+
+| Prop | Purpose |
+| --- | --- |
+| `delay` | Milliseconds to wait before showing the fallback while an image is loading. |
+| `children` | React nodes or `(state) => ReactNode` receiving `{ loadingStatus }`. |
+
+### AvatarStatus
+
+| Prop | Purpose |
+| --- | --- |
+| `status` | `online`, `away`, `busy`, or `offline`; defaults to `online`. Uses semantic status tokens and adds a subtle reduced-motion-safe pulse when `online`. |
+
+### AvatarGroup
+
+Accepts native `div` props and lays out child `Avatar` elements with `-space-x-2`, `ring-background` separation, and a spotlight hover/focus lift on the active item while gently receding siblings.
+
+All three core parts expose `data-slot` (`avatar`, `avatar-image`, `avatar-fallback`) and `data-loading-status` (`idle`, `loading`, `loaded`, `error`). `Avatar` also exposes `data-variant` and `data-size`.
+
+## Theming, Layout & Responsiveness
+
+`Avatar` uses semantic `border-border`, `bg-muted`, and `text-muted-foreground` tokens, while `AvatarGroup` uses `ring-background` so stacked avatars separate cleanly on any surface. Size tiers map directly to the shared control height scale (`xs`: 28px, `sm`: 32px, `md`: 40px, `lg`: 48px) with matching `controlTextSizes` typography so avatars align with adjacent buttons and inputs.
+
+## Motion & Accessibility
+
+`AvatarImage` transitions opacity smoothly once loaded and disables transitions under `prefers-reduced-motion`. Interactive roots supplied via `render` (`button` or `a`) automatically receive pointer cursor, focus-visible ring, hover brightness, and subtle press feedback. Always provide meaningful `alt` text on `AvatarImage` (or an accessible name on an interactive `render` root with decorative `alt=""` and `aria-hidden` fallback) so assistive technology can identify the person in both loaded and fallback states.
+
+## Guidance for Coding Agents
+
+Install Avatar from the **Install** tab and import `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarStatus`, and `AvatarGroup` from `@/components/library/avatar`.
+
+Always consult both this Info reference and the upstream `@ui-sdk/react` Avatar documentation (`https://ui-sdk.dev/docs/react/components/avatar`) before extending or customizing behavior. Use `size` (`xs`–`lg`) to match sibling controls and `variant` (`circle` or `rounded`) for shape. Prefer `delay` on `AvatarFallback` when fast-loading images would otherwise flash initials, and use `render={<button type="button" aria-label="…" />}` when clicking an avatar triggers an action rather than wrapping `Avatar` inside another button.
+
+</div>
+</ExamplePreview>

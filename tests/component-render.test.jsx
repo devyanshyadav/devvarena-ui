@@ -1339,12 +1339,9 @@ describe('timeline composition contracts', () => {
     expect(html).toContain('complete');
   });
   test('forwards native surface props and keeps arbitrary actions and disclosures usable', async () => {
-    const {
-      Timeline,
-      TimelineItem,
-      TimelineConnector,
-      TimelineContent,
-    } = await import('../src/components/library/timeline');
+    const { Timeline, TimelineItem, TimelineConnector, TimelineContent } = await import(
+      '../src/components/library/timeline'
+    );
     const html = render(
       <Timeline aria-labelledby="activity-title" dir="rtl" data-testid="activity">
         <TimelineItem variant="card">
@@ -1414,19 +1411,10 @@ test('timeline branches keep related items nested under their parent with native
 });
 
 test('timeline density stays consumer-owned via className and style without replacing native refs or semantics', async () => {
-  const {
-    Timeline,
-    TimelineItem,
-    TimelineContent,
-    TimelineBranch,
-    TimelineBranchTrigger,
-  } = await import('../src/components/library/timeline');
+  const { Timeline, TimelineItem, TimelineContent, TimelineBranch, TimelineBranchTrigger } =
+    await import('../src/components/library/timeline');
   const html = render(
-    <Timeline
-      aria-label="Compact history"
-      className="gap-4"
-      style={{ '--timeline-gap': '1rem' }}
-    >
+    <Timeline aria-label="Compact history" className="gap-4" style={{ '--timeline-gap': '1rem' }}>
       <TimelineItem>
         <TimelineContent>Parent</TimelineContent>
         <TimelineBranch>
@@ -1904,7 +1892,7 @@ describe('audio sleep and segment controls', () => {
     );
     const html = render(
       <AudioPlayer src="/audio.mp3">
-        <AudioPlayerLoopSegment start={5} end={2} active={false} onActiveChange={() => { }} />
+        <AudioPlayerLoopSegment start={5} end={2} active={false} onActiveChange={() => {}} />
       </AudioPlayer>,
     );
     expect(html).toContain('aria-pressed="false"');
@@ -2380,9 +2368,7 @@ describe('Accordion', () => {
       <Accordion aria-label="Phases" orientation="horizontal" variant="pill" defaultValue={['p1']}>
         <AccordionItem value="p1">
           <AccordionHeader>
-            <AccordionTrigger aria-label="Phase 1">
-              1
-            </AccordionTrigger>
+            <AccordionTrigger aria-label="Phase 1">1</AccordionTrigger>
           </AccordionHeader>
           <AccordionPanel>Phase 1 content</AccordionPanel>
         </AccordionItem>
@@ -2729,9 +2715,7 @@ describe('Popover', () => {
     expect(defaultHtml).toContain('data-variant="secondary"');
     expect(defaultHtml).toContain('--surface-padding');
     expect(defaultHtml).toContain('bg-primary/10');
-    expect(defaultHtml).toContain(
-      'rounded-(--concentric-radius)',
-    );
+    expect(defaultHtml).toContain('rounded-(--concentric-radius)');
     expect(defaultHtml).toContain('touch-manipulation');
     expect(defaultHtml).toContain('[@media(pointer:coarse)]:min-h-11');
 
@@ -3129,5 +3113,42 @@ describe('Color Picker control styling', () => {
     expect(html).toContain('data-variant="secondary"');
     expect(html).toContain('data-size="icon-sm"');
     expect(html).toContain('aria-label="Pick from screen"');
+  });
+});
+
+describe('Avatar', () => {
+  test('renders image, fallback, variants, sizes, group, and interactive render prop', async () => {
+    const { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarStatus } = await import(
+      '../src/components/library/avatar'
+    );
+    const html = render(
+      <AvatarGroup aria-label="Team">
+        <Avatar>
+          <AvatarImage src="https://example.com/a.png" alt="Ada Lovelace" />
+          <AvatarFallback>AL</AvatarFallback>
+          <AvatarStatus status="online" />
+        </Avatar>
+        <Avatar variant="rounded" size="lg" render={<button type="button" aria-label="Profile" />}>
+          <AvatarFallback>GH</AvatarFallback>
+          <AvatarStatus status="busy" />
+        </Avatar>
+      </AvatarGroup>,
+    );
+
+    expect(html).toContain('data-slot="avatar-group"');
+    expect(html).toContain('data-slot="avatar"');
+    expect(html).toContain('data-slot="avatar-image"');
+    expect(html).toContain('data-slot="avatar-fallback"');
+    expect(html).toContain('data-slot="avatar-status"');
+    expect(html).toContain('data-status="online"');
+    expect(html).toContain('data-status="busy"');
+    expect(html).toContain('data-variant="circle"');
+    expect(html).toContain('data-size="md"');
+    expect(html).toContain('data-variant="rounded"');
+    expect(html).toContain('data-size="lg"');
+    expect(html).toContain('alt="Ada Lovelace"');
+    expect(html).toContain('AL');
+    expect(html).toContain('<button');
+    expect(html).toContain('aria-label="Profile"');
   });
 });
