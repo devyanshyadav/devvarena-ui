@@ -3187,3 +3187,51 @@ describe('Calendar', () => {
     expect(composedHtml).toContain('aria-label="Year"');
   });
 });
+
+describe('Carousel', () => {
+  test('renders viewport, slides, button controls, indicators, and vertical orientation', async () => {
+    const {
+      Carousel,
+      CarouselContent,
+      CarouselIndicator,
+      CarouselIndicatorGroup,
+      CarouselItem,
+      CarouselNext,
+      CarouselPlayToggle,
+      CarouselPrevious,
+      CarouselViewport,
+    } = await import('../src/components/library/carousel');
+
+    const html = render(
+      <Carousel aria-label="Showcase" orientation="vertical" interval={3000}>
+        <CarouselViewport>
+          <CarouselContent>
+            <CarouselItem>Slide 1</CarouselItem>
+            <CarouselItem>Slide 2</CarouselItem>
+          </CarouselContent>
+        </CarouselViewport>
+        <CarouselPrevious />
+        <CarouselPlayToggle />
+        <CarouselNext />
+        <CarouselIndicatorGroup aria-label="Slides">
+          <CarouselIndicator page={1} aria-label="Slide 1" />
+          <CarouselIndicator page={2} aria-label="Slide 2" />
+        </CarouselIndicatorGroup>
+      </Carousel>,
+    );
+
+    expect(html).toContain('data-slot="carousel"');
+    expect(html).toContain('data-orientation="vertical"');
+    expect(html).toContain('data-slot="carousel-viewport"');
+    expect(html).toContain('data-slot="carousel-content"');
+    expect(html).toContain('data-slot="carousel-item"');
+    expect(html).toContain('data-slot="carousel-previous"');
+    expect(html).toContain('data-slot="carousel-next"');
+    expect(html).toContain('data-slot="carousel-play-toggle"');
+    expect(html).toContain('data-slot="carousel-indicator-group"');
+    expect(html).toContain('data-slot="carousel-indicator"');
+    expect(html).toContain('aria-label="Previous slide"');
+    expect(html).toContain('aria-label="Next slide"');
+    expect(html).toContain('aria-label="Toggle autoplay"');
+  });
+});

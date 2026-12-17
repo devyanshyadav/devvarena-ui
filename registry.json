@@ -1256,6 +1256,22 @@
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
+    },
+    {
+      "name": "carousel",
+      "description": "Carousel component.",
+      "files": [
+        "src/components/library/carousel/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/hooks/use-sliding-highlight.ts",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@^0.1.0-beta.25",
+        "@ui-sdk/react@^0.1.0-beta.25",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ]
     }
   ]
 }
