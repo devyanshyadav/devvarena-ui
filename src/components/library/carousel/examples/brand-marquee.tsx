@@ -60,11 +60,8 @@ export function CarouselBrandMarqueeDemo() {
 
       <CarouselViewport className="[mask-image:linear-gradient(to_right,transparent,black_3rem,black_calc(100%-3rem),transparent)]">
         <CarouselContent
-          className={cn(
-            'w-max gap-0 will-change-transform motion-safe:animate-[carousel-marquee_32s_linear_infinite]',
-            'group-hover/carousel:[animation-play-state:paused] group-focus-within/carousel:[animation-play-state:paused]',
-            !playing && '[animation-play-state:paused]',
-          )}
+          style={playing ? undefined : { animationPlayState: 'paused' }}
+          className="w-max gap-0 will-change-transform motion-safe:animate-[carousel-marquee_32s_linear_infinite] group-hover/carousel:[animation-play-state:paused] group-focus-within/carousel:[animation-play-state:paused]"
         >
           {[0, 1].map((copy) => {
             const isDuplicate = copy === 1;
@@ -80,8 +77,8 @@ export function CarouselBrandMarqueeDemo() {
                       <Image
                         src={`${WIKI_BASE}${brand.path}`}
                         alt={isDuplicate ? '' : brand.name}
-                        width={96}
-                        height={28}
+                        width={50}
+                        height={50}
                         draggable={false}
                         unoptimized
                         className={cn(

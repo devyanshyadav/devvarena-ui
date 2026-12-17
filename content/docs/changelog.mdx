@@ -6,6 +6,20 @@ description: New components, templates, and changes to the Devvarena UI library.
 import { ChangelogEntry, ChangelogLink, ChangelogTimeline } from '@/components/docs/changelog-timeline';
 
 <ChangelogTimeline>
+<ChangelogEntry dateTime="2026-12-17" date="17 Dec 2026" related={[
+  { title: 'Calendar & Date Picker range polish', description: <>Aligned square day cells, seamless row-edge-rounded range bands, a 1–5 month <code>NumberInput</code> counter, joined month/year <code>Select</code> controls, and a default <code>yy/mm/dd</code> placeholder on <code>DatePickerInput</code>.</> },
+  { title: 'Carousel galleries & Brand Marquee', description: <>Added spring-expanding <code>CarouselIndicator</code> pills, component-owned <code>useSlidingHighlight</code> on interactive <code>CarouselContent</code> items, a pointer-pan zoom <strong>Product Gallery</strong>, and a continuous <strong>Brand Marquee</strong> with pause/play and sticker-style logos.</> },
+  { title: 'Date & Time Input segments', description: <>Centered segment text inside <ChangelogLink href="/docs/components/date-input">Date Input</ChangelogLink> and <ChangelogLink href="/docs/components/time-input">Time Input</ChangelogLink> and suppressed native text-selection colors so the sliding highlight stays crisp.</> },
+]}>
+
+## Avatar, Calendar, and Carousel components
+
+- Added [Avatar](/docs/components/avatar) with `circle` and `rounded` variants, `xs`–`lg` sizing, beveled `AvatarStatus` presence dots, `AvatarGroup` spotlight hover/focus elevation, and a diagonal hover reflection sweep.
+- Added [Calendar](/docs/components/calendar) supporting single, multiple, and multi-month range selection, `CalendarMonthSelect` / `CalendarYearSelect`, sliding hover highlights, and RTL-aware month transitions.
+- Added [Carousel](/docs/components/carousel) with native scroll snapping, `loop`, `orientation="vertical"`, `CarouselPlayToggle`, spring-expanding `CarouselIndicator` pills, **Product Gallery**, and **Brand Marquee** examples.
+
+</ChangelogEntry>
+
 <ChangelogEntry dateTime="2026-12-16" date="16 Dec 2026" related={[
   { title: 'Close & clear button sizing', description: <>Close, clear, and trigger parts (<code>DialogClose</code>, <code>PopoverClose</code>, <code>ToastClose</code>, <code>AlertClose</code>, <code>SelectClear</code>, <code>ComboboxTrigger</code>, <code>ComboboxClear</code>, <code>AutocompleteTrigger</code>, <code>AutocompleteClear</code>, <code>InputClear</code>, and <code>FileInputItemRemove</code>) now default to <code>icon-*</code> only when icon-only, and standard text sizing when labeled.</> },
   { title: 'Control borders & Autocomplete', description: <>Switched unchecked <ChangelogLink href="/docs/components/checkbox">Checkbox</ChangelogLink>, <ChangelogLink href="/docs/components/radio">Radio</ChangelogLink>, and <ChangelogLink href="/docs/components/switch">Switch</ChangelogLink> borders to neutral <code>border-border</code>, updated <ChangelogLink href="/docs/components/autocomplete">Autocomplete</ChangelogLink> examples to bold matched substrings.</> },

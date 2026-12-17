@@ -49,7 +49,7 @@ const badgeShadow =
   'shadow-[inset_0_1px_0_rgb(255_255_255/0.45),0_1px_1.5px_rgb(0_0_0/0.14)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(0_0_0/0.4)]';
 
 const badgeVariants = cva(
-  'group/badge inline-flex w-fit max-w-full min-w-0 items-center justify-center rounded-sm border border-transparent font-medium tracking-normal whitespace-normal select-none transition-[background-color,border-color,box-shadow,filter,translate] duration-150 ease-out [a&,button&]:cursor-pointer [a&,button&]:touch-manipulation motion-safe:[a&,button&]:active:translate-y-px motion-reduce:transition-none',
+  'group/badge inline-flex w-fit max-w-full min-w-0 shrink-0 items-center justify-center rounded-sm border border-transparent font-medium tracking-normal whitespace-nowrap select-none transition-[background-color,border-color,box-shadow,filter,translate] duration-150 ease-out [a&,button&]:cursor-pointer [a&,button&]:touch-manipulation motion-safe:[a&,button&]:active:translate-y-px motion-reduce:transition-none',
   {
     variants: {
       status: {
@@ -120,10 +120,7 @@ function Badge({
   const label = children ?? preset.label;
   const displayedLabel =
     typeof label === 'string' || typeof label === 'number' ? (
-      <ValueTransition
-        value={label}
-        className="min-w-0 max-w-full flex-wrap [overflow-wrap:anywhere]"
-      />
+      <ValueTransition value={label} className="min-w-0 max-w-full" />
     ) : (
       label
     );
@@ -150,7 +147,7 @@ function Badge({
       children: (
         <>
           {iconPosition === 'start' && indicator}
-          <span data-slot="badge-label" className="min-w-0 [overflow-wrap:anywhere]">
+          <span data-slot="badge-label" className="min-w-0 truncate">
             {displayedLabel}
           </span>
           {iconPosition === 'end' && indicator}

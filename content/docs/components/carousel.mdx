@@ -13,12 +13,13 @@ import { CarouselProductGalleryDemo } from '@/components/library/carousel/exampl
 import { CarouselBrandMarqueeDemo } from '@/components/library/carousel/examples/brand-marquee';
 
 <ExamplePreview name="Carousel" installation={<ComponentSetup name="carousel" />} examples={[
+  { id: 'product-gallery', title: 'Product Gallery', description: 'E-commerce product showcase with overlay controls, expanding dot indicators, and a scrollable thumbnail strip.', preview: <CarouselProductGalleryDemo />, code: <ExampleSource file="src/components/library/carousel/examples/product-gallery.tsx" /> },
   { id: 'default', title: 'Default', description: 'Single-slide carousel with previous/next controls and page indicators.', preview: <CarouselDemo />, code: <ExampleSource file="src/components/library/carousel/examples/demo.tsx" /> },
   { id: 'multi-slide', title: 'Multi-Slide & Loop', description: 'Three-column layout with `slidesPerPage={3}` and seamless `loop` wrapping.', preview: <CarouselMultiSlideDemo />, code: <ExampleSource file="src/components/library/carousel/examples/multi-slide.tsx" /> },
   { id: 'vertical', title: 'Vertical', description: 'Vertical scroll orientation with rotated navigation controls.', preview: <CarouselVerticalDemo />, code: <ExampleSource file="src/components/library/carousel/examples/vertical.tsx" /> },
   { id: 'autoplay', title: 'Autoplay & Controlled', description: 'Automatic rotation with `CarouselPlayToggle` and controlled page state.', preview: <CarouselAutoplayDemo />, code: <ExampleSource file="src/components/library/carousel/examples/autoplay.tsx" /> },
-  { id: 'product-gallery', title: 'Product Gallery', description: 'E-commerce product showcase with overlay controls, expanding dot indicators, and a scrollable thumbnail strip.', preview: <CarouselProductGalleryDemo />, code: <ExampleSource file="src/components/library/carousel/examples/product-gallery.tsx" /> },
   { id: 'brand-marquee', title: 'Brand Marquee', description: 'Continuous looping brand strip with edge fade, hover pause, and `CarouselPlayToggle`.', preview: <CarouselBrandMarqueeDemo />, code: <ExampleSource file="src/components/library/carousel/examples/brand-marquee.tsx" /> },
+
 ]}>
 <div className="component-detail">
 
