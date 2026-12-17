@@ -210,11 +210,12 @@ function DatePickerField({
 
 type DatePickerInputProps = Omit<ComponentProps<typeof SDKDatePickerInput>, 'size'>;
 
-function DatePickerInput({ className, ...props }: DatePickerInputProps) {
+function DatePickerInput({ placeholder = 'yy/mm/dd', className, ...props }: DatePickerInputProps) {
   const visualSize = useContext(SizeContext);
   return (
     <SDKDatePickerInput
       {...props}
+      placeholder={placeholder}
       className={partClass(inputVariants({ size: visualSize }), className)}
     />
   );
@@ -490,8 +491,10 @@ function DatePickerPreset({ className, ...props }: ComponentProps<typeof SDKDate
   );
 }
 
-const navigationClass =
-  'inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent data-disabled:opacity-40 [&_svg]:size-4';
+const navigationClass = cn(
+  focusRing,
+  'inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-accent-foreground data-disabled:opacity-40 [&_svg]:size-4',
+);
 
 function CalendarPrevious({
   className,
@@ -538,7 +541,7 @@ function CalendarDay({ className, ...props }: ComponentProps<typeof SDKCalendarD
       className={partClass(
         cn(
           calendarDayFocus,
-          `h-(--day-size) w-(--day-size) cursor-default ${concentricRadius} text-center outline-none [&:not([data-selected])]:hover:bg-accent group-hover/date-grid:[&:not([data-selected],[data-today],[data-preview],[data-disabled],[data-unavailable])]:hover:bg-transparent [&[data-outside]]:text-muted-foreground [&[data-disabled]]:opacity-40 [&[data-unavailable]]:line-through [&[data-today]]:relative [&[data-today]]:isolate [&[data-today]]:font-semibold [&[data-today]]:before:pointer-events-none [&[data-today]]:before:absolute [&[data-today]]:before:inset-0 [&[data-today]]:before:-z-10 [&[data-today]]:before:rounded-[inherit] [&[data-today]:is(:not([data-selected]),[data-range-middle])]:before:bg-primary/20 [&[data-today]:is(:not([data-selected]),[data-range-middle])]:text-primary [&[data-selected]:not([data-range-middle])]:bg-primary [&[data-selected]:not([data-range-middle])]:text-primary-foreground [&[data-range-start]:not([data-range-end])]:rounded-e-none [&[data-range-end]:not([data-range-start])]:rounded-s-none [&[data-range-middle]]:rounded-none [&[data-range-middle]]:bg-primary/15 [&[data-range-middle]]:text-foreground [&[data-preview]:not([data-selected])]:bg-accent`,
+          `size-(--day-size) aspect-square cursor-default ${concentricRadius} text-center outline-none [&:not([data-selected])]:hover:bg-accent group-hover/date-grid:[&:not([data-selected],[data-today],[data-preview],[data-disabled],[data-unavailable])]:hover:bg-transparent [&[data-outside]]:text-muted-foreground [&[data-disabled]]:opacity-40 [&[data-unavailable]]:line-through [&[data-today]]:relative [&[data-today]]:isolate [&[data-today]]:font-semibold [&[data-today]]:before:pointer-events-none [&[data-today]]:before:absolute [&[data-today]]:before:inset-0 [&[data-today]]:before:-z-10 [&[data-today]]:before:rounded-[inherit] [&[data-today]:is(:not([data-selected]),[data-range-middle])]:before:bg-primary/20 [&[data-today]:is(:not([data-selected]),[data-range-middle])]:text-primary [&[data-selected]:not([data-range-middle])]:bg-primary [&[data-selected]:not([data-range-middle])]:text-primary-foreground [&[data-range-start]:not([data-range-end]):has(+[data-range-middle],+[data-range-end],+[data-preview])]:rounded-e-none [&[data-range-end]:not([data-range-start])]:rounded-s-none [:not([data-range-start],[data-range-middle],[data-preview])+&[data-range-end]]:rounded-s-(--concentric-radius) [&[data-range-end]:first-child]:rounded-s-(--concentric-radius) [&:is([data-range-middle],[data-preview]:not([data-selected]))]:rounded-none [&:is([data-range-middle],[data-preview]:not([data-selected])):first-child]:rounded-s-(--concentric-radius) [:not([data-range-start],[data-range-middle],[data-range-end],[data-preview])+&:is([data-range-middle],[data-preview]:not([data-selected]))]:rounded-s-(--concentric-radius) [&:is([data-range-middle],[data-preview]:not([data-selected])):last-child]:rounded-e-(--concentric-radius) [&:is([data-range-middle],[data-preview]:not([data-selected])):has(+:not([data-range-start],[data-range-middle],[data-range-end],[data-preview]))]:rounded-e-(--concentric-radius) [&[data-range-middle]]:bg-primary/15 [&[data-range-middle]]:text-foreground [&[data-preview]:not([data-selected])]:bg-accent`,
         ),
         className,
       )}
@@ -592,7 +595,10 @@ function CalendarGrid({
     <SDKCalendarGrid
       {...props}
       offset={offset}
-      className={partClass('mx-auto table-fixed border-separate border-spacing-0.5', className)}
+      className={partClass(
+        'mx-auto table-fixed border-separate border-spacing-0.5 has-[[data-range-start],[data-range-middle],[data-range-end]]:border-spacing-x-0 [&_td]:p-0',
+        className,
+      )}
     >
       {children ??
         (({ month }) => (

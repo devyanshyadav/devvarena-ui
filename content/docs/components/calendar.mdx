@@ -1,0 +1,67 @@
+---
+title: Calendar
+description: Inline month grid for choosing one date, multiple dates, or a date range with keyboard navigation and month/year selectors.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { CalendarDemo } from '@/components/library/calendar/examples/demo';
+import { CalendarSizesDemo } from '@/components/library/calendar/examples/sizes';
+import { CalendarRangeDemo } from '@/components/library/calendar/examples/range';
+import { CalendarMonthYearDemo } from '@/components/library/calendar/examples/month-year-select';
+import { CalendarStatesDemo } from '@/components/library/calendar/examples/states';
+
+<ExamplePreview name="Calendar" installation={<ComponentSetup name="calendar" />} examples={[
+  { id: 'default', title: 'Default', description: 'Controlled single-date selection with sliding hover highlight and month navigation.', preview: <CalendarDemo />, code: <ExampleSource file="src/components/library/calendar/examples/demo.tsx" /> },
+  { id: 'sizes', title: 'Sizes', description: 'Four control-aligned size tiers from `xs` through `lg`, with `md` as the default.', preview: <CalendarSizesDemo />, code: <ExampleSource file="src/components/library/calendar/examples/sizes.tsx" /> },
+  { id: 'range', title: 'Range & Multi-Month', description: 'Two-month range selection with live hover/focus range preview.', preview: <CalendarRangeDemo />, code: <ExampleSource file="src/components/library/calendar/examples/range.tsx" /> },
+  { id: 'selectors', title: 'Month & Year Selectors', description: 'Composed header with native `CalendarMonthSelect` and `CalendarYearSelect` controls.', preview: <CalendarMonthYearDemo />, code: <ExampleSource file="src/components/library/calendar/examples/month-year-select.tsx" /> },
+  { id: 'states', title: 'States & Bounds', description: 'Multiple selection with `min`/`max` bounds and unavailable weekend matchers.', preview: <CalendarStatesDemo />, code: <ExampleSource file="src/components/library/calendar/examples/states.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+An inline calendar displays a month grid directly on the page for booking flows, schedules, availability pickers, and date range selection without an intermediate text input or popover.
+
+## Parts & Composition
+
+- `Calendar` is the root container that owns selection mode, displayed month, bounds, and size tokens. When `children` are omitted, it renders the default header (`CalendarPrevious`, `CalendarHeading`, `CalendarNext`) and `CalendarGrids`.
+- `CalendarGrids` coordinates multi-month layout and the shared `useSlidingHighlight` hover indicator.
+- `CalendarGrid` renders one month table (`role="grid"`) with `CalendarWeekdays`, `CalendarWeekday`, `CalendarWeeks`, and `CalendarDay`.
+- `CalendarPrevious`, `CalendarNext`, and `CalendarHeading` handle month navigation and announce the active month.
+- `CalendarMonthSelect` and `CalendarYearSelect` provide native `<select>` controls for jumping directly to a distant month or year.
+
+## API & Props
+
+### Calendar
+
+| Prop | Purpose |
+| --- | --- |
+| `mode` | `'single'` (default), `'multiple'`, or `'range'`. |
+| `size` | `'xs'`, `'sm'`, `'md'` (default), or `'lg'`; scales cell dimensions (`--day-size`) and typography. |
+| `value` / `defaultValue` | Controlled or initial ISO date string (`"YYYY-MM-DD"`), array of strings (`multiple`), or `[start, end]` tuple (`range`). |
+| `onValueChange` | Called with `(value, reason)` when the selection changes. |
+| `months` | Number of side-by-side month grids to render; defaults to `1`. |
+| `monthFormat` | `'long'` or `'short'` for heading month formatting. |
+| `min` / `max` | Earliest and latest selectable ISO date strings. |
+| `unavailable` | `DateMatcher` or array of matchers (such as `{ weekday: [0, 6] }`) marking dates unavailable. |
+| `locale` | BCP 47 locale tag for weekday names, month headings, and week start day. |
+| `controller` | Optional external controller created with `createCalendarController()`. |
+
+## Theming, Layout & Responsiveness
+
+`Calendar` uses `bg-popover`, `text-popover-foreground`, and `border-border` tokens with `rounded-lg` and `shadow-sm`. Day cells use `concentricRadius`, `bg-primary` / `text-primary-foreground` for selected endpoints, `bg-primary/15` for in-range days, and `bg-primary/20` for today's indicator. `--day-size` scales cleanly across `xs` (`1.75rem`), `sm` (`2rem`), `md` (`2.3rem`), and `lg` (`2.5rem`), and `CalendarGrids` wraps side-by-side months on narrow viewports.
+
+## Motion & Accessibility
+
+Month transitions slide horizontally in the logical navigation direction (inverting in RTL) and cancel automatically under `prefers-reduced-motion`. Hovering across selectable days glides a shared `useSlidingHighlight` indicator underneath the cells. Grid navigation supports arrow keys, `Home`/`End`, `PageUp`/`PageDown`, and `Escape` to cancel an in-progress range, with `focusRing` visible on all interactive controls.
+
+## Guidance for Coding Agents
+
+Install Calendar from the **Install** tab and import `Calendar` and its sub-parts from `@/components/library/calendar`.
+
+Always consult both this Info reference and the upstream `@ui-sdk/react` Calendar documentation (`https://ui-sdk.dev/docs/react/components/calendar`) before customizing grids or implementing controlled workflows. Use `<Calendar />` with no children for standard single, multiple, or range pickers, and compose `CalendarGrids` with `CalendarMonthSelect` / `CalendarYearSelect` when users need direct month/year jumping. Keep date values as ISO `"YYYY-MM-DD"` strings rather than `Date` objects.
+
+</div>
+</ExamplePreview>

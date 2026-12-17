@@ -3152,3 +3152,38 @@ describe('Avatar', () => {
     expect(html).toContain('aria-label="Profile"');
   });
 });
+
+describe('Calendar', () => {
+  test('renders month grid, navigation, sizes, and month/year selectors', async () => {
+    const {
+      Calendar,
+      CalendarGrids,
+      CalendarMonthSelect,
+      CalendarNext,
+      CalendarPrevious,
+      CalendarYearSelect,
+    } = await import('../src/components/library/calendar');
+
+    const defaultHtml = render(<Calendar size="sm" defaultValue="2026-10-16" />);
+    expect(defaultHtml).toContain('data-slot="calendar"');
+    expect(defaultHtml).toContain('data-size="sm"');
+    expect(defaultHtml).toContain('data-slot="calendar-grids"');
+    expect(defaultHtml).toContain('data-slot="calendar-grid"');
+    expect(defaultHtml).toContain('data-slot="calendar-day"');
+    expect(defaultHtml).toContain('data-selected=""');
+
+    const composedHtml = render(
+      <Calendar defaultValue="1995-06-15" min="1950-01-01" max="2030-12-31">
+        <CalendarPrevious />
+        <CalendarMonthSelect aria-label="Month" />
+        <CalendarYearSelect aria-label="Year" />
+        <CalendarNext />
+        <CalendarGrids />
+      </Calendar>,
+    );
+    expect(composedHtml).toContain('data-slot="calendar-month-select"');
+    expect(composedHtml).toContain('data-slot="calendar-year-select"');
+    expect(composedHtml).toContain('aria-label="Month"');
+    expect(composedHtml).toContain('aria-label="Year"');
+  });
+});

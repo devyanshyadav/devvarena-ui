@@ -8,7 +8,7 @@ import { partClass, slidingHighlight } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const dateInputClass =
-  'inline-flex w-auto items-center [&_[data-slot=date-input-segment]]:outline-none [&_[data-slot=date-input-segment]]:select-none [&_[data-type=literal]]:text-muted-foreground [&_[data-empty]]:text-muted-foreground';
+  'inline-flex w-auto items-center selection:bg-transparent selection:text-inherit [&_[data-slot=date-input-segment]]:inline-flex [&_[data-slot=date-input-segment]]:items-center [&_[data-slot=date-input-segment]]:justify-center [&_[data-slot=date-input-segment]]:px-1 [&_[data-slot=date-input-segment]]:tabular-nums [&_[data-slot=date-input-segment]]:outline-none [&_[data-slot=date-input-segment]]:select-none [&_[data-slot=date-input-segment]]:selection:bg-transparent [&_[data-slot=date-input-segment]]:selection:text-inherit [&_[data-type=literal]]:px-0 [&_[data-type=literal]]:text-muted-foreground [&_[data-empty]]:text-muted-foreground';
 
 type DateInputProps = Omit<ComponentProps<typeof SDKDateInput>, 'size'> &
   Pick<InputProps, 'size' | 'variant' | 'icon' | 'iconPosition'>;

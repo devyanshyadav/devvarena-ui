@@ -11,7 +11,6 @@ import {
   DatePickerField,
   DatePickerFooter,
   DatePickerHeader,
-  DatePickerInput,
   DatePickerLayout,
   DatePickerPreset,
   DatePickerSidebar,
@@ -19,6 +18,13 @@ import {
   type DatePickerValue,
 } from '@/components/library/date-picker';
 import { DvCalendar } from '@/components/library/dv-icons';
+import {
+  NumberInput,
+  NumberInputControl,
+  NumberInputDecrement,
+  NumberInputGroup,
+  NumberInputIncrement,
+} from '@/components/library/number-input';
 
 const presets: { label: string; value: [string, string] }[] = [
   { label: 'Today', value: ['2026-11-16', '2026-11-16'] },
@@ -36,67 +42,94 @@ function DatePickerRangeDemo() {
   const [applied, setApplied] = useState<DatePickerValue>(null);
   const [draft, setDraft] = useState<DatePickerValue>(null);
   const [open, setOpen] = useState(false);
+  const [months, setMonths] = useState(2);
 
   return (
-    <DatePicker
-      mode="range"
-      months={2}
-      pageBy="page"
-      fixedWeeks
-      size="sm"
-      locale="en-GB"
-      today="2026-11-16"
-      defaultMonth="2026-10"
-      closeOnSelect={false}
-      value={open ? draft : applied}
-      onValueChange={open ? setDraft : setApplied}
-      open={open}
-      onOpenChange={(next) => {
-        if (next) setDraft(applied);
-        setOpen(next);
-      }}
-      className="w-full max-w-md"
-    >
-      <DatePickerField triggerLabel="Open range calendar" />
-      <DatePickerContent align="center" aria-labelledby={titleId} aria-describedby={descriptionId}>
-        <DatePickerHeader>
-          <DatePickerTitle id={titleId}>
-            <DvCalendar aria-hidden="true" className="size-4 text-muted-foreground" />
-            Choose a date range
-          </DatePickerTitle>
-          <DatePickerDescription id={descriptionId}>
-            Choose a start and end date or use a preset.
-          </DatePickerDescription>
-        </DatePickerHeader>
-        <DatePickerLayout>
-          <DatePickerSidebar>
-            {presets.map(({ label, value }) => (
-              <DatePickerPreset key={label} value={value}>
-                {label}
-              </DatePickerPreset>
-            ))}
-          </DatePickerSidebar>
-          <DatePickerCalendar />
-        </DatePickerLayout>
-        <DatePickerFooter>
-          <div className="grid min-w-0 flex-1 grid-cols-2 gap-2">
-            <DatePickerInput aria-label="Start date" placeholder="dd/mm/yyyy" />
-            <DatePickerInput end aria-label="End date" placeholder="dd/mm/yyyy" />
-          </div>
-          <DatePickerClear size="sm" variant="ghost">
-            Clear
-          </DatePickerClear>
-          <DatePickerClose
-            size={'sm'}
-            variant={'secondary'}
-            disabled={!Array.isArray(draft)}
-            onClick={() => setApplied(draft)}
-          >
-            Apply range
-          </DatePickerClose>
-        </DatePickerFooter>
-      </DatePickerContent>
-    </DatePicker>
+    <div className="flex w-full max-w-md flex-col items-center gap-3">
+      <div className="flex items-center gap-2">
+        <span className="text-xs font-medium text-muted-foreground">Months</span>
+        <NumberInput
+          aria-label="Months"
+          size="sm"
+          min={1}
+          max={5}
+          value={months}
+          onValueChange={(nextValue) => {
+            if (typeof nextValue === 'number' && Number.isFinite(nextValue)) {
+              setMonths(Math.min(5, Math.max(1, Math.round(nextValue))));
+            }
+          }}
+        >
+          <NumberInputGroup className="w-28">
+            <NumberInputDecrement />
+            <NumberInputControl />
+            <NumberInputIncrement />
+          </NumberInputGroup>
+        </NumberInput>
+      </div>
+      <DatePicker
+        mode="range"
+        months={months}
+        pageBy="page"
+        fixedWeeks
+        size="sm"
+        locale="en-GB"
+        today="2026-11-16"
+        defaultMonth="2026-10"
+        closeOnSelect={false}
+        value={open ? draft : applied}
+        onValueChange={open ? setDraft : setApplied}
+        open={open}
+        onOpenChange={(next) => {
+          if (next) setDraft(applied);
+          setOpen(next);
+        }}
+        className="w-full max-w-md"
+      >
+        <DatePickerField triggerLabel="Open range calendar" />
+        <DatePickerContent
+          align="center"
+          aria-labelledby={titleId}
+          aria-describedby={descriptionId}
+        >
+          <DatePickerHeader>
+            <DatePickerTitle id={titleId}>
+              <DvCalendar aria-hidden="true" className="size-4 text-muted-foreground" />
+              Choose a date range
+            </DatePickerTitle>
+            <DatePickerDescription id={descriptionId}>
+              Choose a start and end date or use a preset.
+            </DatePickerDescription>
+          </DatePickerHeader>
+          <DatePickerLayout>
+            <DatePickerSidebar>
+              {presets.map(({ label, value }) => (
+                <DatePickerPreset key={label} value={value}>
+                  {label}
+                </DatePickerPreset>
+              ))}
+            </DatePickerSidebar>
+            <DatePickerCalendar />
+          </DatePickerLayout>
+          <DatePickerFooter>
+            <span className="me-auto text-xs text-muted-foreground tabular-nums">
+              {Array.isArray(draft) ? `${draft[0]} – ${draft[1]}` : 'Select start and end'}
+            </span>
+            <DatePickerClear size="sm" variant="ghost">
+              Clear
+            </DatePickerClear>
+            <DatePickerClose
+              size={'sm'}
+              variant={'secondary'}
+              disabled={!Array.isArray(draft)}
+              onClick={() => setApplied(draft)}
+            >
+              Apply range
+            </DatePickerClose>
+          </DatePickerFooter>
+        </DatePickerContent>
+      </DatePicker>
+    </div>
   );
 }
 

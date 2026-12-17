@@ -8,7 +8,7 @@ import { partClass, slidingHighlight } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
 const timeInputClass =
-  'inline-flex w-auto items-center [&_[data-slot=time-input-segment]]:outline-none [&_[data-slot=time-input-segment]]:select-none [&_[data-type=literal]]:text-muted-foreground [&_[data-empty]]:text-muted-foreground';
+  'inline-flex w-auto items-center selection:bg-transparent selection:text-inherit [&_[data-slot=time-input-segment]]:inline-flex [&_[data-slot=time-input-segment]]:items-center [&_[data-slot=time-input-segment]]:justify-center [&_[data-slot=time-input-segment]]:px-1 [&_[data-slot=time-input-segment]]:tabular-nums [&_[data-slot=time-input-segment]]:outline-none [&_[data-slot=time-input-segment]]:select-none [&_[data-slot=time-input-segment]]:selection:bg-transparent [&_[data-slot=time-input-segment]]:selection:text-inherit [&_[data-type=literal]]:px-0 [&_[data-type=literal]]:text-muted-foreground [&_[data-empty]]:text-muted-foreground';
 
 type TimeInputProps = Omit<ComponentProps<typeof SDKTimeInput>, 'size'> &
   Pick<InputProps, 'size' | 'variant' | 'icon' | 'iconPosition'>;
