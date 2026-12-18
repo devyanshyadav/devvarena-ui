@@ -36,6 +36,7 @@ type ResolvedChartConfigItem = ChartConfigItem & {
 type ChartSurface = 'bevel' | 'plain';
 
 type ChartContextValue = {
+  cornerRadius: number;
   config: Record<string, ResolvedChartConfigItem>;
   activeKey: string | null;
   selectedKey: string | null;
@@ -154,7 +155,7 @@ function ChartBrush({
       fill="var(--muted)"
       stroke="var(--muted-foreground)"
       className={cn(
-        '[&>rect:first-of-type]:[rx:var(--radius-lg)] [&>rect:first-of-type]:stroke-border [&_.recharts-brush-slide]:fill-foreground/8 [&_.recharts-brush-slide]:fill-opacity-100 [&_.recharts-brush-slide]:[rx:var(--radius-sm)]',
+        '[&>rect:first-of-type]:[rx:var(--radius-md)] [&>rect:first-of-type]:stroke-border [&_.recharts-brush-slide]:fill-foreground/8 [&_.recharts-brush-slide]:fill-opacity-100 [&_.recharts-brush-slide]:[rx:var(--radius-md)]',
         '[&_.recharts-brush-traveller:hover_[data-slot=chart-brush-grip]]:fill-foreground [&_.recharts-brush-traveller:focus-visible]:outline-none [&_.recharts-brush-traveller:focus-visible_[data-slot=chart-brush-grip]]:fill-ring [&_.recharts-brush-traveller:focus-visible_[data-slot=chart-brush-grip]]:stroke-ring',
         !alwaysShowText && '[&_.recharts-brush-texts]:hidden',
         className,
@@ -197,6 +198,36 @@ const chartAxisStyle = {
   tick: { fill: 'var(--muted-foreground)', fontSize: 12 },
   tickMargin: 8,
 } as const;
+
+function ChartSeriesGradients({
+  color,
+  fillId,
+  strokeId,
+}: {
+  color: string;
+  fillId?: string;
+  strokeId?: string;
+}) {
+  if (!fillId && !strokeId) return null;
+
+  return (
+    <defs>
+      {fillId && (
+        <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="5%" stopColor={color} stopOpacity={0.42} />
+          <stop offset="95%" stopColor={color} stopOpacity={0.04} />
+        </linearGradient>
+      )}
+      {strokeId && (
+        <linearGradient id={strokeId} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor={`oklch(from ${color} calc(l + 0.18) calc(c * 1.05) h)`} />
+          <stop offset="50%" stopColor={`oklch(from ${color} l calc(c * 1.25) h)`} />
+          <stop offset="100%" stopColor={`oklch(from ${color} calc(l - 0.08) calc(c * 1.2) h)`} />
+        </linearGradient>
+      )}
+    </defs>
+  );
+}
 
 // Recharts supplies band geometry on BarChart and `points` on AreaChart/LineChart.
 function ChartCursor({
@@ -253,7 +284,7 @@ function SeriesSwatch({ color, gradient = false }: { color: string; gradient?: b
   return (
     <span
       aria-hidden="true"
-      className="size-2.5 shrink-0 rounded-xs"
+      className="size-2.5 shrink-0 rounded-md"
       style={
         gradient
           ? {
@@ -276,6 +307,16 @@ function ChartContainer({
   children,
   ...props
 }: ChartContainerProps) {
+  const [cornerRadius, setCornerRadius] = useState(0);
+  // Recharts needs pixels, so measure the local token after CSS resolves it.
+  const measureRadius = useCallback((probe: HTMLSpanElement | null) => {
+    if (!probe) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) setCornerRadius(entry.contentRect.width);
+    });
+    observer.observe(probe);
+    return () => observer.disconnect();
+  }, []);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   const rawId = useId();
@@ -316,6 +357,7 @@ function ChartContainer({
   const contextValue = useMemo<ChartContextValue>(
     () => ({
       config: resolvedConfig,
+      cornerRadius,
       activeKey,
       selectedKey: selection,
       onHoverKey: highlightOnHover && hasData ? setHoveredKey : undefined,
@@ -326,6 +368,7 @@ function ChartContainer({
     }),
     [
       resolvedConfig,
+      cornerRadius,
       activeKey,
       selection,
       highlightOnHover,
@@ -353,11 +396,18 @@ function ChartContainer({
         style={{ ...colorVars, ...style }}
         className={cn(
           'relative isolate h-72 w-full min-w-0 text-xs text-foreground [&_.recharts-sector]:focus:outline-none [&_.recharts-surface]:focus:outline-none [&_.recharts-surface:focus-visible_.recharts-cartesian-axis-tick-value]:font-semibold',
-          'motion-safe:[&_:is(.recharts-area-area,.recharts-area-curve,.recharts-bar-rectangle_path,.recharts-line-curve,.recharts-pie-sector_path)]:[transition:fill-opacity_200ms_ease-out,stroke-opacity_200ms_ease-out]',
+          'motion-safe:[&_:is(.recharts-area-area,.recharts-area-curve,.recharts-bar-rectangle_path,.recharts-line-curve,.recharts-pie-sector_path,.recharts-radar-polygon_path)]:[transition:fill-opacity_200ms_ease-out,stroke-opacity_200ms_ease-out]',
           className,
         )}
         {...props}
       >
+        {hasData && (
+          <span
+            ref={measureRadius}
+            aria-hidden="true"
+            className="pointer-events-none invisible absolute h-px w-[var(--radius-md)]"
+          />
+        )}
         {surface === 'bevel' && (
           <svg aria-hidden="true" className="pointer-events-none absolute size-0 overflow-hidden">
             <defs>
@@ -389,7 +439,7 @@ function ChartContainer({
           <span
             aria-hidden="true"
             data-slot="chart-highlight"
-            className={cn(slidingHighlight, 'rounded-sm border-0 bg-muted')}
+            className={cn(slidingHighlight, 'rounded-md border-0 bg-muted')}
             style={highlightStyle}
           />
         )}
@@ -448,7 +498,7 @@ function ChartTooltipContent({
       role="status"
       data-slot="chart-tooltip-content"
       className={cn(
-        'grid min-w-28 gap-1.5 rounded-lg border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-sm',
+        'grid min-w-28 gap-1.5 rounded-md border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-sm',
         className,
       )}
     >
@@ -536,6 +586,7 @@ export {
   ChartLegend,
   ChartLegendContent,
   type ChartLegendContentProps,
+  ChartSeriesGradients,
   type ChartSurface,
   ChartTooltip,
   ChartTooltipContent,

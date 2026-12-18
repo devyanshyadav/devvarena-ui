@@ -3257,3 +3257,36 @@ describe('Carousel', () => {
     expect(playingHtml).toContain('Pause autoplay');
   });
 });
+
+describe('PasswordInput', () => {
+  test('renders control, visibility toggle, variants, sizes, and defaultVisible state', async () => {
+    const { PasswordInput, PasswordInputControl, PasswordInputToggle } = await import(
+      '../src/components/library/password-input'
+    );
+
+    const hiddenHtml = render(
+      <PasswordInput variant="outline" size="sm" defaultValue="secret">
+        <PasswordInputControl id="pw-field" placeholder="Enter password" />
+        <PasswordInputToggle />
+      </PasswordInput>,
+    );
+
+    expect(hiddenHtml).toContain('data-slot="password-input"');
+    expect(hiddenHtml).toContain('data-variant="outline"');
+    expect(hiddenHtml).toContain('data-size="sm"');
+    expect(hiddenHtml).toContain('type="password"');
+    expect(hiddenHtml).toContain('aria-pressed="false"');
+    expect(hiddenHtml).toContain('Show password');
+
+    const visibleHtml = render(
+      <PasswordInput defaultVisible defaultValue="secret">
+        <PasswordInputControl id="pw-visible" />
+        <PasswordInputToggle />
+      </PasswordInput>,
+    );
+
+    expect(visibleHtml).toContain('type="text"');
+    expect(visibleHtml).toContain('aria-pressed="true"');
+    expect(visibleHtml).toContain('Hide password');
+  });
+});

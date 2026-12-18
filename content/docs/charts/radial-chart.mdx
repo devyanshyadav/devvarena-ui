@@ -1,0 +1,53 @@
+---
+title: Radial Chart
+description: Show progress, compare concentric rings, and build gauges on a shared numeric scale.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { RadialChartDemo } from '@/components/library/radial-chart/examples/demo';
+import { RadialChartComparisonDemo } from '@/components/library/radial-chart/examples/comparison';
+import { RadialChartGaugeDemo } from '@/components/library/radial-chart/examples/gauge';
+
+<ExamplePreview name="Radial Chart" installation={<ComponentSetup name="radial-chart" />} examples={[
+  { id: 'default', title: 'Storage usage', description: 'Show one percentage against a full circular track.', preview: <RadialChartDemo />, code: <ExampleSource file="src/components/library/radial-chart/examples/demo.tsx" /> },
+  { id: 'comparison', title: 'Sprint progress', description: 'Compare three targets on the same scale. Hover a ring or select its legend item to emphasize it.', preview: <RadialChartComparisonDemo />, code: <ExampleSource file="src/components/library/radial-chart/examples/comparison.tsx" /> },
+  { id: 'gauge', title: 'Build minutes gauge', description: 'Use a semicircle to show how much of a daily allowance has been used.', preview: <RadialChartGaugeDemo />, code: <ExampleSource file="src/components/library/radial-chart/examples/gauge.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Use arc length to show progress toward a known target or compare a few values that share a scale. Each ring represents an independently measured value.
+
+## Parts & Composition
+
+- Wrap `RadialChart` with `ChartContainer` and define a label and optional color for each series in `ChartConfig`.
+- Set `categoryKey` to the field that identifies each row. Add one `RadialBar` per numeric series.
+- Add `RadialTooltip` to show the hovered ring’s value near the pointer and `ChartLegend` for series selection. A visible summary in the center works well for a single ring.
+
+## API & Props
+
+| Part / prop | Purpose |
+| --- | --- |
+| `RadialChart.data`, `categoryKey`, `label` | Data rows, the category field, and the accessible chart name. Empty data shows a status message. |
+| `RadialChart.angleAxisProps`, `radiusAxisProps` | Configure the numeric angle scale and category axis. Use `angleAxisProps.domain` to set the range, such as `[0, 100]` for percentages. |
+| `RadialChart.startAngle`, `endAngle`, `cx`, `cy` | Adjust the sweep and center. The default starts at the top and goes clockwise for a full circle. |
+| `RadialChart.innerRadius`, `outerRadius`, `barGap` | Adjust the center opening, ring thickness, and space between series. |
+| `RadialBar.dataKey`, `fill`, `background`, `cornerRadius` | Bind a numeric series, customize its paint or corner shape, and style the track. Ring ends use the theme’s `rounded-md` radius, capped at half the ring thickness. Set `background={false}` to hide the track. |
+| `RadialTooltip` | Shows one ring’s value and follows the pointer. Use `trigger="click"` for a tooltip that opens on tap or click. |
+
+## Theming, Layout & Responsiveness
+
+Radial bars use the shared chart palette and bevel gradient. Use `surface="plain"` on `ChartContainer` for solid fills or pass `fill` for a custom series paint. Give the container an explicit height and use percentage radii so the rings adapt to the available space.
+
+## Motion & Accessibility
+
+Provide a descriptive chart `label`. Include exact values in visible text or a summary when they are essential. Legend buttons expose their selected state. Hovering a ring temporarily emphasizes its series, with the legend selection restored on pointer exit. Pass `highlightOnHover={false}` to `ChartContainer` to disable hover emphasis. Chart animations respect reduced motion by default.
+
+## Guidance for Coding Agents
+
+Install `radial-chart` from the **Install** tab. Start with **Storage usage** for a single value, **Sprint progress** for multiple series, or **Build minutes gauge** for a partial sweep. Read this Info tab before adapting the examples. See the [Recharts RadialBarChart](https://recharts.github.io/en-US/api/RadialBarChart/) and [RadialBar](https://recharts.github.io/en-US/api/RadialBar/) references for inherited options.
+
+</div>
+</ExamplePreview>

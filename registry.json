@@ -109,7 +109,8 @@
       "description": "Responsive Recharts pie and donut charts with interactive legends and center metrics.",
       "files": [
         "src/components/library/pie-chart/index.tsx",
-        "src/components/library/chart/index.tsx"
+        "src/components/library/chart/index.tsx",
+        "src/hooks/use-value-transition.tsx"
       ],
       "dependencies": ["recharts@^3.11.3"]
     },
@@ -127,6 +128,24 @@
       "description": "Responsive Recharts line charts with multi-series, dots, and step layouts.",
       "files": [
         "src/components/library/line-chart/index.tsx",
+        "src/components/library/chart/index.tsx"
+      ],
+      "dependencies": ["recharts@^3.11.3"]
+    },
+    {
+      "name": "radar-chart",
+      "description": "Responsive Recharts radar charts with comparison polygons, polar grids, and interactive legends.",
+      "files": [
+        "src/components/library/radar-chart/index.tsx",
+        "src/components/library/chart/index.tsx"
+      ],
+      "dependencies": ["recharts@^3.11.3"]
+    },
+    {
+      "name": "radial-chart",
+      "description": "Responsive Recharts radial bars with themed tracks, gauges, and interactive legends.",
+      "files": [
+        "src/components/library/radial-chart/index.tsx",
         "src/components/library/chart/index.tsx"
       ],
       "dependencies": ["recharts@^3.11.3"]
@@ -1180,6 +1199,23 @@
         "src/components/library/carousel/index.tsx",
         "src/components/library/button/index.tsx",
         "src/hooks/use-sliding-highlight.ts",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@^0.1.0-beta.25",
+        "@ui-sdk/react@^0.1.0-beta.25",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ]
+    },
+    {
+      "name": "password-input",
+      "description": "Accessible password field with a show/hide visibility toggle, Caps Lock detection, surface variants, and controller support.",
+      "files": [
+        "src/components/library/password-input/index.tsx",
+        "src/components/library/button/index.tsx",
+        "src/components/library/input/index.tsx",
+        "src/hooks/use-value-transition.tsx",
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [

@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { chartAxisStyle, useChart } from '@/components/library/chart';
+import { ChartSeriesGradients, chartAxisStyle, useChart } from '@/components/library/chart';
 
 type LineChartProps<Row extends object> = {
   data: readonly Row[];
@@ -107,15 +107,7 @@ function Line({
 
   return (
     <>
-      {surface === 'bevel' && !stroke && (
-        <defs>
-          <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor={`oklch(from ${color} calc(l + 0.18) calc(c * 1.05) h)`} />
-            <stop offset="50%" stopColor={`oklch(from ${color} l calc(c * 1.25) h)`} />
-            <stop offset="100%" stopColor={`oklch(from ${color} calc(l - 0.08) calc(c * 1.2) h)`} />
-          </linearGradient>
-        </defs>
-      )}
+      {surface === 'bevel' && !stroke && <ChartSeriesGradients color={color} strokeId={gradId} />}
       <RechartsLine
         dataKey={dataKey}
         name={name ?? (typeof item?.label === 'string' ? item.label : dataKey)}

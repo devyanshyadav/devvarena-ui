@@ -60,8 +60,6 @@ type CustomBarProps = Omit<BarProps<Record<string, unknown>>, 'dataKey' | 'ref'>
   showValues?: boolean;
 };
 
-const barRadius = 4;
-
 function BarChart<Row extends object>({
   data,
   categoryKey,
@@ -181,7 +179,7 @@ function Bar({
   onMouseLeave,
   ...props
 }: CustomBarProps) {
-  const { config, activeKey, onHoverKey, fillFor } = useChart();
+  const { config, activeKey, onHoverKey, fillFor, cornerRadius } = useChart();
   const { orientation, mode, showValues: ctxShowValues, formatValue } = useBarChart();
   const item = config[dataKey];
   const stacked = mode !== 'grouped';
@@ -199,7 +197,7 @@ function Bar({
       name={name ?? (typeof item?.label === 'string' ? item.label : dataKey)}
       fill={resolvedFill}
       fillOpacity={activeKey && activeKey !== dataKey ? 0.25 : 1}
-      radius={radius ?? (stacked ? 0 : barRadius)}
+      radius={radius ?? (stacked ? 0 : cornerRadius)}
       maxBarSize={maxBarSize}
       isAnimationActive={isAnimationActive}
       animationDuration={animationDuration}
@@ -236,8 +234,9 @@ function Bar({
   );
 }
 
-function BarStack({ radius = barRadius, ...props }: ComponentProps<typeof RechartsBarStack>) {
-  return <RechartsBarStack radius={radius} {...props} />;
+function BarStack({ radius, ...props }: ComponentProps<typeof RechartsBarStack>) {
+  const { cornerRadius } = useChart();
+  return <RechartsBarStack radius={radius ?? cornerRadius} {...props} />;
 }
 
 export { Bar, BarChart, type BarChartProps, BarStack, type CustomBarProps as BarProps };

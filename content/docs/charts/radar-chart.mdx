@@ -1,0 +1,52 @@
+---
+title: Radar Chart
+description: Compare scores across dimensions with themed radar polygons, tooltips, and interactive legends.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { RadarChartDemo } from '@/components/library/radar-chart/examples/demo';
+import { RadarChartComparisonDemo } from '@/components/library/radar-chart/examples/comparison';
+import { RadarChartCircularGridDemo } from '@/components/library/radar-chart/examples/circular-grid';
+
+<ExamplePreview name="Radar Chart" installation={<ComponentSetup name="radar-chart" />} examples={[
+  { id: 'default', title: 'Release readiness', description: 'Plot one set of scores across six readiness dimensions.', preview: <RadarChartDemo />, code: <ExampleSource file="src/components/library/radar-chart/examples/demo.tsx" /> },
+  { id: 'comparison', title: 'Compare releases', description: 'Compare two releases on the same scale. Hover a polygon or select a legend item to emphasize its series.', preview: <RadarChartComparisonDemo />, code: <ExampleSource file="src/components/library/radar-chart/examples/comparison.tsx" /> },
+  { id: 'circular-grid', title: 'Circular grid and dots', description: 'Use concentric rings, point markers, and a five-point rating scale.', preview: <RadarChartCircularGridDemo />, code: <ExampleSource file="src/components/library/radar-chart/examples/circular-grid.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Compare profiles across three or more dimensions that share a numeric scale. Use a common radial domain for meaningful comparisons between series.
+
+## Parts & Composition
+
+- Wrap `RadarChart` with `ChartContainer` and map each numeric series key to a label and optional theme color in `ChartConfig`.
+- Use one row per dimension. Point `categoryKey` at its label and add one `Radar` per numeric series.
+- Add `ChartTooltip cursor={false}` for values at the active dimension and `ChartLegend` for series labels and selection.
+
+## API & Props
+
+| Part / prop | Purpose |
+| --- | --- |
+| `RadarChart.data`, `categoryKey`, `label` | Data rows, the dimension field, and the accessible chart name. Empty data shows a status message. |
+| `RadarChart.showGrid`, `gridProps` | Toggle the polar grid or set options such as `gridType="circle"` and `radialLines={false}`. |
+| `RadarChart.angleAxisProps`, `radiusAxisProps` | Customize labels and ticks. Use `radiusAxisProps.domain` for a fixed scale. Numeric tick labels are hidden by default. |
+| `RadarChart.margin`, `outerRadius`, `formatValue` | Adjust plot spacing, radius, and numeric tick formatting. Tick formatting falls back to `ChartContainer.formatValue`. |
+| `Radar.dataKey`, `fill`, `fillOpacity`, `stroke`, `dot` | Bind a series and customize its polygon and point markers. `fillOpacity` scales the interior fill. The solid fill defaults to `0.32`. |
+
+## Theming, Layout & Responsiveness
+
+The default `bevel` surface uses the Line Chart outline gradient and the Area Chart interior fade. Use `surface="plain"` for solid colors or pass `fill` and `stroke` to customize either paint. The chart fills its container. Use short dimension labels or adjust `margin` and `outerRadius` to provide more label space on narrow screens.
+
+## Motion & Accessibility
+
+Supply a descriptive `label` for the chart. Tooltip values can be inspected through the Recharts keyboard accessibility layer. Legend buttons expose their selected state, and hovering a polygon temporarily emphasizes its series. Set `highlightOnHover={false}` on the container to keep legend selection while disabling polygon hover emphasis. Animation respects reduced motion by default.
+
+## Guidance for Coding Agents
+
+Install `radar-chart` from the **Install** tab. Start from **Release readiness** for the base composition, **Compare releases** for multiple series, or **Circular grid and dots** for axis and grid customization. Read this Info tab before adapting the examples. Consult the [Recharts RadarChart](https://recharts.github.io/en-US/api/RadarChart/) and [Radar](https://recharts.github.io/en-US/api/Radar/) references for inherited polar options.
+
+</div>
+</ExamplePreview>

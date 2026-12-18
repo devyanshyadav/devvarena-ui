@@ -17,6 +17,7 @@ import {
   YAxis,
 } from 'recharts';
 import {
+  ChartSeriesGradients,
   chartAxisStyle,
   chartNumberFormatter,
   chartPercentFormatter,
@@ -155,28 +156,12 @@ function Area({
 
   return (
     <>
-      {surface === 'bevel' && (!fill || !stroke) && (
-        <defs>
-          {!fill && (
-            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor={color} stopOpacity={0.42} />
-              <stop offset="95%" stopColor={color} stopOpacity={0.04} />
-            </linearGradient>
-          )}
-          {!stroke && (
-            <linearGradient id={strokeGradId} x1="0" y1="0" x2="1" y2="0">
-              <stop
-                offset="0%"
-                stopColor={`oklch(from ${color} calc(l + 0.18) calc(c * 1.05) h)`}
-              />
-              <stop offset="50%" stopColor={`oklch(from ${color} l calc(c * 1.25) h)`} />
-              <stop
-                offset="100%"
-                stopColor={`oklch(from ${color} calc(l - 0.08) calc(c * 1.2) h)`}
-              />
-            </linearGradient>
-          )}
-        </defs>
+      {surface === 'bevel' && (
+        <ChartSeriesGradients
+          color={color}
+          fillId={fill ? undefined : gradId}
+          strokeId={stroke ? undefined : strokeGradId}
+        />
       )}
       <RechartsArea
         dataKey={dataKey}

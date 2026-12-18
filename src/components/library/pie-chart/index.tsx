@@ -10,6 +10,8 @@ import {
 } from 'recharts';
 import { chartSeriesColors, useChart } from '@/components/library/chart';
 
+import { ValueTransition } from '@/hooks/use-value-transition';
+
 type PieChartProps = {
   label: string;
   data?: readonly unknown[];
@@ -59,7 +61,7 @@ function Pie({
   innerRadius,
   outerRadius = '82%',
   paddingAngle = 2,
-  cornerRadius = 4,
+  cornerRadius,
   stroke = 'var(--background)',
   strokeWidth = 2,
   isAnimationActive = 'auto',
@@ -70,7 +72,7 @@ function Pie({
   onMouseLeave,
   ...props
 }: CustomPieProps) {
-  const { config, activeKey, onHoverKey, fillFor } = useChart();
+  const { config, activeKey, onHoverKey, fillFor, cornerRadius: themeRadius } = useChart();
   const isDonut = variant === 'donut';
   const resolvedInnerRadius = innerRadius ?? (isDonut ? '56%' : 0);
 
@@ -95,7 +97,7 @@ function Pie({
       innerRadius={resolvedInnerRadius}
       outerRadius={outerRadius}
       paddingAngle={paddingAngle}
-      cornerRadius={cornerRadius}
+      cornerRadius={cornerRadius ?? themeRadius}
       stroke={stroke}
       strokeWidth={strokeWidth}
       isAnimationActive={isAnimationActive}
@@ -131,23 +133,27 @@ function PieCenterLabel({ value, label }: PieCenterLabelProps) {
   return (
     <Label
       content={({ viewBox }) => {
-        if (!viewBox || !('cx' in viewBox) || !('cy' in viewBox)) return null;
+        if (!viewBox || !('cx' in viewBox) || viewBox.cx == null || viewBox.cy == null) return null;
         const { cx, cy } = viewBox;
+        const height = label ? 56 : 36;
+
         return (
-          <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle">
-            <tspan
-              x={cx}
-              y={label ? (cy ?? 0) - 4 : cy}
-              className="fill-foreground text-2xl font-bold tabular-nums"
-            >
-              {value}
-            </tspan>
-            {label && (
-              <tspan x={cx} y={(cy ?? 0) + 18} className="fill-muted-foreground text-xs">
-                {label}
-              </tspan>
-            )}
-          </text>
+          <foreignObject
+            x={cx - 80}
+            y={cy - height / 2}
+            width={160}
+            height={height}
+            pointerEvents="none"
+          >
+            <div className="grid h-full place-content-center justify-items-center text-center">
+              {typeof value === 'string' || typeof value === 'number' ? (
+                <ValueTransition value={value} animateOnMount className="font-bold text-2xl" />
+              ) : (
+                <span className="font-bold text-2xl">{value}</span>
+              )}
+              {label && <span className="text-muted-foreground text-xs">{label}</span>}
+            </div>
+          </foreignObject>
         );
       }}
     />

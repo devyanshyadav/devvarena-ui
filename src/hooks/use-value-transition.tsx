@@ -6,6 +6,8 @@ import { cn } from '@/lib/utils';
 export type UseValueTransitionOptions = {
   /** Whether characters animate when the value changes. Defaults to `true`. */
   enabled?: boolean;
+  /** Roll in the initial value when the display mounts. */
+  animateOnMount?: boolean;
   /** Roll direction. `auto` rolls up when a number grows (or for text), down when it shrinks. */
   direction?: 'auto' | 'up' | 'down';
   /** Delay in ms between consecutive changed characters. Defaults to `28`. */
@@ -47,13 +49,14 @@ export function useValueTransition(
   value: string | number | null | undefined,
   {
     enabled = true,
+    animateOnMount = false,
     direction = 'auto',
     stagger = 28,
     mode = 'auto',
   }: UseValueTransitionOptions = {},
 ) {
   const text = value == null ? '' : String(value);
-  const [state, setState] = useState({ text, prev: text });
+  const [state, setState] = useState({ text, prev: animateOnMount ? '' : text });
   if (state.text !== text) setState({ text, prev: state.text });
 
   const numeric = isNumeric(state.text);
@@ -110,7 +113,7 @@ export function useValueTransition(
 }
 
 const motion =
-  'transition-[translate,opacity,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none';
+  'transition-[translate,opacity,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:starting:translate-y-0 motion-reduce:starting:opacity-100 motion-reduce:starting:blur-none';
 
 export type ValueTransitionProps = Omit<ComponentProps<'span'>, 'children'> &
   UseValueTransitionOptions & {
@@ -126,6 +129,7 @@ export type ValueTransitionProps = Omit<ComponentProps<'span'>, 'children'> &
 export function ValueTransition({
   value,
   enabled,
+  animateOnMount,
   direction,
   stagger,
   mode,
@@ -133,7 +137,13 @@ export function ValueTransition({
   className,
   ...props
 }: ValueTransitionProps) {
-  const { text, chars, dir } = useValueTransition(value, { enabled, direction, stagger, mode });
+  const { text, chars, dir } = useValueTransition(value, {
+    enabled,
+    animateOnMount,
+    direction,
+    stagger,
+    mode,
+  });
 
   return (
     <span
