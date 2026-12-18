@@ -6,6 +6,20 @@ description: New components, templates, and changes to the Devvarena UI library.
 import { ChangelogEntry, ChangelogLink, ChangelogTimeline } from '@/components/docs/changelog-timeline';
 
 <ChangelogTimeline>
+<ChangelogEntry dateTime="2026-12-18" date="18 Dec 2026" related={[
+  { title: 'Calendar & Date Picker grid stability', description: <>Defaulted <code>fixedWeeks</code> to <code>true</code> on <ChangelogLink href="/docs/components/calendar">Calendar</ChangelogLink> and <ChangelogLink href="/docs/components/date-picker">Date Picker</ChangelogLink>, switched navigation controls to <code>buttonVariants</code>, and added a paint-only range gap bridge for zero layout shift.</> },
+  { title: 'Avatar, Carousel & Chart polish', description: <>Aligned <ChangelogLink href="/docs/components/avatar">Avatar</ChangelogLink> to <code>controlHeights</code> with conditional <code>focusRing</code>, updated <ChangelogLink href="/docs/components/carousel">Carousel</ChangelogLink> indicators to animate inside fixed hit targets, and refined shared <ChangelogLink href="/docs/charts/area-chart">Chart</ChangelogLink> primitives.</> },
+  { title: 'Docs navigation & registry', description: <>Linked the <strong>Components</strong> folder header directly to <code>/docs/components</code> without an Overview item, and synced <code>registry.json</code> descriptions and dependencies across all 84 items.</> },
+]}>
+
+## Radar Chart, Radial Chart, and Password Input
+
+- Added [Radar Chart](/docs/charts/radar-chart) for comparing multi-dimensional scores with themed radar polygons, tooltips, interactive legends, and circular grid examples.
+- Added [Radial Chart](/docs/charts/radial-chart) for progress rings, concentric comparisons, and numeric gauges on a shared scale.
+- Added [Password Input](/docs/components/password-input) with `filled`, `outline`, `ghost`, and `underline` surfaces, `xs`–`lg` sizing, `ValueTransition` mask-to-reveal animation, smooth `Eye`/`EyeOff` icon transitions, `data-caps-lock` detection, `createPasswordInputController()`, and a **Password Strength** example combining segmented `Progress` with read-only `Checkbox` rules.
+
+</ChangelogEntry>
+
 <ChangelogEntry dateTime="2026-12-17" date="17 Dec 2026" related={[
   { title: 'Calendar & Date Picker range polish', description: <>Aligned square day cells, seamless row-edge-rounded range bands, a 1–5 month <code>NumberInput</code> counter, joined month/year <code>Select</code> controls, and a default <code>yy/mm/dd</code> placeholder on <code>DatePickerInput</code>.</> },
   { title: 'Carousel galleries & Brand Marquee', description: <>Added spring-expanding <code>CarouselIndicator</code> pills, component-owned <code>useSlidingHighlight</code> on interactive <code>CarouselContent</code> items, a pointer-pan zoom <strong>Product Gallery</strong>, and a continuous <strong>Brand Marquee</strong> with pause/play and sticker-style logos.</> },
