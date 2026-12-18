@@ -3165,6 +3165,10 @@ describe('Calendar', () => {
     } = await import('../src/components/library/calendar');
 
     const defaultHtml = render(<Calendar size="sm" defaultValue="2026-10-16" />);
+    for (const months of [0, Number.NaN, Number.POSITIVE_INFINITY]) {
+      const html = render(<Calendar months={months} defaultValue="2026-10-16" />);
+      expect(html.match(/data-slot="calendar-grid"/g)).toHaveLength(1);
+    }
     expect(defaultHtml).toContain('data-slot="calendar"');
     expect(defaultHtml).toContain('data-size="sm"');
     expect(defaultHtml).toContain('data-slot="calendar-grids"');
@@ -3232,6 +3236,12 @@ describe('Carousel', () => {
     expect(html).toContain('data-slot="carousel-indicator"');
     expect(html).toContain('aria-label="Previous slide"');
     expect(html).toContain('aria-label="Next slide"');
-    expect(html).toContain('aria-label="Toggle autoplay"');
+    expect(html).toContain('Start autoplay');
+    const playingHtml = render(
+      <Carousel interval={3000} defaultPlaying>
+        <CarouselPlayToggle />
+      </Carousel>,
+    );
+    expect(playingHtml).toContain('Pause autoplay');
   });
 });

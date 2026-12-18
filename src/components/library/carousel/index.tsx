@@ -12,8 +12,9 @@ import {
   CarouselPrevious as SDKCarouselPrevious,
   CarouselViewport as SDKCarouselViewport,
 } from '@ui-sdk/react/carousel';
+import { mergeProps } from '@ui-sdk/react/primitive';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import type { ComponentProps } from 'react';
+import { type ComponentProps, useMemo } from 'react';
 import { type ButtonProps, buttonVariants } from '@/components/library/button';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import { partClass, slidingHighlight } from '@/lib/devvarena-ui';
@@ -46,6 +47,7 @@ function CarouselViewport({ className, ...props }: ComponentProps<typeof SDKCaro
 function CarouselContent({
   className,
   children,
+  ref,
   ...props
 }: ComponentProps<typeof SDKCarouselContent>) {
   const { containerRef, highlightStyle } = useSlidingHighlight({
@@ -53,10 +55,15 @@ function CarouselContent({
     activeAttribute: 'data-selected',
   });
 
+  const contentRef = useMemo(
+    () => (ref ? mergeProps({ ref: containerRef }, { ref }).ref : containerRef),
+    [containerRef, ref],
+  );
+
   return (
     <SDKCarouselContent
       {...props}
-      ref={containerRef}
+      ref={contentRef}
       className={partClass(
         'relative isolate flex gap-3 [--concentric-inset:0px] data-[orientation=vertical]:flex-col',
         className,
@@ -163,18 +170,20 @@ function CarouselPlayToggle({
   return (
     <SDKCarouselPlayToggle
       {...props}
-      aria-label={label ?? (iconOnly ? 'Toggle autoplay' : undefined)}
+      aria-label={label}
       data-variant={variant}
       data-size={size}
       className={partClass(buttonVariants({ variant, size }), className)}
     >
       {children ??
-        ((state) =>
-          state.playing && !state.paused ? (
-            <Pause aria-hidden="true" />
-          ) : (
-            <Play aria-hidden="true" />
-          ))}
+        (({ playing }) => (
+          <>
+            {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+            {iconOnly && !label && (
+              <span className="sr-only">{playing ? 'Pause autoplay' : 'Start autoplay'}</span>
+            )}
+          </>
+        ))}
     </SDKCarouselPlayToggle>
   );
 }

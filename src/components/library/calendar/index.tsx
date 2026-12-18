@@ -14,6 +14,7 @@ import {
   CalendarWeekday as SDKCalendarWeekday,
   CalendarYearSelect as SDKCalendarYearSelect,
 } from '@ui-sdk/react/calendar';
+import { mergeProps } from '@ui-sdk/react/primitive';
 import { cva } from 'class-variance-authority';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import {
@@ -69,11 +70,13 @@ type CalendarProps = ComponentProps<typeof SDKCalendar> & {
 
 /** Displays an inline month grid for selecting a single date, multiple dates, or a date range. */
 function Calendar({ size = 'md', months = 1, className, children, ...props }: CalendarProps) {
+  const monthCount = Number.isFinite(months) ? Math.max(1, Math.floor(months)) : 1;
+
   return (
-    <MonthsContext value={months}>
+    <MonthsContext value={monthCount}>
       <SDKCalendar
         {...props}
-        months={months}
+        months={monthCount}
         data-size={size}
         className={partClass(
           cn(
@@ -101,7 +104,7 @@ function Calendar({ size = 'md', months = 1, className, children, ...props }: Ca
 }
 
 /** Coordinates multi-month grid layout, sliding hover highlight, and month-change transitions. */
-function CalendarGrids({ className, children, ...props }: ComponentProps<'div'>) {
+function CalendarGrids({ className, children, ref, ...props }: ComponentProps<'div'>) {
   const months = useContext(MonthsContext);
   const offsets = useMemo(() => Array.from({ length: months }, (_, offset) => offset), [months]);
   const { containerRef, highlightStyle } = useSlidingHighlight({
@@ -109,10 +112,15 @@ function CalendarGrids({ className, children, ...props }: ComponentProps<'div'>)
       '[data-slot=calendar-day]:not([aria-disabled=true],[data-disabled],[data-unavailable],[data-selected],[data-today],[data-preview])',
   });
 
+  const gridsRef = useMemo(
+    () => (ref ? mergeProps({ ref: containerRef }, { ref }).ref : containerRef),
+    [containerRef, ref],
+  );
+
   return (
     <div
       {...props}
-      ref={containerRef}
+      ref={gridsRef}
       data-slot="calendar-grids"
       className={cn(
         'group/date-grid relative isolate flex flex-wrap justify-center gap-3',

@@ -210,12 +210,11 @@ function DatePickerField({
 
 type DatePickerInputProps = Omit<ComponentProps<typeof SDKDatePickerInput>, 'size'>;
 
-function DatePickerInput({ placeholder = 'yy/mm/dd', className, ...props }: DatePickerInputProps) {
+function DatePickerInput({ className, ...props }: DatePickerInputProps) {
   const visualSize = useContext(SizeContext);
   return (
     <SDKDatePickerInput
       {...props}
-      placeholder={placeholder}
       className={partClass(inputVariants({ size: visualSize }), className)}
     />
   );
