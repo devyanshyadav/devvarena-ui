@@ -3,32 +3,47 @@
 import { Calendar } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/library/button';
-import {
-  DatePicker,
-  DatePickerContent,
-  DatePickerInput,
-  DatePickerTrigger,
-} from '@/components/library/date-picker';
+import { DateInput } from '@/components/library/date-input';
+import { DatePicker, DatePickerContent, DatePickerTrigger } from '@/components/library/date-picker';
 import { InputGroup, InputGroupItem } from '@/components/library/input-group';
 import { TimeInput } from '@/components/library/time-input';
 
+const initialDate = '2026-11-16';
+
 function DatePickerTimeDemo() {
+  const [date, setDate] = useState<string | null>(initialDate);
   const [summary, setSummary] = useState('');
 
   return (
     <form
       className="space-y-3"
-      onReset={() => setSummary('')}
+      onReset={() => {
+        setDate(initialDate);
+        setSummary('');
+      }}
       onSubmit={(event) => {
         event.preventDefault();
         const values = new FormData(event.currentTarget);
         setSummary(`Scheduled for ${values.get('date')} at ${values.get('time')}.`);
       }}
     >
-      <DatePicker name="date" defaultValue="2026-11-16" required>
-        <InputGroup className="w-fit max-w-full">
+      <DatePicker
+        value={date}
+        onValueChange={(next, details) =>
+          setDate(details.reason === 'reset' ? initialDate : typeof next === 'string' ? next : null)
+        }
+      >
+        <InputGroup aria-label="Meeting date and time" className="w-fit max-w-full">
           <InputGroupItem>
-            <DatePickerInput aria-label="Meeting date" className="rounded-e-none border-e-0" />
+            <DateInput
+              aria-label="Meeting date"
+              name="date"
+              value={date}
+              onValueChange={(next, details) =>
+                setDate(details.reason === 'reset' ? initialDate : next)
+              }
+              required
+            />
           </InputGroupItem>
           <InputGroupItem>
             <TimeInput
@@ -37,7 +52,6 @@ function DatePickerTimeDemo() {
               defaultValue="09:30"
               hourCycle={12}
               required
-              className="flex h-10 items-center border border-e-0 border-input bg-card px-3 text-sm"
             />
           </InputGroupItem>
           <InputGroupItem>

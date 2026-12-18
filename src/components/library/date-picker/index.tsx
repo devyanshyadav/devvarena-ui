@@ -2,15 +2,7 @@
 
 import type { DatePickerController, DatePickerState } from '@ui-sdk/core/date-picker';
 import {
-  CalendarWeekdays,
-  CalendarWeeks,
   createDatePickerController,
-  CalendarDay as SDKCalendarDay,
-  CalendarGrid as SDKCalendarGrid,
-  CalendarHeading as SDKCalendarHeading,
-  CalendarNext as SDKCalendarNext,
-  CalendarPrevious as SDKCalendarPrevious,
-  CalendarWeekday as SDKCalendarWeekday,
   DatePicker as SDKDatePicker,
   DatePickerClear as SDKDatePickerClear,
   DatePickerContent as SDKDatePickerContent,
@@ -19,28 +11,37 @@ import {
   DatePickerPreset as SDKDatePickerPreset,
   DatePickerTrigger as SDKDatePickerTrigger,
 } from '@ui-sdk/react/date-picker';
-import { cva } from 'class-variance-authority';
-import { Calendar, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Calendar, X } from 'lucide-react';
 import {
   type ComponentProps,
   createContext,
   type ReactNode,
   useContext,
   useId,
-  useLayoutEffect,
   useMemo,
-  useRef,
   useState,
 } from 'react';
 import { Button, type ButtonProps, buttonVariants } from '@/components/library/button';
+import {
+  CalendarDay,
+  CalendarGrid,
+  CalendarGrids,
+  CalendarHeading,
+  CalendarMonthSelect,
+  CalendarNext,
+  CalendarPrevious,
+  CalendarWeekday,
+  CalendarWeekdays,
+  CalendarWeeks,
+  CalendarYearSelect,
+  calendarSizeVariants,
+} from '@/components/library/calendar';
 import { inputVariants } from '@/components/library/input';
 import { InputGroup, InputGroupItem, InputGroupText } from '@/components/library/input-group';
 import { Separator } from '@/components/library/separator';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
   concentricRadius,
-  controlTextSizes,
-  focusRing,
   iconSizes,
   partClass,
   type StandardControlSize,
@@ -58,7 +59,6 @@ type DatePickerProps = ComponentProps<typeof SDKDatePicker> & {
   size?: DatePickerSize;
 };
 
-const calendarDayFocus = cn(focusRing, 'focus-visible:ring-inset');
 const SizeContext = createContext<DatePickerSize>('md');
 const MonthsContext = createContext(1);
 type DatePickerFieldOptions = Pick<
@@ -89,20 +89,10 @@ function DatePickerFieldProvider({
   return <FieldContext value={value}>{children}</FieldContext>;
 }
 
-const sizeStyles = cva('', {
-  variants: {
-    size: {
-      xs: [controlTextSizes.xs, '[--day-size:1.75rem]'],
-      sm: [controlTextSizes.sm, '[--day-size:2rem]'],
-      md: [controlTextSizes.md, '[--day-size:2.3rem]'],
-      lg: [controlTextSizes.lg, '[--day-size:2.5rem]'],
-    },
-  },
-  defaultVariants: { size: 'md' },
-});
 function DatePicker({
   size = 'md',
   months = 1,
+  fixedWeeks = true,
   presentation = 'auto',
   controller: providedController,
   children,
@@ -114,6 +104,7 @@ function DatePicker({
   form,
   ...props
 }: DatePickerProps) {
+  const monthCount = Number.isFinite(months) ? Math.max(1, Math.floor(months)) : 1;
   const [localController] = useState(() => createDatePickerController());
   const fieldId = useId();
   const controller = providedController ?? localController;
@@ -124,11 +115,12 @@ function DatePicker({
 
   return (
     <SizeContext value={size}>
-      <MonthsContext value={months}>
+      <MonthsContext value={monthCount}>
         <SDKDatePicker
           {...props}
           {...options}
-          months={months}
+          months={monthCount}
+          fixedWeeks={fixedWeeks}
           presentation={presentation}
           controller={controller}
         >
@@ -210,11 +202,12 @@ function DatePickerField({
 
 type DatePickerInputProps = Omit<ComponentProps<typeof SDKDatePickerInput>, 'size'>;
 
-function DatePickerInput({ className, ...props }: DatePickerInputProps) {
+function DatePickerInput({ placeholder = 'yy/mm/dd', className, ...props }: DatePickerInputProps) {
   const visualSize = useContext(SizeContext);
   return (
     <SDKDatePickerInput
       {...props}
+      placeholder={placeholder}
       className={partClass(inputVariants({ size: visualSize }), className)}
     />
   );
@@ -278,7 +271,7 @@ function DatePickerContent({
           'data-[presentation=popover]:transition-[opacity,scale,filter] data-[presentation=popover]:duration-200 data-[presentation=popover]:ease-out data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=popover]:data-ending-style:opacity-0 motion-safe:data-[presentation=popover]:data-starting-style:scale-95 motion-safe:data-[presentation=popover]:data-starting-style:blur-[3px] motion-safe:data-[presentation=popover]:data-ending-style:scale-[0.98] motion-safe:data-[presentation=popover]:data-ending-style:blur-[3px] motion-reduce:data-[presentation=popover]:transition-none',
           'data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:border-x-0 data-[presentation=sheet]:border-b-0 data-[presentation=sheet]:pb-[max(var(--surface-padding,1rem),env(safe-area-inset-bottom))]',
           surfacePadding,
-          sizeStyles({ size: rootSize }),
+          calendarSizeVariants({ size: rootSize }),
         ),
         className,
       )}
@@ -490,132 +483,9 @@ function DatePickerPreset({ className, ...props }: ComponentProps<typeof SDKDate
   );
 }
 
-const navigationClass = cn(
-  focusRing,
-  'inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-accent-foreground data-disabled:opacity-40 [&_svg]:size-4',
-);
-
-function CalendarPrevious({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof SDKCalendarPrevious>) {
-  return (
-    <SDKCalendarPrevious {...props} className={partClass(navigationClass, className)}>
-      {children ?? <ChevronLeft aria-hidden="true" className="rtl:rotate-180" />}
-    </SDKCalendarPrevious>
-  );
-}
-
-function CalendarNext({ className, children, ...props }: ComponentProps<typeof SDKCalendarNext>) {
-  return (
-    <SDKCalendarNext {...props} className={partClass(navigationClass, className)}>
-      {children ?? <ChevronRight aria-hidden="true" className="rtl:rotate-180" />}
-    </SDKCalendarNext>
-  );
-}
-
-function CalendarHeading({ className, ...props }: ComponentProps<typeof SDKCalendarHeading>) {
-  return (
-    <SDKCalendarHeading
-      {...props}
-      className={partClass('m-0 text-center text-sm font-semibold', className)}
-    />
-  );
-}
-
-function CalendarWeekday({ className, ...props }: ComponentProps<typeof SDKCalendarWeekday>) {
-  return (
-    <SDKCalendarWeekday
-      {...props}
-      className={partClass('h-7 text-center text-xs font-medium text-muted-foreground', className)}
-    />
-  );
-}
-
-function CalendarDay({ className, ...props }: ComponentProps<typeof SDKCalendarDay>) {
-  return (
-    <SDKCalendarDay
-      {...props}
-      className={partClass(
-        cn(
-          calendarDayFocus,
-          `size-(--day-size) aspect-square cursor-default ${concentricRadius} text-center outline-none [&:not([data-selected])]:hover:bg-accent group-hover/date-grid:[&:not([data-selected],[data-today],[data-preview],[data-disabled],[data-unavailable])]:hover:bg-transparent [&[data-outside]]:text-muted-foreground [&[data-disabled]]:opacity-40 [&[data-unavailable]]:line-through [&[data-today]]:relative [&[data-today]]:isolate [&[data-today]]:font-semibold [&[data-today]]:before:pointer-events-none [&[data-today]]:before:absolute [&[data-today]]:before:inset-0 [&[data-today]]:before:-z-10 [&[data-today]]:before:rounded-[inherit] [&[data-today]:is(:not([data-selected]),[data-range-middle])]:before:bg-primary/20 [&[data-today]:is(:not([data-selected]),[data-range-middle])]:text-primary [&[data-selected]:not([data-range-middle])]:bg-primary [&[data-selected]:not([data-range-middle])]:text-primary-foreground [&[data-range-start]:not([data-range-end]):has(+[data-range-middle],+[data-range-end],+[data-preview])]:rounded-e-none [&[data-range-end]:not([data-range-start])]:rounded-s-none [:not([data-range-start],[data-range-middle],[data-preview])+&[data-range-end]]:rounded-s-(--concentric-radius) [&[data-range-end]:first-child]:rounded-s-(--concentric-radius) [&:is([data-range-middle],[data-preview]:not([data-selected]))]:rounded-none [&:is([data-range-middle],[data-preview]:not([data-selected])):first-child]:rounded-s-(--concentric-radius) [:not([data-range-start],[data-range-middle],[data-range-end],[data-preview])+&:is([data-range-middle],[data-preview]:not([data-selected]))]:rounded-s-(--concentric-radius) [&:is([data-range-middle],[data-preview]:not([data-selected])):last-child]:rounded-e-(--concentric-radius) [&:is([data-range-middle],[data-preview]:not([data-selected])):has(+:not([data-range-start],[data-range-middle],[data-range-end],[data-preview]))]:rounded-e-(--concentric-radius) [&[data-range-middle]]:bg-primary/15 [&[data-range-middle]]:text-foreground [&[data-preview]:not([data-selected])]:bg-accent`,
-        ),
-        className,
-      )}
-    />
-  );
-}
-
-function CalendarMonthWeeks({ month, offset }: { month: string; offset: number }) {
-  const ref = useRef<HTMLTableSectionElement>(null);
-  const previousMonth = useRef(month);
-
-  useLayoutEffect(() => {
-    const previous = previousMonth.current;
-    previousMonth.current = month;
-    const weeks = ref.current;
-    const grids = weeks?.closest<HTMLElement>('[data-slot="date-picker-grids"]');
-    // Keep the shared highlight and day cells in the same moving coordinate space.
-    if (grids && offset !== 0) return;
-
-    const surface = grids ?? weeks;
-    if (
-      previous === month ||
-      !surface?.animate ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
-      return;
-
-    const forward = month > previous;
-    const rtl = getComputedStyle(surface).direction === 'rtl';
-    const distance = forward !== rtl ? 16 : -16;
-    const slide = surface.animate(
-      [
-        { transform: `translateX(${distance}px)`, opacity: 0 },
-        { transform: 'translateX(0)', opacity: 1 },
-      ],
-      { duration: 200, easing: 'ease-out' },
-    );
-    return () => slide.cancel();
-  }, [month, offset]);
-
-  return <CalendarWeeks ref={ref}>{(cell) => <CalendarDay value={cell.date} />}</CalendarWeeks>;
-}
-
-function CalendarGrid({
-  offset = 0,
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof SDKCalendarGrid>) {
-  return (
-    <SDKCalendarGrid
-      {...props}
-      offset={offset}
-      className={partClass(
-        'mx-auto table-fixed border-separate border-spacing-0.5 has-[[data-range-start],[data-range-middle],[data-range-end]]:border-spacing-x-0 [&_td]:p-0',
-        className,
-      )}
-    >
-      {children ??
-        (({ month }) => (
-          <>
-            <CalendarWeekdays>{(index) => <CalendarWeekday index={index} />}</CalendarWeekdays>
-            <CalendarMonthWeeks month={month} offset={offset} />
-          </>
-        ))}
-    </SDKCalendarGrid>
-  );
-}
-
 function DatePickerCalendar() {
-  const offsets = Array.from({ length: useContext(MonthsContext) }, (_, offset) => offset);
-  const { containerRef, highlightStyle } = useSlidingHighlight({
-    itemSelector:
-      '[data-slot=calendar-day]:not([aria-disabled=true],[data-disabled],[data-unavailable],[data-selected],[data-today],[data-preview])',
-  });
+  const months = useContext(MonthsContext);
+  const offsets = useMemo(() => Array.from({ length: months }, (_, offset) => offset), [months]);
   return (
     <DatePickerViewport className="space-y-2">
       <div className="flex items-center justify-between gap-3">
@@ -623,16 +493,11 @@ function DatePickerCalendar() {
         <CalendarHeading />
         <CalendarNext />
       </div>
-      <div
-        ref={containerRef}
-        data-slot="date-picker-grids"
-        className="group/date-grid relative isolate flex flex-wrap justify-center gap-3"
-      >
-        <span aria-hidden="true" style={highlightStyle} className={slidingHighlightClass} />
+      <CalendarGrids data-slot="date-picker-grids">
         {offsets.map((offset) => (
           <CalendarGrid key={offset} offset={offset} />
         ))}
-      </div>
+      </CalendarGrids>
     </DatePickerViewport>
   );
 }
@@ -644,20 +509,17 @@ export type {
   DatePickerValue,
 } from '@ui-sdk/react/date-picker';
 export {
+  CalendarDay,
+  CalendarGrid,
+  CalendarHeading,
   CalendarMonthSelect,
+  CalendarNext,
+  CalendarPrevious,
+  CalendarWeekday,
   CalendarWeekdays,
   CalendarWeeks,
   CalendarYearSelect,
   createDatePickerController,
-} from '@ui-sdk/react/date-picker';
-
-export {
-  CalendarDay,
-  CalendarGrid,
-  CalendarHeading,
-  CalendarNext,
-  CalendarPrevious,
-  CalendarWeekday,
   DatePicker,
   DatePickerCalendar,
   DatePickerClear,

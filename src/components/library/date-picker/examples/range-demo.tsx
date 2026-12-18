@@ -71,7 +71,6 @@ function DatePickerRangeDemo() {
         mode="range"
         months={months}
         pageBy="page"
-        fixedWeeks
         size="sm"
         locale="en-GB"
         today="2026-11-16"

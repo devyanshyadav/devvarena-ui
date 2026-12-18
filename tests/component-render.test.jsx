@@ -3154,6 +3154,18 @@ describe('Avatar', () => {
 });
 
 describe('Calendar', () => {
+  test('Calendar and Date Picker reserve six week rows by default', async () => {
+    const { Calendar } = await import('../src/components/library/calendar');
+    const { DatePicker } = await import('../src/components/library/date-picker');
+    const calendar = render(<Calendar defaultMonth="2026-02" />);
+    const picker = render(<DatePicker defaultOpen defaultMonth="2026-02" />);
+    const compact = render(<Calendar defaultMonth="2026-02" fixedWeeks={false} />);
+
+    expect(calendar.match(/data-slot="calendar-week"/g)).toHaveLength(6);
+    expect(picker.match(/data-slot="calendar-week"/g)).toHaveLength(6);
+    expect(compact.match(/data-slot="calendar-week"/g)).toHaveLength(4);
+  });
+
   test('renders month grid, navigation, sizes, and month/year selectors', async () => {
     const {
       Calendar,

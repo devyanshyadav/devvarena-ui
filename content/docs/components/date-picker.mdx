@@ -16,7 +16,7 @@ import { DatePickerSizesDemo } from '@/components/library/date-picker/examples/s
 <ExamplePreview name="Date Picker" installation={<ComponentSetup name="date-picker" />} examples={[
   { id: 'default', title: 'Default', description: 'Edit date segments or choose a date using the adjacent calendar button.', preview: <DatePickerDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/demo.tsx" /> },
   { id: 'sizes', title: 'Sizes', description: '`size` on `DatePicker` scales trigger, popover padding, and calendar cells (`xs`–`lg`).', preview: <DatePickerSizesDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/sizes.tsx" /> },
-  { id: 'time', title: 'Date and Time', description: 'Join a segmented time field to the date and calendar controls. Submit date and time as separate values.', preview: <DatePickerTimeDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/time-demo.tsx" /> },
+  { id: 'time', title: 'Date and Time', description: 'Pair segmented Date Input and Time Input in one field group. The calendar and Date Input share a value, and the form submits date and time separately.', preview: <DatePickerTimeDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/time-demo.tsx" /> },
   { id: 'range', title: 'Range', description: 'Two months with range presets, editable endpoints, and an Apply footer.', preview: <DatePickerRangeDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/range-demo.tsx" /> },
   { id: 'locale', title: 'Locale', description: 'French input and calendar text with month and year selectors.', preview: <DatePickerLocalizedDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/localized-demo.tsx" /> },
   { id: 'states', title: 'Disabled and Read-only', description: 'Compare an unavailable picker with a date that can be inspected without editing.', preview: <DatePickerStatesDemo />, code: <ExampleSource file="src/components/library/date-picker/examples/states-demo.tsx" /> },
@@ -57,6 +57,10 @@ See the [UI SDK Date Picker reference](https://ui-sdk.dev/docs/react/components/
 Use ISO date strings (`2026-11-16`) for single dates, `[start, end]` for ranges, and `null` when empty. Submits ISO values under `name` (or `startName` and `endName`). `presentation` defaults to `"auto"` and switches to a bottom sheet on small touch screens; `size` scales `controlHeights`, calendar cells, and popup padding.
 
 ## Theming, Layout & Responsiveness
+
+Each month uses seven equal-width columns and six week rows by default, so selecting a range or paging between months keeps the grid dimensions stable. Set `fixedWeeks={false}` to render only the weeks a month needs.
+
+The popup uses the same month grid, navigation controls, size tokens, and day states as Calendar. Date Picker continues to export the Calendar parts for custom popup layouts.
 
 The surface uses Card’s padding scale. The shared inset tokens derive region padding from `--surface-padding` at `xs` (1.3rem), `sm` (1.35rem), `md` (1.5rem), and `lg` (1.75rem).
 

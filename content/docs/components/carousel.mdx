@@ -13,8 +13,8 @@ import { CarouselProductGalleryDemo } from '@/components/library/carousel/exampl
 import { CarouselBrandMarqueeDemo } from '@/components/library/carousel/examples/brand-marquee';
 
 <ExamplePreview name="Carousel" installation={<ComponentSetup name="carousel" />} examples={[
-  { id: 'product-gallery', title: 'Product Gallery', description: 'E-commerce product showcase with overlay controls, expanding dot indicators, and a scrollable thumbnail strip.', preview: <CarouselProductGalleryDemo />, code: <ExampleSource file="src/components/library/carousel/examples/product-gallery.tsx" /> },
   { id: 'default', title: 'Default', description: 'Single-slide carousel with previous/next controls and page indicators.', preview: <CarouselDemo />, code: <ExampleSource file="src/components/library/carousel/examples/demo.tsx" /> },
+  { id: 'product-gallery', title: 'Product Gallery', description: 'E-commerce product showcase with overlay controls, expanding dot indicators, and a scrollable thumbnail strip.', preview: <CarouselProductGalleryDemo />, code: <ExampleSource file="src/components/library/carousel/examples/product-gallery.tsx" /> },
   { id: 'multi-slide', title: 'Multi-Slide & Loop', description: 'Three-column layout with `slidesPerPage={3}` and seamless `loop` wrapping.', preview: <CarouselMultiSlideDemo />, code: <ExampleSource file="src/components/library/carousel/examples/multi-slide.tsx" /> },
   { id: 'vertical', title: 'Vertical', description: 'Vertical scroll orientation with rotated navigation controls.', preview: <CarouselVerticalDemo />, code: <ExampleSource file="src/components/library/carousel/examples/vertical.tsx" /> },
   { id: 'autoplay', title: 'Autoplay & Controlled', description: 'Automatic rotation with `CarouselPlayToggle` and controlled page state.', preview: <CarouselAutoplayDemo />, code: <ExampleSource file="src/components/library/carousel/examples/autoplay.tsx" /> },
@@ -61,7 +61,7 @@ Accept `variant` and `size` from `ButtonProps` alongside all `@ui-sdk/react/caro
 
 ## Motion & Accessibility
 
-Native CSS scroll snap handles momentum and touch/trackpad dragging without JS drag interception. Indicator width transitions and autoplay pause automatically under `prefers-reduced-motion`. Always provide an accessible `aria-label` (or `aria-labelledby`) on `Carousel` and `CarouselIndicatorGroup`; off-screen slides without `data-in-view` are marked inert and hidden from assistive technology.
+Native CSS scroll snap handles momentum and touch/trackpad dragging without JS drag interception. The indicator animates its inner mark while its hit area stays fixed. Reduced-motion preferences disable that transition and prevent uncontrolled autoplay from starting automatically. Always provide an accessible `aria-label` (or `aria-labelledby`) on `Carousel` and `CarouselIndicatorGroup`; off-screen slides without `data-in-view` are marked inert and hidden from assistive technology.
 
 ## Guidance for Coding Agents
 

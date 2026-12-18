@@ -25,14 +25,17 @@ import {
   useMemo,
   useRef,
 } from 'react';
+import { type ButtonProps, buttonVariants } from '@/components/library/button';
 import { useSlidingHighlight } from '@/hooks/use-sliding-highlight';
 import {
+  compactControlHeights,
   concentricRadius,
   controlTextSizes,
   focusRing,
   partClass,
   type StandardControlSize,
   slidingHighlight as slidingHighlightClass,
+  surfacePadding,
 } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
 
@@ -54,22 +57,32 @@ const calendarSizeVariants = cva('', {
 
 const calendarDayFocus = cn(focusRing, 'focus-visible:ring-inset');
 
-const navigationClass = cn(
+const selectClass = cn(
+  compactControlHeights.md,
+  controlTextSizes.xs,
+  concentricRadius,
   focusRing,
-  'inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-accent-foreground data-disabled:opacity-40 [&_svg]:size-4',
+  'border border-border bg-background px-2 font-medium text-foreground shadow-xs disabled:opacity-50',
 );
 
-const selectClass = cn(
-  focusRing,
-  'h-7 rounded-lg border border-border bg-background px-2 text-xs font-medium text-foreground shadow-xs disabled:opacity-50',
-);
+const previousIcon = <ChevronLeft aria-hidden="true" className="rtl:rotate-180" />;
+const nextIcon = <ChevronRight aria-hidden="true" className="rtl:rotate-180" />;
+
+type CalendarNavigationProps = Pick<ButtonProps, 'variant' | 'size'>;
 
 type CalendarProps = ComponentProps<typeof SDKCalendar> & {
   size?: CalendarSize;
 };
 
 /** Displays an inline month grid for selecting a single date, multiple dates, or a date range. */
-function Calendar({ size = 'md', months = 1, className, children, ...props }: CalendarProps) {
+function Calendar({
+  size = 'md',
+  months = 1,
+  fixedWeeks = true,
+  className,
+  children,
+  ...props
+}: CalendarProps) {
   const monthCount = Number.isFinite(months) ? Math.max(1, Math.floor(months)) : 1;
 
   return (
@@ -77,11 +90,13 @@ function Calendar({ size = 'md', months = 1, className, children, ...props }: Ca
       <SDKCalendar
         {...props}
         months={monthCount}
+        fixedWeeks={fixedWeeks}
         data-size={size}
         className={partClass(
           cn(
             calendarSizeVariants({ size }),
-            'w-fit max-w-full space-y-2 rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-sm',
+            'w-fit max-w-full space-y-2 rounded-lg border border-border bg-popover text-popover-foreground shadow-sm',
+            surfacePadding,
           ),
           className,
         )}
@@ -119,11 +134,12 @@ function CalendarGrids({ className, children, ref, ...props }: ComponentProps<'d
 
   return (
     <div
+      data-slot="calendar-grids"
       {...props}
       ref={gridsRef}
-      data-slot="calendar-grids"
+      data-calendar-grids=""
       className={cn(
-        'group/date-grid relative isolate flex flex-wrap justify-center gap-3',
+        'group/date-grid relative isolate flex w-full min-w-0 flex-wrap justify-center gap-3',
         className,
       )}
     >
@@ -134,21 +150,39 @@ function CalendarGrids({ className, children, ref, ...props }: ComponentProps<'d
 }
 
 function CalendarPrevious({
+  variant = 'ghost',
+  size = 'icon-xs',
   className,
   children,
   ...props
-}: ComponentProps<typeof SDKCalendarPrevious>) {
+}: ComponentProps<typeof SDKCalendarPrevious> & CalendarNavigationProps) {
   return (
-    <SDKCalendarPrevious {...props} className={partClass(navigationClass, className)}>
-      {children ?? <ChevronLeft aria-hidden="true" className="rtl:rotate-180" />}
+    <SDKCalendarPrevious
+      {...props}
+      data-variant={variant}
+      data-size={size}
+      className={partClass(buttonVariants({ variant, size }), concentricRadius, className)}
+    >
+      {children ?? previousIcon}
     </SDKCalendarPrevious>
   );
 }
 
-function CalendarNext({ className, children, ...props }: ComponentProps<typeof SDKCalendarNext>) {
+function CalendarNext({
+  variant = 'ghost',
+  size = 'icon-xs',
+  className,
+  children,
+  ...props
+}: ComponentProps<typeof SDKCalendarNext> & CalendarNavigationProps) {
   return (
-    <SDKCalendarNext {...props} className={partClass(navigationClass, className)}>
-      {children ?? <ChevronRight aria-hidden="true" className="rtl:rotate-180" />}
+    <SDKCalendarNext
+      {...props}
+      data-variant={variant}
+      data-size={size}
+      className={partClass(buttonVariants({ variant, size }), concentricRadius, className)}
+    >
+      {children ?? nextIcon}
     </SDKCalendarNext>
   );
 }
@@ -184,7 +218,16 @@ function CalendarWeekday({ className, ...props }: ComponentProps<typeof SDKCalen
 
 const calendarDayClass = cn(
   calendarDayFocus,
-  `size-(--day-size) aspect-square cursor-default ${concentricRadius} text-center outline-none [&:not([data-selected])]:hover:bg-accent group-hover/date-grid:[&:not([data-selected],[data-today],[data-preview],[data-disabled],[data-unavailable])]:hover:bg-transparent [&[data-outside]]:text-muted-foreground [&[data-disabled]]:opacity-40 [&[data-unavailable]]:line-through [&[data-today]]:relative [&[data-today]]:isolate [&[data-today]]:font-semibold [&[data-today]]:before:pointer-events-none [&[data-today]]:before:absolute [&[data-today]]:before:inset-0 [&[data-today]]:before:-z-10 [&[data-today]]:before:rounded-[inherit] [&[data-today]:is(:not([data-selected]),[data-range-middle])]:before:bg-primary/20 [&[data-today]:is(:not([data-selected]),[data-range-middle])]:text-primary [&[data-selected]:not([data-range-middle])]:bg-primary [&[data-selected]:not([data-range-middle])]:text-primary-foreground [&[data-range-start]:not([data-range-end]):has(+[data-range-middle],+[data-range-end],+[data-preview])]:rounded-e-none [&[data-range-end]:not([data-range-start])]:rounded-s-none [:not([data-range-start],[data-range-middle],[data-preview])+&[data-range-end]]:rounded-s-(--concentric-radius) [&[data-range-end]:first-child]:rounded-s-(--concentric-radius) [&:is([data-range-middle],[data-preview]:not([data-selected]))]:rounded-none [&:is([data-range-middle],[data-preview]:not([data-selected])):first-child]:rounded-s-(--concentric-radius) [:not([data-range-start],[data-range-middle],[data-range-end],[data-preview])+&:is([data-range-middle],[data-preview]:not([data-selected]))]:rounded-s-(--concentric-radius) [&:is([data-range-middle],[data-preview]:not([data-selected])):last-child]:rounded-e-(--concentric-radius) [&:is([data-range-middle],[data-preview]:not([data-selected])):has(+:not([data-range-start],[data-range-middle],[data-range-end],[data-preview]))]:rounded-e-(--concentric-radius) [&[data-range-middle]]:bg-primary/15 [&[data-range-middle]]:text-foreground [&[data-preview]:not([data-selected])]:bg-accent`,
+  `size-(--day-size) aspect-square cursor-default ${concentricRadius} text-center`,
+  '[&:not([data-selected])]:hover:bg-accent group-hover/date-grid:[&:not([data-selected],[data-today],[data-preview],[data-disabled],[data-unavailable])]:hover:bg-transparent [&[data-outside]]:text-muted-foreground [&[data-disabled]]:opacity-40 [&[data-unavailable]]:line-through',
+  '[&[data-today]]:isolate [&[data-today]]:font-semibold [&[data-today]]:before:pointer-events-none [&[data-today]]:before:absolute [&[data-today]]:before:inset-0 [&[data-today]]:before:-z-10 [&[data-today]]:before:rounded-[inherit] [&[data-today]:is(:not([data-selected]),[data-range-middle])]:before:bg-primary/20 [&[data-today]:is(:not([data-selected]),[data-range-middle])]:text-primary',
+  '[&[data-selected]:not([data-range-middle])]:bg-primary [&[data-selected]:not([data-range-middle])]:text-primary-foreground',
+  '[&[data-range-start]:not([data-range-end]):has(+[data-range-middle],+[data-range-end],+[data-preview])]:rounded-e-none [&[data-range-end]:not([data-range-start])]:rounded-s-none [:not([data-range-start],[data-range-middle],[data-preview])+&[data-range-end]]:rounded-s-(--concentric-radius) [&[data-range-end]:first-child]:rounded-s-(--concentric-radius) [&:is([data-range-middle],[data-preview]:not([data-selected]))]:rounded-none [&:is([data-range-middle],[data-preview]:not([data-selected])):first-child]:rounded-s-(--concentric-radius) [:not([data-range-start],[data-range-middle],[data-range-end],[data-preview])+&:is([data-range-middle],[data-preview]:not([data-selected]))]:rounded-s-(--concentric-radius) [&:is([data-range-middle],[data-preview]:not([data-selected])):last-child]:rounded-e-(--concentric-radius) [&:is([data-range-middle],[data-preview]:not([data-selected])):has(+:not([data-range-start],[data-range-middle],[data-range-end],[data-preview]))]:rounded-e-(--concentric-radius) [&[data-range-middle]]:bg-primary/15 [&[data-range-middle]]:text-foreground [&[data-preview]:not([data-selected])]:bg-accent',
+  // A paint-only extension joins dates in the same week.
+  'relative after:pointer-events-none after:absolute after:inset-y-0 after:start-full after:hidden after:w-(--calendar-day-gap)',
+  '[&:is([data-range-start],[data-range-middle],[data-preview]):has(+:is([data-range-middle],[data-range-end],[data-preview]))]:after:block',
+  '[&:is([data-range-start],[data-range-middle]):has(+:is([data-range-middle],[data-range-end]))]:after:bg-primary/15',
+  '[&:is([data-range-start],[data-range-middle],[data-preview]):has(+[data-preview]:not([data-selected]))]:after:bg-accent',
 );
 
 function CalendarDay({ className, ...props }: ComponentProps<typeof SDKCalendarDay>) {
@@ -199,7 +242,7 @@ function CalendarMonthWeeks({ month, offset }: { month: string; offset: number }
     const previous = previousMonth.current;
     previousMonth.current = month;
     const weeks = ref.current;
-    const grids = weeks?.closest<HTMLElement>('[data-slot="calendar-grids"]');
+    const grids = weeks?.closest<HTMLElement>('[data-calendar-grids]');
     // Keep the shared highlight and day cells in the same moving coordinate space.
     if (grids && offset !== 0) return;
 
@@ -238,7 +281,7 @@ function CalendarGrid({
       {...props}
       offset={offset}
       className={partClass(
-        'mx-auto table-fixed border-separate border-spacing-0.5 has-[[data-range-start],[data-range-middle],[data-range-end]]:border-spacing-x-0 [&_td]:p-0',
+        'mx-auto w-[calc(7*var(--day-size)+8*var(--calendar-day-gap))] table-fixed border-separate border-spacing-(--calendar-day-gap) [--calendar-day-gap:calc(var(--spacing)*0.5)] [&_tbody_tr]:h-(--day-size) [&_td]:p-0',
         className,
       )}
     >
@@ -295,5 +338,6 @@ export {
   CalendarWeekdays,
   CalendarWeeks,
   CalendarYearSelect,
+  calendarSizeVariants,
   createCalendarController,
 };

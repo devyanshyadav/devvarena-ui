@@ -49,7 +49,13 @@ An inline calendar displays a month grid directly on the page for booking flows,
 | `locale` | BCP 47 locale tag for weekday names, month headings, and week start day. |
 | `controller` | Optional external controller created with `createCalendarController()`. |
 
+`CalendarPrevious` and `CalendarNext` accept Button variants and sizes. The defaults are `ghost` and `icon-xs`.
+
 ## Theming, Layout & Responsiveness
+
+Each month uses seven equal-width columns and six week rows by default, so selecting a range or paging between months keeps the grid dimensions stable. Set `fixedWeeks={false}` to render only the weeks a month needs.
+
+Date Picker uses these same grid and navigation parts inside its popup. Both components share day sizing, range states, and month navigation.
 
 `Calendar` uses `bg-popover`, `text-popover-foreground`, and `border-border` tokens with `rounded-lg` and `shadow-sm`. Day cells use `concentricRadius`, `bg-primary` / `text-primary-foreground` for selected endpoints, `bg-primary/15` for in-range days, and `bg-primary/20` for today's indicator. `--day-size` scales cleanly across `xs` (`1.75rem`), `sm` (`2rem`), `md` (`2.3rem`), and `lg` (`2.5rem`), and `CalendarGrids` wraps side-by-side months on narrow viewports.
 

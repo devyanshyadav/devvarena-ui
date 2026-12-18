@@ -32,13 +32,9 @@ export function AvatarDemo() {
         </div>
       </div>
 
-      <AvatarGroup aria-label="Reviewers">
+      <AvatarGroup role="group" aria-label="Reviewers">
         {reviewers.map((person) => (
-          <Avatar
-            key={person.name}
-            size="sm"
-            render={<button type="button" aria-label={person.name} />}
-          >
+          <Avatar key={person.name} size="sm" role="img" aria-label={person.name}>
             {person.src ? <AvatarImage src={person.src} alt="" /> : null}
             <AvatarFallback aria-hidden="true">{person.initials}</AvatarFallback>
           </Avatar>
