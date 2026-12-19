@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import {
   CodeBlock,
   CodeBlockContent,
@@ -12,7 +12,6 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from '@/components/library/collapsible';
-import { Separator } from '@/components/library/separator';
 
 type RegistryFile = {
   path: string;
@@ -67,18 +66,16 @@ export function ManualInstallFiles({ name }: { name: string }) {
           <p className="m-0 py-2 text-xs text-destructive">{error}</p>
         ) : files ? (
           <div className="component-install-manual-files space-y-4!">
-            {files.map((file, index) => (
-              <Fragment key={file.path}>
-                <CodeBlock className='not-prose'>
-                  <CodeBlockHeader>
-                    <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">
-                      {file.target ?? file.path}
-                    </span>
-                    <CodeBlockCopyButton code={file.content} />
-                  </CodeBlockHeader>
-                  <CodeBlockContent code={file.content} language={codeLang(file.path)} />
-                </CodeBlock>
-              </Fragment>
+            {files.map((file) => (
+              <CodeBlock key={file.path} className="not-prose">
+                <CodeBlockHeader>
+                  <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">
+                    {file.target ?? file.path}
+                  </span>
+                  <CodeBlockCopyButton code={file.content} />
+                </CodeBlockHeader>
+                <CodeBlockContent code={file.content} language={codeLang(file.path)} />
+              </CodeBlock>
             ))}
           </div>
         ) : null}
