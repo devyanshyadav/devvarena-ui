@@ -17,15 +17,6 @@ import {
 import { createParts } from '@ui-sdk/react/primitive';
 import { memo, type ReactNode, useMemo } from 'react';
 import { cn } from '@/lib/utils';
-import atlasOfTimeCover from './assets/atlas-of-time.jpg';
-import formAndLightCover from './assets/form-and-light.jpg';
-import notesFromALongWalkCover from './assets/notes-from-a-long-walk.jpg';
-import onStillnessCover from './assets/on-stillness.jpg';
-import orbitalDriftCover from './assets/orbital-drift.jpg';
-import theQuietHarborCover from './assets/the-quiet-harbor.jpg';
-
-const resolveImageSrc = (image: string | { src: string }) =>
-  typeof image === 'string' ? image : image.src;
 
 export type BookItem = {
   id: string;
@@ -45,42 +36,48 @@ export const DEFAULT_BOOKS: BookItem[] = [
     title: 'The Quiet Harbor',
     author: 'Eleanor Marsh',
     tone: 'bg-secondary text-secondary-foreground',
-    coverImage: resolveImageSrc(theQuietHarborCover),
+    coverImage:
+      'https://res.cloudinary.com/dblq1ue8e/image/upload/f_auto,q_auto/v1797661152/devvarena-ui/bookshelf/the-quiet-harbor.jpg',
   },
   {
     id: 'notes-from-a-long-walk',
     title: 'Notes from a Long Walk',
     author: 'James Reeves',
     tone: 'bg-chart-5 text-primary-foreground',
-    coverImage: resolveImageSrc(notesFromALongWalkCover),
+    coverImage:
+      'https://res.cloudinary.com/dblq1ue8e/image/upload/f_auto,q_auto/v1797661148/devvarena-ui/bookshelf/notes-from-a-long-walk.jpg',
   },
   {
     id: 'orbital-drift',
     title: 'Orbital Drift',
     author: 'Elias Renn',
     tone: 'bg-primary text-primary-foreground',
-    coverImage: resolveImageSrc(orbitalDriftCover),
+    coverImage:
+      'https://res.cloudinary.com/dblq1ue8e/image/upload/f_auto,q_auto/v1797661151/devvarena-ui/bookshelf/orbital-drift.jpg',
   },
   {
     id: 'form-and-light',
     title: 'Form & Light',
     author: 'Architecture, Space and Shadow',
     tone: 'bg-chart-5 text-primary-foreground',
-    coverImage: resolveImageSrc(formAndLightCover),
+    coverImage:
+      'https://res.cloudinary.com/dblq1ue8e/image/upload/f_auto,q_auto/v1797661147/devvarena-ui/bookshelf/form-and-light.jpg',
   },
   {
     id: 'on-stillness',
     title: 'On Stillness',
     author: 'Elias Merritt',
     tone: 'bg-chart-2 text-primary-foreground',
-    coverImage: resolveImageSrc(onStillnessCover),
+    coverImage:
+      'https://res.cloudinary.com/dblq1ue8e/image/upload/f_auto,q_auto/v1797661149/devvarena-ui/bookshelf/on-stillness.jpg',
   },
   {
     id: 'atlas-of-time',
     title: 'Atlas of Time',
     author: 'Elias Morrow',
     tone: 'bg-chart-1 text-primary-foreground',
-    coverImage: resolveImageSrc(atlasOfTimeCover),
+    coverImage:
+      'https://res.cloudinary.com/dblq1ue8e/image/upload/f_auto,q_auto/v1797661145/devvarena-ui/bookshelf/atlas-of-time.jpg',
   },
 ];
 type ShelfOptions = { defaultValue?: string[] };

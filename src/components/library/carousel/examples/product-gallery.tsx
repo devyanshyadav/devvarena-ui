@@ -24,31 +24,31 @@ const views = [
     id: 'front',
     label: 'Studio Front',
     tag: 'New',
-    src: '/images/carousel/headphones-front.jpg',
+    src: 'https://res.cloudinary.com/dblq1ue8e/image/upload/f_auto,q_auto/v1797661163/devvarena-ui/carousel/headphones-front.jpg',
   },
   {
     id: 'side',
     label: 'Side Profile',
     tag: 'Matte',
-    src: '/images/carousel/headphones-side.jpg',
+    src: 'https://res.cloudinary.com/dblq1ue8e/image/upload/f_auto,q_auto/v1797661164/devvarena-ui/carousel/headphones-side.jpg',
   },
   {
     id: 'top',
     label: 'Overhead',
     tag: 'Balanced',
-    src: '/images/carousel/headphones-top.jpg',
+    src: 'https://res.cloudinary.com/dblq1ue8e/image/upload/f_auto,q_auto/v1797661165/devvarena-ui/carousel/headphones-top.jpg',
   },
   {
     id: 'earcup',
     label: 'Earcup Detail',
     tag: '40mm',
-    src: '/images/carousel/headphones-earcup.jpg',
+    src: 'https://res.cloudinary.com/dblq1ue8e/image/upload/f_auto,q_auto/v1797661154/devvarena-ui/carousel/headphones-earcup.jpg',
   },
   {
     id: 'headband',
     label: 'Headband Finish',
     tag: 'Knit',
-    src: '/images/carousel/headphones-headband.jpg',
+    src: 'https://res.cloudinary.com/dblq1ue8e/image/upload/f_auto,q_auto/v1797661164/devvarena-ui/carousel/headphones-headband.jpg',
   },
 ];
 

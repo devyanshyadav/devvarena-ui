@@ -1167,15 +1167,7 @@
       "name": "bookshelf-showcase",
       "description": "Interactive 3D horizontal book-spine accordion that expands to reveal each book cover.",
       "type": "registry:block",
-      "files": [
-        "src/components/library/bookshelf-showcase/index.tsx",
-        "src/components/library/bookshelf-showcase/assets/atlas-of-time.jpg",
-        "src/components/library/bookshelf-showcase/assets/form-and-light.jpg",
-        "src/components/library/bookshelf-showcase/assets/notes-from-a-long-walk.jpg",
-        "src/components/library/bookshelf-showcase/assets/on-stillness.jpg",
-        "src/components/library/bookshelf-showcase/assets/orbital-drift.jpg",
-        "src/components/library/bookshelf-showcase/assets/the-quiet-harbor.jpg"
-      ],
+      "files": ["src/components/library/bookshelf-showcase/index.tsx"],
       "dependencies": ["@ui-sdk/core@^0.1.0-beta.25", "@ui-sdk/react@^0.1.0-beta.25"]
     },
     {
