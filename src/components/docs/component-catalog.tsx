@@ -34,6 +34,7 @@ function CatalogGrid({ items }: { items: CatalogCard[] }) {
           <Link
             key={item.href}
             href={item.href}
+            prefetch={false}
             className="not-prose flex min-w-0 items-start gap-3.5 rounded-xl border bg-fd-card p-4 text-fd-card-foreground shadow-sm transition-colors hover:bg-fd-accent/80"
           >
             {Icon && (

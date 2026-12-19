@@ -91,6 +91,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
                 {previous ? (
                   <Link
                     href={previous.url}
+                    prefetch={false}
                     aria-label={`Previous page: ${previous.name}`}
                     title={typeof previous.name === 'string' ? previous.name : undefined}
                     className={buttonVariants({ variant: 'outline', size: 'icon-sm' })}
@@ -107,6 +108,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
                 {next ? (
                   <Link
                     href={next.url}
+                    prefetch={false}
                     aria-label={`Next page: ${next.name}`}
                     title={typeof next.name === 'string' ? next.name : undefined}
                     className={buttonVariants({ variant: 'outline', size: 'icon-sm' })}
