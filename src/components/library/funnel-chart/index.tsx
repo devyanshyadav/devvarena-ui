@@ -2,10 +2,12 @@
 
 import {
   type ComponentProps,
-  type RefObject,
-  useCallback,
-  useEffect,
+  type FocusEvent,
+  type PointerEvent,
+  type Ref,
   useId,
+  useImperativeHandle,
+  useMemo,
   useRef,
   useState,
 } from 'react';
@@ -49,11 +51,21 @@ type FunnelTip = {
   color: string;
 };
 
-const numberFormat = new Intl.NumberFormat('en-US');
-const percentFormat = new Intl.NumberFormat('en-US', {
+const NUMBER_FORMAT = new Intl.NumberFormat('en-US');
+const PERCENT_FORMAT = new Intl.NumberFormat('en-US', {
   style: 'percent',
   maximumFractionDigits: 2,
 });
+
+const DEFAULT_COLOR = 'oklch(from var(--chart-1) calc(l - 0.025) calc(c * 1.12) h)';
+const LAYER_SCALES = [1, 0.89, 0.78, 0.67, 0.56];
+const STAGE_ANIMATE_CLASS =
+  'motion-safe:transition-[opacity,scale] motion-safe:duration-300 motion-safe:ease-out motion-safe:starting:scale-95 motion-safe:starting:opacity-0';
+
+function clamp(value: number, min: number, max: number, fallback: number, round = false) {
+  if (!Number.isFinite(value)) return fallback;
+  return Math.min(max, Math.max(min, round ? Math.round(value) : value));
+}
 
 function bevelStops(color: string) {
   return [
@@ -89,61 +101,40 @@ function readCount(value: number | null) {
 function formatRate(value: number | null, baseline: number | null) {
   if (value == null || baseline == null || baseline === 0) return '—';
   const rate = value / baseline;
-  return Number.isFinite(rate) ? percentFormat.format(rate) : '—';
+  return Number.isFinite(rate) ? PERCENT_FORMAT.format(rate) : '—';
 }
 
 function stagePath(value: number, next: number, edges: FunnelChartProps['edges']) {
   const from = 45 * value;
   const to = 45 * next;
-  if (edges === 'straight') return `M0,${50 - from} L100,${50 - to} V${50 + to} L0,${50 + from} Z`;
-
-  return `M0,${50 - from} C45,${50 - from} 55,${50 - to} 100,${50 - to}
-    V${50 + to} C55,${50 + to} 45,${50 + from} 0,${50 + from} Z`;
+  if (edges === 'straight') {
+    return `M0,${50 - from} L100,${50 - to} V${50 + to} L0,${50 + from} Z`;
+  }
+  return `M0,${50 - from} C45,${50 - from} 55,${50 - to} 100,${50 - to} V${50 + to} C55,${50 + to} 45,${50 + from} 0,${50 + from} Z`;
 }
 
+type TooltipPoint = { x: number; y: number } | null;
+
 function FunnelTooltip({
+  ref,
   controller,
-  region,
   surface,
 }: {
+  ref: Ref<(point: TooltipPoint) => void>;
   controller: TooltipController<FunnelTip>;
-  region: RefObject<HTMLElement | null>;
   surface: FunnelChartProps['surface'];
 }) {
-  const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
+  const [pointer, setPointer] = useState<TooltipPoint>(null);
 
-  useEffect(() => {
-    const figure = region.current;
-    if (!figure) return;
-
-    const followPointer = (event: PointerEvent) => {
-      if (event.pointerType === 'touch') return;
-      if (event.target instanceof Element && event.target.closest('[data-highlight-item]')) {
-        setPointer({ x: event.clientX, y: event.clientY });
-      }
-    };
-    const resetPointer = (event: Event) => {
-      if (
-        (event instanceof PointerEvent && event.pointerType === 'touch') ||
-        (event.target instanceof Element && event.target.matches(':focus-visible'))
-      ) {
-        setPointer(null);
-      }
-    };
-
-    figure.addEventListener('pointermove', followPointer);
-    figure.addEventListener('pointerover', followPointer);
-
-    figure.addEventListener('pointerdown', resetPointer);
-    figure.addEventListener('focusin', resetPointer);
-    return () => {
-      figure.removeEventListener('pointermove', followPointer);
-      figure.removeEventListener('pointerover', followPointer);
-
-      figure.removeEventListener('pointerdown', resetPointer);
-      figure.removeEventListener('focusin', resetPointer);
-    };
-  }, [region]);
+  useImperativeHandle(
+    ref,
+    () => (point) => {
+      setPointer((current) =>
+        current?.x === point?.x && current?.y === point?.y ? current : point,
+      );
+    },
+    [],
+  );
 
   return (
     <Tooltip controller={controller} delay={100} toggleable>
@@ -188,32 +179,63 @@ function FunnelChart({
   edges = 'curved',
   layers = 3,
   gap = 3,
-  color = 'oklch(from var(--chart-1) calc(l - 0.025) calc(c * 1.12) h)',
-  formatValue = numberFormat.format,
+  color = DEFAULT_COLOR,
+  formatValue = NUMBER_FORMAT.format,
   animate = true,
   className,
   ...props
 }: FunnelChartProps) {
   const gradientId = useId();
-  const plotRef = useRef<HTMLDivElement | null>(null);
   const [controller] = useState(() => createTooltipController<FunnelTip>());
-  const { containerRef, highlightStyle } = useSlidingHighlight({ disabled: stages.length === 0 });
-  const plotElement = useCallback(
-    (node: HTMLDivElement | null) => {
-      plotRef.current = node;
-      return containerRef(node);
-    },
-    [containerRef],
-  );
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const hasSelection = stages.some(({ id }) => id === selectedId);
-  const counts = stages.map(({ value }) => readCount(value));
-  const maximum = counts.reduce<number>((max, value) => Math.max(max, value ?? 0), 0);
-  const baseline = counts[0] ?? null;
+  const tooltipPointer = useRef<((point: TooltipPoint) => void) | null>(null);
+  const { containerRef, highlightStyle } = useSlidingHighlight({ disabled: stages.length === 0 });
+
   const vertical = orientation === 'vertical';
-  const layerCount = Number.isFinite(layers) ? Math.min(5, Math.max(1, Math.round(layers))) : 3;
-  const layerIndexes = Array.from({ length: layerCount }, (_, index) => index);
-  const stageGap = Number.isFinite(gap) ? Math.min(24, Math.max(0, gap)) : 3;
+  const layerCount = clamp(layers, 1, 5, 3, true);
+  const stageGap = clamp(gap, 0, 24, 3);
+
+  const layerScales = LAYER_SCALES.slice(0, layerCount);
+
+  const { counts, maximum, baseline, uniqueColors } = useMemo(() => {
+    const nextCounts: (number | null)[] = [];
+    const colorMap = new Map<string, string>();
+    let max = 0;
+
+    for (const stage of stages) {
+      const count = readCount(stage.value);
+      nextCounts.push(count);
+      if (count != null && count > max) max = count;
+
+      const stageColor = stage.color ?? color;
+      if (!colorMap.has(stageColor)) {
+        colorMap.set(stageColor, `${gradientId}-${colorMap.size}`);
+      }
+    }
+
+    return {
+      counts: nextCounts,
+      maximum: max,
+      baseline: nextCounts[0] ?? null,
+      uniqueColors: colorMap,
+    };
+  }, [stages, color, gradientId]);
+
+  const hasSelection = selectedId != null && stages.some(({ id }) => id === selectedId);
+
+  const handlePointer = (event: PointerEvent<HTMLButtonElement>) => {
+    if (event.pointerType !== 'touch') {
+      tooltipPointer.current?.({ x: event.clientX, y: event.clientY });
+    }
+  };
+
+  const handlePointerDown = (event: PointerEvent<HTMLButtonElement>) => {
+    if (event.pointerType === 'touch') tooltipPointer.current?.(null);
+  };
+
+  const handleFocus = (event: FocusEvent<HTMLButtonElement>) => {
+    if (event.currentTarget.matches(':focus-visible')) tooltipPointer.current?.(null);
+  };
 
   return (
     <figure
@@ -226,6 +248,7 @@ function FunnelChart({
       )}
     >
       <figcaption className="shrink-0 text-sm font-medium">{label}</figcaption>
+
       {stages.length === 0 ? (
         <p role="status" className="m-0 text-muted-foreground">
           No data to display.
@@ -235,27 +258,25 @@ function FunnelChart({
           {surface === 'bevel' && (
             <svg aria-hidden="true" className="pointer-events-none absolute size-0 overflow-hidden">
               <defs>
-                {stages.map((stage, index) => {
-                  const stageColor = stage.color ?? color;
-                  return (
-                    <linearGradient key={stage.id} id={`${gradientId}-${index}`} x2="0%" y2="100%">
-                      {bevelStops(stageColor).map(([offset, stopColor]) => (
-                        <stop key={offset} offset={offset} stopColor={stopColor} />
-                      ))}
-                    </linearGradient>
-                  );
-                })}
+                {Array.from(uniqueColors, ([stageColor, id]) => (
+                  <linearGradient key={id} id={id} x2="0%" y2="100%">
+                    {bevelStops(stageColor).map(([offset, stopColor]) => (
+                      <stop key={offset} offset={offset} stopColor={stopColor} />
+                    ))}
+                  </linearGradient>
+                ))}
               </defs>
             </svg>
           )}
+
           <div
-            ref={plotElement}
+            ref={containerRef}
             className="relative isolate min-h-0 min-w-0 flex-1 overflow-auto rounded-lg [--concentric-inset:0px]"
           >
             <span
               aria-hidden="true"
               data-slot="funnel-highlight"
-              className={cn(slidingHighlight, 'border-0 bg-accent/55')}
+              className={cn(slidingHighlight, 'border-0 rounded-sm bg-accent/55')}
               style={highlightStyle}
             />
             <ol
@@ -280,8 +301,9 @@ function FunnelChart({
                 const next = counts[index + 1] ?? count;
                 const value = count == null ? 'No data' : formatValue(count);
                 const conversion = formatRate(count, baseline);
+                const stageColor = stage.color ?? color;
                 const fill =
-                  surface === 'bevel' ? `url(#${gradientId}-${index})` : (stage.color ?? color);
+                  surface === 'bevel' ? `url(#${uniqueColors.get(stageColor)})` : stageColor;
                 const normalized = maximum ? (count ?? 0) / maximum : 0;
                 const nextNormalized = maximum ? (next ?? 0) / maximum : 0;
 
@@ -293,10 +315,14 @@ function FunnelChart({
                         label: stage.label,
                         count: value,
                         conversion,
-                        color: stage.color ?? color,
+                        color: stageColor,
                       }}
                       type="button"
                       data-highlight-item=""
+                      onPointerMove={handlePointer}
+                      onPointerEnter={handlePointer}
+                      onPointerDown={handlePointerDown}
+                      onFocus={handleFocus}
                       aria-label={`${stage.label}, ${value}, ${conversion === '—' ? 'conversion unavailable' : `${conversion} of start`}`}
                       className={cn(
                         'grid size-full min-w-0 text-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring motion-safe:transition-opacity motion-safe:duration-200',
@@ -308,8 +334,7 @@ function FunnelChart({
                       <span
                         className={cn(
                           'relative grid min-h-0 min-w-0 self-stretch place-items-center',
-                          animate &&
-                            'motion-safe:transition-[opacity,scale] motion-safe:duration-300 motion-safe:ease-out motion-safe:starting:scale-95 motion-safe:starting:opacity-0',
+                          animate && STAGE_ANIMATE_CLASS,
                         )}
                         style={
                           animate
@@ -335,17 +360,14 @@ function FunnelChart({
                                 vectorEffect="non-scaling-stroke"
                               />
                             ) : (
-                              layerIndexes.map((layer) => {
-                                const scale = 1 - layer * 0.11;
-                                return (
-                                  <path
-                                    key={layer}
-                                    d={stagePath(normalized * scale, nextNormalized * scale, edges)}
-                                    fill={fill}
-                                    opacity={layer === layerCount - 1 ? undefined : 0.22}
-                                  />
-                                );
-                              })
+                              layerScales.map((scale, layer) => (
+                                <path
+                                  key={scale}
+                                  d={stagePath(normalized * scale, nextNormalized * scale, edges)}
+                                  fill={fill}
+                                  opacity={layer === layerCount - 1 ? undefined : 0.22}
+                                />
+                              ))
                             )}
                           </g>
                         </svg>
@@ -354,6 +376,7 @@ function FunnelChart({
                         </span>
                       </span>
                     </TooltipTrigger>
+
                     {stageGap > 0 && index < stages.length - 1 && (
                       <Separator
                         orientation={vertical ? 'horizontal' : 'vertical'}
@@ -373,6 +396,7 @@ function FunnelChart({
               })}
             </ol>
           </div>
+
           <ul
             aria-label="Chart legend"
             data-slot="chart-legend-content"
@@ -380,7 +404,7 @@ function FunnelChart({
           >
             {stages.map((stage) => {
               const stageColor = stage.color ?? color;
-              const item = (
+              const content = (
                 <>
                   <FunnelSwatch color={stageColor} surface={surface} />
                   {stage.label}
@@ -400,18 +424,19 @@ function FunnelChart({
                         setSelectedId((current) => (current === stage.id ? null : stage.id))
                       }
                     >
-                      {item}
+                      {content}
                     </Button>
                   ) : (
                     <span className="inline-flex items-center gap-2 text-muted-foreground">
-                      {item}
+                      {content}
                     </span>
                   )}
                 </li>
               );
             })}
           </ul>
-          <FunnelTooltip controller={controller} region={plotRef} surface={surface} />
+
+          <FunnelTooltip ref={tooltipPointer} controller={controller} surface={surface} />
         </>
       )}
     </figure>

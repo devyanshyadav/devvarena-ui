@@ -6,6 +6,31 @@ description: New components, templates, and changes to the Devvarena UI library.
 import { ChangelogEntry, ChangelogLink, ChangelogTimeline } from '@/components/docs/changelog-timeline';
 
 <ChangelogTimeline>
+<ChangelogEntry dateTime="2026-12-20" date="20 Dec 2026" related={[
+  { title: 'Radar Chart banded grid & Chart polish', description: <>Added alternating concentric grid bands to <ChangelogLink href="/docs/charts/radar-chart">Radar Chart</ChangelogLink> and refined shared primitives across <ChangelogLink href="/docs/charts/area-chart">Area</ChangelogLink>, <ChangelogLink href="/docs/charts/bar-chart">Bar</ChangelogLink>, <ChangelogLink href="/docs/charts/line-chart">Line</ChangelogLink>, <ChangelogLink href="/docs/charts/pie-chart">Pie</ChangelogLink>, and <ChangelogLink href="/docs/charts/radial-chart">Radial</ChangelogLink> charts.</> },
+  { title: 'Authentication & Password Input', description: <>Switched the <ChangelogLink href="/docs/templates/authentication">Authentication</ChangelogLink> template to compose <ChangelogLink href="/docs/components/password-input">Password Input</ChangelogLink> directly, and refined icon spacing and toggle alignment.</> },
+]}>
+
+## Heatmap, Scatter Chart, and Funnel Chart
+
+- Added [Heatmap](/docs/charts/heatmap) for time-series and matrix density grids with interactive tooltips, service health, and availability examples.
+- Added [Scatter Chart](/docs/charts/scatter-chart) supporting multi-series scatter plots, bubble sizing, and comparison layouts.
+- Added [Funnel Chart](/docs/charts/funnel-chart) for conversion and onboarding pipelines with stage-by-stage drop-off summaries.
+
+</ChangelogEntry>
+
+<ChangelogEntry dateTime="2026-12-19" date="19 Dec 2026" related={[
+  { title: 'Bookshelf Showcase cover wrap & responsiveness', description: <>Wrapped full-bleed cover artwork across spines and covers in <ChangelogLink href="/docs/blocks/bookshelf-showcase">Bookshelf Showcase</ChangelogLink>, added highlight reflections, <code>rounded-lg</code> fore-edges, checkerboard fallbacks, and responsive <code>@container</code> sizing.</> },
+  { title: 'Cloud media & docs payload optimization', description: <>Migrated demo assets to compressed Cloudinary CDN URLs, lazy-loaded <strong>Manual installation</strong> files via <code>Collapsible</code>, added CDN <code>Cache-Control</code> headers on <code>/api/r/[name]</code>, and disabled aggressive link prefetching on catalog grids.</> },
+]}>
+
+## Bookshelf realism and docs performance
+
+- Updated [Bookshelf Showcase](/docs/blocks/bookshelf-showcase) and [Carousel](/docs/components/carousel) gallery demos to load compressed remote cover and product assets without bundling binary files into `registry.json`.
+- Reduced docs HTML/RSC payload sizes by 56% by loading manual installation source files on demand when expanded.
+
+</ChangelogEntry>
+
 <ChangelogEntry dateTime="2026-12-18" date="18 Dec 2026" related={[
   { title: 'Calendar & Date Picker grid stability', description: <>Defaulted <code>fixedWeeks</code> to <code>true</code> on <ChangelogLink href="/docs/components/calendar">Calendar</ChangelogLink> and <ChangelogLink href="/docs/components/date-picker">Date Picker</ChangelogLink>, switched navigation controls to <code>buttonVariants</code>, and added a paint-only range gap bridge for zero layout shift.</> },
   { title: 'Avatar, Carousel & Chart polish', description: <>Aligned <ChangelogLink href="/docs/components/avatar">Avatar</ChangelogLink> to <code>controlHeights</code> with conditional <code>focusRing</code>, updated <ChangelogLink href="/docs/components/carousel">Carousel</ChangelogLink> indicators to animate inside fixed hit targets, and refined shared <ChangelogLink href="/docs/charts/area-chart">Chart</ChangelogLink> primitives.</> },

@@ -127,10 +127,10 @@ function Heatmap({
                   <th scope="col" className="w-14">
                     <span className="sr-only">Group</span>
                   </th>
-                  {columns.map((column, colIndex) => (
+                  {columns.map((column) => (
                     <th
                       scope="col"
-                      key={`${column.label}-${colIndex}`}
+                      key={column.label}
                       className="overflow-visible whitespace-nowrap text-center text-xs font-normal text-muted-foreground"
                     >
                       <span className="sr-only">{column.label}</span>
@@ -142,7 +142,7 @@ function Heatmap({
               <tbody>
                 {rows.map((row, rowIndex) => (
                   <tr
-                    key={`${row.label}-${rowIndex}`}
+                    key={row.label}
                     className={animate ? ROW_ANIMATE_CLASS : undefined}
                     style={
                       animate ? { transitionDelay: `${Math.min(rowIndex * 24, 144)}ms` } : undefined
@@ -166,7 +166,7 @@ function Heatmap({
                           : `${row.label} · ${column.label}`;
 
                       return (
-                        <td key={`${column.label}-${colIndex}`} className="p-0">
+                        <td key={column.label} className="p-0">
                           <TooltipTrigger
                             controller={controller}
                             payload={{ label: cellLabel, value: text, levelIndex, missing }}

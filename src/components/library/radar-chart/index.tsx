@@ -36,6 +36,8 @@ type RadarProps = Omit<
   strokeOpacity?: number;
 };
 
+const GRID_BAND_STOPS = ['100%', '75%', '50%', '25%'] as const;
+
 function RadarChart<Row extends object>({
   data,
   categoryKey,
@@ -69,6 +71,18 @@ function RadarChart<Row extends object>({
       margin={margin ?? { top: 12, right: 24, bottom: 12, left: 24 }}
       outerRadius={outerRadius}
     >
+      {showGrid &&
+        GRID_BAND_STOPS.map((stop, index) => (
+          <PolarGrid
+            key={stop}
+            gridType={gridProps?.gridType}
+            polarRadius={[stop as unknown as number]}
+            radialLines={false}
+            stroke="none"
+            fill={index % 2 === 0 ? 'var(--muted)' : 'var(--card)'}
+            fillOpacity={index % 2 === 0 ? 0.55 : 1}
+          />
+        ))}
       {showGrid && <PolarGrid stroke="var(--border)" {...gridProps} />}
       <PolarAngleAxis
         dataKey={categoryKey}
