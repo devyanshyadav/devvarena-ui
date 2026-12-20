@@ -20,7 +20,11 @@ type PieChartProps = {
   children?: ReactNode;
 };
 
-type CustomPieProps = Omit<RechartsPieProps, 'dataKey' | 'nameKey' | 'ref'> & {
+type CustomPieProps = Omit<
+  RechartsPieProps,
+  'dataKey' | 'nameKey' | 'ref' | 'isAnimationActive'
+> & {
+  animate?: boolean;
   data: readonly Record<string, unknown>[];
   dataKey: string;
   nameKey: string;
@@ -28,6 +32,7 @@ type CustomPieProps = Omit<RechartsPieProps, 'dataKey' | 'nameKey' | 'ref'> & {
 };
 
 type PieCenterLabelProps = {
+  animate?: boolean;
   value: ReactNode;
   label?: ReactNode;
 };
@@ -64,7 +69,7 @@ function Pie({
   cornerRadius,
   stroke = 'var(--background)',
   strokeWidth = 2,
-  isAnimationActive = 'auto',
+  animate = true,
   animationDuration = 450,
   animationEasing = 'ease-out',
   children,
@@ -100,7 +105,7 @@ function Pie({
       cornerRadius={cornerRadius ?? themeRadius}
       stroke={stroke}
       strokeWidth={strokeWidth}
-      isAnimationActive={isAnimationActive}
+      isAnimationActive={animate ? 'auto' : false}
       animationDuration={animationDuration}
       animationEasing={animationEasing}
       onMouseEnter={
@@ -129,7 +134,7 @@ function Pie({
   );
 }
 
-function PieCenterLabel({ value, label }: PieCenterLabelProps) {
+function PieCenterLabel({ value, label, animate = true }: PieCenterLabelProps) {
   return (
     <Label
       content={({ viewBox }) => {
@@ -147,7 +152,12 @@ function PieCenterLabel({ value, label }: PieCenterLabelProps) {
           >
             <div className="grid h-full place-content-center justify-items-center text-center">
               {typeof value === 'string' || typeof value === 'number' ? (
-                <ValueTransition value={value} animateOnMount className="font-bold text-2xl" />
+                <ValueTransition
+                  value={value}
+                  enabled={animate}
+                  animateOnMount={animate}
+                  className="font-bold text-2xl"
+                />
               ) : (
                 <span className="font-bold text-2xl">{value}</span>
               )}

@@ -26,8 +26,9 @@ type LineChartProps<Row extends object> = {
 
 type CustomLineProps = Omit<
   RechartsLineProps<Record<string, unknown>, number>,
-  'dataKey' | 'ref'
+  'dataKey' | 'ref' | 'isAnimationActive'
 > & {
+  animate?: boolean;
   dataKey: string;
 };
 
@@ -91,7 +92,7 @@ function Line({
   strokeOpacity,
   dot = false,
   activeDot = { r: 5, strokeWidth: 2, stroke: 'var(--background)' },
-  isAnimationActive = 'auto',
+  animate = true,
   animationDuration = 450,
   animationEasing = 'ease-out',
   onMouseEnter,
@@ -117,7 +118,7 @@ function Line({
         strokeOpacity={strokeOpacity ?? (dimmed ? 0.25 : 1)}
         dot={dot}
         activeDot={activeDot}
-        isAnimationActive={isAnimationActive}
+        isAnimationActive={animate ? 'auto' : false}
         animationDuration={animationDuration}
         animationEasing={animationEasing}
         onMouseEnter={

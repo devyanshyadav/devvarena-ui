@@ -50,6 +50,8 @@ Shape corners default to the theme’s `rounded-md` radius. Explicit shape radiu
 
 ## Motion & Accessibility
 
+`Pie` and the chart tooltip accept `animate` (default `true`). Set `animate={false}` to disable animation on that part. Enabled animation respects reduced motion. `PieCenterLabel` also accepts `animate` for number transitions.
+
 `ChartContainer` enables `highlightOnHover` by default. Hovering a chart mark dims the other series or slices. Moving away restores the current legend selection. Set `highlightOnHover={false}` to keep legend selection and tooltips while disabling hover highlighting. Opacity changes transition smoothly when reduced motion is off.
 
 Enables Recharts' keyboard accessibility layer (`accessibilityLayer`) and `aria-label`. Empty `data` displays a `role="status"` status message. Legend toggles support `aria-pressed` and dim non-selected slices smoothly.

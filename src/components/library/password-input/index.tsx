@@ -29,15 +29,15 @@ import {
 import { cn } from '@/lib/utils';
 
 const passwordInputVariants = cva(
-  `group/password-input relative flex w-full min-w-0 items-center gap-1 rounded-lg border shadow-sm transition-[border-color,background-color,box-shadow,filter] duration-200 ${focusRing} focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/15 has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:focus-within:ring-destructive/15 data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:transition-none`,
+  `group/password-input relative flex w-full min-w-0 items-center gap-2 rounded-lg border shadow-sm transition-[border-color,background-color,box-shadow,filter] duration-200 ${focusRing} focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/15 has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:focus-within:ring-destructive/15 data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:transition-none`,
   {
     variants: {
       variant: textFieldSurfaces,
       size: {
-        xs: `${controlHeights.xs} ps-2 pe-1 ${controlTextSizes.xs}`,
+        xs: `${controlHeights.xs} ps-2 pe-0.5 ${controlTextSizes.xs}`,
         sm: `${controlHeights.sm} ps-2.5 pe-1 ${controlTextSizes.sm}`,
-        md: `${controlHeights.md} ps-3 pe-1.5 ${controlTextSizes.md}`,
-        lg: `${controlHeights.lg} ps-4 pe-1.5 ${controlTextSizes.lg}`,
+        md: `${controlHeights.md} ps-3 pe-1 ${controlTextSizes.md}`,
+        lg: `${controlHeights.lg} ps-4 pe-1 ${controlTextSizes.lg}`,
       },
     },
     defaultVariants: { variant: 'filled', size: 'md' },
@@ -179,7 +179,7 @@ const toggleIconSizes: Record<PasswordInputSize, ButtonProps['size']> = {
   xs: 'icon-xs',
   sm: 'icon-xs',
   md: 'icon-sm',
-  lg: 'icon-sm',
+  lg: 'icon-md',
 };
 
 const iconMotion =

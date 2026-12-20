@@ -34,8 +34,9 @@ type RadialChartProps<Row extends object> = Pick<
 
 type RadialBarProps = Omit<
   RechartsRadialBarProps,
-  'dataKey' | 'fillOpacity' | 'layout' | 'ref' | 'strokeOpacity'
+  'dataKey' | 'fillOpacity' | 'layout' | 'ref' | 'strokeOpacity' | 'isAnimationActive'
 > & {
+  animate?: boolean;
   dataKey: string;
   fillOpacity?: number;
   strokeOpacity?: number;
@@ -162,7 +163,7 @@ function RadialBar({
   strokeOpacity = 1,
   background = { fill: 'var(--muted)' },
   cornerRadius,
-  isAnimationActive = 'auto',
+  animate = true,
   animationDuration = 450,
   animationEasing = 'ease-out',
   onMouseEnter,
@@ -182,7 +183,7 @@ function RadialBar({
       strokeOpacity={strokeOpacity * emphasis}
       cornerRadius={cornerRadius ?? themeRadius}
       background={background}
-      isAnimationActive={isAnimationActive}
+      isAnimationActive={animate ? 'auto' : false}
       animationDuration={animationDuration}
       animationEasing={animationEasing}
       onMouseEnter={

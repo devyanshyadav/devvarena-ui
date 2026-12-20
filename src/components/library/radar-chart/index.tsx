@@ -28,8 +28,9 @@ type RadarChartProps<Row extends object> = {
 
 type RadarProps = Omit<
   RechartsRadarProps<Record<string, unknown>, number>,
-  'dataKey' | 'fillOpacity' | 'strokeOpacity' | 'ref'
+  'dataKey' | 'fillOpacity' | 'strokeOpacity' | 'ref' | 'isAnimationActive'
 > & {
+  animate?: boolean;
   dataKey: string;
   fillOpacity?: number;
   strokeOpacity?: number;
@@ -95,7 +96,7 @@ function Radar({
   stroke,
   strokeWidth = 2,
   strokeOpacity = 1,
-  isAnimationActive = 'auto',
+  animate = true,
   animationDuration = 450,
   animationEasing = 'ease-out',
   onMouseEnter,
@@ -121,7 +122,7 @@ function Radar({
         stroke={stroke ?? (strokeId ? `url(#${strokeId})` : color)}
         strokeWidth={strokeWidth}
         strokeOpacity={strokeOpacity * emphasis}
-        isAnimationActive={isAnimationActive}
+        isAnimationActive={animate ? 'auto' : false}
         animationDuration={animationDuration}
         animationEasing={animationEasing}
         onMouseEnter={

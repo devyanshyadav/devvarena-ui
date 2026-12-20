@@ -1,0 +1,56 @@
+---
+title: Scatter Chart
+description: Compare two numeric measures, identify clusters and outliers, and size points with a third measure.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { ScatterChartDemo } from '@/components/library/scatter-chart/examples/demo';
+import { ScatterChartComparisonDemo } from '@/components/library/scatter-chart/examples/comparison';
+import { ScatterChartBubbleDemo } from '@/components/library/scatter-chart/examples/bubble';
+
+<ExamplePreview name="Scatter Chart" installation={<ComponentSetup name="scatter-chart" />} examples={[
+  { id: 'default', title: 'Payload size and response time', description: 'Compare endpoint latency and payload size. Hover an endpoint to see both measurements.', preview: <ScatterChartDemo />, code: <ExampleSource file="src/components/library/scatter-chart/examples/demo.tsx" /> },
+  { id: 'comparison', title: 'Conversion by traffic source', description: 'Compare weekly conversion and order value. Select a legend item to emphasize a source.', preview: <ScatterChartComparisonDemo />, code: <ExampleSource file="src/components/library/scatter-chart/examples/comparison.tsx" /> },
+  { id: 'bubble', title: 'Traffic volume bubbles', description: 'Compare order value and conversion across channels, with bubble area representing sessions.', preview: <ScatterChartBubbleDemo />, code: <ExampleSource file="src/components/library/scatter-chart/examples/bubble.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Plot observations against two numeric scales to spot relationships, clusters, and outliers. Add a third measure when point area carries meaning, such as when comparing traffic volume across channels.
+
+## Parts & Composition
+
+- Wrap `ScatterChart` in `ChartContainer`. Configure one color and label per series key.
+- Add one `Scatter` per group. Each group receives its own rows and uses the same X and Y field names.
+- Add `ScatterTooltip` to inspect point values and `ChartLegend` to select a series.
+- Set `ChartContainer.hasData` to false when all series are empty to show the shared empty state.
+
+## API & Props
+
+| Part / prop | Purpose |
+| --- | --- |
+| `ScatterChart.label` | Accessible chart name. Describe both measures and the point-size encoding when used. |
+| `ScatterChart.xAxisProps`, `yAxisProps` | Set numeric fields with `dataKey` and supply names, units, domains, or tick formats. |
+| `ScatterChart.zAxisProps` | Bind a third field to point area. `range` controls the minimum and maximum area. |
+| `ScatterChart.showGrid`, `margin` | Toggle the grid and adjust surrounding plot spacing. |
+| `Scatter.seriesKey`, `data` | Select a chart config entry and provide observations for that series. |
+| `ScatterTooltip.labelKey` | Show a string or numeric field from the underlying row above its axis values. |
+
+## Theming, Layout & Responsiveness
+
+Markers use the shared bevel gradient by default. Set `surface="plain"` on `ChartContainer` for solid theme colors. Pass `fill` or a Recharts `shape` to customize a series. Give `ChartContainer` an explicit height and use concise tick units in narrow layouts. When comparing bubbles across charts, keep the Z domain and range consistent.
+
+## Motion & Accessibility
+
+`Scatter` and the chart tooltip accept `animate` (default `true`). Set `animate={false}` to disable animation on that part. Enabled animation respects reduced motion.
+
+Series emphasis transitions smoothly when you hover a point or select a legend item. Pointer leave restores the legend selection. Pass `highlightOnHover={false}` to keep legend selection while disabling hover emphasis. Animation respects reduced motion by default. For data that must be available without hovering, include a summary or data table.
+
+## Guidance for Coding Agents
+
+Install `scatter-chart` from the **Install** tab. Review the Preview examples and this Info tab before adapting the chart. Use **Payload size and response time** for a single series, **Conversion by traffic source** for group comparisons, or **Traffic volume bubbles** for a third numeric dimension. Keep the same axis scales across groups. For inherited axis and bubble options, consult [Recharts ScatterChart](https://recharts.github.io/en-US/api/ScatterChart/) and [ZAxis](https://recharts.github.io/en-US/api/ZAxis/).
+
+</div>
+</ExamplePreview>

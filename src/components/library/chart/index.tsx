@@ -175,6 +175,7 @@ type ChartTooltipContentProps = Partial<
 > & {
   formatValue?: (value: number) => string;
   hideLabel?: boolean;
+  showUnits?: boolean;
   className?: string;
 };
 
@@ -390,13 +391,14 @@ function ChartContainer({
   return (
     <ChartContext value={contextValue}>
       <div
-        ref={containerRef}
         data-slot="chart-container"
+        ref={containerRef}
         data-surface={surface}
         style={{ ...colorVars, ...style }}
         className={cn(
-          'relative isolate h-72 w-full min-w-0 text-xs text-foreground [&_.recharts-sector]:focus:outline-none [&_.recharts-surface]:focus:outline-none [&_.recharts-surface:focus-visible_.recharts-cartesian-axis-tick-value]:font-semibold',
-          'motion-safe:[&_:is(.recharts-area-area,.recharts-area-curve,.recharts-bar-rectangle_path,.recharts-line-curve,.recharts-pie-sector_path,.recharts-radar-polygon_path)]:[transition:fill-opacity_200ms_ease-out,stroke-opacity_200ms_ease-out]',
+          'relative isolate w-full min-w-0 text-xs text-foreground',
+          'h-72 [&_.recharts-sector]:focus:outline-none [&_.recharts-surface]:focus:outline-none [&_.recharts-surface:focus-visible_.recharts-cartesian-axis-tick-value]:font-semibold',
+          'motion-safe:[&_:is(.recharts-area-area,.recharts-area-curve,.recharts-bar-rectangle_path,.recharts-line-curve,.recharts-pie-sector_path,.recharts-radar-polygon_path,.recharts-scatter-symbol_path)]:[transition:fill-opacity_200ms_ease-out,stroke-opacity_200ms_ease-out]',
           className,
         )}
         {...props}
@@ -461,17 +463,21 @@ function ChartContainer({
   );
 }
 
+type ChartTooltipProps = Omit<ComponentProps<typeof Tooltip>, 'isAnimationActive'> & {
+  animate?: boolean;
+};
+
 function ChartTooltip({
   content,
-  isAnimationActive = 'auto',
+  animate = true,
   animationDuration = 180,
   animationEasing = 'ease-out',
   ...props
-}: ComponentProps<typeof Tooltip>) {
+}: ChartTooltipProps) {
   return (
     <Tooltip
       cursor={<ChartCursor />}
-      isAnimationActive={isAnimationActive}
+      isAnimationActive={animate ? 'auto' : false}
       animationDuration={animationDuration}
       animationEasing={animationEasing}
       content={content ?? ((tooltipProps) => <ChartTooltipContent {...tooltipProps} />)}
@@ -486,6 +492,7 @@ function ChartTooltipContent({
   payload,
   formatValue,
   hideLabel = false,
+  showUnits = false,
   className,
 }: ChartTooltipContentProps) {
   const { config, formatValue: ctxFormatValue, surface } = useChart();
@@ -504,7 +511,7 @@ function ChartTooltipContent({
     >
       {!hideLabel && label != null && <p className="m-0 font-medium">{label}</p>}
       <ul className="m-0 grid list-none gap-1 p-0">
-        {payload.map(({ dataKey, name, value, color }) => {
+        {payload.map(({ dataKey, name, value, color, unit }) => {
           if (typeof dataKey !== 'string' || typeof value !== 'number') return null;
           const configKey = typeof name === 'string' && name in config ? name : dataKey;
           const itemConfig = config[configKey];
@@ -513,7 +520,10 @@ function ChartTooltipContent({
             <li key={configKey} className="flex items-center gap-2">
               <SeriesSwatch color={swatchColor} gradient={surface === 'bevel'} />
               <span>{itemConfig?.label ?? name ?? dataKey}</span>
-              <span className="ms-auto ps-2 font-medium tabular-nums">{format(value)}</span>
+              <span className="ms-auto ps-2 font-medium tabular-nums">
+                {format(value)}
+                {showUnits && unit}
+              </span>
             </li>
           );
         })}

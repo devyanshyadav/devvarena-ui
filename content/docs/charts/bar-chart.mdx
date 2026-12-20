@@ -75,6 +75,8 @@ Shape corners default to the theme’s `rounded-md` radius. Explicit shape radiu
 
 ## Motion & Accessibility
 
+`Bar` and the chart tooltip accept `animate` (default `true`). Set `animate={false}` to disable animation on that part. Enabled animation respects reduced motion.
+
 `ChartContainer` enables `highlightOnHover` by default. Hovering a chart mark dims the other series or slices. Moving away restores the current legend selection. Set `highlightOnHover={false}` to keep legend selection and tooltips while disabling hover highlighting. Opacity changes transition smoothly when reduced motion is off.
 
 The plot enables Recharts' keyboard accessibility layer (`accessibilityLayer`) and `aria-label`. Empty `data` renders a `role="status"` empty state. A borderless sliding highlight tracks active categories and respects `prefers-reduced-motion`, while bar opacity transitions use `motion-safe:`.

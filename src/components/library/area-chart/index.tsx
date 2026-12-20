@@ -56,8 +56,9 @@ type AreaChartProps<Row extends object> = {
 
 type CustomAreaProps = Omit<
   RechartsAreaProps<Record<string, unknown>, number>,
-  'dataKey' | 'ref'
+  'dataKey' | 'ref' | 'isAnimationActive'
 > & {
+  animate?: boolean;
   dataKey: string;
 };
 
@@ -136,7 +137,7 @@ function Area({
   fillOpacity,
   strokeOpacity,
   stackId,
-  isAnimationActive = 'auto',
+  animate = true,
   animationDuration = 450,
   animationEasing = 'ease-out',
   onMouseEnter,
@@ -173,7 +174,7 @@ function Area({
         fill={fill ?? (surface === 'bevel' ? `url(#${gradId})` : color)}
         fillOpacity={fillOpacity ?? (dimmed ? 0.15 : surface === 'bevel' ? 1 : 0.22)}
         stackId={stackId ?? (stacked ? 'stack' : undefined)}
-        isAnimationActive={isAnimationActive}
+        isAnimationActive={animate ? 'auto' : false}
         animationDuration={animationDuration}
         animationEasing={animationEasing}
         onMouseEnter={

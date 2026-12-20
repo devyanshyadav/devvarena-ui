@@ -1,0 +1,56 @@
+---
+title: Heatmap
+description: Reveal patterns across two categories with a theme-aware color scale and exact values on hover.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { HeatmapDemo } from '@/components/library/heatmap/examples/demo';
+
+import { HeatmapAvailabilityDemo } from '@/components/library/heatmap/examples/availability';
+import { HeatmapServiceHealthDemo } from '@/components/library/heatmap/examples/service-health';
+
+<ExamplePreview name="Heatmap" installation={<ComponentSetup name="heatmap" />} examples={[
+  { id: 'default', title: 'Contribution calendar', description: 'Read a year of activity as weeks. Hover a tile for its date and count.', preview: <HeatmapDemo />, code: <ExampleSource file="src/components/library/heatmap/examples/demo.tsx" /> },
+  { id: 'availability', title: 'Find a meeting time', description: 'Compare overlapping availability against a fixed team size. Hatched cells show times the team has not reported.', preview: <HeatmapAvailabilityDemo />, code: <ExampleSource file="src/components/library/heatmap/examples/availability.tsx" /> },
+  { id: 'service-health', title: 'Rollout health', description: 'Compare failure rates by service and stage. The color scale tops out at 2%, and tooltips preserve values above that threshold.', preview: <HeatmapServiceHealthDemo />, code: <ExampleSource file="src/components/library/heatmap/examples/service-health.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Use color intensity to compare nonnegative values across two categories. Heatmaps work well for finding busy times, activity streaks, and cohort trends.
+
+## Parts & Composition
+
+- Heatmap includes a chart frame, tooltip, and legend styled to match the other charts. Its legend explains the intensity scale.
+- Define the columns in display order and supply one row for each category. Each row’s values follow the column order.
+- Use unique column labels and unique row labels. Pass a numeric value for a measured cell or `null` for missing data.
+- Give individual cells a `{ value, label }` object when a tooltip needs a more specific label, such as a full date.
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `label` | Visible caption and accessible table name. Include units or time zone where needed. |
+| `columns` | Ordered column labels. Use `shortLabel` for compact display while preserving the full accessible label. |
+| `rows` | Ordered row labels and values. Null, absent, negative, and non-finite values display as missing. |
+| `max` | Optional upper bound of the scale. Values above it use the strongest shade while tooltips preserve the exact value. The default is the maximum valid cell value. |
+| `animate` | Defaults to `true`. Set to `false` to disable the entrance. Enabled animation respects reduced motion. |
+| `valueLabel` | Names the metric in the tooltip, such as “Contributions” or “Failure rate.” Defaults to “Value.” |
+| `color`, `formatValue` | Set the theme color and format exact values in the cells and legend. |
+
+## Theming, Layout & Responsiveness
+
+Positive values use five intensities of the theme’s primary color by default, with a subtle bevel gradient shared by the tiles and legend. Zero uses a neutral tile; missing values use a hatch. Keep the same `max` when comparing different boards. Dense layouts scroll horizontally. Set `--heatmap-cell-width` to adjust minimum tile width.
+
+## Motion & Accessibility
+
+Rows fade and slide into place on mount with a short stagger. The entrance respects reduced-motion preferences. Row and column headers use native table semantics. Exact cell values are available to screen readers, and a shared tooltip displays values on hover. The legend identifies zero and missing values independently of intensity.
+
+## Guidance for Coding Agents
+
+Install `heatmap` from the **Install** tab. Read this Info tab and start from the **Contribution calendar** preview for date labels and dense layouts. Keep missing measurements as `null`. Consult the bundled UI SDK Tooltip docs if customizing tooltip behavior.
+
+</div>
+</ExamplePreview>

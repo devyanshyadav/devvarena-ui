@@ -53,9 +53,11 @@ Place `ChartBrush` inside the chart to zoom into a range. Set `dataKey` to the c
 
 ## Motion & Accessibility
 
+`Area` and the chart tooltip accept `animate` (default `true`). Set `animate={false}` to disable animation on that part. Enabled animation respects reduced motion.
+
 `ChartContainer` enables `highlightOnHover` by default. Hovering a chart mark dims the other series or slices. Moving away restores the current legend selection. Set `highlightOnHover={false}` to keep legend selection and tooltips while disabling hover highlighting. Opacity changes transition smoothly when reduced motion is off.
 
-Enables Recharts' keyboard accessibility layer (`accessibilityLayer`) and `aria-label`. Empty `data` displays a `role="status"` status message. Legend buttons expose `aria-pressed` and dim other series. `Area` defaults to `isAnimationActive="auto"`, which follows the user’s reduced-motion preference.
+Enables Recharts' keyboard accessibility layer (`accessibilityLayer`) and `aria-label`. Empty `data` displays a `role="status"` status message. Legend buttons expose `aria-pressed` and dim other series.
 
 ## Guidance for Coding Agents
 

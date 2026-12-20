@@ -14,10 +14,10 @@
         "src/components/library/card/index.tsx",
         "src/components/library/checkbox/index.tsx",
         "src/components/library/field/index.tsx",
-        "src/components/library/input-group/index.tsx",
         "src/components/library/input/index.tsx",
         "src/components/library/label/index.tsx",
         "src/components/library/otp-input/index.tsx",
+        "src/components/library/password-input/index.tsx",
         "src/components/library/separator/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
@@ -149,6 +149,29 @@
         "src/components/library/chart/index.tsx"
       ],
       "dependencies": ["recharts@^3.11.3"]
+    },
+    {
+      "name": "scatter-chart",
+      "description": "Responsive scatter and bubble charts with numeric axes and point tooltips.",
+      "files": [
+        "src/components/library/scatter-chart/index.tsx",
+        "src/components/library/chart/index.tsx"
+      ],
+      "dependencies": ["recharts@^3.11.3"]
+    },
+    {
+      "name": "heatmap",
+      "description": "Responsive heatmaps with theme-aware intensity scales, exact tooltips, and distinct missing values.",
+      "files": [
+        "src/components/library/heatmap/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/components/library/tooltip/index.tsx"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@^0.1.0-beta.25",
+        "@ui-sdk/react@^0.1.0-beta.25",
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "input-group",

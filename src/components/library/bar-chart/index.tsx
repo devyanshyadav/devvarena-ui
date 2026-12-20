@@ -55,7 +55,11 @@ type BarChartProps<Row extends object> = {
   children?: ReactNode;
 };
 
-type CustomBarProps = Omit<BarProps<Record<string, unknown>>, 'dataKey' | 'ref'> & {
+type CustomBarProps = Omit<
+  BarProps<Record<string, unknown>>,
+  'dataKey' | 'ref' | 'isAnimationActive'
+> & {
+  animate?: boolean;
   dataKey: string;
   showValues?: boolean;
 };
@@ -169,7 +173,7 @@ function Bar({
   fill,
   radius,
   maxBarSize = 48,
-  isAnimationActive = 'auto',
+  animate = true,
   animationDuration = 450,
   animationEasing = 'ease-out',
   stackId,
@@ -199,7 +203,7 @@ function Bar({
       fillOpacity={activeKey && activeKey !== dataKey ? 0.25 : 1}
       radius={radius ?? (stacked ? 0 : cornerRadius)}
       maxBarSize={maxBarSize}
-      isAnimationActive={isAnimationActive}
+      isAnimationActive={animate ? 'auto' : false}
       animationDuration={animationDuration}
       animationEasing={animationEasing}
       onMouseEnter={

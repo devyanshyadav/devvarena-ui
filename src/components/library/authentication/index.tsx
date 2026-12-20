@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
+import { ArrowRight, Lock, Mail, User } from 'lucide-react';
 import { type FormEvent, type ReactNode, useState } from 'react';
 import { Alert, AlertContent, AlertDescription, AlertIcon } from '@/components/library/alert';
 import { Button } from '@/components/library/button';
@@ -8,7 +8,6 @@ import { Card } from '@/components/library/card';
 import { Checkbox } from '@/components/library/checkbox';
 import { Field, FieldLabel } from '@/components/library/field';
 import { Input } from '@/components/library/input';
-import { InputGroup, InputGroupItem } from '@/components/library/input-group';
 import { Label } from '@/components/library/label';
 import {
   createOTPInputController,
@@ -17,6 +16,11 @@ import {
   OTPInputSeparator,
   OTPInputSlot,
 } from '@/components/library/otp-input';
+import {
+  PasswordInput,
+  PasswordInputControl,
+  PasswordInputToggle,
+} from '@/components/library/password-input';
 import { Separator } from '@/components/library/separator';
 import { concentricRadius } from '@/lib/devvarena-ui';
 import { cn } from '@/lib/utils';
@@ -97,7 +101,6 @@ function Authentication({
   className,
 }: AuthenticationProps) {
   const [view, setView] = useState<AuthenticationView>(initialView);
-  const [showPassword, setShowPassword] = useState(false);
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState<{ tone: 'error' | 'success'; text: string } | null>(
     null,
@@ -111,7 +114,6 @@ function Authentication({
   const showProviders = (view === 'sign-in' || view === 'sign-up') && providers.length > 0;
 
   function navigate(next: AuthenticationView, nextFeedback: typeof feedback = null) {
-    setShowPassword(false);
     setFeedback(nextFeedback);
     setRecovery((prev) => ({
       email: next === 'sign-in' || next === 'sign-up' ? '' : prev.email,
@@ -204,7 +206,6 @@ function Authentication({
           break;
       }
       form.reset();
-      setShowPassword(false);
     });
   }
 
@@ -376,46 +377,34 @@ function Authentication({
               {requestsPassword && (
                 <Field name="password">
                   <FieldLabel>{view === 'reset-password' ? 'New password' : 'Password'}</FieldLabel>
-                  <InputGroup>
-                    <InputGroupItem grow>
-                      <Input
-                        name="password"
-                        icon={<Lock />}
-                        type={showPassword ? 'text' : 'password'}
-                        autoComplete={view === 'sign-in' ? 'current-password' : 'new-password'}
-                        minLength={view === 'sign-in' ? undefined : 8}
-                        required
-                        disabled={pending}
-                      />
-                    </InputGroupItem>
-                    <InputGroupItem>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-md"
-                        aria-label={showPassword ? 'Hide password' : 'Show password'}
-                        disabled={pending}
-                        onClick={() => setShowPassword((visible) => !visible)}
-                      >
-                        {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
-                      </Button>
-                    </InputGroupItem>
-                  </InputGroup>
+                  <PasswordInput
+                    key={`password-${view}`}
+                    name="password"
+                    autoComplete={view === 'sign-in' ? 'current-password' : 'new-password'}
+                    required
+                    disabled={pending}
+                  >
+                    <Lock aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+                    <PasswordInputControl minLength={view === 'sign-in' ? undefined : 8} />
+                    <PasswordInputToggle />
+                  </PasswordInput>
                 </Field>
               )}
 
               {view === 'reset-password' && (
                 <Field name="confirmPassword">
                   <FieldLabel>Confirm new password</FieldLabel>
-                  <Input
+                  <PasswordInput
+                    key="confirm-password"
                     name="confirmPassword"
-                    icon={<Lock />}
-                    type={showPassword ? 'text' : 'password'}
                     autoComplete="new-password"
                     required
-                    minLength={8}
                     disabled={pending}
-                  />
+                  >
+                    <Lock aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+                    <PasswordInputControl minLength={8} />
+                    <PasswordInputToggle />
+                  </PasswordInput>
                 </Field>
               )}
 
