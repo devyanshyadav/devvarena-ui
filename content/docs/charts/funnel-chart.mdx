@@ -1,0 +1,53 @@
+---
+title: Funnel Chart
+description: Compare stage counts and conversion from the first stage in a theme-aware funnel.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { FunnelChartDemo } from '@/components/library/funnel-chart/examples/demo';
+import { FunnelChartOnboardingDemo } from '@/components/library/funnel-chart/examples/onboarding';
+
+<ExamplePreview name="Funnel Chart" installation={<ComponentSetup name="funnel-chart" />} examples={[
+  { id: 'default', title: 'Workspace activation', description: 'Explore onboarding in a vertical funnel. Adjust orientation, edges, layers, and gap below the chart.', preview: <FunnelChartOnboardingDemo />, code: <ExampleSource file="src/components/library/funnel-chart/examples/onboarding.tsx" /> },
+  { id: 'checkout', title: 'Checkout conversion', description: 'Follow shoppers from a product view to purchase. Hover or focus a stage to see its conversion percentage.', preview: <FunnelChartDemo />, code: <ExampleSource file="src/components/library/funnel-chart/examples/demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Compare how many members of the same cohort reach each step of an ordered process. The chart shows stage labels. The tooltip provides the exact count and conversion from the starting stage.
+
+## Parts & Composition
+
+- Pass stages in process order. Each stage needs a stable `id`, a label, and a nonnegative count or `null`.
+- Use a consistent population and reporting window across stages. The chart preserves the supplied order and shows increases if the data contains them.
+- The legend pairs each stage label with its color. Select a stage in the legend to dim the other stages. Select it again to clear the selection. The tooltip pairs a matching color swatch with the count and conversion from the first stage.
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `label`, `stages` | Name the chart and provide its ordered stage data. Empty arrays show an empty state. |
+| `orientation` | Defaults to `horizontal`. Use `vertical` for compact layouts. |
+| `surface`, `color` | Set a `bevel` or `plain` surface and a CSS color. Defaults to the first chart color. Set a stage’s `color` to override the chart color for that stage. |
+| `formatValue` | Format stage counts in the tooltip and accessible stage names. |
+| `edges`, `layers`, `gap` | Set curved or straight edges, 1–5 ribbon layers, and the inter-stage gap in pixels (default `3`). A full-span separator fills the gap with the theme background color. |
+| `animate` | Toggle the staggered entrance. It defaults to enabled and respects reduced motion. |
+
+## Theming, Layout & Responsiveness
+
+Set the chart height and width with `className`, for example `h-90 max-w-2xl`. The plot fills the space between the title and legend in either orientation.
+
+At the leading edge of each stage, the ribbon thickness represents its count relative to the largest stage. Conversion always uses the first stage as its baseline. A missing or zero baseline makes conversion unavailable. Missing values show a dashed guide. Horizontal stages scroll in their own region on narrow screens. Vertical orientation fits compact reports.
+
+## Motion & Accessibility
+
+A shared highlight slides between stages on hover or keyboard focus. The active stage stays visible as the other stages dim. On pointer hover, the tooltip follows the cursor and flips near viewport edges. Keyboard focus and touch use the stage as the tooltip anchor. On touch screens, tap a stage to toggle its details. Stage count and conversion are available in text. The chart uses an ordered list so the sequence is conveyed in the markup.
+
+## Guidance for Coding Agents
+
+Install `funnel-chart` from the **Install** tab. Start with **Checkout conversion** for a horizontal funnel with a color-matched mesh backdrop or **Workspace activation** for a vertical ribbon. Use the controls in **Workspace activation** to explore orientation, shape, layers, and spacing. Read this Info tab before adapting the examples. Keep unknown counts as `null` and use the bundled UI SDK Tooltip docs if modifying tooltip interaction.
+
+</div>
+</ExamplePreview>

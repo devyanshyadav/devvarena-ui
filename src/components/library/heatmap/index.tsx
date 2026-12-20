@@ -1,6 +1,6 @@
 'use client';
 
-import { type ComponentProps, useState } from 'react';
+import { type ComponentProps, type CSSProperties, useMemo, useState } from 'react';
 import { Separator } from '@/components/library/separator';
 import {
   createTooltipController,
@@ -26,27 +26,48 @@ type HeatmapProps = Omit<ComponentProps<'figure'>, 'children'> & {
   formatValue?: (value: number) => string;
 };
 
-type HeatmapTooltip = { label: string; value: string; level?: number; missing: boolean };
+type HeatmapTooltip = {
+  label: string;
+  value: string;
+  levelIndex?: number;
+  missing: boolean;
+};
 
-const numberFormat = new Intl.NumberFormat('en-US');
-const levels = [25, 45, 65, 85, 100];
+const NUMBER_FORMAT = new Intl.NumberFormat('en-US');
+const LEVELS = [25, 45, 65, 85, 100] as const;
 
-const tile = 'block overflow-hidden rounded-[calc(var(--radius)-6px)] bg-clip-padding';
-const missingTile =
+const TILE_BASE = 'block overflow-hidden rounded-[calc(var(--radius)-6px)] bg-clip-padding';
+const TILE_EMPTY = 'border border-border bg-muted';
+const TILE_MISSING =
   'border border-border bg-[repeating-linear-gradient(135deg,transparent_0_3px,var(--border)_3px_4px)]';
 
-function tilePaint(strength: number, color = 'var(--heatmap-color)') {
-  const base = `color-mix(in oklch, ${color} ${strength}%, var(--muted))`;
+const ROW_ANIMATE_CLASS =
+  'motion-safe:transition-[opacity,translate] motion-safe:duration-300 motion-safe:ease-out motion-safe:starting:translate-y-1 motion-safe:starting:opacity-0';
 
+function createTilePaint(strength: number, color = 'var(--heatmap-color)'): CSSProperties {
+  const base = `color-mix(in oklch, ${color} ${strength}%, var(--muted))`;
   return {
     backgroundColor: base,
     backgroundImage: `linear-gradient(165deg, color-mix(in oklch, ${base}, white 14%), ${base} 52%, color-mix(in oklch, ${base}, black 9%))`,
   };
 }
 
-function readValue(cell: HeatmapCell | undefined) {
+// Precompute static styles for cells & legend to avoid per-cell object allocations
+const LEVEL_PAINTS = LEVELS.map((strength) => createTilePaint(strength));
+
+function readValue(cell: HeatmapCell | undefined): number | null {
   const value = typeof cell === 'object' ? cell?.value : cell;
   return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+}
+
+function getLevelIndex(value: number | null, scaleMax: number): number | undefined {
+  if (value == null || value <= 0 || scaleMax <= 0) return undefined;
+  return Math.min(LEVELS.length - 1, Math.ceil((value / scaleMax) * LEVELS.length) - 1);
+}
+
+function getTileStateClass(missing: boolean, hasLevel: boolean) {
+  if (missing) return TILE_MISSING;
+  return hasLevel ? undefined : TILE_EMPTY;
 }
 
 function Heatmap({
@@ -57,23 +78,26 @@ function Heatmap({
   color = 'var(--primary)',
   valueLabel = 'Value',
   animate = true,
-  formatValue = numberFormat.format,
+  formatValue = NUMBER_FORMAT.format,
   className,
   style,
   ...props
 }: HeatmapProps) {
   const [controller] = useState(() => createTooltipController<HeatmapTooltip>());
-  const scaleMax =
-    max != null && Number.isFinite(max) && max > 0
-      ? max
-      : rows.reduce<number>(
-          (current, row) =>
-            row.values.reduce<number>(
-              (bound, cell) => Math.max(bound, readValue(cell) ?? 0),
-              current,
-            ),
-          0,
-        );
+
+  const scaleMax = useMemo(() => {
+    if (max != null && Number.isFinite(max) && max > 0) return max;
+    let highest = 0;
+    for (const row of rows) {
+      for (const cell of row.values) {
+        const value = readValue(cell);
+        if (value != null && value > highest) highest = value;
+      }
+    }
+    return highest;
+  }, [max, rows]);
+
+  const hasData = columns.length > 0 && rows.length > 0;
 
   return (
     <figure
@@ -81,14 +105,14 @@ function Heatmap({
       data-slot="chart-container"
       data-chart="heatmap"
       className={cn(
-        'relative isolate w-full min-w-0 text-xs text-foreground',
-        'm-0 grid gap-2',
+        'relative isolate m-0 grid w-full min-w-0 gap-2 text-xs text-foreground',
         className,
       )}
-      style={{ '--heatmap-color': color, ...style } as ComponentProps<'figure'>['style']}
+      style={{ '--heatmap-color': color, ...style } as CSSProperties}
     >
-      <figcaption className="font-medium text-sm">{label}</figcaption>
-      {columns.length > 0 && rows.length > 0 ? (
+      <figcaption className="text-sm font-medium">{label}</figcaption>
+
+      {hasData ? (
         <>
           <div className="overflow-x-auto p-0.5">
             <table
@@ -103,10 +127,10 @@ function Heatmap({
                   <th scope="col" className="w-14">
                     <span className="sr-only">Group</span>
                   </th>
-                  {columns.map((column) => (
+                  {columns.map((column, colIndex) => (
                     <th
                       scope="col"
-                      key={column.label}
+                      key={`${column.label}-${colIndex}`}
                       className="overflow-visible whitespace-nowrap text-center text-xs font-normal text-muted-foreground"
                     >
                       <span className="sr-only">{column.label}</span>
@@ -118,12 +142,8 @@ function Heatmap({
               <tbody>
                 {rows.map((row, rowIndex) => (
                   <tr
-                    key={row.label}
-                    className={
-                      animate
-                        ? 'motion-safe:transition-[opacity,translate] motion-safe:duration-300 motion-safe:ease-out motion-safe:starting:translate-y-1 motion-safe:starting:opacity-0'
-                        : undefined
-                    }
+                    key={`${row.label}-${rowIndex}`}
+                    className={animate ? ROW_ANIMATE_CLASS : undefined}
                     style={
                       animate ? { transitionDelay: `${Math.min(rowIndex * 24, 144)}ms` } : undefined
                     }
@@ -134,44 +154,30 @@ function Heatmap({
                     >
                       {row.label}
                     </th>
-                    {columns.map((column, index) => {
-                      const cell = row.values[index];
+                    {columns.map((column, colIndex) => {
+                      const cell = row.values[colIndex];
                       const value = readValue(cell);
-                      const level =
-                        value != null && value > 0 && scaleMax > 0
-                          ? levels[
-                              Math.min(
-                                levels.length - 1,
-                                Math.max(0, Math.ceil((value / scaleMax) * levels.length) - 1),
-                              )
-                            ]
-                          : undefined;
-                      const text = value == null ? 'No data' : formatValue(value);
+                      const levelIndex = getLevelIndex(value, scaleMax);
+                      const missing = value == null;
+                      const text = missing ? 'No data' : formatValue(value);
                       const cellLabel =
                         typeof cell === 'object' && cell
                           ? cell.label
                           : `${row.label} · ${column.label}`;
 
                       return (
-                        <td key={column.label} className="p-0">
+                        <td key={`${column.label}-${colIndex}`} className="p-0">
                           <TooltipTrigger
                             controller={controller}
-                            payload={{
-                              label: cellLabel,
-                              value: text,
-                              level,
-                              missing: value == null,
-                            }}
+                            payload={{ label: cellLabel, value: text, levelIndex, missing }}
                             render={<span />}
-                            tabIndex={-1}
+                            tabIndex={0}
                             className={cn(
-                              tile,
-                              'aspect-square w-full hover:ring-1 hover:ring-inset hover:ring-foreground/25',
-                              value == null
-                                ? missingTile
-                                : value === 0 && 'border border-border bg-muted',
+                              TILE_BASE,
+                              'aspect-square w-full outline-none hover:ring-1 hover:ring-inset hover:ring-foreground/25 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-foreground/50',
+                              getTileStateClass(missing, levelIndex != null),
                             )}
-                            style={level == null ? undefined : tilePaint(level)}
+                            style={levelIndex != null ? LEVEL_PAINTS[levelIndex] : undefined}
                           >
                             <span className="sr-only">{text}</span>
                           </TooltipTrigger>
@@ -183,46 +189,40 @@ function Heatmap({
               </tbody>
             </table>
           </div>
+
           <ul
             aria-label="Chart legend"
             data-slot="chart-legend-content"
-            className={cn(
-              'm-0 flex list-none flex-wrap justify-center gap-x-2 gap-y-1.5 px-1 pt-3',
-              'items-center gap-x-3 pt-0 text-muted-foreground',
-            )}
+            className="m-0 flex list-none flex-wrap items-center justify-center gap-x-3 gap-y-1.5 px-1 text-muted-foreground"
           >
             <li className="inline-flex items-center gap-1">
-              <span
-                aria-hidden="true"
-                className={cn(tile, 'size-3 border border-border bg-muted')}
-              />
+              <span aria-hidden="true" className={cn(TILE_BASE, 'size-3', TILE_EMPTY)} />
               {formatValue(0)}
             </li>
             {scaleMax > 0 && (
               <li className="inline-flex items-center gap-0.5">
                 <span className="sr-only">Positive values up to</span>
-                {levels.map((level) => (
+                {LEVELS.map((strength, i) => (
                   <span
-                    key={level}
+                    key={strength}
                     aria-hidden="true"
-                    className={cn(tile, 'size-3')}
-                    style={tilePaint(level)}
+                    className={cn(TILE_BASE, 'size-3')}
+                    style={LEVEL_PAINTS[i]}
                   />
                 ))}
                 <span className="ms-1">{formatValue(scaleMax)}</span>
               </li>
             )}
             <li className="inline-flex items-center gap-1">
-              <span aria-hidden="true" className={cn(tile, 'size-3', missingTile)} />
+              <span aria-hidden="true" className={cn(TILE_BASE, 'size-3', TILE_MISSING)} />
               No data
             </li>
           </ul>
+
           <Tooltip controller={controller} delay={100}>
             <TooltipContent<HeatmapTooltip>
               variant="flat"
-              className={
-                'grid min-w-40 gap-2 rounded-md border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-sm'
-              }
+              className="grid min-w-40 gap-2 rounded-md border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-sm"
             >
               {({ payload }) =>
                 payload && (
@@ -233,13 +233,15 @@ function Heatmap({
                       <span
                         aria-hidden="true"
                         className={cn(
-                          tile,
+                          TILE_BASE,
                           'size-2.5 shrink-0',
-                          payload.missing
-                            ? missingTile
-                            : payload.level == null && 'border border-border bg-muted',
+                          getTileStateClass(payload.missing, payload.levelIndex != null),
                         )}
-                        style={payload.level == null ? undefined : tilePaint(payload.level, color)}
+                        style={
+                          payload.levelIndex != null
+                            ? createTilePaint(LEVELS[payload.levelIndex], color)
+                            : undefined
+                        }
                       />
                       <span className="text-muted-foreground">{valueLabel}</span>
                       <span className="ms-auto ps-2 font-semibold tabular-nums">
