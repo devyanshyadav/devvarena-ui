@@ -1123,6 +1123,30 @@
       ]
     },
     {
+      "name": "wellness-dashboard",
+      "description": "Responsive dashboard for walking, sleep, weight, and calorie tracking.",
+      "type": "registry:block",
+      "files": [
+        "src/components/library/wellness-dashboard/index.tsx",
+        "src/components/library/area-chart/index.tsx",
+        "src/components/library/badge/index.tsx",
+        "src/components/library/bar-chart/index.tsx",
+        "src/components/library/chart/index.tsx",
+        "src/components/library/icon-tile/index.tsx",
+        "src/components/library/pie-chart/index.tsx",
+        "src/components/library/radial-chart/index.tsx",
+        "src/components/library/separator/index.tsx",
+        "src/hooks/use-value-transition.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@^0.1.0-beta.25",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0",
+        "recharts@^3.11.3"
+      ]
+    },
+    {
       "name": "views-analytics",
       "description": "Compare view totals across day, week, and month ranges with an interactive area chart.",
       "type": "registry:block",

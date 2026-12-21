@@ -1,0 +1,48 @@
+---
+title: Wellness Dashboard
+description: Track walking, sleep, weight, and nutrition in a responsive dashboard divided into four metric sections.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { WellnessDashboardDemo } from '@/components/library/wellness-dashboard/examples/demo';
+
+<ExamplePreview name="Wellness Dashboard" installation={<ComponentSetup name="wellness-dashboard" />} examples={[
+  { id: 'default', title: 'Wellness Dashboard', description: 'Inspect daily goals and recent trends across four metric sections.', preview: <WellnessDashboardDemo />, code: <ExampleSource file="src/components/library/wellness-dashboard/examples/demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Bring daily movement, sleep, weight entries, and calories into one view. The block displays the values and goals supplied by the caller.
+
+## Parts & Composition
+
+The dashboard uses one surface with four metric sections divided by the shared Separator. Each heading uses a primary Icon Tile tinted to match its section’s chart color. Walking uses the Radial Chart, and the Calories donut splits logged and remaining energy. Sleep uses a Bar Chart with a goal guide, and weight uses an Area Chart. The charts share the theme palette and tooltips.
+
+## API & Props
+
+| Prop | Data |
+| --- | --- |
+| `walking` | Distance and goal in kilometers, plus a step count. |
+| `sleep` | Goal in hours and chronological history of `{ day, hours }` entries. |
+| `weight` | Chronological history of `{ day, kilograms }` entries. |
+| `calories` | Total and goal in kcal, with carbohydrates, protein, and fat in grams. |
+| `className` | Set the dashboard width and other outer layout styles. |
+
+Use finite, nonnegative values and unique day labels for each history. The headline reflects the last history entry. Empty histories show the shared chart empty state.
+
+## Theming, Layout & Responsiveness
+
+Each metric section uses a soft wash of its chart color near the heading. Theme-derived separators divide the shared surface. Sections form two columns when the dashboard has enough space and stack when embedded in a narrow column. The walking gauge displays distance in its center and expands its scale above the goal. The Calories donut keeps the logged total in view and shows over-target amounts in the footer.
+
+## Motion & Accessibility
+
+Metric sections use headings and display text summaries alongside the graphics. Chart tooltips expose exact values, and the shared chart animations respect reduced motion.
+
+## Guidance for Coding Agents
+
+Install `wellness-dashboard` from the **Install** tab. Start with the Preview example for the expected data shape, then read this Info tab and the Separator, Bar, Area, Pie, and Radial Chart docs before adjusting composition. Use the shared chart parts for axis, tooltip, and sizing changes. Consult the upstream UI SDK Separator docs for inherited orientation and accessibility behavior.
+
+</div>
+</ExamplePreview>
