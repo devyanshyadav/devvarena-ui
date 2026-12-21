@@ -1123,6 +1123,27 @@
       ]
     },
     {
+      "name": "api-quickstart",
+      "description": "API key reveal and copy, package-manager commands, and a copyable setup snippet.",
+      "type": "registry:block",
+      "files": [
+        "src/components/library/api-quickstart/index.tsx",
+        "src/components/library/clipboard/index.tsx",
+        "src/components/library/code-block/index.tsx",
+        "src/components/library/label/index.tsx",
+        "src/components/library/password-input/index.tsx",
+        "src/components/library/tabs/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@^0.1.0-beta.25",
+        "@ui-sdk/react@^0.1.0-beta.25",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0",
+        "shiki@^4.6.1"
+      ]
+    },
+    {
       "name": "wellness-dashboard",
       "description": "Responsive dashboard for walking, sleep, weight, and calorie tracking.",
       "type": "registry:block",

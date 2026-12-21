@@ -15,6 +15,7 @@
     "playlist",
     "views-analytics",
     "sales-analytics",
-    "wellness-dashboard"
+    "wellness-dashboard",
+    "api-quickstart"
   ]
 }

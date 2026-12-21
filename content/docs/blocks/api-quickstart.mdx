@@ -1,0 +1,46 @@
+---
+title: API Quickstart
+description: Present an API key, installation commands, and a copyable setup snippet in one block.
+---
+
+import { ExamplePreview } from '@/components/preview/example-preview';
+import { ExampleSource } from '@/components/preview/example-source';
+import { ApiQuickstartDemo } from '@/components/library/api-quickstart/examples/demo';
+
+<ExamplePreview name="API Quickstart" installation={<ComponentSetup name="api-quickstart" />} examples={[
+  { id: 'default', title: 'API Quickstart', description: 'Reveal or copy a demo key, switch package managers, and copy the server setup or environment template.', preview: <ApiQuickstartDemo />, code: <ExampleSource file="src/components/library/api-quickstart/examples/demo.tsx" /> },
+]}>
+<div className="component-detail">
+
+## Purpose
+
+Give developers one place to find the credential, install command, and starter code for an integration. The preview uses a demonstration key.
+
+## Parts & Composition
+
+The key section uses a read-only Password Input and Clipboard. The terminal section uses Tabs and Code Block to present the npm, Bun, Yarn, and pnpm commands. The setup workspace uses Code Block’s syntax highlighting and copy action. When supplied, the environment variable gets its own tab with an empty assignment.
+
+## API & Props
+
+| Prop | Purpose |
+| --- | --- |
+| `apiKey` | Optional display value. It starts masked. Omit it to show the empty state. |
+| `environmentVariable` | Optional environment variable name, such as `EXAMPLE_API_KEY`. Adds a copyable `.env` template with an empty value. |
+| `commands` | Installation commands keyed by `npm`, `bun`, `yarn`, and `pnpm`. |
+| `snippet` | Starter code, filename, and optional syntax language. |
+| `className` | Set the block’s outer width and spacing. |
+
+## Theming, Layout & Responsiveness
+
+The block uses the theme’s surface colors and existing control sizes. Long keys and installation commands wrap on small screens. Longer snippets use the Code Block viewport.
+
+## Motion & Accessibility
+
+The key action exposes its expanded state, copy actions announce their result, and the terminal tabs support keyboard navigation. Copy uses the original text for its own section.
+
+## Guidance for Coding Agents
+
+Install `api-quickstart` from the **Install** tab and use the Preview example to see the required command and snippet structure. Only pass a key to the block when the current viewer is intended to see it. The snippet can reference an environment variable independently of the displayed key. Read this Info tab and the Password Input, Clipboard, Code Block, and Tabs docs before extending the block. Consult upstream UI SDK Password Input and Tabs docs for inherited behavior.
+
+</div>
+</ExamplePreview>
