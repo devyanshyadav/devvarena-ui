@@ -22,8 +22,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -37,8 +37,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -69,8 +69,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "canvas-confetti@^1.9.4",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
@@ -86,8 +86,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0",
         "recharts@^3.11.3"
@@ -102,7 +102,9 @@
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["recharts@^3.11.3"]
+      "dependencies": [
+        "recharts@^3.11.3"
+      ]
     },
     {
       "name": "pie-chart",
@@ -112,7 +114,9 @@
         "src/components/library/chart/index.tsx",
         "src/hooks/use-value-transition.tsx"
       ],
-      "dependencies": ["recharts@^3.11.3"]
+      "dependencies": [
+        "recharts@^3.11.3"
+      ]
     },
     {
       "name": "area-chart",
@@ -121,7 +125,9 @@
         "src/components/library/area-chart/index.tsx",
         "src/components/library/chart/index.tsx"
       ],
-      "dependencies": ["recharts@^3.11.3"]
+      "dependencies": [
+        "recharts@^3.11.3"
+      ]
     },
     {
       "name": "line-chart",
@@ -130,7 +136,9 @@
         "src/components/library/line-chart/index.tsx",
         "src/components/library/chart/index.tsx"
       ],
-      "dependencies": ["recharts@^3.11.3"]
+      "dependencies": [
+        "recharts@^3.11.3"
+      ]
     },
     {
       "name": "radar-chart",
@@ -139,7 +147,9 @@
         "src/components/library/radar-chart/index.tsx",
         "src/components/library/chart/index.tsx"
       ],
-      "dependencies": ["recharts@^3.11.3"]
+      "dependencies": [
+        "recharts@^3.11.3"
+      ]
     },
     {
       "name": "radial-chart",
@@ -148,7 +158,9 @@
         "src/components/library/radial-chart/index.tsx",
         "src/components/library/chart/index.tsx"
       ],
-      "dependencies": ["recharts@^3.11.3"]
+      "dependencies": [
+        "recharts@^3.11.3"
+      ]
     },
     {
       "name": "scatter-chart",
@@ -157,7 +169,9 @@
         "src/components/library/scatter-chart/index.tsx",
         "src/components/library/chart/index.tsx"
       ],
-      "dependencies": ["recharts@^3.11.3"]
+      "dependencies": [
+        "recharts@^3.11.3"
+      ]
     },
     {
       "name": "funnel-chart",
@@ -171,8 +185,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -186,16 +200,21 @@
         "src/components/library/tooltip/index.tsx"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1"
       ]
     },
     {
       "name": "input-group",
       "description": "Join fields, autocomplete, and buttons in one control row.",
-      "files": ["src/components/library/input-group/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["class-variance-authority@^0.7.1"]
+      "files": [
+        "src/components/library/input-group/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "pagination",
@@ -208,8 +227,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -223,7 +242,7 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -238,8 +257,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -254,7 +273,7 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -271,8 +290,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -286,8 +305,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -307,8 +326,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -321,15 +340,20 @@
         "src/components/library/audio-visualizer/analyzer.ts",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["class-variance-authority@^0.7.1"]
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "button",
       "description": "A tactile Base UI button with an inset edge highlight, soft gradient, and raised shadow.",
-      "files": ["src/components/library/button/index.tsx", "src/lib/devvarena-ui.ts"],
+      "files": [
+        "src/components/library/button/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -354,8 +378,8 @@
       "dependencies": [
         "@shikijs/magic-move@4.6.1",
         "@shikijs/transformers@4.6.1",
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0",
         "shiki@^4.6.1"
@@ -370,8 +394,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1"
       ]
     },
@@ -389,8 +413,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -399,7 +423,9 @@
       "name": "use-device-access",
       "description": "Headless microphone, camera, and screen capture state with start, stop, and stopAll.",
       "type": "registry:hook",
-      "files": ["src/hooks/use-device-access.ts"]
+      "files": [
+        "src/hooks/use-device-access.ts"
+      ]
     },
     {
       "name": "account-menu",
@@ -413,8 +439,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -430,8 +456,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -439,16 +465,24 @@
     {
       "name": "empty-state",
       "description": "Server-compatible compound empty states with optional media, descriptions, supporting content, and actions.",
-      "files": ["src/components/library/empty-state/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["class-variance-authority@^0.7.1"]
+      "files": [
+        "src/components/library/empty-state/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "rating",
       "description": "UI SDK rating with fractional stars, custom icons, and native form support.",
-      "files": ["src/components/library/rating/index.tsx", "src/lib/devvarena-ui.ts"],
+      "files": [
+        "src/components/library/rating/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -463,8 +497,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "lucide-react@^1.93.0"
       ]
     },
@@ -478,8 +512,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -493,8 +527,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -508,8 +542,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -523,8 +557,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -540,8 +574,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -557,8 +591,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -572,7 +606,10 @@
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/core@^0.1.0-beta.25", "@ui-sdk/react@^0.1.0-beta.25"]
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25"
+      ]
     },
     {
       "name": "input",
@@ -583,8 +620,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -598,7 +635,7 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -617,8 +654,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -632,8 +669,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -641,10 +678,13 @@
     {
       "name": "image-comparison",
       "description": "Composable before/after comparison with native slider interaction.",
-      "files": ["src/components/library/image-comparison/index.tsx", "src/lib/devvarena-ui.ts"],
+      "files": [
+        "src/components/library/image-comparison/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "lucide-react@^1.93.0"
       ]
     },
@@ -656,7 +696,9 @@
         "src/components/library/separator/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/react@^0.1.0-beta.25"]
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25"
+      ]
     },
     {
       "name": "alert",
@@ -667,8 +709,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -687,8 +729,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -702,8 +744,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -719,8 +761,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -736,8 +778,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -745,8 +787,13 @@
     {
       "name": "separator",
       "description": "A server-compatible theme-derived gradient rule with horizontal and vertical orientations.",
-      "files": ["src/components/library/separator/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["@ui-sdk/react@^0.1.0-beta.25"]
+      "files": [
+        "src/components/library/separator/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25"
+      ]
     },
     {
       "name": "dv-icons",
@@ -773,7 +820,7 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -781,16 +828,24 @@
     {
       "name": "ticket-card",
       "description": "Native server-compatible compound receipt parts with paper texture, cutouts, reflective payment summary, and real barcode encoding.",
-      "files": ["src/components/library/ticket-card/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["jsbarcode@^3.12.3"]
+      "files": [
+        "src/components/library/ticket-card/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "jsbarcode@^3.12.3"
+      ]
     },
     {
       "name": "tooltip",
       "description": "Compact compound tooltips with curved pointers, theme-aware surfaces, and UI SDK hover and focus behavior.",
-      "files": ["src/components/library/tooltip/index.tsx", "src/lib/devvarena-ui.ts"],
+      "files": [
+        "src/components/library/tooltip/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1"
       ]
     },
@@ -798,7 +853,9 @@
       "name": "use-sliding-highlight",
       "description": "A headless hover and focus highlight for lists and grouped controls.",
       "type": "registry:hook",
-      "files": ["src/hooks/use-sliding-highlight.ts"]
+      "files": [
+        "src/hooks/use-sliding-highlight.ts"
+      ]
     },
     {
       "name": "wallet-card",
@@ -809,7 +866,9 @@
         "src/hooks/use-value-transition.tsx",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["lucide-react@^1.93.0"]
+      "dependencies": [
+        "lucide-react@^1.93.0"
+      ]
     },
     {
       "name": "alert-dialog",
@@ -821,8 +880,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -837,8 +896,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -852,7 +911,10 @@
         "src/hooks/use-sliding-highlight.ts",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/react@^0.1.0-beta.25", "class-variance-authority@^0.7.1"]
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "field",
@@ -863,7 +925,7 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -882,8 +944,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -899,7 +961,7 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -914,8 +976,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -929,8 +991,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -943,13 +1005,21 @@
         "src/hooks/use-value-transition.tsx",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/react@^0.1.0-beta.25", "class-variance-authority@^0.7.1"]
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "hover-card",
       "description": "Preview a link on hover or keyboard focus while keeping its normal navigation.",
-      "files": ["src/components/library/hover-card/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["@ui-sdk/react@^0.1.0-beta.25"]
+      "files": [
+        "src/components/library/hover-card/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25"
+      ]
     },
     {
       "name": "menubar",
@@ -962,8 +1032,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -976,13 +1046,20 @@
         "src/components/library/separator/index.tsx",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/react@^0.1.0-beta.25"]
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25"
+      ]
     },
     {
       "name": "label",
       "description": "Name and activate native fields and composite controls with a shared label.",
-      "files": ["src/components/library/label/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["@ui-sdk/react@^0.1.0-beta.25"]
+      "files": [
+        "src/components/library/label/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25"
+      ]
     },
     {
       "name": "trigger-menu",
@@ -996,7 +1073,7 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -1009,7 +1086,10 @@
         "src/hooks/use-value-transition.tsx",
         "src/lib/devvarena-ui.ts"
       ],
-      "dependencies": ["@ui-sdk/react@^0.1.0-beta.25", "class-variance-authority@^0.7.1"]
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "clipboard",
@@ -1022,8 +1102,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -1038,8 +1118,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -1048,7 +1128,7 @@
       "name": "date-input",
       "description": "Type a date one part at a time in the user's locale order.",
       "dependencies": [
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ],
@@ -1062,7 +1142,9 @@
     {
       "name": "table",
       "description": "Responsive, server-compatible data table with card and plain surfaces.",
-      "dependencies": ["class-variance-authority@^0.7.1"],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
       "files": [
         "src/components/library/table/index.tsx",
         "src/components/library/dv-illustrations/index.tsx",
@@ -1097,8 +1179,8 @@
         "src/components/library/trigger-menu/index.tsx"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0",
         "shiki@^4.6.1"
@@ -1116,7 +1198,7 @@
         "src/components/library/chart/index.tsx"
       ],
       "dependencies": [
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0",
         "recharts@^3.11.3"
@@ -1136,8 +1218,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0",
         "shiki@^4.6.1"
@@ -1161,7 +1243,7 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0",
         "recharts@^3.11.3"
@@ -1180,8 +1262,8 @@
         "src/components/library/toggle/index.tsx"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0",
         "recharts@^3.11.3"
@@ -1209,8 +1291,8 @@
         "src/components/library/toast/index.tsx"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -1243,8 +1325,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -1253,14 +1335,25 @@
       "name": "bookshelf-showcase",
       "description": "Interactive 3D horizontal book-spine accordion that expands to reveal each book cover.",
       "type": "registry:block",
-      "files": ["src/components/library/bookshelf-showcase/index.tsx"],
-      "dependencies": ["@ui-sdk/core@^0.1.0-beta.25", "@ui-sdk/react@^0.1.0-beta.25"]
+      "files": [
+        "src/components/library/bookshelf-showcase/index.tsx"
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25"
+      ]
     },
     {
       "name": "avatar",
       "description": "Displays a user or team image with an automatic fallback, beveled status indicator, and stacked group row.",
-      "files": ["src/components/library/avatar/index.tsx", "src/lib/devvarena-ui.ts"],
-      "dependencies": ["@ui-sdk/react@^0.1.0-beta.25", "class-variance-authority@^0.7.1"]
+      "files": [
+        "src/components/library/avatar/index.tsx",
+        "src/lib/devvarena-ui.ts"
+      ],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "class-variance-authority@^0.7.1"
+      ]
     },
     {
       "name": "calendar",
@@ -1272,8 +1365,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -1288,8 +1381,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]
@@ -1305,8 +1398,8 @@
         "src/lib/devvarena-ui.ts"
       ],
       "dependencies": [
-        "@ui-sdk/core@^0.1.0-beta.25",
-        "@ui-sdk/react@^0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ]

@@ -3,6 +3,7 @@ import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { applyMdxPreset } from 'fumadocs-mdx/config';
 import { defineDocs } from 'fumadocs-mdx/macro';
+import { listComponentExamples } from './example-source.mjs';
 import { docsRoute } from './shared';
 
 const docs = defineDocs({
@@ -31,8 +32,37 @@ export const source = loader({
   plugins: [lucideIconsPlugin()],
 });
 
-export const docsLlms = llms(source, {
-  renderPage: async (page) => `# ${page.data.title} (${page.url})
+const EXAMPLE_SECTIONS = new Set(['components', 'blocks', 'charts', 'templates']);
 
-${await page.data.getText('processed')}`,
+export const docsLlms = llms(source, {
+  renderPage: async (page) => {
+    const base = `# ${page.data.title} (${page.url})\n\n${await page.data.getText('processed')}`;
+    const [section, slug] = page.slugs;
+    if (!section || !slug || !EXAMPLE_SECTIONS.has(section)) return base;
+
+    const { examples, companions } = await listComponentExamples(slug);
+    if (examples.length === 0) return base;
+
+    const lines = [
+      base,
+      '',
+      '## Usage Examples',
+      '',
+      `- Installed import path: \`@/components/devvarena-ui/${slug}\``,
+      ...(companions.length > 0
+        ? [`- Examples also use: ${companions.map((dep) => `\`${dep}\``).join(', ')}`]
+        : []),
+      '',
+      ...examples.flatMap((example) => [
+        `### ${example.id}`,
+        '',
+        '```tsx',
+        example.code,
+        '```',
+        '',
+      ]),
+    ];
+
+    return lines.join('\n').trim();
+  },
 });

@@ -104,7 +104,7 @@ Install Select with the command on the **Install** tab. Read this Info page and 
 
 Use matching option values across the root, trigger value, and items. Choose scalar or array state based on multiple mode, and provide labels or item data so the closed trigger can resolve the selection. Keep search and list parts in the documented tree.
 
-Keep `items` in sync with custom `SelectItem` children so `SelectValue` and typeahead work before the popup opens; place `SelectList` inside `SelectContent` when combining a fixed `SelectInput` search bar with a scrollable list. Set presentation on `Select` and associate any external description with the trigger using `aria-describedby`.
+Keep `items` in sync with custom `SelectItem` children so `SelectValue` and typeahead work before the popup opens; pass `alignItemWithTrigger={false}` on `SelectContent` for standard dropdown alignment below the trigger, and place `SelectList` inside `SelectContent` when combining a fixed `SelectInput` search bar with a scrollable list. Set presentation on `Select` and associate any external description with the trigger using `aria-describedby`.
 
 Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Select](https://ui-sdk.dev/docs/react/components/select).
 

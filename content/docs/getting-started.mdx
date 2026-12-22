@@ -9,13 +9,13 @@ Paste this into your agent while it has your app open:
 
 ```text
 Read and follow https://ui.devvarena.com/skills/devvarena-ui/SKILL.md.
-Set up Devvarena UI in this app, install the seven starter components,
+Set up Devvarena UI in this app, install the starter components,
 and save the skill and project guidance so future UI work follows it.
 Preserve my existing theme and customized components. For future component
 work, review all relevant examples before looking up additional UI SDK APIs.
 ```
 
-The starter set includes Button, Select, Input, Textarea, Checkbox, Dialog, and Badge. You can also [read the skill directly](/skills/devvarena-ui/SKILL.md).
+The starter set includes Button, Select, Input, Textarea, Checkbox, Dialog, Badge, Label, and dv-icons. You can also [read the skill directly](/skills/devvarena-ui/SKILL.md).
 
 ## Prerequisites
 
@@ -50,7 +50,7 @@ bunx shadcn@latest add https://ui.devvarena.com/api/r/button
 Import and render it:
 
 ```tsx
-import { Button } from '@/components/library/button';
+import { Button } from '@/components/devvarena-ui/button';
 
 export function Example() {
   return <Button variant="primary">Get started</Button>;

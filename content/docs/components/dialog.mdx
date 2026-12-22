@@ -67,7 +67,7 @@ Install Dialog using the command on the **Install** tab. Read this Info page and
 
 Compose a named title and optional description with the trigger and content. Choose a modal dialog, a non-modal dialog, or an alert dialog according to the interaction. Keep submit and dismissal separate and rely on SDK focus behavior.
 
-Use `showClose={false}` on `DialogContent` when providing custom close actions in `DialogFooter`.
+Use `showClose={false}` on `DialogContent` when providing custom close actions in `DialogFooter`. Forwarded wrapper props include `presentation="auto"` and `initialFocus="input"` on `Dialog`, `variant`/`size` on `DialogTrigger`, and `type="button"` on `DialogClose`.
 
 Start from the closest **Preview → Usage** example and use this page’s API table for component parts and options. For inherited props, callbacks, keyboard behavior, and rendering options, consult [UI SDK Dialog](https://ui-sdk.dev/docs/react/components/dialog), [UI SDK Alert Dialog](https://ui-sdk.dev/docs/react/components/alert-dialog).
 

@@ -6,6 +6,19 @@ description: New components, templates, and changes to the Devvarena UI library.
 import { ChangelogEntry, ChangelogLink, ChangelogTimeline } from '@/components/docs/changelog-timeline';
 
 <ChangelogTimeline>
+<ChangelogEntry dateTime="2026-12-22" date="22 Dec 2026" related={[
+  { title: 'Agent skill & starter setup', description: <>Updated <code>SKILL.md</code> and <ChangelogLink href="/docs/getting-started">Getting Started</ChangelogLink> to include <code>Label</code> and <code>dv-icons</code> in the starter install batch, added a CSS <code>@layer ui-sdk;</code> order check, and pinned <code>@ui-sdk/core</code> and <code>@ui-sdk/react</code> to <code>0.1.0-beta.25</code>.</> },
+  { title: 'Component API documentation', description: <>Documented preset status icons and <code>icon={'{null}'}</code> on <ChangelogLink href="/docs/components/badge">Badge</ChangelogLink>, <code>alignItemWithTrigger={'{false}'}</code> on <ChangelogLink href="/docs/components/select">Select</ChangelogLink>, <code>string | null</code> on <ChangelogLink href="/docs/components/tabs">Tabs</ChangelogLink>, <code>presentation="auto"</code> and <code>initialFocus="input"</code> on <ChangelogLink href="/docs/components/dialog">Dialog</ChangelogLink>, and default <code>' '</code> placeholders on <ChangelogLink href="/docs/components/input">Input</ChangelogLink> and <ChangelogLink href="/docs/components/textarea">Textarea</ChangelogLink>.</> },
+]}>
+
+## Wellness Dashboard, API Quickstart, and AI-ready docs
+
+- Added [Wellness Dashboard](/docs/blocks/wellness-dashboard) tracking walking, sleep, weight, and calories across four metric sections using [Radial Chart](/docs/charts/radial-chart), [Bar Chart](/docs/charts/bar-chart), [Area Chart](/docs/charts/area-chart), and [Icon Tile](/docs/components/icon-tile).
+- Added [API Quickstart](/docs/blocks/api-quickstart) combining a read-only [Password Input](/docs/components/password-input), [Clipboard](/docs/components/clipboard), [Tabs](/docs/components/tabs), and [Code Block](/docs/components/code-block) for API keys, package manager install commands, and setup snippets.
+- Upgraded `/docs/.../*.md` and `/llms-full.txt` to include `## Usage Examples` with companion component lists and consumer-ready `@/components/devvarena-ui/*` imports (stripping internal preview wrappers), and updated `/llms.txt` links to point directly to `.md` pages.
+
+</ChangelogEntry>
+
 <ChangelogEntry dateTime="2026-12-20" date="20 Dec 2026" related={[
   { title: 'Radar Chart banded grid & Chart polish', description: <>Added alternating concentric grid bands to <ChangelogLink href="/docs/charts/radar-chart">Radar Chart</ChangelogLink> and refined shared primitives across <ChangelogLink href="/docs/charts/area-chart">Area</ChangelogLink>, <ChangelogLink href="/docs/charts/bar-chart">Bar</ChangelogLink>, <ChangelogLink href="/docs/charts/line-chart">Line</ChangelogLink>, <ChangelogLink href="/docs/charts/pie-chart">Pie</ChangelogLink>, and <ChangelogLink href="/docs/charts/radial-chart">Radial</ChangelogLink> charts.</> },
   { title: 'Authentication & Password Input', description: <>Switched the <ChangelogLink href="/docs/templates/authentication">Authentication</ChangelogLink> template to compose <ChangelogLink href="/docs/components/password-input">Password Input</ChangelogLink> directly, and refined icon spacing and toggle alignment.</> },

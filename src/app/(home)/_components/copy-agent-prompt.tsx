@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { Clipboard, ClipboardLabel, ClipboardTrigger } from '@/components/library/clipboard';
 
 const prompt = `Read and follow https://ui.devvarena.com/skills/devvarena-ui/SKILL.md.
-Set up Devvarena UI in this app, install the seven starter components,
+Set up Devvarena UI in this app, install the starter components,
 and save the skill and project guidance so future UI work follows it.
 Preserve my existing theme and customized components. For future component
 work, review all relevant examples before looking up additional UI SDK APIs.`;
